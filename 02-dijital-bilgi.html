@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Lab: Binary &amp; Data · Lesson 02</title>
+<style>
+:root{--paper:#f2efe8;--ink:#1c2126;--mute:#56606b;--rule:#cfc8b8;--panel:#171c22;--panel2:#232b34;--edge:#3b4652;--ptxt:#e8edf2;--pmute:#9eabb9;--grn:#58f29b;--amb:#ffc247;--red:#ff7b6e;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{background:var(--panel);color:var(--ptxt);display:flex;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap}
+.brand{font:700 15px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.brand span{color:var(--pmute);font-weight:400}
+.sp{flex:1}
+.timer{font:600 15px var(--mono)}
+.key{background:var(--panel2);color:var(--ptxt);border:1px solid #55616e;border-bottom-width:3px;border-radius:5px;min-height:44px;min-width:44px;padding:8px 14px;font:600 14px var(--mono);letter-spacing:.04em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.key:active{border-bottom-width:1px;transform:translateY(2px)}
+.key.go{background:var(--amb);color:#1c2126;border-color:#b07c10}
+.key[aria-pressed=true]{background:var(--ptxt);color:var(--panel)}
+.key[disabled]{opacity:.55;cursor:default}
+.key svg{flex:0 0 auto}
+.lang{display:flex;gap:4px}
+.rail{position:sticky;top:0;z-index:20;background:var(--panel);border-top:1px solid var(--edge);border-bottom:3px solid var(--amb);display:flex;justify-content:center;padding:0 4px}
+.node{background:none;border:0;color:var(--pmute);min-width:44px;min-height:44px;flex:0 1 92px;display:flex;align-items:center;justify-content:center;gap:6px;font:600 14px var(--mono);position:relative}
+.node+.node::before{content:"";position:absolute;left:-30%;width:60%;top:50%;height:2px;background:var(--edge);z-index:0}
+.node>*{position:relative;z-index:1}
+.led{display:inline-block;width:12px;height:12px;border-radius:50%;background:#3a444f;border:1px solid #66727f;flex:0 0 auto}
+.led.on{background:var(--grn);border-color:#c9ffe0;box-shadow:0 0 8px var(--grn)}
+.led.amb{background:var(--amb);border-color:#ffe6ad;box-shadow:0 0 8px var(--amb)}
+.node .nn{background:var(--panel);padding:0 2px}
+main{max-width:1060px;margin:0 auto;padding:20px 16px 8px}
+.intro{display:grid;grid-template-columns:1fr;gap:16px 28px;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:8px}
+h1{font-size:clamp(28px,4.2vw,44px);line-height:1.1;margin:.1em 0 .3em;letter-spacing:-.01em}
+h2{font-size:clamp(23px,3vw,31px);line-height:1.18;margin:.15em 0 .45em}
+h3{font-size:19px;margin:1.2em 0 .3em}
+p{margin:.3em 0 .8em}
+.lead{font-size:18px}
+.code{font:14px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.code input{display:block;margin-top:4px;border:0;border-bottom:2px solid var(--ink);background:transparent;font:16px var(--mono);padding:8px 2px;min-height:44px;width:190px;color:var(--ink)}
+.prog{font:14px var(--mono);color:var(--mute);margin:6px 0 0}
+section{padding:26px 0 6px;scroll-margin-top:56px}
+.kicker{font:700 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:8px}
+.kicker .led{background:#c9c2b3;border-color:#a59d8c;box-shadow:none}
+.kicker .led.on{background:#1fa863;border-color:#157a47}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.duo.wide{grid-template-columns:.8fr 1.2fr}
+.mission{border:2px solid var(--ink);background:#fffdf7;padding:12px 14px;margin:14px 0 16px}
+.mission>b:first-child{display:inline-block;background:var(--ink);color:#fffdf7;font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:2px 8px;margin-right:8px}
+.note{border-left:4px solid var(--amb);padding:2px 0 2px 14px;margin:12px 0}
+.note>b:first-child{display:block;font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+details.whyn{border:1px dashed #8a8577;background:#fffdf7;margin:10px 0;padding:0 12px}
+details.whyn summary{cursor:pointer;font:700 13px var(--mono);letter-spacing:.04em;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+details.whyn summary::-webkit-details-marker{display:none}
+details.whyn summary::before{content:"?";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fffdf7;flex:0 0 auto}
+details.whyn[open] summary::before{content:"!"}
+details.whyn p{margin:0 0 10px;font-size:16px}
+.small{font-size:15px;color:var(--mute)}
+.inst{background:var(--panel);color:var(--ptxt);border:1px solid #000;border-radius:8px;padding:14px;margin:0 0 16px;box-shadow:inset 0 0 0 3px var(--panel2)}
+.inst-h{font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--pmute);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.inst .small{color:var(--pmute)}
+canvas{display:block;width:100%;border-radius:4px;background:#07140e;border:1px solid #2c4a3a}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:12px}
+.lbl{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--pmute)}
+.knob{display:grid;gap:0;flex:1 1 190px;min-width:170px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--amb)}
+.read{font:600 15px var(--mono);display:flex;align-items:center;gap:8px}
+.read b{font-size:22px;color:var(--amb)}
+.lever{background:var(--panel2);border:1px solid #55616e;border-radius:6px;min-height:64px;min-width:112px;padding:8px 12px;color:var(--ptxt);display:flex;align-items:center;gap:12px;font:700 14px var(--mono);text-align:left}
+.slot{width:22px;height:44px;border-radius:11px;background:#0b0f13;border:1px solid #66727f;position:relative;flex:0 0 auto}
+.slot i{position:absolute;left:2px;width:16px;height:16px;border-radius:50%;background:#aeb9c5;bottom:2px;transition:bottom .12s}
+.on>.slot i,.slot.on i{bottom:24px;background:var(--amb)}
+.fb{min-height:46px;border-left:4px solid #8a8577;padding:10px 12px;margin-top:12px;background:#e8e3d7;color:var(--ink);font-size:16px}
+.fb.ok{border-color:#1fa863;background:#dff3e6}
+.fb.bad{border-color:#c63a2c;background:#f9e0db}
+.fb.aha{border-color:var(--ink);background:var(--ink);color:#fffdf7;font-size:18px;padding:14px 16px}
+.fb.aha b{color:var(--amb)}
+.inst .fb{background:#0e1318;color:var(--ptxt);border-left-color:#66727f}
+.inst .fb.ok{border-color:var(--grn);color:#c9ffe0;background:#0e1a14}
+.inst .fb.bad{border-color:var(--red);color:#ffd0ca;background:#1c1210}
+.mono{font-family:var(--mono)}
+.checks{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.checks li{display:flex;gap:10px;align-items:center;font-size:16px}
+.checks .led{background:#c9c2b3;border-color:#a59d8c}
+.checks .led.on{background:#1fa863;border-color:#157a47;box-shadow:none}
+.kbd{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:5px}
+.kbd .key{padding:4px 0;flex-direction:column;gap:0;font-size:17px}
+.kbd .key small{font-size:11px;color:var(--pmute);font-weight:400}
+.out{font:600 16px var(--mono);margin-top:10px;min-height:52px;line-height:1.5;overflow-wrap:anywhere}
+.g{color:var(--grn)}.a{color:var(--amb)}.r{color:var(--red)}
+.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.wire span{display:block;padding:4px 0;background:var(--paper)}.wire{display:flex;flex-direction:column;align-items:center;margin:10px 0 0;font:13px var(--mono);color:var(--mute);text-align:center}
+.wire i{display:block;width:3px;height:34px;background:repeating-linear-gradient(var(--ink) 0 6px,transparent 6px 10px)}
+/* shared bit view */
+.byte{display:inline-flex;align-items:center;gap:3px;min-height:26px;font:15px var(--mono);border:1px solid var(--rule);padding:1px 5px;margin:2px 4px 2px 0;background:#fffdf7;color:var(--ink);vertical-align:middle}
+.byte i{width:9px;height:9px;border-radius:50%;border:1px solid #8a8577;background:#e3ddcf;display:block}
+.byte i.l{background:#f0a800;border-color:#9a6c00;box-shadow:0 0 5px #f0a800}
+.byte svg{display:block;color:#157a47}
+.inst .byte{background:#0e1318;border-color:#3b4652;color:var(--amb)}
+.inst .byte i{background:#2a333d;border-color:#55616e}
+.inst .byte i.l{background:var(--amb);border-color:#ffe6ad;box-shadow:0 0 6px var(--amb)}
+.inst .byte svg{color:var(--grn)}
+.vs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}
+.vs .lbl{color:var(--mute)}
+.inst .vs .lbl{color:var(--pmute)}
+.vs .key{padding:6px 10px;font-size:13px}
+.vs .key[aria-pressed=true]{background:var(--amb);color:#1c2126;border-color:#b07c10}
+/* station 2 */
+.bits{display:grid;grid-template-columns:repeat(8,1fr);max-width:600px;margin:0 auto}
+.bitc{background:none;border:0;padding:4px 0 6px;min-height:44px;min-width:0;display:grid;justify-items:center;gap:6px;color:var(--ptxt)}
+.bitc .pv{font:13px var(--mono);color:var(--pmute)}
+.bitc .led{width:18px;height:18px}
+.bitc .bd{font:700 24px var(--mono);color:#66727f}
+.bitc.on .bd{color:var(--amb)}
+.seg{text-align:center;margin:8px 0 2px}
+.seg b{font:700 54px/1 var(--mono);color:var(--amb);text-shadow:0 0 14px #ffc24766}
+.seg div{font:15px var(--mono);color:var(--pmute);min-height:23px}
+.run{border-top:1px dashed var(--edge);margin-top:12px;padding-top:12px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font:600 15px var(--mono)}
+.run b{font-size:30px;color:var(--grn)}
+/* station 3 */
+.tin{border:0;border-bottom:2px solid var(--ink);background:#fffdf7;padding:8px 10px;font:18px var(--mono);min-height:44px;width:240px;max-width:100%;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:16px;margin-top:8px}
+td,th{border-bottom:1px solid var(--rule);padding:7px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.lockrow{display:flex;align-items:center;gap:10px;margin:6px 0;flex-wrap:wrap}
+.lockrow .byte{font-size:18px;padding:3px 8px}
+.lockrow small{font:13px var(--mono);color:var(--pmute)}
+.entry{font:700 34px var(--mono);letter-spacing:.3em;color:var(--grn);min-height:48px;margin:8px 0}
+/* station 4 */
+.pxlay{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
+.pxg{display:grid;grid-template-columns:repeat(8,44px);width:352px;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.px{width:44px;height:44px;border:1px solid #47525e;background:#f4f4ee;padding:0;border-radius:0}
+.px.on{background:#101010}
+.pxt td,.pxt th{padding:3px 6px;font-size:15px}
+.mini{display:grid;grid-template-columns:repeat(8,1fr);width:176px;border:1px solid #47525e;flex:0 0 auto}
+.mini span{aspect-ratio:1;background:#f4f4ee;border:1px solid #d9d6cc}
+.mini span.on{background:#101010;border-color:#101010}
+.mini span.wait{background:#2a333d;border-color:#39434f}
+.mini span.chg{box-shadow:inset 0 0 0 3px #ff3d2e}
+.mini.big{width:216px}
+.tele{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.tele .log{flex:1 1 180px;font:15px var(--mono);min-width:0}
+.tele .log div{display:flex;align-items:center;gap:8px;min-height:30px}
+.tele .log b{min-width:34px;text-align:right;color:var(--amb)}
+.fader{display:grid;grid-template-columns:22px 1fr 40px auto;gap:8px;align-items:center;font:600 15px var(--mono)}
+.sw2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+.swatch{height:84px;border:1px solid #000;border-radius:4px}
+.calc{font:16px/1.7 var(--mono);background:#fffdf7;border:1px solid var(--rule);padding:12px 14px;margin:8px 0;overflow-wrap:anywhere}
+.calc b{font-size:18px}
+.quiz{border:3px solid var(--ink);background:#fffdf7;padding:0 16px 14px;margin:22px 0 8px}
+.quiz-h{background:var(--ink);color:#fffdf7;margin:0 -16px 12px;padding:10px 16px;font:700 16px var(--mono);letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.quiz-h span{color:var(--amb);font-weight:600}
+.who{display:flex;gap:12px 24px;flex-wrap:wrap}
+.who label{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);display:grid;gap:2px}
+.who .tin{background:#f2efe8}
+.rcard{border:2px solid var(--ink);background:#fffdf7;padding:12px}
+.rname{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap}
+.rname b{font-size:24px}
+.rname span{font:14px var(--mono);color:var(--mute)}
+/* station 6 */
+.ladder{display:grid;gap:6px;max-width:680px}
+.obtn{text-align:left;border:1px solid var(--ink);background:#fffdf7;border-radius:0;padding:9px 12px;min-height:50px;display:grid;grid-template-columns:34px 1fr auto;gap:6px;align-items:center}
+.obtn.ok{background:#dff3e6;border-color:#157a47}
+.obtn .n{font:700 16px var(--mono);color:#157a47}
+.obtn .sz{font:600 14px var(--mono);color:#0f5c36;white-space:nowrap}
+/* questions */
+.q{border-top:1px solid var(--rule);padding:14px 0}
+.q h4{margin:0 0 8px;font-size:17px;font-weight:600}
+.q h4 span{font-family:var(--mono);color:var(--mute);margin-right:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.opt{text-align:left;border:1px solid #8a8577;background:#fffdf7;border-radius:0;padding:9px 12px;min-height:48px;display:flex;gap:10px;align-items:flex-start}
+.opt b{font-family:var(--mono);color:var(--mute)}
+.opt.pick{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.opt.ok{border-color:#157a47;background:#dff3e6}
+.opt.bad{border-color:#c63a2c;background:#f9e0db}
+.why{font-size:15px;color:var(--mute);margin-top:8px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.match .col{display:grid;gap:6px;align-content:start}
+.mbtn{border:1px solid #8a8577;background:#fffdf7;border-radius:0;padding:9px 12px;min-height:46px;text-align:left}
+.mbtn.sel{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.mbtn.ok{background:#dff3e6;border-color:#157a47}
+.sum{display:grid;grid-template-columns:repeat(5,1fr);border:2px solid var(--ink);margin:10px 0}
+.stat{padding:10px 12px;border-right:1px solid var(--rule);background:#fffdf7}
+.stat:last-child{border-right:0}
+.stat b{display:block;font:700 22px var(--mono)}
+.stat span{font:12px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+textarea{width:100%;font:14px/1.4 var(--mono);border:1px solid var(--ink);border-radius:0;padding:10px;resize:none;background:#fffdf7;color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+footer{max-width:1060px;margin:0 auto;padding:16px 16px 48px;color:var(--mute);font-size:15px}
+footer details{border-top:1px solid var(--ink);padding:10px 0}
+footer summary{cursor:pointer;font:700 14px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);min-height:28px}
+.ok-text{color:#157a47;font-weight:600}
+@media (max-width:820px){.duo,.duo.wide,.pxlay,.intro{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.sum{grid-template-columns:1fr 1fr}.stat{border-bottom:1px solid var(--rule)}}
+@media (max-width:440px){body{font-size:16px}.inst.full{margin-left:-16px;margin-right:-16px;border-radius:0;padding-left:4px;padding-right:4px;border-left:0;border-right:0;box-shadow:none}.inst.full .pad{padding:0 10px}.bitc .bd{font-size:21px}.seg b{font-size:46px}.obtn{grid-template-columns:28px 1fr}.obtn .sz{grid-column:2}.fader{grid-template-columns:18px 1fr 34px auto;gap:6px}.pxt td,.pxt th{padding:3px 2px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>#foot{display:none}.ogretmen #foot{display:block}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script></head>
+<body>
+<header class="top">
+  <div class="brand" id="brand"></div>
+  <div class="sp"></div>
+  <div class="timer" id="timer">00:00 / 40:00</div>
+  <button class="key" id="startBtn" type="button"></button>
+  <div class="lang"><button class="key" type="button" data-lang="en">EN</button><button class="key" type="button" data-lang="tr">TR</button></div>
+</header>
+<nav class="rail" id="rail"></nav>
+<main>
+  <div class="intro" id="intro"></div>
+  <div id="sections"></div>
+</main>
+<footer id="foot"></footer>
+<script>
+(function(){
+"use strict";
+var KEY = "dijital-ders-02-v1";
+var BLANK = new Array(65).join("0");
+var S = {lang:"tr",view:"01",start:null,done:{},first:{},name:"",cls:"",sentAt:null,
+  sw:false,noise:0,flip:0,err:false,txOk:false,txBad:false,
+  bits:[0,0,0,0,0,0,0,0],ch:0,ovf:false,best:null,
+  tag:"",lockOk:false,hint:false,tries:0,
+  pred:null,px:BLANK,pxOk:false,tele:false,rgb:[40,90,200],rgbOk:false,
+  vseen:[0],vdiff:false,rate:1,rates:[],mini:{snd:{},siz:{}},
+  order:[],quiz:{},quizSent:false,vocab:[]};
+try { var saved = JSON.parse(localStorage.getItem(KEY) || "{}"); for (var k in saved) S[k] = saved[k]; } catch (e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function L(a){ return Array.isArray(a) ? a[S.lang === "tr" ? 1 : 0] : a; }
+function t(en, tr){ return S.lang === "tr" ? tr : en; }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+function $(id){ return document.getElementById(id); }
+function b8(n){ var s = n.toString(2); while (s.length < 8) s = "0" + s; return s; }
+function nf(n, d){ var s = d != null ? n.toFixed(d) : String(Math.round(n)); var p = s.split("."); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, S.lang === "tr" ? "." : ","); return p.join(S.lang === "tr" ? "," : "."); }
+var REDUCED = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches);
+
+/* ---------- DATA ---------- */
+var CH = [5, 13, 100, 255];
+var SECRET = "WIN";
+var HEART = ["01100110","11111111","11111111","11111111","01111110","00111100","00011000","00000000"];
+var FR_A = ["00111100","01111110","11011011","11111111","01111110","00100100","01000010","00000000"];
+function frame(eyes, legs){ var f = FR_A.slice(); if (eyes) f[2] = eyes; f[6] = legs; return f.join(""); }
+var FRAMES = [frame(null,"01000010"), frame(null,"00100100"), frame("11111111","01000010"), frame(null,"00011000")];
+var RATES = [500, 1000, 2000, 4000, 8000, 16000, 44100];
+var WIN_MS = 10;
+var SCREEN = {w:1920, h:1080};
+var FRAME = SCREEN.w * SCREEN.h * 3;
+var FPS = 25;
+var FILM = FRAME * FPS * 7200;
+var CD_BPS = 44100 * 2 * 2;
+var SONG = CD_BPS * 240;
+var RUN_N = 5;
+
+var PRED = [["A very small copy of the picture","Resmin çok küçük bir kopyası"],["A list of numbers","Bir sayı listesi"],["Tiny dots of coloured ink","Minik renkli mürekkep noktaları"],["I do not know yet","Henüz bilmiyorum"]];
+
+var SIZES = [
+  {t:["One letter: A","Tek bir harf: A"], s:["1 byte","1 bayt"]},
+  {t:["A text message of 100 letters","100 harflik bir mesaj"], s:["about 100 bytes","yaklaşık 100 bayt"]},
+  {t:["A phone photo (JPEG)","Telefonla çekilmiş bir fotoğraf (JPEG)"], s:["about 3 MB, typical","yaklaşık 3 MB, tipik"]},
+  {t:["A 4-minute song, CD quality, not compressed","4 dakikalık şarkı, CD kalitesi, sıkıştırılmamış"], s:null},
+  {t:["A 2-hour HD film (compressed)","2 saatlik HD film (sıkıştırılmış)"], s:["about 4 GB, typical","yaklaşık 4 GB, tipik"]},
+  {t:["A big modern game","Büyük bir güncel oyun"], s:["about 100 GB, typical","yaklaşık 100 GB, tipik"]}
+];
+var SZSHUF = [3, 0, 5, 2, 4, 1];
+
+var MINI = {
+  snd: [
+    {q:["You take twice as many samples each second. What happens to the file?","Saniyede iki kat örnek alıyorsun. Dosyaya ne olur?"],
+     o:[["It gets about two times bigger","Yaklaşık iki kat büyür"],["It gets smaller","Küçülür"],["It stays the same","Aynı kalır"],["Only the volume changes","Yalnız ses yüksekliği değişir"]], a:0,
+     w:["Two times more samples means two times more numbers to store.","İki kat örnek, saklanacak iki kat sayı demektir."]}
+  ],
+  siz: [
+    {q:["How many bits are there in 1 kB?","1 kB içinde kaç bit vardır?"],
+     o:[["1,000","1.000"],["8,000","8.000"],["1,024","1.024"],["8","8"]], a:1,
+     w:["1 kB is 1,000 bytes. Each byte is 8 bits. So 8,000 bits.","1 kB 1.000 bayttır. Her bayt 8 bittir. Yani 8.000 bit."]}
+  ]
+};
+
+var QUIZ = [
+  {q:["A wire carries a 1. Noise shakes the voltage a little. What does the receiver read?","Bir tel 1 taşıyor. Gürültü gerilimi biraz oynatıyor. Alıcı ne okur?"], o:[["A random bit","Rastgele bir bit"],["Still 1, if the voltage stays above the threshold","Gerilim eşiğin üstünde kalırsa yine 1"],["Always 0","Her zaman 0"],["Half a bit","Yarım bit"]], a:1, w:["The receiver only asks: above or below the threshold? Small noise does not matter.","Alıcı yalnız şunu sorar: eşiğin üstü mü, altı mı? Küçük gürültü önemli değildir."]},
+  {q:["How many different values can one byte (8 bits) hold?","Bir bayt (8 bit) kaç farklı değer tutabilir?"], o:[["8","8"],["255","255"],["1,024","1.024"],["256","256"]], a:3, w:["2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 256. The values are 0 to 255.","2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 256. Değerler 0'dan 255'e kadardır."]},
+  {q:["What is the binary number 00001101 in decimal?","İkili 00001101 sayısı onluk sistemde kaçtır?"], o:[["13","13"],["11","11"],["14","14"],["26","26"]], a:0, w:["8 + 4 + 1 = 13.","8 + 4 + 1 = 13."]},
+  {q:["A game keeps a counter in one byte. The counter is 255. The game adds 1. What does the counter show?","Bir oyun bir sayacı tek baytta tutuyor. Sayaç 255. Oyun 1 ekliyor. Sayaç ne gösterir?"], o:[["256","256"],["255","255"],["0","0"],["1,000","1.000"]], a:2, w:["This is overflow. 256 does not fit in 8 bits, so the byte goes back to 0.","Buna taşma denir. 256 sekiz bite sığmaz, bayt yeniden 0 olur."]},
+  {q:["Which number does a computer store for the capital letter A?","Bilgisayar büyük A harfi için hangi sayıyı saklar?"], o:[["1","1"],["10","10"],["65","65"],["97","97"]], a:2, w:["A is 65 (01000001). Small a is 97.","A 65'tir (01000001). Küçük a ise 97'dir."]},
+  {q:["A picture is 8 × 8 pixels. Each pixel uses 1 bit. How big is the picture?","Bir resim 8 × 8 piksel. Her piksel 1 bit kullanıyor. Resim ne kadar yer tutar?"], o:[["8 bits","8 bit"],["8 bytes","8 bayt"],["64 bytes","64 bayt"],["1 byte","1 bayt"]], a:1, w:["64 pixels × 1 bit = 64 bits = 8 bytes.","64 piksel × 1 bit = 64 bit = 8 bayt."]},
+  {q:["A pixel has R = 255, G = 255, B = 0. What colour is it?","Bir pikselde R = 255, G = 255, B = 0. Rengi nedir?"], o:[["Yellow","Sarı"],["Black","Siyah"],["White","Beyaz"],["Blue","Mavi"]], a:0, w:["Red light and green light together look yellow.","Kırmızı ve yeşil ışık birlikte sarı görünür."]},
+  {q:["Why can a video file be much smaller than all its pictures added together?","Bir video dosyası, bütün karelerinin toplamından neden çok daha küçük olabilir?"], o:[["The screen is small","Ekran küçüktür"],["Video has no colours","Videoda renk yoktur"],["Sound takes no space","Ses yer tutmaz"],["Most pixels stay the same between frames, so only the changes are stored","Piksellerin çoğu kareler arasında aynı kalır; yalnız değişenler saklanır"]], a:3, w:["This is the main idea of video compression.","Video sıkıştırmanın ana fikri budur."]}
+];
+
+var VOCAB = [["Binary","İkili sistem"],["Bit","Tek bir 0 ya da 1"],["Byte","Bayt (8 bit)"],["Voltage","Gerilim"],["Threshold","Eşik"],["Overflow","Taşma"],["Pixel","Piksel"],["Frame","Kare (videoda tek görüntü)"],["Sample","Örnek (tek ses ölçümü)"],["Transistor","Transistör"]];
+var VSHUF = [4, 9, 0, 6, 2, 7, 1, 5, 8, 3];
+
+var IC = {
+  play:'<svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1 L11 7 L1 13 Z" fill="currentColor"/></svg>',
+  spk:'<svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 5 H4 L8 1 V13 L4 9 H1 Z" fill="currentColor"/><path d="M11 4 Q13 7 11 10 M13.5 2 Q17 7 13.5 12" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>',
+  ok:'<svg width="16" height="14" viewBox="0 0 16 14" aria-hidden="true"><path d="M1.5 7.5 L6 12 L14.5 2" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  no:'<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2 L12 12 M12 2 L2 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>'
+};
+
+/* ---------- UI STATE (not saved) ---------- */
+var FB = {}, QFB = "", VSEL = {en:null, tr:null}, shakeSel = null, LOCKIN = "", counting = false, painting = false, paintVal = "1", AC = null, OPEN = {};
+var buf = [], marks = [], RN = 0, RE = 0, tickN = 0, lastRead = 0;
+var SER = {ch:null, bits:[], nz:[], rx:[], step:0, amp:0, busy:false};
+var RUN = {on:false, idx:0, target:0, t0:0};
+var TELE = null, VID = {f:0, timer:null};
+
+/* ---------- HELPERS ---------- */
+function binVal(){ var v = 0; for (var i = 0; i < 8; i++) if (S.bits[i]) v += 128 >> i; return v; }
+function setVal(v){ for (var i = 0; i < 8; i++) S.bits[i] = (v >> (7 - i)) & 1; }
+function sumText(v){ var p = []; for (var i = 0; i < 8; i++) if ((v >> (7 - i)) & 1) p.push(128 >> i); return p.length > 1 ? p.join(" + ") + " = " + v : (p.length ? String(v) : t("all switches off","bütün anahtarlar kapalı")); }
+function utf8(ch){ try { var s = unescape(encodeURIComponent(ch)), a = []; for (var i = 0; i < s.length; i++) a.push(s.charCodeAt(i)); return a; } catch (e) { return [63]; } }
+function chars(s){ return Array.from ? Array.from(s) : s.split(""); }
+function wave(x){ return 0.6 * Math.sin(2 * Math.PI * 200 * x) + 0.3 * Math.sin(2 * Math.PI * 600 * x + 1); }
+function first(key, ok){ if (!(key in S.first)) S.first[key] = ok; }
+function secs(ms){ return nf(ms / 1000, 1) + " " + t("s","sn"); }
+function upd(){
+  S.done.wire = S.flip >= 2 && !!S.err && !!S.txOk;
+  S.done.bin = S.ch >= CH.length && !!S.ovf;
+  S.done.text = chars(S.tag.trim()).length >= 3 && !!S.lockOk;
+  S.done.img = !!S.pxOk && !!S.tele && !!S.rgbOk;
+  S.done.av = S.vseen.length >= FRAMES.length && !!S.vdiffSeen && S.rates.length >= 3 && S.mini.snd[0] != null;
+  S.done.siz = S.order.length === SIZES.length && S.mini.siz[0] != null;
+  S.done.final = !!S.quizSent && S.vocab.length === VOCAB.length;
+}
+function fit(c){
+  var dpr = window.devicePixelRatio || 1, W = c.clientWidth, H = c.clientHeight, w = Math.round(W * dpr), h = Math.round(H * dpr);
+  if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+  var g = c.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  return {g:g, W:W, H:H};
+}
+function grid(g, W, H){ var x, y; g.strokeStyle = "#143524"; g.lineWidth = 1; g.beginPath(); for (x = 0; x < W; x += 28) { g.moveTo(x + .5, 0); g.lineTo(x + .5, H); } for (y = 0; y < H; y += 28) { g.moveTo(0, y + .5); g.lineTo(W, y + .5); } g.stroke(); }
+
+/* ---------- SHARED PIECES ---------- */
+/* one bit string, three ways to look at it: digits, lamps, voltage on a wire */
+function bv(s){
+  var i, o = "";
+  if (S.view === "led") { for (i = 0; i < s.length; i++) o += '<i' + (s.charAt(i) === "1" ? ' class="l"' : '') + '></i>'; }
+  else if (S.view === "volt") {
+    var d = "", w = 10, y, py = null;
+    for (i = 0; i < s.length; i++) { y = s.charAt(i) === "1" ? 3 : 17; d += (i === 0 ? "M0 " + y : (py !== y ? " V" + y : "")) + " H" + (i + 1) * w; py = y; }
+    o = '<svg width="' + s.length * w + '" height="20" viewBox="0 0 ' + s.length * w + ' 20" aria-hidden="true"><path d="M0 17.5 H' + s.length * w + '" stroke="currentColor" stroke-width="1" opacity=".3"/><path d="' + d + '" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round"/></svg>';
+  } else o = s;
+  return '<span class="byte" role="img" aria-label="' + s + '">' + o + '</span>';
+}
+function viewSw(){
+  var b = function(v, en, tr){ return '<button class="key" data-act="view" data-v="' + v + '" aria-pressed="' + (S.view === v) + '">' + t(en, tr) + '</button>'; };
+  return '<div class="vs"><span class="lbl">' + t("Show bits as","Bitleri göster") + '</span>' + b("01", "0 1", "0 1") + b("led", "lamps", "lamba") + b("volt", "voltage", "gerilim") + '</div>';
+}
+function whyn(id, title, body){ return '<details class="whyn" data-w="' + id + '"' + (OPEN[id] ? ' open' : '') + '><summary>' + t("Why this number? ","Bu sayı neden? ") + title + '</summary><p>' + body + '</p></details>'; }
+function kick(i){ return '<div class="kicker"><span class="led' + (S.done[SECS[i].id] ? ' on' : '') + '"></span>' + t("Station ","İstasyon ") + (i+1) + ' · ' + SECS[i].min + ' ' + t("min","dk") + (S.done[SECS[i].id] ? ' · ' + t("done","tamam") : '') + '</div>'; }
+function mission(en, tr){ return '<div class="mission"><b>' + t("Our mission","Görevimiz") + '</b>' + t(en, tr) + '</div>'; }
+function note(label, body){ return '<div class="note"><b>' + label + '</b>' + body + '</div>'; }
+function fb(k, en, tr){ var f = FB[k] || {c:"", m:t(en, tr)}; return '<div class="fb ' + f.c + '" aria-live="polite">' + f.m + '</div>'; }
+function keypad(act, nums){ var s = "", c; for (c = 65; c <= 90; c++) s += '<button class="key" data-act="' + act + '" data-c="' + String.fromCharCode(c) + '">' + String.fromCharCode(c) + (nums ? '<small>' + c + '</small>' : '') + '</button>'; return s; }
+function noiseKnob(){ return '<label class="knob"><span class="lbl">' + t("Noise","Gürültü") + ' <b class="noisev a">±' + S.noise + '%</b></span><input type="range" class="noise" min="0" max="100" step="5" value="' + S.noise + '" aria-label="' + t("Noise","Gürültü") + '"></label>'; }
+function wire(en, tr){ return '<div class="wire" aria-hidden="true"><i></i><span>' + t(en, tr) + '</span><i></i></div>'; }
+function miniGrid(bits, cls, mark){ var s = "", i; for (i = 0; i < 64; i++) s += '<span class="' + (bits.charAt(i) === "1" ? 'on' : (bits.charAt(i) === "?" ? 'wait' : '')) + (mark && mark[i] ? ' chg' : '') + '"></span>'; return '<div class="mini ' + (cls || '') + '">' + s + '</div>'; }
+
+/* ---------- STATION 1: the wire ---------- */
+function status1(){
+  var li = function(ok, s){ return '<li><span class="led' + (ok ? ' on' : '') + '"></span>' + s + '</li>'; };
+  return '<ul class="checks">' +
+    li(S.flip >= 2, t("We flipped the switch. The line jumped between low and high.","Anahtarı çevirdik. Çizgi düşük ile yüksek arasında sıçradı.")) +
+    li(S.err, t("We added noise until the receiver read a wrong bit.","Alıcı yanlış bir bit okuyana kadar gürültü ekledik.")) +
+    li(S.txOk, t("We sent a letter down the wire. It arrived correctly.","Telden bir harf gönderdik. Harf doğru ulaştı.")) + '</ul>' +
+    (S.err ? '<div class="fb ok"><b>' + t("What we found:","Bulduğumuz şey:") + '</b> ' + t("Wrong bits come only when the noise is bigger than 50%. Smaller noise changes nothing. The receiver throws it away at every reading. This is why a digital copy stays perfect.","Yanlış bitler yalnız gürültü %50'den büyükken gelir. Daha küçük gürültü hiçbir şeyi değiştirmez. Alıcı onu her okumada atar. Dijital kopyanın kusursuz kalmasının nedeni budur.") + '</div>' : '');
+}
+function serOut(){
+  if (!SER.ch) return '<span style="color:var(--pmute)">' + t("Let's press a letter. Its 8 bits will go down the wire, one after another.","Bir harfe basalım. 8 biti telden art arda gidecek.") + '</span>';
+  var sent = SER.bits.join(""), got = SER.rx.join("");
+  var s = t("SENT","GİDEN") + ' <span class="a">' + SER.ch + ' ' + sent + '</span><br>' + t("READ","OKUNAN") + ' ';
+  if (SER.step < 8) return s + '<span class="g">' + got + '</span>';
+  var code = parseInt(got, 2), ok = got === sent, chr = code >= 33 && code < 127 ? String.fromCharCode(code) : "?";
+  return s + '<span class="' + (ok ? "g" : "r") + '">' + got + ' = ' + code + ' = ' + chr + '</span> ' +
+    (ok ? '<span class="g">' + IC.ok + ' ' + t("same letter","aynı harf") + '</span>' : '<span class="r">' + IC.no + ' ' + t("noise changed the message","gürültü mesajı değiştirdi") + '</span>');
+}
+function st1(i){
+  return kick(i) +
+    '<h2>' + t("How does a wire carry a 1 or a 0?","Bir tel 1'i ya da 0'ı nasıl taşır?") + '</h2>' +
+    '<div class="duo"><div>' +
+    '<p class="lead">' + t("A computer has no letters inside. It has no colours and no sounds. It has only wires. Each wire has a high voltage (gerilim) or a low voltage. High is 1. Low is 0. One 1 or 0 is called a bit.","Bilgisayarın içinde harf yoktur. Renk de ses de yoktur. Yalnız teller vardır. Her telde ya yüksek ya da düşük gerilim (voltage) bulunur. Yüksek 1'dir. Düşük 0'dır. Tek bir 1 ya da 0'a bit denir.") + '</p>' +
+    mission("Let's flip the switch a few times. Then we add noise slowly. When does the receiver read its first wrong bit?","Anahtarı birkaç kez çeviriyoruz. Sonra gürültüyü yavaş yavaş artırıyoruz. Alıcı ilk yanlış bitini ne zaman okuyor?") +
+    '<p>' + t("This screen is an oscilloscope (osiloskop). It draws the voltage on one wire. The dashed line is the threshold (eşik). Above the line, the receiver (alıcı) reads 1. Below the line, it reads 0.","Bu ekran bir osiloskoptur (oscilloscope). Tek bir teldeki gerilimi çizer. Kesikli çizgi eşiktir (threshold). Çizginin üstünde alıcı (receiver) 1 okur. Altında 0 okur.") + '</p>' +
+    '<p>' + t("The white dots are clock ticks (saat vuruşu). The receiver reads the wire only at each tick. So a signal is a row of bits in time.","Beyaz noktalar saat vuruşlarıdır (clock tick). Alıcı teli yalnız her vuruşta okur. Yani sinyal, zaman içinde sıralanmış bitlerdir.") + '</p>' +
+    whyn("two", t("Only two levels","Yalnız iki seviye"), t("Voltage is never perfectly steady. Two levels are easy to tell apart, even with some noise. Ten levels would be too close to each other, and the computer would make mistakes.","Gerilim hiçbir zaman tam sabit değildir. İki seviye, biraz gürültü olsa da kolayca ayırt edilir. On seviye birbirine çok yakın olurdu ve bilgisayar hata yapardı.")) +
+    '</div><div class="inst"><div class="inst-h"><span>' + t("Scope 1 · voltage on the wire","Osiloskop 1 · teldeki gerilim") + '</span><span>' + t("time →","zaman →") + '</span></div>' +
+    '<canvas id="scope" style="height:210px" role="img" aria-label="' + t("Live voltage line with a threshold","Eşik çizgisiyle canlı gerilim izi") + '"></canvas>' +
+    '<div class="ctl"><button class="lever' + (S.sw ? ' on' : '') + '" id="lever" data-act="sw" aria-pressed="' + S.sw + '"><span class="slot"><i></i></span><span>' + t("Switch","Anahtar") + '<br><span id="swtxt" class="a">' + (S.sw ? t("HIGH = 1","YÜKSEK = 1") : t("LOW = 0","DÜŞÜK = 0")) + '</span></span></button>' + noiseKnob() + '</div>' +
+    '<div class="ctl"><span class="read">' + t("Receiver reads","Alıcı okuyor") + ' <span class="led" id="rled"></span><b id="rbit">0</b></span><span class="read">' + t("bits read","okunan bit") + ' <span id="rn" class="g">0</span> · ' + t("wrong","yanlış") + ' <span id="re" class="r">0</span></span></div>' +
+    '<p class="small" style="margin:10px 0 0">' + t("Example: low is 0 V, high is for example 3.3 V, and the threshold is in the middle. Real chips use different voltages.","Örnek: düşük 0 V, yüksek örneğin 3,3 V, eşik ortada. Gerçek yongalar farklı gerilimler kullanır.") + '</p></div></div>' +
+    '<h3>' + t("Let's send a letter down one wire","Tek telden bir harf gönderiyoruz") + '</h3>' +
+    '<p>' + t("A keyboard cable has no special wire for each letter. It sends the 8 bits of a key one after another on the same wire. This is called serial (seri) communication. Let's press a key and watch.","Klavye kablosunda her harf için ayrı tel yoktur. Bir tuşun 8 bitini aynı telden art arda gönderir. Buna seri (serial) iletişim denir. Bir tuşa basalım ve izleyelim.") + '</p>' +
+    '<div class="inst"><div class="inst-h"><span>' + t("Scope 2 · serial line","Osiloskop 2 · seri hat") + '</span><span>' + t("8 bits = 1 byte","8 bit = 1 bayt") + '</span></div>' +
+    '<div class="duo wide"><div><div class="kbd">' + keypad("tx", false) + '</div><div class="ctl">' + noiseKnob() + '</div></div>' +
+    '<div><canvas id="ser" style="height:220px" role="img" aria-label="' + t("Data and clock lines of the serial link","Seri hattın veri ve saat izleri") + '"></canvas><div class="out" id="serout" aria-live="polite">' + serOut() + '</div></div></div>' +
+    '<p class="small" style="margin:8px 0 0">' + t("Next: we set the noise above 50%. Let's send the same letter again. What arrives?","Sonra: gürültüyü %50'nin üstüne çıkarıyoruz. Aynı harfi yeniden gönderelim. Ne ulaşıyor?") + '</p></div>' +
+    '<div id="s1status">' + status1() + '</div>' +
+    '<div class="duo" style="margin-top:14px"><div>' + note(t("In real life","Gerçek hayatta"), t("USB sends bits one after another like this, but millions of times faster. Real cables also add start and stop signals and check for errors.","USB de bitleri böyle art arda gönderir, ama milyonlarca kat hızlı. Gerçek kablolar ayrıca başlangıç ve bitiş işaretleri ekler ve hataları denetler.")) + '</div><div>' +
+    note(t("Who flips the switch in a chip?","Yongada anahtarı kim çeviriyor?"), t("We used a finger. A chip uses transistors (transistör). A transistor is a very small switch with no moving parts. Electricity turns it on and off. A modern phone chip has more than 10 billion of them.","Biz parmağımızı kullandık. Yonga ise transistör (transistor) kullanır. Transistör, hareketli parçası olmayan çok küçük bir anahtardır. Onu elektrik açıp kapatır. Güncel bir telefon yongasında 10 milyardan fazla transistör vardır.")) + '</div></div>';
+}
+function drawScope(){
+  var c = $("scope"); if (!c || !c.clientWidth) return;
+  var f = fit(c), g = f.g, W = f.W, H = f.H, N = 200, i;
+  grid(g, W, H);
+  function Y(v){ return H * 0.5 - (v - 0.5) * H * 0.3; }
+  g.setLineDash([6, 5]); g.strokeStyle = "#ffc247"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(0, Y(0.5)); g.lineTo(W, Y(0.5)); g.stroke(); g.setLineDash([]);
+  g.font = "12px ui-monospace,Menlo,monospace"; g.fillStyle = "#ffc247"; g.fillText(t("threshold","eşik"), 6, Y(0.5) - 5);
+  g.fillStyle = "#8fb8a0"; g.fillText(t("high = 1","yüksek = 1"), 6, Y(1) - 8); g.fillText(t("low = 0","düşük = 0"), 6, Y(0) + 18);
+  if (!buf.length) return;
+  var x0 = W - buf.length * (W / N);
+  g.strokeStyle = "#58f29b"; g.lineWidth = 2; g.lineJoin = "round"; g.beginPath();
+  for (i = 0; i < buf.length; i++) { var x = x0 + i * (W / N), y = Y(buf[i]); if (i === 0) g.moveTo(x, y); else g.lineTo(x, y); }
+  g.stroke();
+  for (i = 0; i < buf.length; i++) if (marks[i]) { g.fillStyle = marks[i] === 2 ? "#ff7b6e" : "#fff"; g.beginPath(); g.arc(x0 + i * (W / N), Y(buf[i]), marks[i] === 2 ? 5.5 : 3.5, 0, 6.3); g.fill(); }
+}
+function scopeTick(){
+  var c = $("scope"); if (!c || document.hidden) return;
+  var r = c.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return;
+  var bit = S.sw ? 1 : 0, v = bit + (Math.random() * 2 - 1) * S.noise / 100;
+  buf.push(v); marks.push(0); if (buf.length > 200) { buf.shift(); marks.shift(); }
+  tickN++;
+  if (tickN % (REDUCED ? 3 : 12) === 0) {
+    lastRead = v > 0.5 ? 1 : 0; RN++;
+    var wrong = lastRead !== bit; marks[marks.length - 1] = wrong ? 2 : 1;
+    $("rbit").textContent = lastRead; $("rled").className = "led" + (lastRead ? " amb" : "");
+    $("rn").textContent = RN;
+    if (wrong) { RE++; $("re").textContent = RE; if (!S.err) { S.err = true; $("s1status").innerHTML = status1(); soft(); } }
+  }
+  drawScope();
+}
+function drawSer(){
+  var c = $("ser"); if (!c || !c.clientWidth) return;
+  var f = fit(c), g = f.g, W = f.W, H = f.H, lx = 48, sw = (W - lx - 6) / 8, k, p;
+  grid(g, W, H);
+  var dH = 46, dL = 104, cH = 138, cL = 166, P = 16;
+  g.font = "12px ui-monospace,Menlo,monospace"; g.fillStyle = "#8fb8a0";
+  g.fillText(t("DATA","VERİ"), 6, 80); g.fillText(t("CLOCK","SAAT"), 4, 157);
+  g.setLineDash([6, 5]); g.strokeStyle = "#ffc247"; g.lineWidth = 1; g.beginPath(); g.moveTo(lx, (dH + dL) / 2); g.lineTo(W, (dH + dL) / 2); g.stroke(); g.setLineDash([]);
+  for (k = 0; k < 8; k++) {
+    var x = lx + k * sw, done = SER.ch && k < SER.step;
+    g.strokeStyle = done ? "#9eabb9" : "#2f4a3c"; g.lineWidth = 2; g.beginPath(); g.moveTo(x, cL); g.lineTo(x + sw / 2, cL); g.lineTo(x + sw / 2, cH); g.lineTo(x + sw, cH); g.lineTo(x + sw, cL); g.stroke();
+    if (!SER.ch) continue;
+    g.font = "700 16px ui-monospace,Menlo,monospace"; g.textAlign = "center"; g.fillStyle = "#ffc247"; g.fillText(SER.bits[k], x + sw / 2, 22);
+    if (!done) { g.textAlign = "left"; continue; }
+    g.strokeStyle = "#58f29b"; g.lineWidth = 2; g.beginPath();
+    for (p = 0; p <= P; p++) { var v = SER.bits[k] + SER.nz[k][p] * SER.amp, yy = Math.max(28, Math.min(124, dL - v * (dL - dH))); if (p === 0) g.moveTo(x, yy); else g.lineTo(x + p / P * sw, yy); }
+    g.stroke();
+    var sv = SER.bits[k] + SER.nz[k][P / 2] * SER.amp, sy = Math.max(28, Math.min(124, dL - sv * (dL - dH))), bad = SER.rx[k] !== SER.bits[k];
+    g.strokeStyle = "#ffffff55"; g.lineWidth = 1; g.beginPath(); g.moveTo(x + sw / 2, cH); g.lineTo(x + sw / 2, sy); g.stroke();
+    g.fillStyle = bad ? "#ff7b6e" : "#fff"; g.beginPath(); g.arc(x + sw / 2, sy, bad ? 5.5 : 4, 0, 6.3); g.fill();
+    g.fillStyle = bad ? "#ff7b6e" : "#58f29b"; g.fillText(SER.rx[k], x + sw / 2, 200);
+    g.textAlign = "left";
+  }
+}
+function transmit(ch){
+  if (SER.busy) return;
+  var code = ch.charCodeAt(0), k, p;
+  SER = {ch:ch, bits:b8(code).split("").map(Number), nz:[], rx:[], step:0, amp:S.noise / 100, busy:true};
+  for (k = 0; k < 8; k++) { SER.nz.push([]); for (p = 0; p <= 16; p++) SER.nz[k].push(Math.random() * 2 - 1); }
+  $("serout").innerHTML = serOut(); drawSer();
+  var iv = setInterval(function(){
+    var k = SER.step, v = SER.bits[k] + SER.nz[k][8] * SER.amp;
+    SER.rx.push(v > 0.5 ? 1 : 0); SER.step++;
+    if (SER.step === 8) {
+      clearInterval(iv); SER.busy = false;
+      if (SER.rx.join("") === SER.bits.join("")) S.txOk = true; else { S.txBad = true; S.err = true; }
+      var st = $("s1status"); if (st) st.innerHTML = status1(); soft();
+    }
+    var o = $("serout"); if (o) o.innerHTML = serOut(); drawSer();
+  }, REDUCED ? 120 : 280);
+}
+
+/* ---------- STATION 2: binary numbers ---------- */
+function runUI(){
+  if (RUN.on) return '<span>' + t("TARGET","HEDEF") + '</span><b id="srt" data-v="' + RUN.target + '">' + RUN.target + '</b><span>' + (RUN.idx + 1) + ' / ' + RUN_N + '</span><span id="runt" class="a">0.0</span><button class="key" data-act="runstop">' + t("Stop","Durdur") + '</button>';
+  return '<button class="key go" data-act="run">' + IC.play + ' ' + t("Speed run: 5 numbers","Hız turu: 5 sayı") + '</button><span class="small">' + (S.best ? t("Your best time: ","En iyi süren: ") + '<span class="g">' + secs(S.best) + '</span>' : t("The clock starts when we press. There is no Check button here.","Bastığımız anda süre başlar. Burada Kontrol düğmesi yok.")) + '</span>';
+}
+function st2(i){
+  var v = binVal(), cells = "", j, done = S.ch >= CH.length, chText;
+  for (j = 0; j < 8; j++) cells += '<button class="bitc' + (S.bits[j] ? ' on' : '') + '" data-act="bit" data-i="' + j + '" aria-pressed="' + !!S.bits[j] + '" aria-label="' + (128 >> j) + '"><span class="pv">' + (128 >> j) + '</span><span class="led' + (S.bits[j] ? ' amb' : '') + '"></span><span class="slot' + (S.bits[j] ? ' on' : '') + '"><i></i></span><span class="bd">' + (S.bits[j] ? 1 : 0) + '</span></button>';
+  if (!done) chText = t("Number ","Sayı ") + (S.ch + 1) + ' / ' + CH.length + ': ' + t("let's make ","şunu yapalım: ") + '<b class="a" style="font-size:22px">' + CH[S.ch] + '</b>';
+  else if (!S.ovf) chText = t("Last step: all eight switches are on (255). Now let's press +1.","Son adım: sekiz anahtarın hepsi açık (255). Şimdi +1'e basalım.");
+  else chText = '<span class="g">' + t("All four numbers and the overflow are done.","Dört sayı ve taşma tamam.") + '</span>';
+  return kick(i) +
+    '<h2>' + t("We count from 0 to 255 with eight switches","Sekiz anahtarla 0'dan 255'e sayıyoruz") + '</h2>' +
+    '<p class="lead">' + t("One wire gives only 0 or 1. So we use eight wires together. Each wire has a value: 128, 64, 32, 16, 8, 4, 2, 1. Eight bits together are one byte (bayt). Counting with only 0 and 1 is called binary (ikili sistem).","Tek tel yalnız 0 ya da 1 verir. Bu yüzden sekiz teli birlikte kullanırız. Her telin bir değeri vardır: 128, 64, 32, 16, 8, 4, 2, 1. Sekiz bit birlikte bir bayt (byte) eder. Yalnız 0 ve 1 ile saymaya ikili sistem (binary) denir.") + '</p>' +
+    mission("Let's make 5, 13, 100 and 255 with the switches. A switch that is on adds its value.","Anahtarlarla 5, 13, 100 ve 255'i yapıyoruz. Açık anahtar kendi değerini toplama ekler.") +
+    '<div class="inst full"><div class="bits">' + cells + '</div><div class="seg"><b id="binval">' + v + '</b><div>' + sumText(v) + '</div></div>' +
+    '<div class="pad"><div class="row" style="justify-content:center"><span class="lbl">' + t("The same byte on a wire:","Aynı bayt telde:") + '</span>' + bv(b8(v)) + '</div>' + viewSw() +
+    '<p style="margin:10px 0 8px;font-family:var(--mono);font-size:15px">' + chText + '</p>' +
+    '<div class="row">' + (!done ? '<button class="key go" data-act="chk">' + t("Check","Kontrol et") + '</button>' : '') +
+    '<button class="key' + (done && !S.ovf ? ' go' : '') + '" data-act="inc">+1</button>' +
+    '<button class="key" data-act="zero">' + t("Reset","Sıfırla") + '</button>' +
+    '<button class="key" data-act="count">' + IC.play + ' ' + t("Count 0 to 15","0'dan 15'e say") + '</button></div>' +
+    fb("bin", "Let's watch the counting first. The switch on the right flips at every step.", "Önce saymayı izleyelim. En sağdaki anahtar her adımda değişir.") +
+    '<div class="run" id="run">' + runUI() + '</div></div></div>' +
+    '<div class="duo"><div>' +
+    whyn("byte", t("8 bits in a byte","Bir baytta 8 bit"), t("People chose it. Early computers used groups of different sizes. In the 1960s IBM built a famous computer family (System/360) with 8-bit bytes. Other companies followed, and 8 became the standard.","Bunu insanlar seçti. İlk bilgisayarlar farklı büyüklükte gruplar kullanıyordu. 1960'larda IBM, 8 bitlik bayt kullanan ünlü bir bilgisayar ailesi (System/360) yaptı. Öbür şirketler de onu izledi ve 8 standart oldu.")) +
+    whyn("255", t("0 to 255","0'dan 255'e"), t("Each switch has 2 positions. Eight switches have 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 256 different patterns. We start counting at 0, so the biggest number is 255.","Her anahtarın 2 konumu vardır. Sekiz anahtarın 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 256 farklı deseni olur. Saymaya 0'dan başlarız; bu yüzden en büyük sayı 255'tir.")) +
+    '<p class="small">' + t("For bigger numbers, computers use more bytes. Two bytes count to 65,535.","Daha büyük sayılar için bilgisayarlar daha çok bayt kullanır. İki bayt 65.535'e kadar sayar.") + '</p></div><div>' +
+    note(t("A real bug: Pac-Man, level 256","Gerçek bir hata: Pac-Man, 256. bölüm"), t("The first Pac-Man game (1980) keeps the level number in one byte. At level 256 that byte overflows (taşma). Half of the screen fills with wrong symbols. Nobody can finish that level.","İlk Pac-Man oyunu (1980) bölüm numarasını tek baytta tutar. 256. bölümde bu bayt taşar (overflow). Ekranın yarısı yanlış simgelerle dolar. O bölümü kimse bitiremez.")) + '</div></div>';
+}
+
+/* ---------- STATION 3: text ---------- */
+function tagHTML(){
+  var cs = chars(S.tag), total = 0, multi = null, rows;
+  if (!cs.length) return '<p class="small">' + t("Let's type at least 3 characters.","En az 3 karakter yazalım.") + '</p>';
+  rows = cs.map(function(c){
+    var by = utf8(c); total += by.length; if (by.length > 1 && !multi) multi = {c:c, n:by.length};
+    return '<tr><td style="font-size:20px;font-weight:700">' + (c === " " ? "␣" : esc(c)) + '</td><td class="mono">' + c.codePointAt(0) + '</td><td>' + by.map(function(x){ return bv(b8(x)); }).join("") + '</td></tr>';
+  }).join("");
+  return '<table><tr><th>' + t("Character","Karakter") + '</th><th>' + t("Number","Sayı") + '</th><th>' + t("Bits on the wire","Teldeki bitler") + '</th></tr>' + rows + '</table>' +
+    '<p style="margin-top:10px" class="mono"><b>' + cs.length + ' ' + t("characters","karakter") + ' = ' + total + ' ' + t("bytes","bayt") + ' = ' + total * 8 + ' ' + t("bits","bit") + '</b></p>' +
+    (multi ? note(t("More than one byte","Birden fazla bayt"), t("Let's look at “" + esc(multi.c) + "”. It needs " + multi.n + " bytes. The old ASCII table has only 128 characters. Letters like ç, ğ and ş need 2 bytes each (in UTF-8). Many emoji need 4.", "“" + esc(multi.c) + "” karakterine bakalım. " + multi.n + " bayt istiyor. Eski ASCII tablosunda yalnız 128 karakter vardır. ç, ğ, ş gibi harfler 2'şer bayt ister (UTF-8'de). Birçok emoji 4 bayt ister."))
+           : '<p class="small">' + t("Now let's add a Turkish letter like ç, ğ or ş. We count the bytes again.","Şimdi ç, ğ, ş gibi bir Türkçe harf ekleyelim. Baytları yeniden sayalım.") + '</p>');
+}
+function st3(i){
+  var rows = SECRET.split("").map(function(ch){ var n = ch.charCodeAt(0);
+    return '<div class="lockrow">' + bv(b8(n)) + (S.hint || S.lockOk ? '<small>= ' + n + '</small>' : '') + '</div>'; }).join("");
+  var entry = S.lockOk ? SECRET : (LOCKIN + "___").slice(0, 3);
+  return kick(i) +
+    '<h2>' + t("The A on our keyboard is the number 65","Klavyemizdeki A harfi 65 sayısıdır") + '</h2>' +
+    '<p class="lead">' + t("A wire cannot carry the shape of a letter. So every character has a number. The number travels as bits.","Tel bir harfin şeklini taşıyamaz. Bu yüzden her karakterin bir sayısı vardır. Sayı, bitler hâlinde yol alır.") + '</p>' +
+    viewSw() +
+    '<div class="duo"><div>' +
+    '<h3 style="margin-top:.2em">' + t("Your gamer tag, bit by bit","Oyuncu adın, bit bit") + '</h3>' +
+    '<label class="small">' + t("Gamer tag (it stays on this device)","Oyuncu adı (bu cihazda kalır)") + '<br><input class="tin" id="tag" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(S.tag) + '" placeholder="' + t("for example Pixel7","örneğin Piksel7") + '"></label>' +
+    '<div id="tagout" style="margin-top:8px">' + tagHTML() + '</div>' +
+    whyn("a65", "A = 65", t("People agreed on it. Nothing in nature says that A is 65. In the 1960s, engineers in the USA wrote a table called ASCII. Today we use a much bigger table, Unicode, with more than 150,000 characters. Every computer uses the same table, so every computer reads the same letter.","Bunda insanlar anlaştı. Doğada A'nın 65 olduğunu söyleyen bir şey yok. 1960'larda ABD'de mühendisler ASCII adlı bir tablo yazdı. Bugün çok daha büyük bir tablo kullanıyoruz: 150.000'den fazla karakter içeren Unicode. Her bilgisayar aynı tabloyu kullanır; böylece her bilgisayar aynı harfi okur.")) +
+    '</div><div>' +
+    mission("Someone caught three bytes on the wire. They are the password of a door. Let's change each byte into a number. We find its letter on the keypad. We open the lock.","Biri telden üç bayt yakaladı. Bunlar bir kapının parolası. Her baytı sayıya çeviriyoruz. Harfini tuş takımında buluyoruz. Kilidi açalım.") +
+    '<div class="inst"><div class="inst-h"><span>' + t("Door lock · caught signal","Kapı kilidi · yakalanan sinyal") + '</span><span>' + t("tries: ","deneme: ") + S.tries + '</span></div>' + rows +
+    '<div class="entry" id="entry" aria-live="polite">' + esc(entry) + '</div>' +
+    (S.lockOk ? '' : '<div class="kbd">' + keypad("lk", true) + '</div><div class="row" style="margin-top:8px"><button class="key" data-act="lkdel">' + t("Delete","Sil") + '</button>' + (S.hint ? '' : '<button class="key" data-act="hint">' + t("Hint: show the numbers","İpucu: sayıları göster") + '</button>') + '</div>') +
+    fb("lock", "Tip: 01000001 is 64 + 1 = 65. That is the letter A. The switches at station 2 can add for us.", "İpucu: 01000001, 64 + 1 = 65 eder. Bu A harfidir. Toplamayı 2. istasyondaki anahtarlar yapabilir.") + '</div></div></div>';
+}
+
+/* ---------- STATION 4: pictures ---------- */
+function predHTML(){
+  var opts = PRED.map(function(o, j){ var c = S.pred === j ? " pick" : ""; if (S.tele) c = j === 1 ? " ok" : (S.pred === j ? " bad" : "");
+    return '<button class="opt' + c + '" data-act="pred" data-o="' + j + '"><b>' + "ABCD"[j] + '</b><span>' + esc(L(o)) + '</span></button>'; }).join("");
+  return '<div class="q" style="border-top:0;padding-top:0"><h4>' + t("Let's guess first: what does a picture look like inside the computer?","Önce tahmin edelim: bir resim bilgisayarın içinde neye benzer?") + '</h4><div class="opts">' + opts + '</div>' +
+    '<div class="why">' + (S.tele ? t("We saw it ourselves: B, a list of numbers.","Kendi gözümüzle gördük: B, bir sayı listesi.") : (S.pred != null ? t("Let's keep our guess. We will test it at the end of this station.","Tahminimizi aklımızda tutalım. Bu istasyonun sonunda sınayacağız.") : t("There is no wrong answer yet. Let's just choose.","Henüz yanlış cevap yok. Yalnızca seçelim."))) + '</div></div>';
+}
+function pxRows(){
+  var r = "", j, row;
+  for (j = 0; j < 8; j++) { row = S.px.substr(j * 8, 8); r += '<tr><td>' + bv(HEART[j]) + '</td><td>' + bv(row) + '</td><td class="mono">' + parseInt(row, 2) + '</td><td class="ok-text">' + (row === HEART[j] ? IC.ok : '') + '</td></tr>'; }
+  return '<table class="pxt"><tr><th>' + t("Bytes to draw","Çizilecek baytlar") + '</th><th>' + t("Your picture","Senin resmin") + '</th><th>=</th><th></th></tr>' + r + '</table>';
+}
+function teleHTML(){
+  var step = TELE ? TELE.step : 0, bits = "", log = "", j, row;
+  for (j = 0; j < 8; j++) {
+    row = TELE ? TELE.rows[j] : "";
+    bits += j < step ? row : "????????";
+    if (j < step) log += '<div><b>' + parseInt(row, 2) + '</b>' + bv(row) + '</div>';
+  }
+  var f = FB.tele, done = TELE && step === 8;
+  return '<div class="tele">' + miniGrid(bits, "") + '<div class="log">' + (log || '<span class="small">' + t("The receiver screen is empty. It is waiting for numbers.","Alıcı ekranı boş. Sayıları bekliyor.") + '</span>') + '</div></div>' +
+    (done ? '<div class="fb aha"><b>' + t("No picture travelled on the wire.","Telden resim geçmedi.") + '</b> ' + t("Only 8 numbers travelled: 64 highs and lows. The receiver drew our picture again from the numbers. Inside a computer, a picture is a list of numbers.","Yalnız 8 sayı geçti: 64 tane yüksek ve düşük. Alıcı resmimizi bu sayılardan yeniden çizdi. Bilgisayarın içinde resim, bir sayı listesidir.") + '</div>'
+          : (f ? '<div class="fb ' + f.c + '">' + f.m + '</div>' : ''));
+}
+function rgbBits(){ return S.rgb.map(function(v){ return bv(b8(v)); }).join(""); }
+function hex(){ return "#" + S.rgb.map(function(v){ return (v < 16 ? "0" : "") + v.toString(16).toUpperCase(); }).join(""); }
+function st4(i){
+  var cells = "", j, col = ["#ff6b5e","#58f29b","#6aa6ff"], nm = ["R","G","B"], rows = "", px = SCREEN.w * SCREEN.h;
+  for (j = 0; j < 64; j++) cells += '<button class="px' + (S.px.charAt(j) === "1" ? ' on' : '') + '" data-act="px" data-i="' + j + '" aria-label="' + t("pixel","piksel") + ' ' + (j + 1) + '"></button>';
+  for (j = 0; j < 3; j++) rows += '<div class="fader"><b style="color:' + col[j] + '">' + nm[j] + '</b><input type="range" min="0" max="255" value="' + S.rgb[j] + '" data-rgb="' + j + '" aria-label="' + nm[j] + '" style="accent-color:' + col[j] + '"><span id="rgbv' + j + '">' + S.rgb[j] + '</span><span id="rgbb' + j + '">' + bv(b8(S.rgb[j])) + '</span></div>';
+  return kick(i) +
+    '<h2>' + t("How does a picture become numbers?","Bir resim nasıl sayıya dönüşür?") + '</h2>' +
+    '<div id="pred">' + predHTML() + '</div>' +
+    '<p class="lead">' + t("A screen is made of small squares. One square is a pixel (piksel). In the simplest picture, each pixel is one bit: 1 is black, 0 is white. Old games stored their characters like this.","Ekran küçük karelerden oluşur. Tek bir kareye piksel (pixel) denir. En basit resimde her piksel bir bittir: 1 siyah, 0 beyaz. Eski oyunlar karakterlerini böyle saklardı.") + '</p>' +
+    mission("These 8 bytes are a picture from a game. Let's paint them row by row. What is it?","Bu 8 bayt bir oyundan alınmış bir resim. Satır satır boyayalım. Bu ne?") +
+    '<div class="pxlay"><div class="inst full"><div class="pxg" id="pxg">' + cells + '</div></div>' +
+    '<div>' + viewSw() + '<div id="pxrows">' + pxRows() + '</div>' +
+    '<p class="mono" style="margin-top:10px">8 × 8 = 64 ' + t("pixels = 64 bits = 8 bytes","piksel = 64 bit = 8 bayt") + '</p>' +
+    '<div class="row"><button class="key go" data-act="pxchk">' + t("Check","Kontrol et") + '</button><button class="key" data-act="pxclr">' + t("Clear","Temizle") + '</button><button class="key" data-act="pxinv">' + t("Invert","Tersine çevir") + '</button></div>' +
+    fb("px", "We tap a square to change it. We can also drag.", "Bir kareyi değiştirmek için dokunuyoruz. Sürükleyebiliriz de.") + '</div></div>' +
+    '<h3>' + t("Now let's send our own picture down the wire","Şimdi kendi resmimizi telden gönderiyoruz") + '</h3>' +
+    '<div class="duo"><div>' + mission("We clear the grid. Let's draw our own picture. Then we press Send and watch the receiver.","Izgarayı temizliyoruz. Kendi resmimizi çizelim. Sonra Gönder'e basıp alıcıyı izliyoruz.") +
+    '<button class="key go" data-act="tele">' + IC.play + ' ' + t("Send my picture","Resmimi gönder") + '</button></div>' +
+    '<div class="inst"><div class="inst-h"><span>' + t("Receiver screen","Alıcı ekranı") + '</span><span>' + t("numbers that arrived","ulaşan sayılar") + '</span></div><div id="tele">' + teleHTML() + '</div></div></div>' +
+    '<h3>' + t("Colour: three bytes for each pixel","Renk: her piksel için üç bayt") + '</h3>' +
+    '<div class="duo"><div><p>' + t("On a colour screen, each pixel has three small lights: red, green and blue. One byte (0 to 255) sets how bright each light is. Black is 0, 0, 0. White is 255, 255, 255.","Renkli ekranda her pikselde üç küçük ışık vardır: kırmızı, yeşil ve mavi. Her ışığın parlaklığını bir bayt (0–255) belirler. Siyah 0, 0, 0'dır. Beyaz 255, 255, 255'tir.") + '</p>' +
+    mission("A pixel has no yellow light. Let's make the yellow on the right with the three sliders.","Pikselde sarı ışık yoktur. Üç sürgüyle sağdaki sarıyı yapalım.") +
+    whyn("rgb", t("Red, green, blue","Kırmızı, yeşil, mavi"), t("Because of our eyes. The human eye has three kinds of colour cells. One kind is best at seeing red light, one green, one blue. A screen mixes these three lights, and our brain sees all the other colours.","Gözlerimiz yüzünden. İnsan gözünde üç tür renk hücresi vardır. Biri en iyi kırmızı ışığı, biri yeşili, biri maviyi görür. Ekran bu üç ışığı karıştırır; beynimiz de öbür bütün renkleri görür.")) + '</div>' +
+    '<div class="inst"><div class="inst-h"><span>' + t("RGB mixer","RGB karıştırıcı") + '</span><span id="hex">' + hex() + '</span></div>' +
+    '<div class="sw2"><div><span class="lbl">' + t("Your colour","Senin rengin") + '</span><div class="swatch" id="swatch" style="background:rgb(' + S.rgb.join(",") + ')"></div></div><div><span class="lbl">' + t("Target","Hedef") + '</span><div class="swatch" style="background:rgb(255,255,0)"></div></div></div>' + rows +
+    '<div class="row" style="margin-top:8px"><button class="key go" data-act="rgbchk">' + t("Check colour","Rengi kontrol et") + '</button></div>' +
+    fb("rgb", "Three bytes go to the screen for this one pixel.", "Bu tek piksel için ekrana üç bayt gider.") + '</div></div>' +
+    '<div class="calc">' + t("One full screen (Full HD):","Tek bir tam ekran (Full HD):") + '<br>' + nf(SCREEN.w) + ' × ' + nf(SCREEN.h) + ' = ' + nf(px) + ' ' + t("pixels","piksel") + '<br>' + nf(px) + ' × 3 ' + t("bytes","bayt") + ' = <b>' + nf(FRAME) + ' ' + t("bytes","bayt") + ' ≈ ' + nf(FRAME / 1e6, 1) + ' MB</b> ' + t("(not compressed)","(sıkıştırılmamış)") + '</div>';
+}
+function sendPicture(){
+  if (TELE && TELE.step < 8) return;
+  if (S.pred == null) { FB.tele = {c:"bad", m:t("First let's make our guess at the top of this station.","Önce bu istasyonun başındaki tahmini yapalım.")}; TELE = null; $("tele").innerHTML = teleHTML(); return; }
+  if (S.px.indexOf("1") < 0) { FB.tele = {c:"bad", m:t("The grid is empty. Let's draw something first.","Izgara boş. Önce bir şey çizelim.")}; TELE = null; $("tele").innerHTML = teleHTML(); return; }
+  FB.tele = null; TELE = {step:0, rows:[]};
+  for (var j = 0; j < 8; j++) TELE.rows.push(S.px.substr(j * 8, 8));
+  $("tele").innerHTML = teleHTML();
+  var iv = setInterval(function(){
+    TELE.step++;
+    var el = $("tele"); if (el) el.innerHTML = teleHTML();
+    if (TELE.step >= 8) { clearInterval(iv); S.tele = true; var p = $("pred"); if (p) p.innerHTML = predHTML(); soft(); renderSection(6); }
+  }, REDUCED ? 150 : 420);
+}
+
+/* ---------- STATION 5: video and sound ---------- */
+function vidHTML(){
+  var f = VID.f, cur = FRAMES[f], prev = FRAMES[(f + FRAMES.length - 1) % FRAMES.length], mark = [], n = 0, i;
+  for (i = 0; i < 64; i++) { mark[i] = cur.charAt(i) !== prev.charAt(i); if (mark[i]) n++; }
+  return '<div class="tele">' + miniGrid(cur, "big", S.vdiff ? mark : null) +
+    '<div class="log" style="font-size:15px"><div><b style="min-width:0">' + t("Frame ","Kare ") + (f + 1) + ' / ' + FRAMES.length + '</b></div>' +
+    (S.vdiff ? '<div>' + t("Changed pixels: ","Değişen piksel: ") + '<span class="r">&nbsp;' + n + '</span>&nbsp;/ 64</div><div>' + t("Same as before: ","Öncekiyle aynı: ") + '<span class="g">&nbsp;' + (64 - n) + '</span></div>' : '<div class="small">' + t("Frames seen: ","Görülen kare: ") + S.vseen.length + ' / ' + FRAMES.length + '</div>') + '</div></div>';
+}
+function vidStep(){ VID.f = (VID.f + 1) % FRAMES.length; if (S.vseen.indexOf(VID.f) < 0) S.vseen.push(VID.f); var el = $("vid"); if (el) el.innerHTML = vidHTML(); }
+function rateInfo(){
+  var r = RATES[S.rate], n = Math.round(r * WIN_MS / 1000);
+  return '<span class="a">' + nf(r) + '</span> ' + t("samples each second","örnek / saniye") + ' · ' + n + ' ' + t("on this screen (10 ms)","bu ekranda (10 ms)") + ' · ' + t("rates tried ","denenen hız ") + S.rates.length + ' / ' + RATES.length;
+}
+function sampHTML(){
+  var r = RATES[S.rate], s = "", i, v, n;
+  for (i = 0; i < 4; i++) { v = wave(i / r); n = Math.max(0, Math.min(255, Math.round((v + 1) / 2 * 255))); s += '<span style="white-space:nowrap"><b class="a">' + n + '</b> ' + bv(b8(n)) + '</span> '; }
+  return '<span class="lbl">' + t("First 4 samples as numbers and bits","İlk 4 örnek: sayı ve bit olarak") + '</span><br>' + s;
+}
+function st5(i){
+  return kick(i) +
+    '<h2>' + t("Video is many pictures each second. Sound is many measurements each second.","Video saniyede birçok resimdir. Ses saniyede birçok ölçümdür.") + '</h2>' +
+    '<div class="duo"><div>' +
+    '<p class="lead">' + t("A video does not move. It shows still pictures very fast, one after another. One picture is called a frame (kare). A video file is frames plus sound.","Video aslında hareket etmez. Duran resimleri çok hızlı, art arda gösterir. Tek bir resme kare (frame) denir. Video dosyası, kareler ve sesten oluşur.") + '</p>' +
+    mission("Let's go through the 4 frames one by one. We press Play. Then we press Show changes: how many pixels really change?","4 kareyi tek tek geziyoruz. Oynat'a basalım. Sonra Değişeni göster'e basıyoruz: gerçekte kaç piksel değişiyor?") +
+    whyn("fps", t("24, 25, 30 or 60 frames","24, 25, 30 ya da 60 kare"), t("These numbers come from history. Cinema chose 24 frames each second. TV in Europe and Turkey used 25, and TV in the USA used about 30. Games often show 60 or more, because fast action looks smoother.","Bu sayılar tarihten gelir. Sinema saniyede 24 kareyi seçti. Avrupa ve Türkiye'de televizyon 25, ABD'de yaklaşık 30 kare kullandı. Oyunlar çoğu zaman 60 ya da daha fazlasını gösterir, çünkü hızlı hareket daha akıcı görünür.")) +
+    '</div><div class="inst"><div class="inst-h"><span>' + t("Frame viewer","Kare görüntüleyici") + '</span><span>8 × 8</span></div><div id="vid">' + vidHTML() + '</div>' +
+    '<div class="row" style="margin-top:10px"><button class="key" data-act="vnext">' + t("Next frame","Sonraki kare") + '</button><button class="key" data-act="vplay" aria-pressed="' + !!VID.timer + '">' + IC.play + ' ' + (VID.timer ? t("Stop","Durdur") : t("Play","Oynat")) + '</button><button class="key" data-act="vdiff" aria-pressed="' + !!S.vdiff + '">' + t("Show changes","Değişeni göster") + '</button></div>' +
+    '<p class="small" style="margin:8px 0 0">' + t("Red frames mark the pixels that are different from the frame before.","Kırmızı çerçeveler, bir önceki kareden farklı olan pikselleri gösterir.") + '</p></div></div>' +
+    '<div class="duo"><div><div class="calc">' + t("Full HD video, not compressed:","Full HD video, sıkıştırılmamış:") + '<br>' + nf(FRAME / 1e6, 1) + ' MB × ' + FPS + ' ' + t("frames","kare") + ' = <b>' + nf(FRAME * FPS / 1e6, 0) + ' MB</b> ' + t("each second","her saniye") + '<br>× 2 ' + t("hours","saat") + ' = <b>' + nf(FILM / 1e9, 0) + ' GB</b><br>' + t("A real 2-hour HD film file: about 4 GB (typical)","Gerçek 2 saatlik HD film dosyası: yaklaşık 4 GB (tipik)") + '</div></div>' +
+    '<div>' + note(t("How can it be so small?","Nasıl bu kadar küçük olabiliyor?"), t("We saw it: most pixels stay the same from one frame to the next. A video file stores mostly the changes. This is called compression (sıkıştırma).","Gördük: piksellerin çoğu bir kareden ötekine aynı kalır. Video dosyası çoğunlukla değişenleri saklar. Buna sıkıştırma (compression) denir.")) + '</div></div>' +
+    '<h3>' + t("Sound: we measure the wave many times each second","Ses: dalgayı saniyede çok kez ölçüyoruz") + '</h3>' +
+    '<div class="duo wide"><div>' +
+    '<p>' + t("Sound is air moving in waves. A microphone changes the wave into a voltage. This voltage is not only high or low. It moves smoothly. So the computer measures it many times each second. One measurement is a sample (örnek). Each sample is a number.","Ses, havanın dalgalar hâlinde hareketidir. Mikrofon dalgayı gerilime çevirir. Bu gerilim yalnız yüksek ya da düşük değildir. Yumuşakça değişir. Bu yüzden bilgisayar onu saniyede çok kez ölçer. Tek bir ölçüme örnek (sample) denir. Her örnek bir sayıdır.") + '</p>' +
+    mission("Let's move the slider. We try at least 3 rates. Let's find the lowest rate where the yellow copy still looks like the green wave. We listen to both sounds.","Sürgüyü oynatıyoruz. En az 3 hız deneyelim. Sarı kopyanın yeşil dalgaya hâlâ benzediği en düşük hızı bulalım. İki sesi de dinliyoruz.") +
+    whyn("cd", t("44,100 samples","44.100 örnek"), t("People can hear sounds up to about 20,000 waves each second. To record a wave, you need more than 2 samples for each wave. So a music CD takes 44,100 samples each second.","İnsan saniyede yaklaşık 20.000 dalgaya kadar olan sesleri duyar. Bir dalgayı kaydetmek için dalga başına 2'den fazla örnek gerekir. Bu yüzden müzik CD'si saniyede 44.100 örnek alır.")) +
+    '</div><div class="inst"><div class="inst-h"><span>' + t("Scope 3 · microphone","Osiloskop 3 · mikrofon") + '</span><span><span class="g">━</span> ' + t("real wave","gerçek dalga") + ' &nbsp;<span class="a">━</span> ' + t("stored copy","saklanan kopya") + '</span></div>' +
+    '<canvas id="wave" style="height:220px" role="img" aria-label="' + t("A sound wave and its sampled copy","Bir ses dalgası ve örneklenmiş kopyası") + '"></canvas>' +
+    '<label class="knob" style="margin-top:10px"><span class="lbl">' + t("Sample rate","Örnekleme hızı") + '</span><input type="range" id="rate" min="0" max="' + (RATES.length - 1) + '" step="1" value="' + S.rate + '"></label>' +
+    '<div class="out" id="rateinfo" style="min-height:0;font-size:14px">' + rateInfo() + '</div>' +
+    '<div class="out" id="samp" style="min-height:0;font-size:14px">' + sampHTML() + '</div>' + viewSw() +
+    '<div class="row" style="margin-top:6px"><button class="key" data-act="play" data-k="orig">' + IC.spk + ' ' + t("Smooth sound","Düzgün ses") + '</button><button class="key" data-act="play" data-k="samp">' + IC.spk + ' ' + t("Sampled copy","Örneklenmiş kopya") + '</button></div>' +
+    '<p class="small" style="margin:8px 0 0">' + t("Sound plays only when we press. It is quiet and short. The numbers here use 8 bits to keep them short. A CD uses 16 bits for each sample.","Ses yalnız basınca çalar. Kısık ve kısadır. Buradaki sayılar kısa olsun diye 8 bit kullanır. CD her örnek için 16 bit kullanır.") + '</p></div></div>' +
+    '<div class="duo"><div><div class="calc">' + t("CD sound, not compressed:","CD sesi, sıkıştırılmamış:") + '<br>' + nf(44100) + ' ' + t("samples","örnek") + ' × 2 ' + t("bytes","bayt") + ' × 2 ' + t("channels","kanal") + ' = <b>' + nf(CD_BPS) + ' ' + t("bytes each second","bayt / saniye") + '</b><br>≈ ' + nf(CD_BPS * 60 / 1e6, 1) + ' MB ' + t("each minute","/ dakika") + '</div></div>' +
+    '<div>' + mcq("snd", MINI.snd) + '</div></div>';
+}
+function drawWave(){
+  var c = $("wave"); if (!c || !c.clientWidth) return;
+  var f = fit(c), g = f.g, W = f.W, H = f.H, x, i;
+  grid(g, W, H);
+  var T = WIN_MS / 1000, mid = H / 2, amp = H * 0.42, pad = 8, ww = W - pad * 2;
+  function Y(v){ return mid - v * amp; }
+  g.strokeStyle = "#2f6a4a"; g.lineWidth = 1; g.beginPath(); g.moveTo(pad, mid); g.lineTo(W - pad, mid); g.stroke();
+  g.strokeStyle = "#58f29b"; g.lineWidth = 2; g.beginPath();
+  for (x = 0; x <= ww; x++) { var y = Y(wave(x / ww * T)); if (x === 0) g.moveTo(pad, y); else g.lineTo(pad + x, y); }
+  g.stroke();
+  var n = Math.round(RATES[S.rate] * T), step = ww / n;
+  g.strokeStyle = "#ffc247"; g.lineWidth = 2.5; g.beginPath();
+  for (i = 0; i < n; i++) { var yy = Y(wave(i / n * T)); if (i === 0) g.moveTo(pad, yy); else g.lineTo(pad + i * step, yy); g.lineTo(pad + (i + 1) * step, yy); }
+  g.stroke();
+  if (n <= 80) { g.fillStyle = "#fff"; for (i = 0; i < n; i++) { g.beginPath(); g.arc(pad + i * step, Y(wave(i / n * T)), 3.5, 0, 6.3); g.fill(); } }
+  g.fillStyle = "#8fb8a0"; g.font = "12px ui-monospace,Menlo,monospace"; g.fillText("10 ms", W - pad - 40, H - 8);
+}
+function play(kind){
+  try {
+    var AX = window.AudioContext || window.webkitAudioContext; if (!AX) return;
+    AC = AC || new AX(); if (AC.state === "suspended") AC.resume();
+    var sr = AC.sampleRate, n = Math.floor(sr * 0.7), b = AC.createBuffer(1, n, sr), d = b.getChannelData(0), rate = RATES[S.rate], i, x;
+    for (i = 0; i < n; i++) { x = i / sr; if (kind === "samp") x = Math.floor(x * rate) / rate; d[i] = wave(x) * Math.min(1, i / 600, (n - i) / 600); }
+    var src = AC.createBufferSource(), gain = AC.createGain(); gain.gain.value = 0.12;
+    src.buffer = b; src.connect(gain); gain.connect(AC.destination); src.start();
+  } catch (e) {}
+}
+
+/* ---------- STATION 6: sizes ---------- */
+function st6(i){
+  var f = FB.ord || {c:"", m:t("Let's tap the smallest one first.","Önce en küçüğüne dokunalım.")};
+  if (S.order.length === SIZES.length) f = {c:"ok", m:t("Correct order. A 100 GB game has as many bytes as 100 billion letters.","Doğru sıra. 100 GB'lık bir oyunda 100 milyar harf kadar bayt vardır.")};
+  var ord = SZSHUF.map(function(j){ var k = S.order.indexOf(j), sz = SIZES[j].s ? L(SIZES[j].s) : t("about ","yaklaşık ") + nf(SONG / 1e6, 0) + " MB";
+    return '<button class="obtn' + (k >= 0 ? ' ok' : '') + '" data-act="ord" data-i="' + j + '"><span class="n">' + (k >= 0 ? (k+1) + '.' : '') + '</span><span>' + esc(L(SIZES[j].t)) + '</span>' + (k >= 0 ? '<span class="sz">' + esc(sz) + '</span>' : '') + '</button>'; }).join("");
+  var units = [
+    ["bit (b)", ["one 0 or 1","tek bir 0 ya da 1"]],
+    [t("byte (B)","bayt (B)"), ["8 bits","8 bit"]],
+    [t("kilobyte (kB or KB)","kilobayt (kB ya da KB)"), ["1,000 bytes","1.000 bayt"]],
+    [t("megabyte (MB)","megabayt (MB)"), ["1,000 kB = 1 million bytes","1.000 kB = 1 milyon bayt"]],
+    [t("gigabyte (GB)","gigabayt (GB)"), ["1,000 MB = 1 billion bytes","1.000 MB = 1 milyar bayt"]],
+    [t("terabyte (TB)","terabayt (TB)"), ["1,000 GB","1.000 GB"]],
+    [t("petabyte (PB)","petabayt (PB)"), ["1,000 TB","1.000 TB"]]
+  ].map(function(r){ return '<tr><th style="text-transform:none;font-size:14px;color:var(--ink)">' + esc(r[0]) + '</th><td>' + esc(L(r[1])) + '</td></tr>'; }).join("");
+  return kick(i) +
+    '<h2>' + t("From 1 byte to a 100 GB game","1 bayttan 100 GB'lık oyuna") + '</h2>' +
+    '<p class="lead">' + t("Every file is a long row of bytes. Kilo, mega, giga and tera each mean 1,000 times more. It is the same as in kilometre and kilogram.","Her dosya uzun bir bayt dizisidir. Kilo, mega, giga ve tera, her biri 1.000 kat fazlası demektir. Kilometre ve kilogramdaki gibidir.") + '</p>' +
+    mission("Let's put the six things in order, from the smallest to the biggest.","Altı şeyi en küçükten en büyüğe sıralayalım.") +
+    '<div class="duo"><div><div class="ladder">' + ord + '</div><div class="fb ' + f.c + '" aria-live="polite">' + f.m + '</div>' +
+    '<p class="small">' + t("These sizes are typical examples. Real files are all different.","Bu boyutlar tipik örneklerdir. Gerçek dosyaların hepsi farklıdır.") + '</p></div>' +
+    '<div><table>' + units + '</table>' +
+    whyn("kib", t("1,000 or 1,024?","1.000 mi, 1.024 mü?"), t("Computers like powers of 2, and 1,024 is 2 multiplied by itself 10 times. So there is a second family of units: 1 KiB = 1,024 bytes, 1 MiB = 1,024 KiB, 1 GiB = 1,024 MiB. Windows counts with these units but writes “GB”. So a new 1 TB disk shows about ","Bilgisayarlar 2'nin kuvvetlerini sever; 1.024 de 2'nin 10 kez kendisiyle çarpımıdır. Bu yüzden ikinci bir birim ailesi vardır: 1 KiB = 1.024 bayt, 1 MiB = 1.024 KiB, 1 GiB = 1.024 MiB. Windows bu birimlerle sayar ama “GB” yazar. Bu yüzden yeni bir 1 TB'lık disk Windows'ta yaklaşık ") + nf(1e12 / Math.pow(2, 30), 0) + t(" “GB” in Windows. Nothing is missing."," “GB” görünür. Eksik bir şey yoktur.")) +
+    note(t("Small b or big B?","Küçük b mi, büyük B mi?"), t("Internet speed is in bits. A 100 Mbit/s line downloads 12.5 MB each second at most (100 ÷ 8).","İnternet hızı bit ile verilir. 100 Mbit/sn'lik bir hat saniyede en çok 12,5 MB indirir (100 ÷ 8).")) + '</div></div>' +
+    mcq("siz", MINI.siz);
+}
+
+/* ---------- QUESTIONS + STATION 7 ---------- */
+function mcq(set, list){
+  var ans = set === "quiz" ? S.quiz : S.mini[set];
+  function reveal(i){ return set === "quiz" ? S.quizSent : ans[i] != null; }
+  return list.map(function(x, i){
+    var opts = x.o.map(function(o, j){ var c = "";
+      if (reveal(i)) { if (j === x.a) c = " ok"; else if (ans[i] == j) c = " bad"; }
+      else if (ans[i] == j) c = " pick";
+      return '<button class="opt' + c + '" data-act="mcq" data-set="' + set + '" data-q="' + i + '" data-o="' + j + '"><b>' + "ABCD"[j] + '</b><span>' + esc(L(o)) + '</span></button>'; }).join("");
+    var why = reveal(i) ? '<div class="why">' + (ans[i] == x.a ? '<span class="ok-text">' + IC.ok + '</span> ' : '<span style="color:#c63a2c">' + IC.no + '</span> ') + esc(L(x.w)) + '</div>' : "";
+    return '<div class="q"><h4>' + (set === "quiz" ? '<span>' + (i+1) + '.</span>' : '') + esc(L(x.q)) + '</h4><div class="opts">' + opts + '</div>' + why + '</div>';
+  }).join("");
+}
+function quizStats(){
+  var score = QUIZ.filter(function(x, j){ return S.quiz[j] == x.a; }).length;
+  var fk = Object.keys(S.first), firstOk = fk.filter(function(k){ return S.first[k]; }).length;
+  return {score:score, acc:fk.length ? Math.round(firstOk / fk.length * 100) + "%" : "–",
+    doneN:SECS.filter(function(s){ return S.done[s.id]; }).length,
+    el:S.start ? fmt((S.sentAt || Date.now()) - S.start) : "–", best:S.best ? secs(S.best) : "–"};
+}
+function when(ms){ var d = new Date(ms), p = function(n){ return String(n).padStart(2, "0"); }; return p(d.getDate()) + "." + p(d.getMonth() + 1) + "." + d.getFullYear() + " " + p(d.getHours()) + ":" + p(d.getMinutes()); }
+function resultCard(){
+  var q = quizStats(), nm = S.name.trim() || "–", cl = S.cls.trim() || "–", dt = S.sentAt ? when(S.sentAt) : "–", sc = S.quizSent ? q.score + "/" + QUIZ.length : "–";
+  var line = "Signal Lab · Binary & Data · L02 | " + t("name","ad") + ": " + nm + " | " + t("class","sınıf") + ": " + cl + " | " + t("quiz","test") + ": " + sc + " | " + t("date","tarih") + ": " + dt + " | " + t("time spent","geçen süre") + ": " + q.el + " | " + t("stations","istasyon") + ": " + q.doneN + "/" + SECS.length + " | " + t("right at first try","ilk denemede doğru") + ": " + q.acc + " | " + t("speed run","hız turu") + ": " + q.best;
+  var st = function(b, l){ return '<div class="stat"><b>' + esc(b) + '</b><span>' + l + '</span></div>'; };
+  return '<div class="rname"><b>' + esc(nm) + '</b><span>' + t("class","sınıf") + ': ' + esc(cl) + ' · ' + esc(dt) + '</span></div><div class="sum">' +
+    st(sc, t("quiz score","test puanı")) + st(q.el, t("time spent","geçen süre")) + st(q.doneN + "/" + SECS.length, t("stations","istasyon")) + st(q.acc, t("right at first try","ilk denemede doğru")) + st(q.best, t("speed run","hız turu")) + '</div>' +
+    '<textarea id="result" rows="4" readonly>' + esc(line) + '</textarea>';
+}
+function st7(i){
+  var answered = QUIZ.filter(function(_, j){ return S.quiz[j] != null; }).length, score = quizStats().score;
+  var en = VOCAB.map(function(v, j){ var ok = S.vocab.indexOf(j) >= 0; return '<button class="mbtn' + (ok ? ' ok' : '') + (VSEL.en === j ? ' sel' : '') + '" data-act="vm" data-side="en" data-id="' + j + '">' + esc(v[0]) + '</button>'; }).join("");
+  var tr = VSHUF.map(function(j){ var ok = S.vocab.indexOf(j) >= 0; return '<button class="mbtn' + (ok ? ' ok' : '') + (VSEL.tr === j ? ' sel' : '') + '" data-act="vm" data-side="tr" data-id="' + j + '">' + esc(VOCAB[j][1]) + '</button>'; }).join("");
+  return kick(i) +
+    '<h2>' + t("Words first, then the quiz","Önce kelimeler, sonra test") + '</h2>' +
+    '<h3>' + t("Let's match each English word with its Turkish meaning","Her İngilizce kelimeyi Türkçe karşılığıyla eşleştiriyoruz") + ' · ' + S.vocab.length + ' / ' + VOCAB.length + '</h3>' +
+    '<p class="small">' + t("We tap a word on the left. Then we tap its partner on the right.","Soldan bir kelimeye dokunuyoruz. Sonra sağdaki eşine dokunuyoruz.") + '</p><div class="match"><div class="col">' + en + '</div><div class="col">' + tr + '</div></div>' +
+    '<div class="quiz"><div class="quiz-h">' + t("Quiz · 8 questions","Test · 8 soru") + '<span>' + t("answered","cevaplanan") + ' ' + answered + ' / ' + QUIZ.length + '</span></div>' +
+    '<div class="who"><label>' + t("Your name","Adın soyadın") + '<input class="tin" id="sname" maxlength="40" autocomplete="off" value="' + esc(S.name) + '"' + (S.quizSent ? ' disabled' : '') + '></label><label>' + t("Class (optional)","Sınıf (isteğe bağlı)") + '<input class="tin" id="scls" maxlength="20" autocomplete="off" placeholder="Prep A" value="' + esc(S.cls) + '"' + (S.quizSent ? ' disabled' : '') + '></label></div>' +
+    '<p class="small">' + t("Your name stays in this browser. It is not sent anywhere.","Adın bu tarayıcıda kalır. Hiçbir yere gönderilmez.") + '</p>' +
+    mcq("quiz", QUIZ) +
+    '<div class="row" style="margin:6px 0 4px"><button class="key go" data-act="qsend"' + (S.quizSent ? ' disabled' : '') + '>' + (S.quizSent ? t("Checked","Kontrol edildi") + ' · ' + score + ' / ' + QUIZ.length : t("Finish the quiz","Testi bitir")) + '</button><span class="why" id="qfb" aria-live="polite" style="margin:0">' + QFB + '</span></div></div>' +
+    '<h3>' + t("Your result","Sonucun") + '</h3>' +
+    '<p class="small">' + t("Take a screenshot of this card, or copy the line for your teacher.","Bu kartın ekran görüntüsünü al ya da satırı öğretmenin için kopyala.") + '</p>' +
+    '<div class="rcard" id="rcard">' + resultCard() + '</div>' +
+    '<div class="row" style="margin-top:8px"><button class="key go" data-act="copy">' + t("Copy the result line","Sonuç satırını kopyala") + '</button><span class="why" id="copied" style="margin:0"></span></div>';
+}
+
+var SECS = [
+  {id:"wire", min:7, f:st1, post:function(){ drawScope(); drawSer(); }, w:["1 wire = 1 bit. Now we use 8 wires together.","1 tel = 1 bit. Şimdi 8 teli birlikte kullanıyoruz."]},
+  {id:"bin", min:7, f:st2, w:["A byte is a number. A number can mean a letter.","Bayt bir sayıdır. Sayı bir harf anlamına gelebilir."]},
+  {id:"text", min:5, f:st3, w:["The same bytes can also turn pixels on and off.","Aynı baytlar pikselleri de açıp kapatabilir."]},
+  {id:"img", min:7, f:st4, w:["One picture is done. Now many pictures, and sound.","Tek resim tamam. Şimdi birçok resim ve ses."]},
+  {id:"av", min:6, f:st5, post:drawWave, w:["Letters, pixels, samples: all bytes. How many?","Harf, piksel, örnek: hepsi bayt. Peki kaç tane?"]},
+  {id:"siz", min:3, f:st6, w:["End of the wire.","Telin sonu."]},
+  {id:"final", min:5, f:st7}
+];
+
+/* ---------- RENDER ---------- */
+function fmt(ms){ var s = Math.max(0, Math.floor(ms / 1000)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
+function renderRail(){
+  $("rail").innerHTML = SECS.map(function(s, i){ return '<button class="node" data-act="jump" data-i="' + i + '" aria-label="' + t("Station ","İstasyon ") + (i+1) + (S.done[s.id] ? t(", done",", tamam") : '') + '"><span class="led' + (S.done[s.id] ? ' on' : '') + '"></span><span class="nn">' + (i+1) + '</span></button>'; }).join("");
+}
+function renderHeader(){
+  document.documentElement.lang = S.lang;
+  document.title = t("Signal Lab: Binary & Data · Lesson 02","Sinyal Laboratuvarı: Dijital Bilgi · Ders 02");
+  $("brand").innerHTML = esc(t("Signal Lab","Sinyal Laboratuvarı")) + ' <span>/ ' + t("Binary & Data · Lesson 02","Dijital Bilgi · Ders 02") + '</span>';
+  $("startBtn").textContent = S.start ? t("Start over","Baştan başla") : t("Start lesson","Derse başla");
+  [].forEach.call(document.querySelectorAll("[data-lang]"), function(b){ b.setAttribute("aria-pressed", String(b.dataset.lang === S.lang)); });
+  var n = SECS.filter(function(s){ return S.done[s.id]; }).length, p = $("prog");
+  if (p) p.textContent = n + " / " + SECS.length + " " + t("stations done","istasyon tamamlandı");
+  tick();
+}
+function renderIntro(){
+  $("intro").innerHTML = '<div><h1>' + t("Let's follow one signal from a switch to the screen","Bir sinyali anahtardan ekrana kadar izliyoruz") + '</h1>' +
+    '<p class="lead" style="margin:0">' + t("Seven lab stations. 40 minutes. At each station we use a tool: a switch, an oscilloscope, a lock, a pixel grid. At the end we will know how electricity becomes numbers, letters, pictures, video and sound.","Yedi laboratuvar istasyonu. 40 dakika. Her istasyonda bir alet kullanıyoruz: anahtar, osiloskop, kilit, piksel ızgarası. Sonunda elektriğin nasıl sayıya, harfe, resme, videoya ve sese dönüştüğünü bileceğiz.") + '</p><p class="prog" id="prog"></p></div>';
+}
+function renderSection(i){
+  var el = $("st-" + i);
+  el.innerHTML = SECS[i].f(i) + (SECS[i].w ? wire(SECS[i].w[0], SECS[i].w[1]) : '');
+  if (shakeSel) { var x = el.querySelector(shakeSel); if (x) x.classList.add("shake"); shakeSel = null; }
+  if (SECS[i].post) SECS[i].post();
+}
+function renderFooter(){
+  var flow = [
+    ["0–7","Station 1. Show scope 1 on the projector. Before anyone moves the slider, ask: at which noise level will errors start? Then everyone sends the first letter of their name on scope 2: once clean, once with noise above 50%.","1. istasyon. Osiloskop 1'i yansıtın. Kimse sürgüye dokunmadan sorun: hatalar hangi gürültü seviyesinde başlar? Sonra herkes osiloskop 2'de adının baş harfini gönderir: bir kez temiz, bir kez %50 üstü gürültüyle."],
+    ["7–14","Station 2. Watch the counting together. Then the four numbers and the overflow. Finish with the speed run and compare best times. Tell the Pac-Man story.","2. istasyon. Saymayı birlikte izleyin. Sonra dört sayı ve taşma. Hız turuyla bitirin, en iyi süreleri karşılaştırın. Pac-Man örneğini anlatın."],
+    ["14–19","Station 3. Gamer tags first. Ask who has a Turkish letter and how many bytes it needs. Then the door lock, in pairs. Let students switch the bit view to lamps and voltage.","3. istasyon. Önce oyuncu adları. Adında Türkçe harf olanlara kaç bayt gerektiğini sorun. Sonra ikili gruplarla kapı kilidi. Öğrenciler bit görünümünü lamba ve gerilime çevirsin."],
+    ["19–26","Station 4. Students guess first. Then the heart, then their own picture and Send. This is the key moment of the lesson: stop and let two students say what they saw. Then the yellow mix.","4. istasyon. Önce öğrenciler tahmin eder. Sonra kalp, sonra kendi resimleri ve Gönder. Dersin kilit anı budur: durun, iki öğrenci ne gördüğünü anlatsın. Sonra sarı karışımı."],
+    ["26–32","Station 5. Frames one by one, Play, Show changes. Ask: why is the real film file so much smaller? Then the sample-rate slider; play both sounds once on the classroom speakers.","5. istasyon. Kareler tek tek, Oynat, Değişeni göster. Sorun: gerçek film dosyası neden bu kadar küçük? Sonra örnekleme sürgüsü; iki sesi sınıf hoparlöründen birer kez çalın."],
+    ["32–35","Station 6. Ordering. Explain kB and KiB with the 1 TB disk.","6. istasyon. Sıralama. kB ile KiB farkını 1 TB'lık diskle açıklayın."],
+    ["35–40","Station 7. Words, then the quiz. Students write their name, finish the quiz and show or copy the result card.","7. istasyon. Kelimeler, sonra test. Öğrenciler adını yazar, testi bitirir ve sonuç kartını gösterir ya da kopyalar."]
+  ].map(function(r){ return '<tr><td class="mono" style="white-space:nowrap">' + r[0] + '</td><td>' + esc(t(r[1], r[2])) + '</td></tr>'; }).join("");
+  var key = QUIZ.map(function(x, j){ return (j+1) + "–" + "ABCD"[x.a]; }).join(" · ");
+  $("foot").innerHTML =
+    '<details><summary>' + t("Teacher: 40-minute flow","Öğretmen: 40 dakikalık akış") + '</summary><table><tr><th>' + t("min","dk") + '</th><th></th></tr>' + flow + '</table></details>' +
+    '<details><summary>' + t("Teacher: answer key","Öğretmen: cevap anahtarı") + '</summary>' +
+    '<p>' + t("Quiz: ","Test: ") + key + '</p>' +
+    '<p>' + t("Station 1: wrong bits can appear only when the noise is above ±50% (the distance from each level to the threshold). In this model the noise is never bigger than the slider value, so below 50% the error count stays at 0.","1. istasyon: yanlış bitler yalnız gürültü ±%50'nin (her seviyenin eşiğe uzaklığı) üstündeyken görülebilir. Bu modelde gürültü sürgü değerini aşmaz; %50'nin altında hata sayısı 0 kalır.") + '</p>' +
+    '<p>' + t("Station 2: ","2. istasyon: ") + CH.map(function(v){ return v + " = " + b8(v); }).join(" · ") + t("; then 255 + 1 gives 0 (overflow). Speed-run targets are random.","; sonra 255 + 1 = 0 (taşma). Hız turu hedefleri rastgeledir.") + '</p>' +
+    '<p>' + t("Station 3: door lock ","3. istasyon: kapı kilidi ") + SECRET.split("").map(function(c){ return c.charCodeAt(0); }).join(", ") + ' = ' + SECRET + '. ' + t("Station 4: guess B (a list of numbers); the picture is a heart; yellow is R 255, G 255, B 0 (accepted: R and G at least 235, B at most 20).","4. istasyon: tahmin B (bir sayı listesi); resim bir kalp; sarı R 255, G 255, B 0 (kabul: R ve G en az 235, B en çok 20).") + '</p>' +
+    '<p>' + t("Station 5: between frames 4 or 6 of the 64 pixels change. Sound question: A. Station 6 question: B. Size order: letter, message, photo, CD-quality song, HD film, game.","5. istasyon: kareler arasında 64 pikselin 4'ü ya da 6'sı değişir. Ses sorusu: A. 6. istasyon sorusu: B. Boyut sırası: harf, mesaj, fotoğraf, CD kalitesinde şarkı, HD film, oyun.") + '</p></details>' +
+    '<details><summary>' + t("About this page","Bu sayfa hakkında") + '</summary><p>' + t("One file. It works offline in any modern browser. All drawings were made for this page. Progress, the gamer tag and the name and class written in the quiz are saved only in this browser on this device (localStorage). Nothing is sent anywhere. Units are SI (1 kB = 1,000 bytes); the 1,024 family is written KiB, MiB, GiB. Sizes marked “typical” are rough examples. Screen, video and CD sizes are calculated and not compressed. The oscilloscopes are simple models: one threshold, noise limited to the slider value, the left bit sent first, no start or stop bits. Real video compression is more complex than “store only the changes”, but this is its main idea.","Tek dosya. İnternetsiz, her güncel tarayıcıda çalışır. Tüm çizimler bu sayfa için yapıldı. İlerleme, oyuncu adı ve testte yazılan ad ile sınıf yalnız bu cihazdaki bu tarayıcıda saklanır (localStorage). Hiçbir yere gönderilmez. Birimler SI'dır (1 kB = 1.000 bayt); 1.024'lük aile KiB, MiB, GiB diye yazılır. “Tipik” denen boyutlar yaklaşık örneklerdir. Ekran, video ve CD boyutları hesaplanmıştır ve sıkıştırılmamış değerlerdir. Osiloskoplar basit modellerdir: tek eşik, sürgü değeriyle sınırlı gürültü, önce en soldaki bit, başlangıç ve bitiş biti yok. Gerçek video sıkıştırma “yalnız değişeni sakla”dan daha karmaşıktır, ama ana fikri budur.") + '</p></details>';
+}
+function renderAll(){
+  renderIntro(); renderHeader(); renderRail(); renderFooter();
+  SECS.forEach(function(_, i){ renderSection(i); });
+}
+function tick(){ $("timer").textContent = (S.start ? fmt(Date.now() - S.start) : "00:00") + " / 40:00"; var r = $("runt"); if (r && RUN.on) r.textContent = secs(Date.now() - RUN.t0); }
+
+/* ---------- EVENTS ---------- */
+function refreshKick(i){ var s = $("st-" + i), k = s && s.querySelector(".kicker"); if (k) k.outerHTML = kick(i); }
+function soft(){ var before = JSON.stringify(S.done); upd(); save(); renderRail(); renderHeader(); if (JSON.stringify(S.done) !== before) SECS.forEach(function(_, i){ refreshKick(i); }); }
+function after(i){ upd(); save(); renderSection(i); renderRail(); renderHeader(); if (i !== 6) renderSection(6); }
+function setPx(j, v){
+  if (S.px.charAt(j) === v) return;
+  S.px = S.px.substr(0, j) + v + S.px.substr(j + 1);
+  var c = document.querySelector('.px[data-i="' + j + '"]'); if (c) c.classList.toggle("on", v === "1");
+  var r = $("pxrows"); if (r) r.innerHTML = pxRows();
+  save();
+}
+function newTarget(){ var v; do { v = 1 + Math.floor(Math.random() * 255); } while (v === binVal() || v === RUN.target); RUN.target = v; }
+
+document.addEventListener("click", function(ev){
+  var el = ev.target.closest("[data-act],[data-lang],#startBtn");
+  if (!el) return;
+  if (el.dataset.lang) { S.lang = el.dataset.lang; FB = {}; QFB = ""; save(); renderAll(); return; }
+  if (el.id === "startBtn") {
+    if (!S.start) { S.start = Date.now(); save(); renderHeader(); return; }
+    if (confirm(t("Clear all answers and start over?","Tüm cevaplar silinsin ve baştan başlansın mı?"))) { localStorage.setItem(KEY, JSON.stringify({lang:S.lang})); location.reload(); }
+    return;
+  }
+  var a = el.dataset.act, j, v;
+  switch (a) {
+    case "jump":
+      var s = $("st-" + el.dataset.i); if (s) s.scrollIntoView({block:"start", behavior:"auto"}); return;
+    case "view":
+      S.view = el.dataset.v; save(); [1, 2, 3, 4].forEach(renderSection); return;
+    case "sw":
+      S.sw = !S.sw; S.flip = (S.flip || 0) + 1;
+      var lv = $("lever"); lv.classList.toggle("on", S.sw); lv.setAttribute("aria-pressed", String(S.sw));
+      $("swtxt").textContent = S.sw ? t("HIGH = 1","YÜKSEK = 1") : t("LOW = 0","DÜŞÜK = 0");
+      $("s1status").innerHTML = status1(); soft(); return;
+    case "tx":
+      transmit(el.dataset.c); return;
+    case "bit":
+      j = +el.dataset.i; S.bits[j] = S.bits[j] ? 0 : 1; FB.bin = null;
+      if (RUN.on && binVal() === RUN.target) {
+        RUN.idx++;
+        if (RUN.idx >= RUN_N) { var ms = Date.now() - RUN.t0; RUN.on = false; var rec = !S.best || ms < S.best; if (rec) S.best = ms;
+          FB.bin = {c:"ok", m:"<b>" + RUN_N + " " + t("numbers in ","sayı, ") + secs(ms) + ".</b> " + (rec ? t("This is your best time.","Bu senin en iyi süren.") : t("Your best time is still ","En iyi süren hâlâ ") + secs(S.best) + ".")}; }
+        else newTarget();
+      }
+      after(1); return;
+    case "run":
+      RUN = {on:true, idx:0, target:0, t0:Date.now()}; newTarget(); FB.bin = {c:"", m:t("Go! We make the green number with the switches.","Başladık! Yeşil sayıyı anahtarlarla yapıyoruz.")}; after(1); return;
+    case "runstop":
+      RUN.on = false; FB.bin = null; after(1); return;
+    case "inc":
+      v = binVal();
+      if (v === 255) { setVal(0); S.ovf = true; FB.bin = {c:"ok", m:"<b>" + t("Overflow.","Taşma.") + "</b> " + t("255 + 1 = 256 needs a ninth bit. A byte has only eight. So it shows 0.","255 + 1 = 256 için dokuzuncu bir bit gerekir. Baytta yalnız sekiz bit var. Bu yüzden 0 gösterir.")}; }
+      else { setVal(v + 1); FB.bin = null; }
+      after(1); return;
+    case "zero":
+      setVal(0); FB.bin = null; after(1); return;
+    case "count":
+      if (counting || RUN.on) return; counting = true; setVal(0); FB.bin = {c:"", m:t("Counting. Each number is the number before plus 1.","Sayıyor. Her sayı bir öncekinin 1 fazlası.")}; after(1);
+      var cnt = 0, iv = setInterval(function(){ cnt++; setVal(cnt); save(); renderSection(1); if (cnt >= 15) { clearInterval(iv); counting = false; } }, 450);
+      return;
+    case "chk":
+      if (S.ch >= CH.length) return;
+      v = binVal();
+      if (v === CH[S.ch]) { first("bin" + S.ch, true); S.ch++; FB.bin = {c:"ok", m:"<b>" + t("Correct.","Doğru.") + "</b> " + sumText(v) + ". " + t("The byte is ","Bayt: ") + b8(v)}; }
+      else { first("bin" + S.ch, false); FB.bin = {c:"bad", m:t("The switches show ","Anahtarların gösterdiği: ") + "<b>" + v + "</b>. " + (v > CH[S.ch] ? t("Too big. Let's turn a switch off.","Fazla. Bir anahtarı kapatalım.") : t("Too small. Let's turn another switch on.","Az. Bir anahtar daha açalım."))}; shakeSel = '[data-act="chk"]'; }
+      after(1); return;
+    case "lk":
+      if (S.lockOk || LOCKIN.length >= 3) return;
+      LOCKIN += el.dataset.c; FB.lock = null;
+      if (LOCKIN.length === 3) {
+        S.tries++;
+        if (LOCKIN === SECRET) { first("lock", true); S.lockOk = true; FB.lock = {c:"ok", m:"<b>" + t("ACCESS GRANTED.","ERİŞİM VERİLDİ.") + "</b> 87 = W, 73 = I, 78 = N."}; }
+        else { first("lock", false); FB.lock = {c:"bad", m:"<b>" + t("ACCESS DENIED: ","ERİŞİM REDDEDİLDİ: ") + LOCKIN + ".</b> " + t("In each byte, we add the values of the 1s: 128, 64, 32, 16, 8, 4, 2, 1.","Her baytta 1'lerin değerlerini topluyoruz: 128, 64, 32, 16, 8, 4, 2, 1.")}; shakeSel = "#entry"; LOCKIN = ""; }
+      }
+      after(2); return;
+    case "lkdel":
+      LOCKIN = LOCKIN.slice(0, -1); after(2); return;
+    case "hint":
+      S.hint = true; after(2); return;
+    case "pred":
+      if (S.tele) return; S.pred = +el.dataset.o; FB.tele = null; save(); $("pred").innerHTML = predHTML(); return;
+    case "px":
+      if (ev.detail === 0) { j = +el.dataset.i; setPx(j, S.px.charAt(j) === "1" ? "0" : "1"); }
+      return;
+    case "pxclr":
+      S.px = BLANK; FB.px = null; after(3); return;
+    case "pxinv":
+      S.px = S.px.replace(/[01]/g, function(c){ return c === "1" ? "0" : "1"; }); FB.px = null; after(3); return;
+    case "pxchk":
+      var okRows = 0; for (j = 0; j < 8; j++) if (S.px.substr(j * 8, 8) === HEART[j]) okRows++;
+      if (okRows === 8) { first("px", true); S.pxOk = true; FB.px = {c:"ok", m:"<b>" + t("It is a heart.","Bu bir kalp.") + "</b> " + t("One extra life, stored in only 8 bytes.","Fazladan bir can; yalnız 8 baytta saklanıyor.")}; }
+      else { first("px", false); FB.px = {c:"bad", m:okRows + " / 8 " + t("rows are correct. We read each row from left to right: 1 is black, 0 is white.","satır doğru. Her satırı soldan sağa okuyoruz: 1 siyah, 0 beyaz.")}; shakeSel = '[data-act="pxchk"]'; }
+      after(3); return;
+    case "tele":
+      sendPicture(); return;
+    case "rgbchk":
+      if (S.rgb[0] >= 235 && S.rgb[1] >= 235 && S.rgb[2] <= 20) { first("rgb", true); S.rgbOk = true; FB.rgb = {c:"ok", m:"<b>" + t("Yellow.","Sarı.") + "</b> " + t("Red light and green light together look yellow. The three bytes: ","Kırmızı ve yeşil ışık birlikte sarı görünür. Üç bayt: ") + rgbBits()}; }
+      else { first("rgb", false); FB.rgb = {c:"bad", m:t("Not yellow yet. Which two lights must be fully on? Which one must be off?","Henüz sarı değil. Hangi iki ışık tam açık olmalı? Hangisi kapalı olmalı?")}; shakeSel = '[data-act="rgbchk"]'; }
+      after(3); return;
+    case "vnext":
+      vidStep(); soft(); return;
+    case "vplay":
+      if (VID.timer) { clearInterval(VID.timer); VID.timer = null; }
+      else VID.timer = setInterval(function(){ vidStep(); soft(); }, REDUCED ? 500 : 170);
+      el.setAttribute("aria-pressed", String(!!VID.timer)); el.innerHTML = IC.play + ' ' + (VID.timer ? t("Stop","Durdur") : t("Play","Oynat")); return;
+    case "vdiff":
+      S.vdiff = !S.vdiff; el.setAttribute("aria-pressed", String(S.vdiff)); $("vid").innerHTML = vidHTML(); S.vdiffSeen = true; soft(); return;
+    case "play":
+      play(el.dataset.k); return;
+    case "ord":
+      j = +el.dataset.i; if (S.order.indexOf(j) >= 0) return;
+      if (j === S.order.length) { first("ord" + j, true); S.order.push(j); FB.ord = {c:"ok", m:t("Yes. Which one is the next bigger?","Evet. Bir büyüğü hangisi?")}; }
+      else { first("ord" + S.order.length, false); FB.ord = {c:"bad", m:t("Not that one. A smaller one is still waiting.","O değil. Daha küçük olan hâlâ bekliyor.")}; shakeSel = '[data-act="ord"][data-i="' + j + '"]'; }
+      after(5); return;
+    case "mcq":
+      var set = el.dataset.set, q = +el.dataset.q, o = +el.dataset.o;
+      if (set === "quiz") { if (S.quizSent) return; S.quiz[q] = o; QFB = ""; after(6); return; }
+      if (S.mini[set][q] != null) return; S.mini[set][q] = o; after(set === "snd" ? 4 : 5); return;
+    case "qsend":
+      if (!S.name.trim()) { QFB = t("Write your name at the top of the quiz first.","Önce testin başına adını yaz."); shakeSel = "#sname"; after(6); return; }
+      if (QUIZ.some(function(_, z){ return S.quiz[z] == null; })) { QFB = t("Answer all 8 questions first.","Önce 8 sorunun hepsini cevapla."); after(6); return; }
+      S.quizSent = true; S.sentAt = Date.now(); QFB = ""; after(6); return;
+    case "vm":
+      var side = el.dataset.side, vid = +el.dataset.id; if (S.vocab.indexOf(vid) >= 0) return;
+      VSEL[side] = VSEL[side] === vid ? null : vid;
+      if (VSEL.en != null && VSEL.tr != null) {
+        if (VSEL.en === VSEL.tr) S.vocab.push(VSEL.en);
+        else shakeSel = '[data-act="vm"][data-side="' + side + '"][data-id="' + vid + '"]';
+        VSEL = {en:null, tr:null};
+      }
+      after(6); return;
+    case "copy":
+      var ta = $("result"), done = function(){ $("copied").textContent = t("Copied.","Kopyalandı."); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(ta.value).then(done, function(){ ta.select(); });
+      else { ta.select(); try { document.execCommand("copy"); done(); } catch (e) {} }
+      return;
+  }
+});
+document.addEventListener("toggle", function(e){ var d = e.target; if (d && d.dataset && d.dataset.w) OPEN[d.dataset.w] = d.open; }, true);
+document.addEventListener("input", function(e){
+  var el = e.target, j;
+  if (el.id === "sname" || el.id === "scls") { S.name = $("sname").value.slice(0, 40); S.cls = $("scls").value.slice(0, 20); save(); var rc = $("rcard"); if (rc) rc.innerHTML = resultCard(); return; }
+  if (el.id === "tag") { S.tag = el.value; $("tagout").innerHTML = tagHTML(); soft(); return; }
+  if (el.classList.contains("noise")) {
+    S.noise = +el.value;
+    [].forEach.call(document.querySelectorAll(".noise"), function(x){ if (x !== el) x.value = S.noise; });
+    [].forEach.call(document.querySelectorAll(".noisev"), function(x){ x.textContent = "±" + S.noise + "%"; });
+    save(); return;
+  }
+  if (el.dataset.rgb != null) {
+    j = +el.dataset.rgb; S.rgb[j] = +el.value;
+    $("rgbv" + j).textContent = S.rgb[j]; $("rgbb" + j).innerHTML = bv(b8(S.rgb[j]));
+    $("swatch").style.background = "rgb(" + S.rgb.join(",") + ")"; $("hex").textContent = hex(); save(); return;
+  }
+  if (el.id === "rate") {
+    S.rate = +el.value; if (S.rates.indexOf(S.rate) < 0) S.rates.push(S.rate);
+    $("rateinfo").innerHTML = rateInfo(); $("samp").innerHTML = sampHTML(); drawWave(); soft(); return;
+  }
+});
+/* pixel painting: tap to flip, drag to paint */
+document.addEventListener("pointerdown", function(e){
+  var c = e.target.closest && e.target.closest(".px"); if (!c) return;
+  var j = +c.dataset.i; paintVal = S.px.charAt(j) === "1" ? "0" : "1"; painting = true; setPx(j, paintVal);
+});
+document.addEventListener("pointermove", function(e){
+  if (!painting) return;
+  var el = document.elementFromPoint(e.clientX, e.clientY), c = el && el.closest && el.closest(".px");
+  if (c) setPx(+c.dataset.i, paintVal);
+});
+["pointerup","pointercancel"].forEach(function(n){ document.addEventListener(n, function(){ painting = false; }); });
+window.addEventListener("resize", function(){ drawScope(); drawSer(); drawWave(); });
+
+/* ---------- INIT ---------- */
+$("sections").innerHTML = SECS.map(function(_, i){ return '<section id="st-' + i + '"></section>'; }).join("");
+if (typeof S.px !== "string" || S.px.length !== 64) S.px = BLANK;
+if (["01","led","volt"].indexOf(S.view) < 0) S.view = "01";
+upd();
+renderAll();
+setInterval(tick, 200);
+setInterval(scopeTick, REDUCED ? 200 : 50);
+})();
+</script>
+</body>
+</html>
