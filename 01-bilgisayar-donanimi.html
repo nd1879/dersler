@@ -226,7 +226,7 @@ h1{color:#f4f6f5}
 .panel .lead{color:var(--mute)}
 footer{color:#aab4af}
 </style>
-<style>#foot{display:none}.ogretmen #foot{display:block}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script></head>
+<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script></head>
 <body>
 <header class="top">
   <div class="brand" id="brand"></div>
@@ -695,7 +695,7 @@ function secBuild(i){
   var f = BFB || {c:"", m:t("We drag a part to its place. Or we tap a part, then a place.","Bir parçayı yerine sürüklüyoruz. Ya da parçaya, sonra yerine dokunuyoruz.")};
   var card;
   if (BC) { var p = part(BC), inst = !!b[BC], lock = BC === "cpu" && b.cooler;
-    card = partCard(p) + (inst ? '<div class="row"><button class="btn ghost" data-act="bremove" data-id="' + BC + '"' + (lock ? ' disabled' : '') + '>' + t("Remove this part","Bu parçayı çıkar") + '</button>' + (lock ? '<span class="why">' + t("Remove the cooler first.","Önce soğutucuyu çıkar.") + '</span>' : '') + '</div>' : '');
+    card = partCard(p) + (inst ? '<div class="row"><button class="btn ghost" data-act="bremove" data-id="' + BC + '"' + (lock ? ' disabled' : '') + '>' + t("Remove this part","Bu parçayı çıkar") + '</button>' + (lock ? '<span class="why">' + t("Let's remove the cooler first.","Önce soğutucuyu çıkaralım.") + '</span>' : '') + '</div>' : '');
   } else card = '<h3>' + t("Part card","Parça kartı") + '</h3><p class="lead">' + t("Let's install a part or tap one on the board. Its card appears here.","Bir parça takalım ya da karttaki bir parçaya dokunalım. Kartı burada görünür.") + '</p>';
   var solved = TIX.filter(function(x){ return S.tried[x.k]; }).length;
   var tix = TIX.map(function(x, n){ var ok = !!S.tried[x.k];
