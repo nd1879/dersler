@@ -243,16 +243,19 @@ function ms(n){ return Math.max(8, n * SP); }
 
 var S = {lang:"tr", start:null,
   rv:{lv:0, prog:[[],["F","F","F","F","F","F"],[],[]], ok:[0,0,0,0], pred:null, aha:false},
-  em:{order:[0,5,3,6,1,4,2,7], ok:false, v:false, inv:false, tries:0},
+  em:{order:[0,3,1,4,2,5], ok:false, v:false, inv:false, tries:0},
   fl:{slot:{}, even:false, odd:false, miss:0, n:7},
   sw:{at:{}, miss:0},
   ly:{seen:false, stack:[]},
   lg:{m:{}, html:null, miss:0},
-  vc:{i:0, miss:0},
+  vc:{i:0, miss:0}, vcv:0,
   quiz:{}, quizSent:false, sentAt:null, name:"", cls:""};
 try { var saved = JSON.parse(localStorage.getItem(KEY) || "{}"); for (var k in saved) if (k in S) S[k] = saved[k]; } catch (e) {}
+/* 30 Kas: e-posta görevi 8 adımdan 6 adıma indi; kelime listesi 8 kelimeden 7 kelimeye indi */
+if (!S.em || !Array.isArray(S.em.order) || S.em.order.length !== 6) S.em = {order:[0,3,1,4,2,5], ok:false, v:false, inv:false, tries:0};
+if (S.vcv !== 2) { if (S.vc && S.vc.i > 5) S.vc.i--; S.vcv = 2; }
 /* Start and End are fixed in place in the ordering task: older saved orders are brought to that shape */
-(function(){ var o = S.em && S.em.order; if (!o || o.length !== 8) { S.em.order = [0,5,3,6,1,4,2,7]; return; } if (o[0] !== 0 || o[7] !== 7) { o = o.filter(function(x){ return x !== 0 && x !== 7; }); S.em.order = [0].concat(o, [7]); } })();
+(function(){ var o = S.em && S.em.order; if (!o || o.length !== 6) { S.em.order = [0,3,1,4,2,5]; return; } if (o[0] !== 0 || o[5] !== 5) { o = o.filter(function(x){ return x !== 0 && x !== 5; }); S.em.order = [0].concat(o, [5]); } })();
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
 var T = {sel:null, pick:null, fb:{}, shake:null, rv:null, emMark:null, emVal:"", emLog:"", flRead:"", lyCap:"", lyAt:-1, lyDir:0, lyPic:false, qfb:"", copied:false, near:null, startMsg:false, predWarn:false, emHint:"", focus:null};
@@ -473,27 +476,27 @@ function runRover(){
 }
 
 /* ---------- Mission 2: email ---------- */
-var EM = [["Start", "Başla"], ["Create a variable for the email address", "E-posta adresi için bir değişken oluştur"], ["Clear the variable (make it empty)", "Değişkeni temizle (boşalt)"], ["Ask the user for an email address", "Kullanıcıdan e-posta adresi iste"], ["Store the answer in the variable", "Cevabı değişkende sakla"], ["Check the stored answer: is it a valid email address?", "Saklanan cevabı kontrol et: geçerli bir e-posta adresi mi?"], ["Not valid? Go back to “Clear the variable”", "Geçerli değil mi? “Değişkeni temizle” adımına dön"], ["End", "Bitir"]];
+var EM = [["Start", "Başla"], ["Ask the user for an email address", "Kullanıcıdan e-posta adresini iste"], ["The user types the address", "Kullanıcı adresini yazar"], ["Check the address: is it a valid email address?", "Adresi kontrol et: geçerli bir e-posta adresi mi?"], ["Not valid? Go back to “Ask the user”", "Geçerli değil mi? “Kullanıcıdan e-posta adresini iste” adımına dön"], ["End", "Bitir"]];
 function validMail(s){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s); }
 function r2(){
-  var e = S.em, i, h = head(2, 6, t("We check an email address in 8 steps", "E-posta adresini 8 adımda denetliyoruz"));
-  h += '<p class="lead">' + t("A website asks for our email address. A small algorithm checks it. It keeps the address in a ", "Bir site e-posta adresimizi ister. Küçük bir algoritma onu denetler. Adresi bir ") + term("variable", "değişken") + t(": a named box in memory.", " içinde tutar: bellekte adı olan bir kutu.") + '</p>';
-  h += job(e.ok ? t("We test the algorithm two times: once with a valid address and once with an invalid one.", "Algoritmayı iki kez deniyoruz: bir kez geçerli, bir kez geçersiz adresle.") : t("Start and End are already in place. The 6 steps between them are mixed. We put them in the right order. Then we press Check the order.", "Başla ve Bitir yerinde duruyor. Aradaki 6 adım karışık. Onları doğru sıraya koyuyoruz. Sonra Sırayı kontrol et'e basıyoruz."));
+  var e = S.em, i, h = head(2, 6, t("We check an email address in " + EM.length + " steps", "E-posta adresini " + EM.length + " adımda denetliyoruz"));
+  h += '<p class="lead">' + t("A website asks for our email address. A small algorithm checks if the address is written correctly.", "Bir site e-posta adresimizi ister. Küçük bir algoritma adresin doğru yazılıp yazılmadığını denetler.") + '</p>';
+  h += job(e.ok ? t("We test the algorithm two times: once with a valid address and once with an invalid one.", "Algoritmayı iki kez deniyoruz: bir kez geçerli, bir kez geçersiz adresle.") : t("Start and End are already in place. The " + (EM.length - 2) + " steps between them are mixed. We put them in the right order: we drag a step, or we use the arrows. Then we press Check the order.", "Başla ve Bitir yerinde duruyor. Aradaki " + (EM.length - 2) + " adım karışık. Onları doğru sıraya koyuyoruz: bir adımı sürüklüyoruz ya da oklarla taşıyoruz. Sonra Sırayı kontrol et'e basıyoruz."));
   h += '<div class="duo"><div><ol class="erows">';
-  for (i = 0; i < 8; i++) {
-    var id = e.order[i], fixed = i === 0 || i === 7, mk = e.ok ? "" : T.emMark ? (T.emMark[i] ? " right" : " wrong") : "";
+  for (i = 0; i < EM.length; i++) {
+    var id = e.order[i], fixed = i === 0 || i === EM.length - 1, mk = e.ok ? "" : T.emMark ? (T.emMark[i] ? " right" : " wrong") : "";
     h += '<li class="erow' + mk + '" id="er' + i + '"' + (e.ok || fixed ? '' : ' data-drop="em:' + i + '" data-gh="1"') + '>' +
       (e.ok || fixed ? '<span class="n">' + (i + 1) + '</span>' : '<button class="ib grip" data-drag="em:' + i + '" aria-label="' + t("Drag this step", "Bu adımı sürükle") + '">' + ico("grip", 20) + '</button>') +
       '<span class="tx">' + L(EM[id]) + '</span>' +
-      (e.ok ? "" : fixed ? '<span class="small" style="padding:0 10px">' + t("fixed", "sabit") + '</span>' : '<button class="ib" data-act="emv" data-i="' + i + '" data-d="-1" aria-label="' + t("Move up", "Yukarı taşı") + '"' + (i === 1 ? " disabled" : "") + '>' + ico("up", 20) + '</button><button class="ib" data-act="emv" data-i="' + i + '" data-d="1" aria-label="' + t("Move down", "Aşağı taşı") + '"' + (i === 6 ? " disabled" : "") + '>' + ico("down", 20) + '</button>') + '</li>';
+      (e.ok ? "" : fixed ? '<span class="small" style="padding:0 10px">' + t("fixed", "sabit") + '</span>' : '<button class="ib" data-act="emv" data-i="' + i + '" data-d="-1" aria-label="' + t("Move up", "Yukarı taşı") + '"' + (i === 1 ? " disabled" : "") + '>' + ico("up", 20) + '</button><button class="ib" data-act="emv" data-i="' + i + '" data-d="1" aria-label="' + t("Move down", "Aşağı taşı") + '"' + (i === EM.length - 2 ? " disabled" : "") + '>' + ico("down", 20) + '</button>') + '</li>';
   }
   h += '</ol>' + (e.ok ? "" : '<div class="row"><button class="btn go" data-act="echk">' + t("Check the order", "Sırayı kontrol et") + '</button></div>') + fb(2) + (!e.ok && T.emHint ? '<p class="hintb" id="emhint">' + T.emHint + '</p>' : '') + '</div><div>';
   if (!e.ok) h += '<p>' + t("Let's think like the rover: it does one step, then the next one. It cannot check an address before it asks for it.", "Araç gibi düşünelim: bir adımı yapar, sonra sıradakini. Adresi istemeden önce onu denetleyemez.") + '</p><p class="small">' + t("This example comes from our teacher's slides.", "Bu örnek öğretmenimizin sunumundan.") + '</p>';
   else {
     h += '<div class="bench"><div class="lab">' + t("Test bench", "Deneme tezgâhı") + '</div><label for="eml">' + t("Let's type an address. It does not need to be real.", "Bir adres yazalım. Gerçek olması gerekmez.") + '</label><input class="tin" id="eml" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="email" value="' + esc(T.emVal) + '">' +
       '<div class="row"><button class="btn" data-act="esample" data-v="mina@example.com">mina@example.com</button><button class="btn" data-act="esample" data-v="mina.example.com">mina.example.com</button></div>' +
-      '<div class="row">' + (busy === 2 ? stopBtn() + '<span class="small">' + t("Running. We wait, or we press Stop.", "Çalışıyor. Bekliyoruz ya da Durdur'a basıyoruz.") + '</span>' : '<button class="btn go" data-act="erun">' + ico("play", 16) + t("Run the 8 steps", "8 adımı çalıştır") + '</button>') + '</div>' +
-      '<div class="varbox"><span>email</span><b id="vval">?</b></div><div class="elog" id="elog" aria-live="polite">' + T.emLog + '</div>' +
+      '<div class="row">' + (busy === 2 ? stopBtn() + '<span class="small">' + t("Running. We wait, or we press Stop.", "Çalışıyor. Bekliyoruz ya da Durdur'a basıyoruz.") + '</span>' : '<button class="btn go" data-act="erun">' + ico("play", 16) + t("Run the " + EM.length + " steps", EM.length + " adımı çalıştır") + '</button>') + '</div>' +
+      '<div class="varbox"><span>' + t("Typed address", "Yazılan adres") + '</span><b id="vval">?</b></div><div class="elog" id="elog" aria-live="polite">' + T.emLog + '</div>' +
       '<div class="ticks"><span class="' + (e.v ? "y" : "") + '"><i>' + (e.v ? ico("ok", 12) : "") + '</i>' + t("tested: valid", "denendi: geçerli") + '</span><span class="' + (e.inv ? "y" : "") + '"><i>' + (e.inv ? ico("ok", 12) : "") + '</i>' + t("tested: not valid", "denendi: geçersiz") + '</span></div></div>' +
       '<p class="small">' + t("Our rule is simple: some text, one @, some text, a dot, some text. No spaces. Real websites check more.", "Kuralımız basit: biraz yazı, bir @, biraz yazı, bir nokta, biraz yazı. Boşluk yok. Gerçek siteler daha fazlasını denetler.") + '</p>';
     if (e.v && e.inv) h += '<div class="aha"><b>' + t("A loop", "Bir döngü") + '</b>' + t("With a wrong address the algorithm goes back and asks again. It can do this forever. Steps that repeat are a ", "Yanlış adreste algoritma geri döner ve yeniden sorar. Bunu sonsuza kadar yapabilir. Tekrar eden adımlara ") + term("loop", "döngü") + t(". We used one with the rover: Repeat.", " denir. Araçta bir tane kullandık: Tekrarla.") + '</div>';
@@ -505,9 +508,9 @@ function emRun(){
   var inp = $("eml"), val = (inp ? inp.value : "").trim().slice(0, 40);
   if (!val) { T.emLog = t("Let's type an address first, or tap an example.", "Önce bir adres yazalım ya da bir örneğe dokunalım."); r2(); return; }
   T.emVal = val; var ok = validMail(val), q = "“" + esc(val) + "”";
-  var seq = [[0, "?", t("Start.", "Başla.")], [1, "?", t("A variable named email now exists.", "Artık email adında bir değişken var.")], [2, t("(empty)", "(boş)"), t("The variable is empty.", "Değişken boş.")], [3, t("(empty)", "(boş)"), t("The program asks: your email address?", "Program soruyor: e-posta adresin?")], [4, q, t("The answer is stored.", "Cevap saklandı.")], [5, q, ok ? t("Check: there is an @ and a dot after it. Valid.", "Kontrol: @ var, ardından nokta var. Geçerli.") : t("Check: this does not fit the rule. Not valid.", "Kontrol: bu kurala uymuyor. Geçerli değil.")]];
-  if (ok) seq.push([6, q, t("Valid, so it does not go back.", "Geçerli, bu yüzden geri dönmüyor.")], [7, q, t("End. The address is accepted.", "Bitir. Adres kabul edildi.")]);
-  else seq.push([6, q, t("Not valid. Go back.", "Geçerli değil. Geri dön.")], [2, t("(empty)", "(boş)"), t("The variable is empty again.", "Değişken yeniden boş.")], [3, t("(empty)", "(boş)"), t("The program asks again. It waits for a new address. It does not reach End.", "Program yeniden soruyor. Yeni bir adres bekliyor. Bitir adımına ulaşmıyor.")]);
+  var seq = [[0, "?", t("Start.", "Başla.")], [1, "?", t("The program asks: your email address?", "Program soruyor: e-posta adresin?")], [2, q, t("The user typed an address.", "Kullanıcı bir adres yazdı.")], [3, q, ok ? t("Check: there is an @ and a dot after it. Valid.", "Kontrol: @ var, ardından nokta var. Geçerli.") : t("Check: this does not fit the rule. Not valid.", "Kontrol: bu kurala uymuyor. Geçerli değil.")]];
+  if (ok) seq.push([4, q, t("Valid, so it does not go back.", "Geçerli, bu yüzden geri dönmüyor.")], [5, q, t("End. The address is accepted.", "Bitir. Adres kabul edildi.")]);
+  else seq.push([4, q, t("Not valid. Go back.", "Geçerli değil. Geri dön.")], [1, "?", t("The program asks again. It waits for a new address. It does not reach End.", "Program yeniden soruyor. Yeni bir adres bekliyor. Bitir adımına ulaşmıyor.")]);
   busy = 2; var my = ++RUN, n = 0; T.emLog = ""; r2();
   function step(){
     if (my !== RUN) return;
@@ -694,16 +697,15 @@ var VC = [
   ["bug", "hata", ["A mistake in the steps of a program.", "Bir programın adımlarındaki yanlış."]],
   ["programming language", "programlama dili", ["People write software with it.", "İnsanlar yazılımı bununla yazar."]],
   ["loop", "döngü", ["Steps that repeat.", "Tekrar eden adımlar."]],
-  ["variable", "değişken", ["A named box in memory. It keeps a value.", "Bellekte adı olan bir kutu. Bir değer tutar."]],
   ["decision", "karar", ["A yes / no question in a flowchart. Its shape is a diamond.", "Akış şemasında evet / hayır sorusu. Şekli eşkenar dörtgendir."]]
 ];
-var VB = [1, 3, 7, 0, 5, 2, 4, 6];
+var VB = [1, 3, 6, 0, 2, 4, 5];
 var QUIZ = [
   {q:["What is an algorithm?", "Algoritma nedir?"], o:[["A very fast computer", "Çok hızlı bir bilgisayar"], ["A list of exact steps for a task", "Bir iş için kesin adımların listesi"], ["A kind of application", "Bir uygulama türü"], ["A part of the hardware", "Donanımın bir parçası"]], a:1, w:["An algorithm is a list of exact steps. A computer follows them in order.", "Algoritma kesin adımların listesidir. Bilgisayar onları sırayla izler."]},
   {q:["The beacon is 3 squares in front of the rover. The list is: Forward, Forward. What happens?", "Verici aracın 3 kare önünde. Liste şöyle: İleri, İleri. Ne olur?"], o:[["The rover goes 3 squares. It knows the goal.", "Araç 3 kare gider. Hedefi bilir."], ["The rover stops after 2 squares.", "Araç 2 kare sonra durur."], ["The rover asks for a new step.", "Araç yeni bir adım ister."], ["The rover turns back.", "Araç geri döner."]], a:1, w:["It does only what is written. Two steps mean two squares.", "Yalnız yazılanı yapar. İki adım, iki kare demektir."]},
   {q:["“Repeat ×3” and then “Forward”. How many squares does the rover move?", "“Tekrarla ×3” ve sonra “İleri”. Araç kaç kare ilerler?"], o:[["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"]], a:2, w:["Repeat ×3 does the next step three times. This is a loop.", "Tekrarla ×3, sonraki adımı üç kez yapar. Bu bir döngüdür."]},
   {q:["Which flowchart shape asks a yes / no question?", "Hangi akış şeması şekli evet / hayır sorusu sorar?"], sh:["term","proc","io","dec"], o:[["Rounded shape", "Yuvarlak şekil"], ["Rectangle", "Dikdörtgen"], ["Slanted shape", "Eğik şekil"], ["Diamond", "Eşkenar dörtgen"]], a:3, w:["The diamond is the decision. Two arrows leave it: Yes and No.", "Eşkenar dörtgen karardır. İçinden iki ok çıkar: Evet ve Hayır."]},
-  {q:["In the email algorithm the address is not valid. What does the algorithm do?", "E-posta algoritmasında adres geçerli değil. Algoritma ne yapar?"], o:[["It ends.", "Biter."], ["It goes back, clears the variable and asks again.", "Geri döner, değişkeni temizler ve yeniden sorar."], ["It fixes the address by itself.", "Adresi kendi kendine düzeltir."], ["It starts a different program.", "Başka bir program başlatır."]], a:1, w:["Step 7 sends it back. It repeats until the address is valid.", "7. adım onu geri yollar. Adres geçerli olana kadar tekrar eder."]},
+  {q:["In the email algorithm the address is not valid. What does the algorithm do?", "E-posta algoritmasında adres geçerli değil. Algoritma ne yapar?"], o:[["It ends.", "Biter."], ["It goes back and asks again.", "Geri döner ve yeniden sorar."], ["It fixes the address by itself.", "Adresi kendi kendine düzeltir."], ["It starts a different program.", "Başka bir program başlatır."]], a:1, w:["Step 5 sends it back. It repeats until the address is valid.", "5. adım onu geri yollar. Adres geçerli olana kadar tekrar eder."]},
   {q:["Which one is an operating system?", "Hangisi bir işletim sistemidir?"], o:[["Python", "Python"], ["Chrome", "Chrome"], ["Android", "Android"], ["Minecraft", "Minecraft"]], a:2, w:["Android runs the phone. Python is a language. Chrome and Minecraft are applications.", "Android telefonu çalıştırır. Python bir dildir. Chrome ve Minecraft uygulamadır."]},
   {q:["Which language does the hardware understand directly?", "Donanım hangi dili doğrudan anlar?"], o:[["English", "İngilizce"], ["Python", "Python"], ["Scratch blocks", "Scratch blokları"], ["Machine language: 1s and 0s", "Makine dili: 1'ler ve 0'lar"]], a:3, w:["Every program becomes machine language before the hardware runs it.", "Her program, donanım çalıştırmadan önce makine diline çevrilir."]},
   {q:["HTML is…", "HTML…"], o:[["a programming language", "bir programlama dilidir"], ["a markup language", "bir işaretleme dilidir"], ["an operating system", "bir işletim sistemidir"], ["a database", "bir veritabanıdır"]], a:1, w:["HTML labels the parts of a web page. It cannot decide or repeat.", "HTML web sayfasının parçalarını etiketler. Karar veremez, tekrar edemez."]}
@@ -720,8 +722,8 @@ function passCard(){
 function r7(){
   var v = S.vc, i, h = head(7, 5, t("First we check the words, then the quiz", "Önce kelimelere bakıyoruz, sonra test"));
   h += job(t("We read the meaning and tap the right word. Then everyone writes their name and does the quiz.", "Anlamı okuyup doğru kelimeye dokunuyoruz. Sonra herkes adını yazıp testi çözüyor."));
-  h += '<div class="lab">' + t("Words", "Kelimeler") + ' · ' + Math.min(v.i, 8) + ' / 8</div>';
-  h += '<div class="vdef" id="vdef">' + (v.i >= VC.length ? t("All 8 words found. We can say them in two languages now.", "8 kelimenin hepsi bulundu. Artık onları iki dilde söyleyebiliriz.") : L(VC[v.i][2])) + '</div><div class="vgrid">';
+  h += '<div class="lab">' + t("Words", "Kelimeler") + ' · ' + Math.min(v.i, VC.length) + ' / ' + VC.length + '</div>';
+  h += '<div class="vdef" id="vdef">' + (v.i >= VC.length ? t("All " + VC.length + " words found. We can say them in two languages now.", VC.length + " kelimenin hepsi bulundu. Artık onları iki dilde söyleyebiliriz.") : L(VC[v.i][2])) + '</div><div class="vgrid">';
   VB.forEach(function(k){ var used = k < v.i; h += '<button class="btn" id="vb' + k + '" data-act="voc" data-k="' + k + '"' + (used || v.i >= VC.length ? " disabled" : "") + '>' + VC[k][S.lang === "tr" ? 1 : 0] + '<small>' + VC[k][S.lang === "tr" ? 0 : 1] + '</small></button>'; });
   h += '</div>' + fb(7);
   var ans = QUIZ.filter(function(_, j){ return S.quiz[j] != null; }).length;
@@ -746,7 +748,7 @@ function rNotes(){
   var FL = [
     ["0–2", "Warm-up without screens. One student gives you walking instructions to the door. Follow them word for word, also the wrong ones. Then: “Start lesson” (the timer starts only with this button).", "Ekransız ısınma. Bir öğrenci size kapıya kadar yürüme talimatı verir. Yanlış olanlar dahil, kelimesi kelimesine uygulayın. Sonra: “Derse başla” (süre yalnız bu düğmeyle başlar)."],
     ["2–12", "Part 1. Level 1 alone. Stop the class at Level 2: show the list on the projector, count hands for A, B and C, then press Run together. Give the words bug and debugging here. Level 3 needs Repeat. The fourth level is an extra task: only if there is time.", "Bölüm 1. Seviye 1 tek başına. Seviye 2'de sınıfı durdurun: listeyi yansıtın, A, B ve C için el sayın, sonra Çalıştır'a birlikte basın. Hata ve hata ayıklama sözcüklerini burada verin. Seviye 3 Tekrarla gerektirir. Dördüncü seviye ek görevdir: yalnız zaman kalırsa."],
-    ["12–18", "Part 2. Start and End are fixed; pairs order the 6 steps between them. Everyone tests one valid and one invalid address. Ask: when does this algorithm end?", "Bölüm 2. Başla ve Bitir sabittir; ikili gruplar aradaki 6 adımı sıralar. Herkes bir geçerli ve bir geçersiz adres dener. Sorun: bu algoritma ne zaman biter?"],
+    ["12–18", "Part 2. Start and End are fixed; pairs order the 4 steps between them. Everyone tests one valid and one invalid address. Ask: when does this algorithm end?", "Bölüm 2. Başla ve Bitir sabittir; ikili gruplar aradaki 4 adımı sıralar. Herkes bir geçerli ve bir geçersiz adres dener. Sorun: bu algoritma ne zaman biter?"],
     ["18–26", "Part 3. Name the four symbols on the projector. Students place 7 shapes, then run an even and an odd number. Ask them to predict the branch before the dot moves.", "Bölüm 3. Dört sembolü yansıda adlandırın. Öğrenciler 7 şekli yerleştirir, sonra bir çift ve bir tek sayı çalıştırır. Nokta hareket etmeden önce dalı tahmin ettirin."],
     ["26–30", "Part 4. Sort 12 names. Quick talk: which operating system is on your phone?", "Bölüm 4. 12 adı ayırın. Kısa sohbet: telefonunuzda hangi işletim sistemi var?"],
     ["30–34", "Part 5. Watch the request go down and the picture come up, then put the layers in order again. The list is hidden during the ordering.", "Bölüm 5. İsteğin inişini ve resmin çıkışını izleyin, sonra katmanları yeniden sıralayın. Sıralama sırasında liste gizlidir."],
@@ -757,7 +759,7 @@ function rNotes(){
   FL.forEach(function(x){ h += '<li><b>' + x[0] + ' ' + t("min", "dk") + '</b> ' + t(x[1], x[2]) + '</li>'; });
   h += '</ul></details><details><summary>' + t("Answer key", "Cevap anahtarı") + '</summary><ul>' +
     '<li><b>' + t("Part 1", "Bölüm 1") + '</b> ' + t("Level 1: Forward ×4. Level 2: Forward ×3, Turn left, Forward ×3. Level 3: Repeat ×4, Forward, Turn right, Repeat ×4, Forward. Extra: Repeat ×2, Forward, Turn left, Repeat ×4, Forward, Turn right, Repeat ×3, Forward. Other correct routes are accepted. Prediction: C.", "Seviye 1: İleri ×4. Seviye 2: İleri ×3, Sola dön, İleri ×3. Seviye 3: Tekrarla ×4, İleri, Sağa dön, Tekrarla ×4, İleri. Ek: Tekrarla ×2, İleri, Sola dön, Tekrarla ×4, İleri, Sağa dön, Tekrarla ×3, İleri. Başka doğru yollar da kabul edilir. Tahmin: C.") + '</li>' +
-    '<li><b>' + t("Part 2", "Bölüm 2") + '</b> ' + t("Start, create variable, clear variable, ask, store, check, not valid → go back, end.", "Başla, değişken oluştur, değişkeni temizle, iste, sakla, kontrol et, geçerli değilse geri dön, bitir.") + '</li>' +
+    '<li><b>' + t("Part 2", "Bölüm 2") + '</b> ' + t("Start, ask for the address, the user types it, check, not valid → go back, end.", "Başla, adresi iste, kullanıcı yazar, kontrol et, geçerli değilse geri dön, bitir.") + '</li>' +
     '<li><b>' + t("Part 3", "Bölüm 3") + '</b> ' + t("Start and End: rounded. Get N, Show EVEN, Show ODD: input / output. R = remainder: process. R = 0?: decision.", "Başla ve Bitir: yuvarlak. N al, ÇİFT yaz, TEK yaz: giriş / çıkış. K = kalan: işlem. K = 0?: karar.") + '</li>' +
     '<li><b>' + t("Part 4", "Bölüm 4") + '</b> ' + t("Operating system: Windows, Android, iOS, Linux. Programming language: Python, Scratch, JavaScript, C. Application: Chrome, Minecraft, Word, Spotify.", "İşletim sistemi: Windows, Android, iOS, Linux. Programlama dili: Python, Scratch, JavaScript, C. Uygulama: Chrome, Minecraft, Word, Spotify.") + '</li>' +
     '<li><b>' + t("Part 5", "Bölüm 5") + '</b> ' + t("Bottom to top: hardware, machine language, operating system and drivers, applications.", "Alttan üste: donanım, makine dili, işletim sistemi ve sürücüler, uygulamalar.") + '</li>' +
@@ -815,12 +817,12 @@ function onClick(a){
   if (act === "pclr") { S.rv.prog[S.rv.lv] = []; T.sel = null; T.fb[1] = null; T.fb["1b"] = null; rvReset(); save(); r1(); return; }
   if (act === "run") { runRover(); return; }
   /* M2 */
-  if (act === "emv") { i = +d.i; var k2 = i + (+d.d); if (i < 1 || i > 6 || k2 < 1 || k2 > 6) return; p = S.em.order; var x = p[i]; p[i] = p[k2]; p[k2] = x; T.emMark = null; T.fb[2] = null; T.emHint = ""; save(); r2(); return; }
+  if (act === "emv") { i = +d.i; var k2 = i + (+d.d); var mx = EM.length - 2; if (i < 1 || i > mx || k2 < 1 || k2 > mx) return; p = S.em.order; var x = p[i]; p[i] = p[k2]; p[k2] = x; T.emMark = null; T.fb[2] = null; T.emHint = ""; save(); r2(); return; }
   if (act === "echk") {
-    var good = 0, bad1 = 0; T.emMark = S.em.order.map(function(v, z){ if (v === z && z > 0 && z < 7) good++; if (v !== z && !bad1) bad1 = z; return v === z; }); S.em.tries++; T.emHint = "";
-    var EH = [null, ["The variable comes first. We cannot clear or fill a box that does not exist.", "Önce değişken gelir. Var olmayan bir kutuyu temizleyemeyiz, dolduramayız."], ["Right after we create the variable, we clear it. The box must be empty before we ask.", "Değişkeni oluşturur oluşturmaz temizleriz. Sormadan önce kutu boş olmalı."], ["The box is empty now. We must ask the user before we can store an answer.", "Kutu artık boş. Bir cevabı saklamadan önce kullanıcıya sormamız gerekir."], ["We have an answer now. We store it before we check it.", "Artık bir cevabımız var. Denetlemeden önce onu saklarız."], ["We can check only an answer that is stored.", "Yalnız saklanmış bir cevabı denetleyebiliriz."], ["After the check comes the decision: not valid means go back.", "Kontrolden sonra karar gelir: geçerli değilse geri dönülür."]];
-    if (good === 6) { S.em.ok = true; T.emMark = null; setFb(2, "ok", t("Right order. Now let's test it on the bench.", "Sıra doğru. Şimdi tezgâhta deneyelim.")); }
-    else { setFb(2, "no", good + t(" of 6 steps are in the right place. Green edge: right place.", " / 6 adım doğru yerde. Yeşil kenar: doğru yer.")); T.emHint = "<b>" + t("Hint for row ", "İpucu, ") + (bad1 + 1) + t(":", ". satır:") + "</b> " + L(EH[bad1]); }
+    var good = 0, bad1 = 0; T.emMark = S.em.order.map(function(v, z){ if (v === z && z > 0 && z < EM.length - 1) good++; if (v !== z && !bad1) bad1 = z; return v === z; }); S.em.tries++; T.emHint = "";
+    var EH = [null, ["First the program asks. Without a question, the user does not know what to type.", "Önce program sorar. Soru olmadan kullanıcı ne yazacağını bilemez."], ["After the question, the user types the address.", "Soru sorulduktan sonra kullanıcı adresini yazar."], ["We can check an address only after it is typed.", "Bir adresi ancak yazıldıktan sonra kontrol edebiliriz."], ["After the check we decide: if it is not valid, we go back and ask again.", "Kontrolden sonra karar veririz: geçerli değilse geri dönüp yeniden sorarız."]];
+    if (good === EM.length - 2) { S.em.ok = true; T.emMark = null; setFb(2, "ok", t("Right order. Now let's test it on the bench.", "Sıra doğru. Şimdi tezgâhta deneyelim.")); }
+    else { setFb(2, "no", good + t(" of " + (EM.length - 2) + " steps are in the right place. Green edge: right place.", " / " + (EM.length - 2) + " adım doğru yerde. Yeşil kenar: doğru yer.")); T.emHint = "<b>" + t("Hint for row ", "İpucu, ") + (bad1 + 1) + t(":", ". satır:") + "</b> " + L(EH[bad1]); }
     save(); r2(); rTop(); return;
   }
   if (act === "esample") { T.emVal = d.v; T.emLog = ""; r2(); return; }
@@ -900,7 +902,7 @@ document.addEventListener("pointerup", function(e){
     if (d[0] === "prog") { var j = insIndex(x, y); pr.splice(i, 1); if (j > i) j--; pr.splice(j, 0, c); } else pr.splice(i, 1);
     T.sel = null; rvReset(); save(); r1();
   }
-  else if (g === "em") { if (d[0] === "em" && +id > 0 && +id < 7 && +d[1] > 0 && +d[1] < 7) { var o = S.em.order, v = o.splice(+id, 1)[0]; o.splice(+d[1], 0, v); T.emMark = null; T.fb[2] = null; T.emHint = ""; save(); r2(); } }
+  else if (g === "em") { if (d[0] === "em" && +id > 0 && +id < EM.length - 1 && +d[1] > 0 && +d[1] < EM.length - 1) { var o = S.em.order, v = o.splice(+id, 1)[0]; o.splice(+d[1], 0, v); T.emMark = null; T.fb[2] = null; T.emHint = ""; save(); r2(); } }
   else if (g === "sym") { if (d[0] === "slot") placeSym(id, +d[1]); }
   else if (g === "sw") { if (d[0] === "bin") placeSw(id, d[1]); }
   else if (g === "lg") { if (d[0] === "use") matchLg(id, d[1]); }
