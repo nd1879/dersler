@@ -127,6 +127,8 @@ section{padding:30px 0 4px;scroll-margin-top:58px}
 .sym b{display:block;font-size:15px}
 .sym[aria-pressed=true]{background:var(--ink);color:var(--wh)}
 .sym[aria-pressed=true] .gl{color:#cdd6e6}
+.sym .shn{font-weight:700;color:#b5471b}
+.sym[aria-pressed=true] .shn{color:#ffd0b0}
 .flow{width:100%;max-width:420px;height:auto;margin:0 auto}
 .flow text{font:600 13px var(--sans);pointer-events:none}
 .fs{cursor:pointer}
@@ -524,7 +526,7 @@ function emRun(){
 }
 
 /* ---------- Mission 3: flowchart ---------- */
-var SY = {term:[["Start / End", "Başla / Bitir"], ["first and last step", "ilk ve son adım"]], proc:[["Process", "İşlem"], ["do or calculate something", "bir şey yap ya da hesapla"]], io:[["Input / Output", "Giriş / Çıkış"], ["get or show information", "bilgi al ya da göster"]], dec:[["Decision", "Karar"], ["a yes / no question", "evet / hayır sorusu"]]};
+var SY = {term:[["Start / End", "Başla / Bitir"], ["first and last step", "ilk ve son adım"], ["rounded shape", "yuvarlak şekil"]], proc:[["Process", "İşlem"], ["do or calculate something", "bir şey yap ya da hesapla"], ["rectangle", "dikdörtgen"]], io:[["Input / Output", "Giriş / Çıkış"], ["get or show information", "bilgi al ya da göster"], ["slanted shape", "eğik şekil"]], dec:[["Decision", "Karar"], ["a yes / no question", "evet / hayır sorusu"], ["diamond", "eşkenar dörtgen"]]};
 var SYC = {term:"#7fd6c9", proc:"#fffef8", io:"#f7c948", dec:"#ff9a5c"};
 var FN = [
   {t:"term", x:180, y:36, w:120, h:40, tx:["Start", "Başla"]},
@@ -547,10 +549,11 @@ function shp(ty, x, y, w, h, at){
 function symIcon(ty, col){ return '<svg width="54" height="34" viewBox="0 0 54 34" aria-hidden="true">' + shp(ty, 27, 17, 50, ty === "dec" ? 30 : 24, 'fill="' + (col || SYC[ty]) + '" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"') + '</svg>'; }
 function r3(){
   var f = S.fl, full = flFull(), i, h = head(3, 8, t("Let's draw the algorithm: flowcharts", "Algoritmayı çiziyoruz: akış şemaları"));
-  h += '<p class="lead">' + (S.lang === "tr" ? Term("flowchart", "akış şeması") : "A " + term("flowchart", "akış şeması")) + t(" is a picture of an algorithm. It has four main shapes. Arrows show the next step.", ", bir algoritmanın resmidir. Dört ana şekli vardır. Oklar sıradaki adımı gösterir.") + '</p>';
+  h += '<p class="lead">' + (S.lang === "tr" ? Term("flowchart", "akış şeması") : "A " + term("flowchart", "akış şeması")) + t(" is a picture of an algorithm. It has four main shapes. Arrows show the next step.", ", bir algoritmanın resmidir. Dört ana şekli vardır. Oklar sıradaki adımı gösterir.") + '</p>' +
+    '<p>' + t("Each shape has one job. A yes / no question always goes into a diamond. Two arrows leave the diamond: Yes and No.", "Her şeklin bir görevi vardır. Evet / hayır sorusu her zaman eşkenar dörtgenin içine yazılır. Eşkenar dörtgenden iki ok çıkar: Evet ve Hayır.") + '</p>';
   h += job(full ? t("We run the flowchart two times: with an even number and with an odd number. Let's watch the dot at the diamond.", "Akış şemasını iki kez çalıştırıyoruz: bir çift, bir tek sayıyla. Eşkenar dörtgende noktayı izleyelim.") : t("This flowchart answers one question: is the number even or odd? The shapes are missing. We give each step its shape.", "Bu akış şeması tek bir soruyu cevaplar: sayı çift mi, tek mi? Şekiller eksik. Her adıma şeklini veriyoruz."));
   h += '<div class="duo"><div><div class="lab">' + t("The four symbols", "Dört sembol") + '</div><div class="syms">';
-  ["term","proc","io","dec"].forEach(function(ty){ h += '<button class="sym" data-act="sym" data-ty="' + ty + '" data-drag="sym:' + ty + '" aria-pressed="' + (T.pick === "sym:" + ty) + '">' + symIcon(ty) + '<span><b>' + L(SY[ty][0]) + '</b><span class="gl">' + SY[ty][0][S.lang === "tr" ? 0 : 1] + '</span><br>' + L(SY[ty][1]) + '</span></button>'; });
+  ["term","proc","io","dec"].forEach(function(ty){ h += '<button class="sym" data-act="sym" data-ty="' + ty + '" data-drag="sym:' + ty + '" aria-pressed="' + (T.pick === "sym:" + ty) + '">' + symIcon(ty) + '<span><b>' + L(SY[ty][0]) + '</b><span class="gl">' + SY[ty][0][S.lang === "tr" ? 0 : 1] + '</span><br>' + L(SY[ty][1]) + '<br><span class="shn">' + t("Shape: ", "Şekli: ") + L(SY[ty][2]) + '</span></span></button>'; });
   h += '</div>' + fb(3);
   if (full) {
     h += '<div class="lab">' + t("Input", "Giriş") + ': N</div><div class="num"><button class="btn" data-act="fn" data-d="-1" aria-label="' + t("one less", "bir eksik") + '">−1</button><output id="fnv">' + f.n + '</output><button class="btn" data-act="fn" data-d="1" aria-label="' + t("one more", "bir fazla") + '">+1</button><button class="btn" data-act="fn" data-d="10">+10</button>'+ (busy === 3 ? stopBtn() : '<button class="btn go" data-act="frun">' + ico("play", 16) + t("Run", "Çalıştır") + '</button>') + '</div>' +
@@ -708,7 +711,11 @@ var QUIZ = [
   {q:["In the email algorithm the address is not valid. What does the algorithm do?", "E-posta algoritmasında adres geçerli değil. Algoritma ne yapar?"], o:[["It ends.", "Biter."], ["It goes back and asks again.", "Geri döner ve yeniden sorar."], ["It fixes the address by itself.", "Adresi kendi kendine düzeltir."], ["It starts a different program.", "Başka bir program başlatır."]], a:1, w:["Step 5 sends it back. It repeats until the address is valid.", "5. adım onu geri yollar. Adres geçerli olana kadar tekrar eder."]},
   {q:["Which one is an operating system?", "Hangisi bir işletim sistemidir?"], o:[["Python", "Python"], ["Chrome", "Chrome"], ["Android", "Android"], ["Minecraft", "Minecraft"]], a:2, w:["Android runs the phone. Python is a language. Chrome and Minecraft are applications.", "Android telefonu çalıştırır. Python bir dildir. Chrome ve Minecraft uygulamadır."]},
   {q:["Which language does the hardware understand directly?", "Donanım hangi dili doğrudan anlar?"], o:[["English", "İngilizce"], ["Python", "Python"], ["Scratch blocks", "Scratch blokları"], ["Machine language: 1s and 0s", "Makine dili: 1'ler ve 0'lar"]], a:3, w:["Every program becomes machine language before the hardware runs it.", "Her program, donanım çalıştırmadan önce makine diline çevrilir."]},
-  {q:["HTML is…", "HTML…"], o:[["a programming language", "bir programlama dilidir"], ["a markup language", "bir işaretleme dilidir"], ["an operating system", "bir işletim sistemidir"], ["a database", "bir veritabanıdır"]], a:1, w:["HTML labels the parts of a web page. It cannot decide or repeat.", "HTML web sayfasının parçalarını etiketler. Karar veremez, tekrar edemez."]}
+  {q:["HTML is…", "HTML…"], o:[["a programming language", "bir programlama dilidir"], ["a markup language", "bir işaretleme dilidir"], ["an operating system", "bir işletim sistemidir"], ["a database", "bir veritabanıdır"]], a:1, w:["HTML labels the parts of a web page. It cannot decide or repeat.", "HTML web sayfasının parçalarını etiketler. Karar veremez, tekrar edemez."]},
+  {q:["The rover goes to the wrong square because one step is wrong. What do we call a mistake in the steps?", "Araç yanlış kareye gidiyor, çünkü bir adım yanlış. Adımlardaki yanlışa ne denir?"], o:[["A bug", "Hata"], ["A loop", "Döngü"], ["A decision", "Karar"], ["An application", "Uygulama"]], a:0, w:["A mistake in the steps is a bug. Finding and fixing it is debugging.", "Adımlardaki yanlışa hata (bug) denir. Onu bulup düzeltmeye hata ayıklama denir."]},
+  {q:["Which one is an application?", "Hangisi bir uygulamadır?"], o:[["Windows", "Windows"], ["Python", "Python"], ["Linux", "Linux"], ["Minecraft", "Minecraft"]], a:3, w:["Minecraft is an application. Windows and Linux are operating systems. Python is a programming language.", "Minecraft bir uygulamadır. Windows ve Linux işletim sistemidir. Python bir programlama dilidir."]},
+  {q:["In a flowchart, what do the arrows show?", "Akış şemasında oklar neyi gösterir?"], o:[["The speed of the computer", "Bilgisayarın hızını"], ["The next step", "Sıradaki adımı"], ["Where the bug is", "Hatanın yerini"], ["The colour of the screen", "Ekranın rengini"]], a:1, w:["The arrows show which step comes next.", "Oklar hangi adımın sonra geleceğini gösterir."]},
+  {q:["A computer system has layers. Which layer is at the bottom?", "Bir bilgisayar sistemi katmanlardan oluşur. En altta hangi katman vardır?"], o:[["Applications", "Uygulamalar"], ["The operating system", "İşletim sistemi"], ["Hardware", "Donanım"], ["The internet", "İnternet"]], a:2, w:["Hardware is at the bottom. Machine language, the operating system and the applications sit on top of it.", "En altta donanım vardır. Makine dili, işletim sistemi ve uygulamalar onun üstünde durur."]}
 ];
 function score(){ return QUIZ.filter(function(x, j){ return S.quiz[j] === x.a; }).length; }
 function resultLine(){
@@ -727,7 +734,7 @@ function r7(){
   VB.forEach(function(k){ var used = k < v.i; h += '<button class="btn" id="vb' + k + '" data-act="voc" data-k="' + k + '"' + (used || v.i >= VC.length ? " disabled" : "") + '>' + VC[k][S.lang === "tr" ? 1 : 0] + '<small>' + VC[k][S.lang === "tr" ? 0 : 1] + '</small></button>'; });
   h += '</div>' + fb(7);
   var ans = QUIZ.filter(function(_, j){ return S.quiz[j] != null; }).length;
-  h += '<div class="quiz" id="quiz"><div class="quiz-h">' + t("Quiz · 8 questions", "Test · 8 soru") + '<span>' + t("answered", "cevaplanan") + ' ' + ans + ' / 8</span></div>' +
+  h += '<div class="quiz" id="quiz"><div class="quiz-h">' + t("Quiz · " + QUIZ.length + " questions", "Test · " + QUIZ.length + " soru") + '<span>' + t("answered", "cevaplanan") + ' ' + ans + ' / ' + QUIZ.length + '</span></div>' +
     '<div class="who"><label>' + t("Your name", "Adın soyadın") + '<input class="tin" id="sname" maxlength="40" autocomplete="off" value="' + esc(S.name) + '"' + (S.quizSent ? " disabled" : "") + '></label><label>' + t("Class (optional)", "Sınıf (isteğe bağlı)") + '<input class="tin" id="scls" maxlength="20" autocomplete="off" placeholder="Prep A" value="' + esc(S.cls) + '"' + (S.quizSent ? " disabled" : "") + '></label></div>' +
     '<p class="small">' + t("Our name stays in this browser. It is not sent anywhere. We can change our answers until we press Finish the quiz.", "Adımız bu tarayıcıda kalır. Hiçbir yere gönderilmez. Testi bitir'e basana kadar cevaplarımızı değiştirebiliriz.") + '</p>' +
     '<p class="lockl" id="qlock"' + (S.name.trim() || S.quizSent ? ' style="display:none"' : '') + '>' + t("Let's write our name first. The questions open when the name is written.", "Önce adımızı yazalım. Sorular ad yazılınca açılır.") + '</p>';
@@ -737,7 +744,7 @@ function r7(){
     x.o.forEach(function(o, z){ var cls = ""; if (S.quizSent) cls = z === x.a ? " good" : S.quiz[j] === z ? " bad" : ""; h += '<button class="opt' + cls + (named ? '' : ' lock') + '" data-act="qa" data-q="' + j + '" data-o="' + z + '" aria-pressed="' + (S.quiz[j] === z) + '"' + (S.quizSent ? " disabled" : "") + '>' + (x.sh ? symIcon(x.sh[z], "#fffef8") : "") + '<span>' + L(o) + '</span></button>'; });
     h += '</div>' + (S.quizSent ? '<p class="why">' + (S.quiz[j] === x.a ? t("Correct. ", "Doğru. ") : t("Not correct. ", "Yanlış. ")) + L(x.w) + '</p>' : '') + '</div>';
   });
-  h += '<div class="row"><button class="btn go" data-act="qsend"' + (S.quizSent ? " disabled" : "") + '>' + (S.quizSent ? t("Quiz finished", "Test bitti") + ' · ' + score() + ' / 8' : t("Finish the quiz", "Testi bitir")) + '</button><span class="fb no" id="qfb" aria-live="polite" style="margin:0">' + T.qfb + '</span></div></div>';
+  h += '<div class="row"><button class="btn go" data-act="qsend"' + (S.quizSent ? " disabled" : "") + '>' + (S.quizSent ? t("Quiz finished", "Test bitti") + ' · ' + score() + ' / ' + QUIZ.length : t("Finish the quiz", "Testi bitir")) + '</button><span class="fb no" id="qfb" aria-live="polite" style="margin:0">' + T.qfb + '</span></div></div>';
   h += '<div class="pass" id="pass">' + passCard() + '</div>';
   if (S.quizSent) h += '<label class="lab" for="rline" style="display:block">' + t("Result line for our teacher", "Öğretmenimiz için sonuç satırı") + '</label><textarea class="linebox" id="rline" readonly>' + esc(resultLine()) + '</textarea><div class="row"><button class="btn" data-act="copy">' + ico("copy", 16) + (T.copied ? t("Copied", "Kopyalandı") : t("Copy the line", "Satırı kopyala")) + '</button></div>';
   $("m7").innerHTML = h; afterRender(7);
@@ -764,7 +771,7 @@ function rNotes(){
     '<li><b>' + t("Part 4", "Bölüm 4") + '</b> ' + t("Operating system: Windows, Android, iOS, Linux. Programming language: Python, Scratch, JavaScript, C. Application: Chrome, Minecraft, Word, Spotify.", "İşletim sistemi: Windows, Android, iOS, Linux. Programlama dili: Python, Scratch, JavaScript, C. Uygulama: Chrome, Minecraft, Word, Spotify.") + '</li>' +
     '<li><b>' + t("Part 5", "Bölüm 5") + '</b> ' + t("Bottom to top: hardware, machine language, operating system and drivers, applications.", "Alttan üste: donanım, makine dili, işletim sistemi ve sürücüler, uygulamalar.") + '</li>' +
     '<li><b>' + t("Part 6", "Bölüm 6") + '</b> ' + t("Python: data and AI. JavaScript: web pages. Swift: iPhone and iPad apps. SQL: databases (a query language). C: fast programs close to the hardware. HTML: no, a markup language.", "Python: veri ve yapay zekâ. JavaScript: web sayfaları. Swift: iPhone ve iPad uygulamaları. SQL: veritabanları (sorgu dili). C: donanıma yakın hızlı programlar. HTML: hayır, işaretleme dili.") + '</li>' +
-    '<li><b>' + t("Quiz", "Test") + '</b> 1 B · 2 B · 3 C · 4 D · 5 B · 6 C · 7 D · 8 B</li></ul></details>' +
+    '<li><b>' + t("Quiz", "Test") + '</b> ' + QUIZ.map(function(x, j){ return (j + 1) + " " + "ABCD".charAt(x.a); }).join(" · ") + '</li></ul></details>' +
     '<details><summary>' + t("Small changes from the old slides", "Eski sunuma göre küçük düzeltmeler") + '</summary><ul>' +
     '<li>' + t("Basic, C and Pascal were labelled “Function Base PL”. The usual name is procedural language (yordamsal dil).", "Basic, C ve Pascal “Function Base PL” diye etiketliydi. Yaygın ad yordamsal dildir (procedural language).") + '</li>' +
     '<li>' + t("Oracle is a database system (and a company), not a language. The language you use with it is SQL.", "Oracle bir dil değil, bir veritabanı sistemidir (ve bir şirkettir). Onunla kullanılan dil SQL'dir.") + '</li>' +
@@ -848,7 +855,7 @@ function onClick(a){
   if (act === "qsend") {
     if (!S.name.trim()) { T.qfb = t("Let's write our name at the top of the quiz first.", "Önce testin başına adımızı yazalım."); T.shake = "#qlock"; T.focus = "sname"; r7(); return; }
     for (i = 0; i < QUIZ.length && S.quiz[i] != null; i++) {}
-    if (i < QUIZ.length) { T.qfb = t("Let's answer all 8 questions first. Question " + (i + 1) + " is empty.", "Önce 8 sorunun hepsini cevaplayalım. " + (i + 1) + ". soru boş."); r7(); var qe = $("qq" + i); if (qe) qe.scrollIntoView({block:"center"}); return; }
+    if (i < QUIZ.length) { T.qfb = t("Let's answer all " + QUIZ.length + " questions first. Question " + (i + 1) + " is empty.", "Önce " + QUIZ.length + " sorunun hepsini cevaplayalım. " + (i + 1) + ". soru boş."); r7(); var qe = $("qq" + i); if (qe) qe.scrollIntoView({block:"center"}); return; }
     S.quizSent = true; S.sentAt = Date.now(); T.qfb = ""; save(); r7(); rTop(); var ps = $("pass"); if (ps) ps.scrollIntoView({block:"center"}); return;
   }
   if (act === "copy") {
