@@ -23,9 +23,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .key[aria-pressed=true]{background:var(--ink);color:#1f1638;border-color:#a99fe0}
 .key[disabled]{opacity:.55;cursor:default;transform:none;border-bottom-width:5px}
 .key svg{flex:0 0 auto}
-.key:focus-visible,.lamp:focus-visible,.mode:focus-visible,.ch:focus-visible,.tin:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.key:focus-visible,.lamp:focus-visible,.mode:focus-visible,.ch:focus-visible,.tin:focus-visible,.rl:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .lang{display:flex;gap:4px}
-main{max-width:1100px;margin:0 auto;padding:18px 16px 24px}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 24px;overflow-x:clip}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .small{font-size:15px;color:var(--mute)}
 
@@ -47,7 +47,7 @@ main{max-width:1100px;margin:0 auto;padding:18px 16px 24px}
 .tin{min-height:48px;width:280px;max-width:100%;border:2px solid #5a4fa0;border-radius:10px;background:#0f0b21;color:#fff;font:700 18px var(--sans);padding:8px 12px}
 .tin::placeholder{color:#8a81bb}
 .pick{font:900 24px var(--sans);margin:6px 0 10px}
-.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .mode{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border:2px solid #3f3672;border-bottom-width:7px;border-radius:18px;padding:14px 16px 14px;min-height:262px;overflow:hidden;touch-action:manipulation}
 .mode:active{transform:translateY(3px);border-bottom-width:4px}
 .mode .art{width:100%;height:80px;display:block}
@@ -63,6 +63,8 @@ main{max-width:1100px;margin:0 auto;padding:18px 16px 24px}
 .mode.read .gl{background:var(--mint);color:#082418}
 .mode.letter{background:linear-gradient(165deg,#4f1840 0,#2a1d48 52%);border-color:#b2457f}
 .mode.letter .gl{background:var(--pink);color:#2a0717}
+.mode.pic{background:linear-gradient(165deg,#123d5c 0,#1f2347 52%);border-color:#2f86b8}
+.mode.pic .gl{background:var(--sky);color:#06202f}
 .opts{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:18px 0 0}
 .opts .lbl{font:800 16px var(--sans)}
 .lastres{margin-top:18px;border:2px dashed #5a4fa0;border-radius:16px;padding:12px 14px}
@@ -221,6 +223,71 @@ button.lamp:hover .bez{stroke:#a99fe0}
 .chase.run i{animation:lit .5s both;animation-delay:calc(var(--d) * 90ms)}
 @keyframes lit{from{background:#2c2558;border-color:#5a4fa0;box-shadow:none}to{background:var(--amb);border-color:#ffe59a;box-shadow:0 0 12px var(--amb)}}
 
+/* ---------- picture mode: an 8 × 8 screen, 1 = dark pixel, 0 = light pixel (same rule as Lesson 02) ---------- */
+.pq{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center}
+.pt{display:flex;flex-direction:column;align-items:center;gap:2px}
+.pg{--c:24px;display:inline-flex;align-items:flex-start;gap:6px}
+.pcol{display:flex;flex-direction:column;align-items:center}
+.scr{position:relative;display:grid;grid-template-columns:repeat(8,var(--c));gap:1px;padding:3px;background:#cfc8ea;border:3px solid #4b418a;border-radius:10px}
+.scr .c{width:var(--c);height:var(--c);background:#fbf7ea}
+.scr .c.on{background:#1f1638}
+.scr .c.td{background:#5d5598}
+.scr .c.on.nw{animation:pxin .45s both;animation-delay:calc(var(--k) * 45ms)}
+@keyframes pxin{0%{background:#fff3c4;box-shadow:0 0 12px var(--amb)}50%{background:var(--amb)}}
+.scr .hl{position:absolute;left:0;right:0;top:calc(var(--r) * (var(--c) + 1px));height:calc(var(--c) + 6px);border:3px solid var(--amb);border-radius:5px;box-shadow:0 0 14px rgba(255,201,60,.55);pointer-events:none}
+.board.win .scr .hl{border-color:var(--mint);box-shadow:0 0 14px rgba(63,240,168,.55)}
+.board.miss .scr .hl{border-color:var(--coral);box-shadow:none}
+.nums{display:grid;grid-auto-rows:var(--c);row-gap:1px;padding-top:6px}
+.nums b{font:900 calc(var(--c) * .66)/var(--c) var(--sans);font-variant-numeric:tabular-nums;color:var(--mute);text-align:right;min-width:2.2em}
+.nums b.cur{color:var(--amb)}
+.nums b.ok{color:var(--mint)}
+.nums b.bad{color:var(--coral)}
+.nums b.z{color:var(--dim)}
+.pgh{display:grid;grid-template-columns:repeat(8,var(--c));gap:1px;padding:0 6px;height:calc(var(--c) * .6);font:800 calc(var(--c) * .45)/calc(var(--c) * .6) var(--sans);color:var(--mute);text-align:center;font-variant-numeric:tabular-nums}
+.pg.see .nums{padding-top:calc(var(--c) * .6 + 6px)}
+.board.pic{display:flex;flex-direction:column;align-items:center;padding:12px 8px 10px}
+.board.pic .pg{--c:29px}
+.pcap{font:800 17px var(--sans);color:var(--mute);margin-top:6px}
+.vbox.vrev{max-width:720px}
+.vrev .lvn{font-size:clamp(40px,6vw,62px)}
+.rvl{display:flex;flex-wrap:wrap;gap:12px 22px;justify-content:center;align-items:center;margin:8px 0 0}
+.rvl .pg{--c:25px}
+.rtx2{max-width:380px;text-align:left}
+.rtx2 p{font-size:17px}
+.vbox .eqx{font:900 21px/1.25 var(--sans);color:var(--amb)}
+.nlist{font:800 18px var(--sans);font-variant-numeric:tabular-nums;color:#fff}
+.glow .scr{overflow:hidden;border-color:var(--amb);box-shadow:0 0 0 3px rgba(255,201,60,.3),0 0 34px rgba(255,201,60,.5)}
+.glow.run .scr{animation:glw 1.4s ease-out both}
+@keyframes glw{0%{transform:scale(.92);box-shadow:0 0 0 0 rgba(255,201,60,0)}45%{transform:scale(1.03);box-shadow:0 0 0 7px rgba(255,201,60,.55),0 0 80px rgba(255,201,60,.95)}100%{transform:scale(1)}}
+.glow.run .scr::after{content:"";position:absolute;left:0;right:0;top:0;height:35%;background:linear-gradient(transparent,rgba(255,240,180,.8),transparent);transform:translateY(-110%);animation:sweep 1.1s .15s ease-in-out both;pointer-events:none}
+@keyframes sweep{from{transform:translateY(-110%)}to{transform:translateY(310%)}}
+/* colour pixel: three rows of lamps, one byte each */
+.board.rgb{padding:10px 12px 8px}
+.rgbr{max-width:760px;margin:0 auto 6px;--q:#ff6b5e}
+.rgbr.g{--q:#58f29b}
+.rgbr.b{--q:#6aa6ff}
+.rgbh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:900 17px var(--sans);color:var(--q);padding:0 4px 2px}
+.rgbh .cv{color:#fff;font-variant-numeric:tabular-nums;font-size:20px}
+.rgbl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.rl{min-width:0;min-height:56px;border:2px solid #4f4590;border-radius:12px;background:#16112d;color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:3px 0;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.rl .pv{font:800 14px/1.1 var(--sans);color:var(--dim);font-variant-numeric:tabular-nums}
+.rl .dt{width:24px;height:24px;border-radius:50%;background:#2a2353;border:2px solid #6f64ad;transition:background .12s,box-shadow .12s}
+.rl.on{border-color:var(--q)}
+.rl.on .dt{background:var(--q);border-color:#fff;box-shadow:0 0 14px var(--q)}
+.rl.on .pv{color:#fff}
+.rl.fix{background:rgba(255,111,97,.13);box-shadow:inset 0 0 0 2px rgba(255,111,97,.85)}
+.sws{display:flex;gap:16px;justify-content:center;align-items:flex-start;margin:6px 0 4px}
+.swa{display:flex;flex-direction:column;align-items:center;gap:4px;font:800 16px var(--sans);color:#fff}
+.swa i{display:block;width:96px;height:96px;border-radius:18px;border:3px solid rgba(255,255,255,.35);box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.cnum{font:800 18px var(--sans);font-variant-numeric:tabular-nums;color:var(--mute)}
+.cnum b{color:#fff}
+.k-r{color:#ff6b5e}
+.k-g{color:#58f29b}
+.k-b{color:#6aa6ff}
+.sumf.c3 b{font-size:26px}
+.cb3{display:flex;align-items:center;justify-content:center;gap:8px;font:900 22px var(--sans);font-variant-numeric:tabular-nums}
+.cb3 .bits{grid-auto-columns:15px;font-size:22px}
+
 /* ---------- result ---------- */
 .result{max-width:660px;margin:0 auto}
 .ticket{position:relative;background:#fbf7ea;color:#1f1638;border-radius:20px;padding:18px 18px 16px;box-shadow:0 26px 60px rgba(0,0,0,.5)}
@@ -262,6 +329,13 @@ details[open]>summary::before{content:"\2212"}
 #notes table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
 #notes td,#notes th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
 #notes th{color:#fff}
+#notes a{color:var(--sky);font-weight:800}
+#notes .galw summary{font-size:16px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin:8px 0 12px}
+.gi{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.gi .pg{--c:15px}
+.gi .nums b{font-size:12px}
+.gi figcaption{font:800 15px var(--sans);color:#fff;text-align:center}
 .tw{overflow-x:auto}
 .mono{font-family:var(--mono)}
 
@@ -283,8 +357,19 @@ html.proj .score b,html.proj .flame b{font-size:42px}
 html.proj .kc{width:140px;height:136px;font-size:96px}
 html.proj .code{font-size:56px}
 html.proj .ch{font-size:52px;min-height:100px}
+html.proj .pq .pg{--c:30px}
+html.proj .board.pic .pg{--c:48px}
+html.proj .rvl .pg{--c:32px}
+html.proj .swa i{width:130px;height:130px}
+html.proj .rgbr{max-width:1100px}
+html.proj .rgbh{font-size:22px}
+html.proj .rgbh .cv{font-size:28px}
+html.proj .rl{min-height:74px}
+html.proj .rl .pv{font-size:19px}
+html.proj .rl .dt{width:32px;height:32px}
 
 @media (min-width:900px){
+  .pq{flex-direction:column;gap:10px}
   :root{--tgt:124px}
   .stage{grid-template-columns:300px minmax(0,1fr);grid-template-areas:"p b" "p r" "p c";align-items:start}
   html.proj .stage{grid-template-columns:380px minmax(0,1fr)}
@@ -294,6 +379,9 @@ html.proj .ch{font-size:52px;min-height:100px}
   .stage>.ctrls{grid-area:c}
   .ch{min-height:64px}
   .stage .word .wl{flex:0 0 100%;margin:0}
+}
+@media (max-width:1080px){
+  .modes{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:820px){
   .hero{grid-template-columns:1fr}
@@ -334,10 +422,41 @@ html.proj .ch{font-size:52px;min-height:100px}
   .rtx{font-size:24px}
   .vbox h2{font-size:24px}
   .vbox p{font-size:17px}
+  .pq .pg,html.proj .pq .pg{--c:20px}
+  .pq{flex-wrap:nowrap;gap:10px}
+  .pt{flex:1 1 0;min-width:0}
+  .pq .big{font-size:58px}
+  .pq .lab2{font-size:14px;line-height:1.3}
+  .vbox .eqx{font-size:18px}
+  .board.pic .pg,html.proj .board.pic .pg{--c:30px}
+  .rvl .pg,html.proj .rvl .pg{--c:24px}
+  .rtx2{text-align:center}
+  .swa i,html.proj .swa i{width:72px;height:72px;border-radius:14px}
+  .board.rgb,html.proj .board.rgb{padding:8px 4px 6px}
+  .rgbl{gap:2px}
+  .rgbh,html.proj .rgbh{font-size:16px}
+  .rgbh .cv,html.proj .rgbh .cv{font-size:18px}
+  .rl,html.proj .rl{min-height:50px;border-radius:9px}
+  .rl .pv,html.proj .rl .pv{font-size:12px}
+  .rl .dt,html.proj .rl .dt{width:20px;height:20px}
+  .sumf.c3 b{font-size:21px}
+  .cb3{font-size:19px}
+  .cb3 .bits{grid-auto-columns:13px;font-size:19px}
 }
 @media (max-width:400px){
   .brand svg{display:none}
   .brand{font-size:19px}
+  .pq .pg,html.proj .pq .pg{--c:18px}
+  .pq{gap:8px}
+  .pq .big{font-size:50px}
+  .board.pic .pg,html.proj .board.pic .pg{--c:28px}
+  .board.rgb,html.proj .board.rgb{padding:8px 0 6px}
+  .rgbl{gap:0}
+}
+/* phones and tablets in portrait: in Read the picture the three choices come right after the picture */
+@media (max-width:899px){
+  .stage.k-see>.ctrls{order:1}
+  .stage.k-see>.readout{order:2}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -359,6 +478,9 @@ var P = {lang:"tr", name:"", sound:false, timer:true, proj:false, best:{}, last:
 try { var sv = JSON.parse(localStorage.getItem(KEY) || "{}"); for (var k in sv) if (Object.prototype.hasOwnProperty.call(P, k)) P[k] = sv[k]; } catch (e) {}
 if (P.lang !== "en") P.lang = "tr";
 if (!P.best || typeof P.best !== "object") P.best = {};
+/* old saves stay valid: new keys are only added (best.pic, best.makepic, last.chain, last.end). Broken entries are dropped. */
+for (var bk in P.best) if (!P.best[bk] || typeof P.best[bk].score !== "number") delete P.best[bk];
+if (P.last && (typeof P.last !== "object" || typeof P.last.score !== "number")) P.last = null;
 if (typeof P.name !== "string") P.name = "";
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
 function t(en, tr){ return P.lang === "tr" ? tr : en; }
@@ -424,9 +546,56 @@ var MODES = {
       {n:8, w:"mix", show:false, time:20, ttl:["Small letters and digits","Küçük harf ve rakam"],
        tx:["Small letters start at 97: a = 97. A small letter is always 32 more than its capital. Digits start at 48: 0 = 48, 1 = 49.","Küçük harfler 97'den başlar: a = 97. Küçük harf, büyük hâlinden hep 32 fazladır. Rakamlar 48'den başlar: 0 = 48, 1 = 49."],
        tip:["The digit 7 is not stored as 7. It is 55.","7 rakamı 7 olarak saklanmaz. 55'tir."]}
+    ]},
+  pic:{nm:["Picture","Resim"], ds:["Eight numbers hide a picture. We make each number with the lamps, and the picture appears row by row.","Sekiz sayının içinde bir resim saklı. Her sayıyı lambalarla yapıyoruz; resim satır satır ortaya çıkıyor."],
+    levels:[
+      {kind:"hide", tier:1, n:8, rounds:8, time:25, ttl:["Hidden picture","Gizli resim"],
+       tx:["Next to the picture there are 8 numbers, one for each row. We make each number with the lamps. When it is right, that row is drawn: a lamp that is on is a filled square (1), a lamp that is off is an empty square (0). After 8 rows we see the hidden picture.","Resmin yanında 8 sayı var, her satır için bir sayı. Her sayıyı lambalarla yapıyoruz. Doğru olunca o satır çiziliyor: yanan lamba dolu kare (1), sönük lamba boş kare (0). Sekiz satırın sonunda gizli resmi görüyoruz."],
+       tip:["Like in Lesson 02: 1 is a dark square, 0 is a light square. A row that is 0 is empty, so it is already drawn.","Ders 02'deki gibi: 1 koyu kare, 0 açık kare. 0 olan satır boştur; onu hazır çizdik."]},
+      {kind:"hide", tier:2, n:8, rounds:8, time:20, ttl:["A harder picture","Daha zor resim"],
+       tx:["The rows of this picture are not so simple. The two sides of a row are not always the same, so the numbers are less regular.","Bu resmin satırları o kadar basit değil. Bir satırın iki yanı her zaman aynı değil; sayılar daha karışık."],
+       tip:["Big lamps first: 219 = 128 + 64 + 16 + 8 + 2 + 1.","Önce büyük lambalar: 219 = 128 + 64 + 16 + 8 + 2 + 1."]},
+      {kind:"see", n:8, rounds:5, time:15, ttl:["Read the picture","Resmi oku"],
+       tx:["Now the picture is finished. One row has a yellow frame. Above each column we see its value: 128 on the left, 1 on the right. We add up the values of the filled squares and tap the right number.","Şimdi resim hazır. Bir satırın çerçevesi sarı. Her sütunun üstünde değeri yazıyor: solda 128, sağda 1. Dolu karelerin değerlerini topluyoruz ve doğru sayıya dokunuyoruz."],
+       tip:["We do not count the filled squares. We add up their values.","Dolu kareleri saymıyoruz; değerlerini topluyoruz."]},
+      {kind:"rgb", n:24, rounds:3, time:45, ttl:["Extra task: colour pixel","Ek görev: Renkli piksel"],
+       tx:["On a colour screen each pixel has three small lights: red (R), green (G) and blue (B). Each light is one byte, from 0 to 255. We make the target colour with three rows of lamps. So one colour pixel is 3 bytes.","Renkli ekranda her pikselde üç küçük ışık var: kırmızı (R), yeşil (G) ve mavi (B). Her ışık bir bayt: 0 ile 255 arası. Üç sıra lambayla hedef rengi yapıyoruz. Yani tek bir renkli piksel 3 bayttır."],
+       tip:["Red light and green light together look yellow: R 255, G 255, B 0.","Kırmızı ve yeşil ışık birlikte sarı görünür: R 255, G 255, B 0."]}
     ]}
 };
-var ORDER = ["make","read","letter"];
+var ORDER = ["make","read","letter","pic"];
+/* 8 × 8 pictures drawn for this game. One byte for each row, top to bottom; 1 = filled (dark) pixel.
+   t:1 = simple (symmetric, few lamps), t:2 = harder rows. */
+var PICS = [
+  {id:"kalp", t:1, nm:["Heart","Kalp"], b:[102,255,255,255,126,60,24,0]},
+  {id:"ok", t:1, nm:["Arrow","Ok"], b:[24,60,126,255,24,24,24,24]},
+  {id:"a", t:1, nm:["The letter A","A harfi"], b:[24,36,66,66,126,66,66,0]},
+  {id:"ekran", t:1, nm:["Computer screen","Bilgisayar ekranı"], b:[255,129,129,129,255,24,126,0]},
+  {id:"agac", t:1, nm:["Tree","Ağaç"], b:[24,60,126,60,126,255,24,24]},
+  {id:"elmas", t:1, nm:["Diamond","Elmas"], b:[24,60,126,255,255,126,60,24]},
+  {id:"kupa", t:2, nm:["Trophy","Kupa"], b:[255,189,189,126,60,24,24,126]},
+  {id:"zil", t:1, nm:["School bell","Okul zili"], b:[24,60,60,126,126,255,0,24]},
+  {id:"kule", t:1, nm:["Clock tower","Saat kulesi"], ek:["A simple outline, after the clock tower in Konak, Izmir","İzmir Konak'taki saat kulesinden esinlenen basit bir siluet"], b:[24,60,36,36,60,60,102,255]},
+  {id:"ev", t:2, nm:["House","Ev"], b:[24,60,126,255,66,90,90,126]},
+  {id:"gulen", t:2, nm:["Smiling face","Gülen yüz"], b:[60,66,165,129,165,153,66,60]},
+  {id:"gunes", t:2, nm:["Sun","Güneş"], b:[24,66,60,189,189,60,66,24]},
+  {id:"kedi", t:2, nm:["Cat face","Kedi yüzü"], b:[66,231,255,219,255,231,126,60]},
+  {id:"roket", t:2, nm:["Rocket","Roket"], b:[24,60,36,60,60,126,219,36]},
+  {id:"yildiz", t:2, nm:["Star","Yıldız"], b:[24,24,255,126,60,126,102,129]},
+  {id:"anahtar", t:2, nm:["Key","Anahtar"], b:[56,68,68,56,16,24,16,24]},
+  {id:"semsiye", t:2, nm:["Umbrella","Şemsiye"], b:[24,126,255,145,16,16,80,32]},
+  {id:"nota", t:2, nm:["Music note","Nota"], b:[12,10,9,8,8,56,120,48]},
+  {id:"balik", t:2, nm:["Fish","Balık"], b:[0,56,125,222,254,125,56,0]},
+  {id:"tekne", t:2, nm:["Sailing boat","Yelkenli"], ek:["Like the boats in the Bay of Izmir","İzmir Körfezi'ndeki tekneler gibi"], b:[16,24,28,30,16,255,126,60]}
+];
+/* colour targets: only colours with a clear name. Black (0, 0, 0) is not a target: every round starts with all lamps off, which is already black. */
+var COLORS = [
+  [{nm:["Red","Kırmızı"], c:[255,0,0]}, {nm:["Purple","Mor"], c:[128,0,128]}],
+  [{nm:["Yellow","Sarı"], c:[255,255,0]}, {nm:["Cyan","Camgöbeği"], c:[0,255,255]}, {nm:["Magenta","Macenta"], c:[255,0,255]}],
+  [{nm:["White","Beyaz"], c:[255,255,255]}, {nm:["Orange","Turuncu"], c:[255,165,0]}]
+];
+var TOL = 8;   /* each colour byte may be 8 away from the target: the 4, 2 and 1 lamps do not change the colour we see */
+var SEEN = {}, SEENN = 0;   /* pictures shown in this page session: new ones first, then the ones seen longest ago */
 function roundsOf(m){ return MODES[m].levels.reduce(function(s, lv){ return s + (lv.rounds || 5); }, 0); }
 
 /* ---------- ICONS (drawn for this page) ---------- */
@@ -486,7 +655,21 @@ function artLetter(){
   for (var i = 0; i < 8; i++) h += '<circle cx="' + (98 + i * 15) + '" cy="20" r="5.5" fill="' + (s.charAt(i) === "1" ? '#ffc93c' : '#2c2558') + '" stroke="' + (s.charAt(i) === "1" ? '#fff1b8' : '#5a4fa0') + '" stroke-width="1.5"/>';
   return '<svg class="art" viewBox="0 0 220 80" preserveAspectRatio="xMinYMid meet" aria-hidden="true">' + h + '<text x="150" y="62" text-anchor="middle" font-family="Avenir Next,Segoe UI,Roboto,sans-serif" font-weight="900" font-size="26" fill="#fff">= 65</text></svg>';
 }
-var ART = {make:artMake, read:artRead, letter:artLetter};
+/* eight lamps make the number 126; on the right, that number is row 5 of a heart */
+function artPic(){
+  var s = "01111110", H = [102,255,255,255,126,60,24,0], h = "", i, j, f;
+  for (i = 0; i < 8; i++) h += '<circle cx="' + (9 + i * 14) + '" cy="50" r="5.5" fill="' + (s.charAt(i) === "1" ? '#ffc93c' : '#2c2558') + '" stroke="' + (s.charAt(i) === "1" ? '#fff1b8' : '#5a4fa0') + '" stroke-width="1.5"/>';
+  h += '<text x="58" y="30" text-anchor="middle" font-family="Avenir Next,Segoe UI,Roboto,sans-serif" font-weight="900" font-size="24" fill="#fff">126</text>';
+  h += '<path d="M119 50h13m-5-5l5 5-5 5" fill="none" stroke="#5cc8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+  h += '<rect x="140" y="2" width="77" height="77" rx="7" fill="#cfc8ea" stroke="#4b418a" stroke-width="2.5"/>';
+  for (j = 0; j < 8; j++) for (i = 0; i < 8; i++) {
+    f = j > 4 ? '#4a4180' : ((H[j] >> (7 - i)) & 1) ? '#1f1638' : '#fbf7ea';
+    h += '<rect x="' + (144.5 + i * 8.6) + '" y="' + (6.5 + j * 8.6) + '" width="7.8" height="7.8" fill="' + f + '"/>';
+  }
+  h += '<rect x="142.5" y="' + (6.5 + 4 * 8.6 - 2) + '" width="72" height="11.8" rx="2" fill="none" stroke="#ffc93c" stroke-width="2.2"/>';
+  return '<svg class="art" viewBox="0 0 220 80" preserveAspectRatio="xMinYMid meet" aria-hidden="true">' + h + '</svg>';
+}
+var ART = {make:artMake, read:artRead, letter:artLetter, pic:artPic};
 
 /* ---------- SOUND: off by default; plays only after the player switched it on and tapped ---------- */
 var AC = null, GESTURE = false;
@@ -512,6 +695,7 @@ function sfx(k){
   else if (k === "miss") { beep(196, 0.2, "sawtooth", 0.045); beep(147, 0.26, "sawtooth", 0.04, 0.12); }
   else if (k === "level") [523, 659, 784, 1047].forEach(function(f, i){ beep(f, 0.13, "triangle", 0.08, i * 0.09); });
   else if (k === "end") [784, 988, 1175, 1568].forEach(function(f, i){ beep(f, 0.16, "triangle", 0.08, i * 0.11); });
+  else if (k === "pic") [523, 659, 784, 1047, 1319].forEach(function(f, i){ beep(f, 0.18, "sine", 0.08, i * 0.12); });
 }
 document.addEventListener("pointerdown", function(){ GESTURE = true; }, true);
 document.addEventListener("keydown", function(){ GESTURE = true; }, true);
@@ -522,6 +706,49 @@ var SCREEN = "home", RUN = null, RAF = 0, PAUSE = {on:false, at:0}, PT = 0;
 function gnow(){ return (PAUSE.on ? PAUSE.at : performance.now()) - PT; }
 function M(){ return MODES[RUN.mode]; }
 function LV(){ return M().levels[RUN.li]; }
+/* picture mode levels: "hide" (hidden picture), "see" (read the picture), "rgb" (colour pixel) */
+function KIND(){ return RUN && RUN.mode === "pic" ? LV().kind : null; }
+function choiceMode(){ return RUN.mode === "read" || KIND() === "see"; }
+function rev8(v){ return parseInt(bin(v, 8).split("").reverse().join(""), 2); }
+/* the byte of one colour row (0 = R, 1 = G, 2 = B) */
+function chan(c){ var r = RUN.r, s = 0; for (var i = 0; i < 8; i++) if (r.bits[c * 8 + i]) s += 128 >> i; return s; }
+function mixNow(){ return [chan(0), chan(1), chan(2)]; }
+function rgbCss(a){ return "rgb(" + a.join(",") + ")"; }
+function solved(){
+  var r = RUN.r;
+  if (KIND() === "rgb") { for (var c = 0; c < 3; c++) if (Math.abs(chan(c) - r.v.c[c]) > TOL) return false; return true; }
+  return cur() === r.v;
+}
+/* k pictures that pass f: not used in this game; new ones first, then the ones seen longest ago */
+function pickPics(k, f){
+  var ok = PICS.filter(function(p){ return f(p) && !RUN.used[p.id]; });
+  var fresh = shuffle(ok.filter(function(p){ return !SEEN[p.id]; }));
+  var old = shuffle(ok.filter(function(p){ return SEEN[p.id]; })).sort(function(a, b){ return SEEN[a.id] - SEEN[b.id]; });
+  var out = fresh.concat(old).slice(0, k);
+  out.forEach(function(p){ SEEN[p.id] = ++SEENN; RUN.used[p.id] = 1; });
+  return out;
+}
+/* the row to read: 2 or more filled squares, not full, and different when read backwards if possible */
+function seeRow(p){
+  var good = function(i){ var v = p.b[i]; return v && v !== 255 && ones(v) >= 2; };
+  var c = range(8).filter(function(i){ return good(i) && rev8(p.b[i]) !== p.b[i]; });
+  if (!c.length) c = range(8).filter(good);
+  if (!c.length) c = range(8).filter(function(i){ return p.b[i]; });
+  return c[rnd(0, c.length - 1)];
+}
+/* three choices: the answer and two of the three typical mistakes: read backwards, counted the squares, one square misread.
+   A row that reads the same backwards cannot have the first one; the other rows take turns. */
+function picChoices(v){
+  var seen = {}, out = [{v:v, k:"ok"}], all = {rev:rev8(v), count:ones(v)}, i;
+  var pair = all.rev === v ? ["count","flip"] : (RUN.revN = (RUN.revN || 0) + 1) % 2 ? ["rev","count"] : ["rev","flip"];
+  seen[v] = 1;
+  function add(x, k){ if (out.length < 3 && x >= 0 && x <= 255 && !seen[x]) { seen[x] = 1; out.push({v:x, k:k}); } }
+  function flip(){ var o = shuffle(range(8)); for (var q = 0; q < 8; q++) add(v ^ (1 << o[q]), "flip"); }
+  pair.forEach(function(k){ if (k === "flip") flip(); else add(all[k], k); });
+  add(all.rev, "rev"); add(all.count, "count"); flip();
+  for (i = 1; out.length < 3 && i < 300; i++) { add(v + i, "near"); add(v - i, "near"); }
+  return shuffle(out);
+}
 function targets(lv){
   var out = [], tries = 0, v;
   if (lv.fixed) out.push(lv.fixed);
@@ -544,24 +771,43 @@ function makeChoices(v, n, near){
 }
 function prepLevel(){
   var lv = LV();
-  RUN.ri = 0; RUN.res = []; RUN.lvOk = 0;
+  RUN.ri = 0; RUN.res = []; RUN.lvOk = 0; RUN.pic = null; RUN.qpic = null; RUN.qrow = null; RUN.rowRes = null;
+  if (RUN.mode === "pic") {
+    RUN.word = null;
+    if (lv.kind === "hide") {
+      var p = pickPics(1, function(x){ return x.t === lv.tier; })[0];
+      RUN.pic = p; RUN.rowRes = p.b.map(function(v){ return v ? null : "z"; });   /* rows that are 0 are drawn at the start */
+      RUN.qrow = range(8).filter(function(i){ return p.b[i]; });
+      RUN.q = RUN.qrow.map(function(i){ return p.b[i]; });
+    } else if (lv.kind === "see") {
+      var asym = pickPics(3, function(x){ return x.b.some(function(v){ return v && v !== 255 && ones(v) >= 2 && rev8(v) !== v; }); });
+      RUN.qpic = shuffle(asym.concat(pickPics(lv.rounds - asym.length, function(){ return true; })));
+      RUN.qrow = RUN.qpic.map(seeRow);
+      RUN.q = RUN.qrow.map(function(i, j){ return RUN.qpic[j].b[i]; });
+    } else RUN.q = COLORS.map(function(g){ return g[rnd(0, g.length - 1)]; });
+    RUN.r = blankRound(); return;
+  }
   if (RUN.mode === "letter") { var list = WORDS[lv.w][P.lang]; RUN.word = list[rnd(0, list.length - 1)]; RUN.q = RUN.word.split("").map(function(c){ return c.charCodeAt(0); }); }
   else { RUN.word = null; RUN.q = targets(lv); }
   RUN.r = blankRound();
 }
-function blankRound(){ var lv = LV(), b = []; for (var i = 0; i < lv.n; i++) b.push(0); return {v:RUN.q[0], n:lv.n, bits:b, lim:lv.time * 1000, t0:0, used:0, hint:false, res:null, pts:0, ch:null, choices:null, picked:null, mine:null, blank:true}; }
-function startMode(mode){
-  RUN = {mode:mode, li:0, ri:0, score:0, shown:0, streak:0, bestStreak:0, ok:0, total:0, phase:"intro", res:[], lvOk:0, timer:!!P.timer, veil:"intro", prev:null};
+function blankRound(){ var lv = LV(), b = []; for (var i = 0; i < lv.n; i++) b.push(0); return {v:RUN.q[0], n:lv.n, bits:b, lim:lv.time * 1000, t0:0, used:0, hint:false, res:null, pts:0, ch:null, choices:null, picked:null, mine:null, blank:true, row:RUN.qrow ? RUN.qrow[0] : null, pic:RUN.pic, last:0}; }
+/* carry: the next stage of the same game (Make the number → Picture); score, streak and counts go on */
+function startMode(mode, carry){
+  var c = carry || {};
+  RUN = {mode:mode, li:0, ri:0, score:c.score || 0, shown:c.score || 0, streak:c.streak || 0, bestStreak:c.best || 0, ok:c.ok || 0, total:c.total || 0, phase:"intro", res:[], lvOk:0,
+         timer:carry ? c.timer !== false : !!P.timer, veil:"intro", prev:null, used:{}, chain:!!carry};
   PAUSE = {on:false, at:0}; PT = 0; document.documentElement.classList.remove("paused");
   prepLevel(); SCREEN = "game"; render(); window.scrollTo(0, 0); loopStart();
   var b = document.querySelector('[data-act="begin"]'); if (b) b.focus({preventScroll:true});
 }
 function startRound(){
   var lv = LV(), v = RUN.q[RUN.ri], n = lv.n, bits = [], i;
-  for (i = 0; i < n; i++) bits.push(RUN.mode === "read" ? (v >> (n - 1 - i)) & 1 : 0);
+  for (i = 0; i < n; i++) bits.push(RUN.mode === "read" || lv.kind === "see" ? (v >> (n - 1 - i)) & 1 : 0);
   RUN.r = {v:v, n:n, bits:bits, lim:lv.time * 1000, t0:gnow(), used:0, hint:false, res:null, pts:0,
            ch:RUN.mode === "letter" ? String.fromCharCode(v) : null,
-           choices:RUN.mode === "read" ? makeChoices(v, n, lv.near) : null, picked:null, mine:null};
+           choices:RUN.mode === "read" ? makeChoices(v, n, lv.near) : lv.kind === "see" ? picChoices(v) : null, picked:null, mine:null,
+           row:RUN.qrow ? RUN.qrow[RUN.ri] : null, pic:RUN.qpic ? RUN.qpic[RUN.ri] : RUN.pic, last:0};
   RUN.phase = "play"; RUN.veil = null;
   drawStage(); hideVeil();
 }
@@ -575,18 +821,26 @@ function win(){
   var r = RUN.r; r.used = gnow() - r.t0; r.res = "ok";
   RUN.streak++; if (RUN.streak > RUN.bestStreak) RUN.bestStreak = RUN.streak;
   r.pts = points(r); RUN.score += r.pts; RUN.ok++; RUN.lvOk++; RUN.total++; RUN.res.push("ok");
-  RUN.phase = "ok"; RUN.revealEnd = gnow() + (RUN.mode === "letter" ? 1700 : 1500);
+  if (KIND() === "hide") RUN.rowRes[r.row] = "ok";
+  RUN.phase = "ok"; RUN.revealEnd = gnow() + (RUN.mode === "letter" ? 1700 : KIND() === "rgb" ? 2600 : 1500);
   sfx("win"); drawStage(true);
 }
 function miss(kind, picked){
   var r = RUN.r, i; r.used = gnow() - r.t0; r.res = kind; r.picked = picked == null ? null : picked;
   RUN.streak = 0; RUN.total++; RUN.res.push("bad");
-  if (RUN.mode !== "read") { r.mine = r.bits.slice(); for (i = 0; i < r.n; i++) r.bits[i] = (r.v >> (r.n - 1 - i)) & 1; }
+  if (!choiceMode()) {
+    r.mine = r.bits.slice();
+    if (KIND() === "rgb") for (i = 0; i < 24; i++) r.bits[i] = (r.v.c[i >> 3] >> (7 - (i & 7))) & 1;
+    else for (i = 0; i < r.n; i++) r.bits[i] = (r.v >> (r.n - 1 - i)) & 1;
+  }
+  if (KIND() === "hide") RUN.rowRes[r.row] = "bad";   /* the row is still drawn, with the right bits */
   RUN.phase = "bad"; sfx("miss"); drawStage(true);
   if (!REDUCED) { var b = $("board"); if (b) { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); } }
   var nx = document.querySelector('[data-act="next"]'); if (nx) nx.focus({preventScroll:true});
 }
 function next(){
+  /* the last row of a hidden picture: first the reveal, then the next level */
+  if (KIND() === "hide" && RUN.ri + 1 >= RUN.q.length && RUN.phase !== "reveal") { reveal(); return; }
   RUN.ri++;
   if (RUN.ri < RUN.q.length) { startRound(); return; }
   if (RUN.li + 1 < M().levels.length) {
@@ -596,35 +850,57 @@ function next(){
     var b = document.querySelector('[data-act="begin"]'); if (b) b.focus({preventScroll:true});
   } else finish();
 }
+function reveal(){
+  RUN.phase = "reveal"; RUN.veil = "reveal";
+  drawStage(); showVeil(); sfx("pic");
+  var b = document.querySelector('[data-act="seen"]'); if (b) b.focus({preventScroll:true});
+}
 function finish(){
   RUN.phase = "end";
-  var pb = P.best[RUN.mode], rec = RUN.score > 0 && (!pb || RUN.score > pb.score);
-  var R = {mode:RUN.mode, score:RUN.score, ok:RUN.ok, total:RUN.total, streak:RUN.bestStreak, at:Date.now(), rec:rec, timer:RUN.timer};
-  if (rec) P.best[RUN.mode] = {score:R.score, ok:R.ok, total:R.total, streak:R.streak, at:R.at};
+  var key = RUN.chain ? "makepic" : RUN.mode, pb = P.best[key], rec = RUN.score > 0 && (!pb || RUN.score > pb.score);
+  var R = {mode:RUN.mode, score:RUN.score, ok:RUN.ok, total:RUN.total, streak:RUN.bestStreak, end:RUN.streak, at:Date.now(), rec:rec, timer:RUN.timer};
+  if (RUN.chain) R.chain = true;
+  if (rec) P.best[key] = {score:R.score, ok:R.ok, total:R.total, streak:R.streak, at:R.at};
   P.last = R; save(); loopStop(); RUN = null; SCREEN = "result"; render(); window.scrollTo(0, 0); sfx("end");
 }
 function toggle(i){
-  if (!RUN || RUN.phase !== "play" || PAUSE.on || RUN.mode === "read") return;
-  var r = RUN.r; r.bits[i] = r.bits[i] ? 0 : 1;
-  var el = document.querySelector('#board .lamp[data-i="' + i + '"]');
-  if (el) {
-    el.classList.toggle("on", !!r.bits[i]); el.setAttribute("aria-pressed", String(!!r.bits[i]));
-    el.querySelector(".bd").textContent = r.bits[i];
-    if (r.bits[i] && !REDUCED) { el.classList.remove("feed"); void el.offsetWidth; el.classList.add("feed"); }
-    var bi = document.querySelectorAll("#board .bus i")[i]; if (bi) bi.classList.toggle("on", !!r.bits[i]);
+  if (!RUN || RUN.phase !== "play" || PAUSE.on || choiceMode()) return;
+  var r = RUN.r, k = KIND(); if (i < 0 || i >= r.n) return;
+  r.bits[i] = r.bits[i] ? 0 : 1;
+  if (k === "rgb") {
+    r.last = i >> 3;
+    var q = document.querySelector('#board .rl[data-i="' + i + '"]');
+    if (q) { q.classList.toggle("on", !!r.bits[i]); q.setAttribute("aria-pressed", String(!!r.bits[i])); }
+    updMix();
+  } else {
+    var el = document.querySelector('#board .lamp[data-i="' + i + '"]');
+    if (el) {
+      el.classList.toggle("on", !!r.bits[i]); el.setAttribute("aria-pressed", String(!!r.bits[i]));
+      el.querySelector(".bd").textContent = r.bits[i];
+      if (r.bits[i] && !REDUCED) { el.classList.remove("feed"); void el.offsetWidth; el.classList.add("feed"); }
+      var bi = document.querySelectorAll("#board .bus i")[i]; if (bi) bi.classList.toggle("on", !!r.bits[i]);
+    }
+    if (k === "hide") updRow();
   }
   sfx(r.bits[i] ? "on" : "off");
-  if (cur() === r.v) win(); else $("readout").innerHTML = readoutHTML();
+  if (solved()) win(); else $("readout").innerHTML = readoutHTML();
 }
 function allOff(){
-  if (!RUN || RUN.phase !== "play" || PAUSE.on || RUN.mode === "read") return;
+  if (!RUN || RUN.phase !== "play" || PAUSE.on || choiceMode()) return;
   for (var i = 0; i < RUN.r.n; i++) RUN.r.bits[i] = 0;
   $("board").innerHTML = boardHTML(); $("readout").innerHTML = readoutHTML(); sfx("off");
+  if (KIND() === "hide") updRow(); if (KIND() === "rgb") updMix();
 }
 function choose(j){
-  if (!RUN || RUN.phase !== "play" || PAUSE.on || RUN.mode !== "read") return;
+  if (!RUN || RUN.phase !== "play" || PAUSE.on || !choiceMode()) return;
   var c = RUN.r.choices[j]; if (!c) return;
   if (c.v === RUN.r.v) { RUN.r.picked = j; win(); } else miss("wrong", j);
+}
+/* live: the current row of the hidden picture shows the lamps; the colour swatch shows the three bytes */
+function updRow(){ var w = $("pgw"); if (w && RUN && RUN.pic) w.innerHTML = pgridHTML(RUN.pic, "hide"); }
+function updMix(){
+  var m = $("mix"); if (m) m.style.background = rgbCss(mixNow());
+  for (var c = 0; c < 3; c++) { var e = $("cv" + c); if (e) e.textContent = chan(c); }
 }
 function useHint(){
   if (!RUN || RUN.phase !== "play" || PAUSE.on || RUN.mode !== "letter" || LV().show || RUN.r.hint) return;
@@ -660,7 +936,7 @@ function pause(){
 function resume(){
   if (!PAUSE.on) return;
   PT += performance.now() - PAUSE.at; PAUSE = {on:false, at:0}; document.documentElement.classList.remove("paused");
-  if (RUN && RUN.veil === "intro") showVeil(); else hideVeil();
+  if (RUN && RUN.veil) showVeil(); else hideVeil();
   updPauseBtn();
 }
 function quit(){ PAUSE = {on:false, at:0}; document.documentElement.classList.remove("paused"); loopStop(); RUN = null; SCREEN = "home"; render(); window.scrollTo(0, 0); }
@@ -681,21 +957,24 @@ function modeTile(m, i){
   var d = MODES[m], b = P.best[m];
   return '<button type="button" class="mode ' + m + '" data-act="start" data-mode="' + m + '"><span class="nr" aria-hidden="true">' + (i + 1) + '</span>' + ART[m]() +
     '<span class="nm">' + L(d.nm) + '</span><span class="ds">' + L(d.ds) + '</span>' +
-    '<span class="mt"><span>' + d.levels.length + ' ' + t("levels","seviye") + ' · ' + roundsOf(m) + ' ' + t("rounds","tur") + '</span>' +
+    '<span class="mt"><span>' + d.levels.length + ' ' + t("levels","seviye") + ' · ' + (m === "pic" ? t("2 hidden pictures","2 gizli resim") : roundsOf(m) + ' ' + t("rounds","tur")) + '</span>' +
     '<span>' + (b ? t("Our best: ","Rekorumuz: ") + '<b>' + nf(b.score) + '</b>' : t("Not played yet","Henüz oynamadık")) + '</span>' +
+    (m === "pic" && P.best.makepic ? '<span>' + t("After Make the number: ","Sayıyı yap ile: ") + '<b>' + nf(P.best.makepic.score) + '</b></span>' : '') +
     '<span class="gl">' + IC.play + t("Start","Başla") + '</span></span></button>';
 }
+/* a game that went on from Make the number to Picture is one game with both names */
+function gameName(R){ return R.chain ? L(MODES.make.nm) + " + " + L(MODES.pic.nm) : L(MODES[R.mode].nm); }
 function lineOf(R){
   if (!R) return "";
   var nm = P.name.trim() || "–";
-  return "Bit Ustası · " + L(MODES[R.mode].nm) + " | " + t("name","ad") + ": " + nm + " | " + t("score","puan") + ": " + nf(R.score) + " | " + t("right","doğru") + ": " + R.ok + "/" + R.total +
+  return "Bit Ustası · " + gameName(R) + " | " + t("name","ad") + ": " + nm + " | " + t("score","puan") + ": " + nf(R.score) + " | " + t("right","doğru") + ": " + R.ok + "/" + R.total +
     " | " + t("best streak","en uzun seri") + ": " + R.streak + " | " + t("time bar","süre çubuğu") + ": " + (R.timer === false ? t("off","kapalı") : t("on","açık")) + " | " + t("date","tarih") + ": " + when(R.at);
 }
 function renderHome(){
   var R = P.last;
   $("app").innerHTML = '<section class="hero"><div><h1><span>Bit</span> Ustası</h1><p class="sub">' + t("Bit Master: a game of lamps and binary numbers","Lambalarla ikili sistem oyunu") + '</p>' +
     '<p class="lead">' + t("Each lamp has a value: 128, 64, 32, 16, 8, 4, 2, 1. A lamp that is on is 1, a lamp that is off is 0. We add up the values of the lamps that are on.","Her lambanın bir değeri var: 128, 64, 32, 16, 8, 4, 2, 1. Yanan lamba 1, sönük lamba 0. Yanan lambaların değerlerini topluyoruz.") + '</p>' +
-    '<ul class="goals"><li>' + t("We will see that 10100101 is the number 165.","10100101'in 165 sayısı olduğunu birlikte göreceğiz.") + '</li><li>' + t("We will make any number from 0 to 255 with eight lamps.","Sekiz lambayla 0'dan 255'e her sayıyı yapacağız.") + '</li><li>' + t("We will discover that letters are numbers too: A\u00a0=\u00a065.","Harflerin de birer sayı olduğunu keşfedeceğiz: A\u00a0=\u00a065.") + '</li></ul></div>' +
+    '<ul class="goals"><li>' + t("We will see that 10100101 is the number 165.","10100101'in 165 sayısı olduğunu birlikte göreceğiz.") + '</li><li>' + t("We will make any number from 0 to 255 with eight lamps.","Sekiz lambayla 0'dan 255'e her sayıyı yapacağız.") + '</li><li>' + t("We will discover that letters are numbers too: A\u00a0=\u00a065.","Harflerin de birer sayı olduğunu keşfedeceğiz: A\u00a0=\u00a065.") + '</li><li>' + t("We will see eight numbers turn into a picture.","Sekiz sayının bir resme dönüştüğünü göreceğiz.") + '</li></ul></div>' +
     demoHTML() + '</section>' +
     '<div class="who"><label>' + t("Our name (for the result card)","Adımız (sonuç kartı için)") + '<input class="tin" id="pname" maxlength="40" autocomplete="off" value="' + esc(P.name) + '" placeholder="' + t("Name Surname","Ad Soyad") + '"></label><span class="small">' + t("We can also write it at the end. It stays in this browser.","Sonda da yazabiliriz. Bu tarayıcıda kalır.") + '</span></div>' +
     '<p class="pick">' + t("Let's pick a game:","Bir oyun seçelim:") + '</p>' +
@@ -745,10 +1024,49 @@ function setScore(anim){
   (function step(){ var k = Math.min(1, (performance.now() - t0) / 420); el.textContent = nf(Math.round(from + (to - from) * k)); if (k < 1) requestAnimationFrame(step); else run.shown = to; })();
 }
 function boardHTML(){
-  var r = RUN.r, n = r.n, live = RUN.mode !== "read" && RUN.phase === "play", h = "", bus = "", i, fix;
+  var r = RUN.r, n = r.n, k = KIND(), live = !choiceMode() && RUN.phase === "play", h = "", bus = "", i, fix;
+  if (k === "see") return r.blank || !r.pic ? "" : pgridHTML(r.pic, "see") + '<div class="pcap">' + esc(L(r.pic.nm)) + '</div>';
+  if (k === "rgb") return rgbBoardHTML();
   for (i = 0; i < n; i++) { fix = RUN.phase === "bad" && r.mine && r.mine[i] !== r.bits[i] ? " fix" : ""; h += lampHTML(i, 1 << (n - 1 - i), !!r.bits[i], live, fix); }
   for (i = 0; i < n; i++) bus += '<i' + (r.bits[i] ? ' class="on"' : '') + '></i>';
   return '<div class="lamps" style="--n:' + n + '">' + h + '</div><div class="bus" style="--n:' + n + '">' + bus + '</div>';
+}
+/* the 8 × 8 screen. how: "hide" = the hidden picture while we play, "see" = finished picture with one framed row, "all" = the reveal */
+function pgridHTML(p, how){
+  var r = RUN ? RUN.r : {blank:true}, rr = RUN ? RUN.rowRes : null, play = !!RUN && RUN.phase === "play", cells = "", nums = "", hl = -1, i, k, row, drawn, on, cls;
+  for (i = 0; i < 8; i++) {
+    var curRow = how === "hide" && i === r.row && !r.blank;
+    drawn = how !== "hide" || !!(rr && rr[i]) || (curRow && play);
+    row = curRow && play ? r.bits.join("") : bin(p.b[i], 8);
+    for (k = 0; k < 8; k++) {
+      on = drawn && row.charAt(k) === "1";
+      cells += '<span class="c' + (!drawn ? ' td' : on ? ' on' : '') + (on && curRow && RUN.phase === "ok" && !REDUCED ? ' nw" style="--k:' + k : '') + '"></span>';
+    }
+    if (how === "see") nums += '<b class="' + (i === r.row ? 'cur' : '') + '">' + (i === r.row ? (play ? "?" : p.b[i]) : "") + '</b>';
+    else {
+      cls = curRow && play ? "cur" : rr && rr[i] === "z" ? "z" : rr && rr[i] === "ok" ? "ok" : rr && rr[i] === "bad" ? "bad" : "";
+      nums += '<b class="' + cls + '">' + p.b[i] + '</b>';
+    }
+  }
+  if ((how === "hide" && play && !r.blank) || how === "see") hl = r.row;
+  var head = how === "see" ? '<div class="pgh" aria-hidden="true">' + vals(8).map(function(v){ return '<span>' + v + '</span>'; }).join("") + '</div>' : '';
+  var lab = how === "all" ? L(p.nm) + ": " + p.b.join(", ") : t("Picture, 8 × 8 pixels","Resim, 8 × 8 piksel");
+  return '<div class="pg' + (how === "see" ? ' see' : '') + '" role="img" aria-label="' + esc(lab) + '"><div class="pcol">' + head + '<div class="scr">' + cells +
+    (hl >= 0 ? '<i class="hl" style="--r:' + hl + '"></i>' : '') + '</div></div><div class="nums" aria-hidden="true">' + nums + '</div></div>';
+}
+/* colour pixel: three rows of 8 lamps; each row is one byte of the colour */
+function rgbBoardHTML(){
+  var r = RUN.r, live = RUN.phase === "play", h = "", c, i, j, on, fix, row, nm = ["R","G","B"], cn = [["Red","Kırmızı"],["Green","Yeşil"],["Blue","Mavi"]];
+  for (c = 0; c < 3; c++) {
+    row = "";
+    for (i = 0; i < 8; i++) {
+      j = c * 8 + i; on = !!r.bits[j]; fix = RUN.phase === "bad" && r.mine && r.mine[j] !== r.bits[j] ? " fix" : "";
+      row += live ? '<button type="button" class="rl' + (on ? ' on' : '') + '" data-act="lamp" data-i="' + j + '" aria-pressed="' + on + '" aria-label="' + nm[c] + ' ' + (128 >> i) + '"><span class="pv">' + (128 >> i) + '</span><span class="dt"></span></button>'
+                  : '<span class="rl' + (on ? ' on' : '') + fix + '"><span class="pv">' + (128 >> i) + '</span><span class="dt"></span></span>';
+    }
+    h += '<div class="rgbr ' + "rgb".charAt(c) + '"><div class="rgbh"><span>' + nm[c] + ' · ' + L(cn[c]) + '</span><span class="cv" id="cv' + c + '">' + chan(c) + '</span></div><div class="rgbl">' + row + '</div></div>';
+  }
+  return h;
 }
 function rulerHTML(c){
   var code = c.charCodeAt(0), base = c >= "a" ? 97 : c >= "A" ? 65 : 48, cnt = base === 48 ? 10 : 26, h = "", i, an;
@@ -775,6 +1093,7 @@ function wordHTML(){
 function promptHTML(){
   var r = RUN.r, lv = LV();
   if (r.blank) return '<span class="lab">' + L(M().nm) + '</span><b class="big">' + (RUN.mode === "letter" ? "A" : "?") + '</b>';
+  if (RUN.mode === "pic") return picPromptHTML();
   if (RUN.mode === "make") return '<span class="lab">' + t("Target","Hedef") + '</span><b class="big" id="tgt">' + r.v + '</b><span class="lab2">' + t("We make this number with the lamps.","Bu sayıyı lambalarla yapıyoruz.") + '</span>';
   if (RUN.mode === "read") return '<span class="lab">' + t("Which number do these lamps make?","Bu lambalar hangi sayı?") + '</span><b class="big q" id="tgt">' + (RUN.phase === "play" ? "?" : r.v) + '</b><span class="lab2">' + t("We add up the values of the lamps that are on.","Yanan lambaların değerlerini topluyoruz.") + '</span>';
   var showN = lv.show || r.hint || RUN.phase !== "play";
@@ -782,31 +1101,70 @@ function promptHTML(){
   if (!lv.show) h += rulerHTML(r.ch) + (r.hint ? '<p class="hintx">' + esc(hintText(r.ch)) + '</p>' : '');
   return h + wordHTML();
 }
+function picPromptHTML(){
+  var r = RUN.r, k = KIND();
+  if (k === "hide") return '<div class="pq"><div class="pt"><span class="lab">' + t("Row ","Satır ") + (r.row + 1) + ' / 8</span><b class="big" id="tgt">' + r.v + '</b><span class="lab2">' + t("We make this number. The row is drawn.","Bu sayıyı yapıyoruz; satır çiziliyor.") + '</span></div><div id="pgw">' + pgridHTML(RUN.pic, "hide") + '</div></div>';
+  if (k === "see") return '<span class="lab">' + t("Which number is the framed row?","Çerçeveli satır hangi sayı?") + '</span><b class="big q" id="tgt">' + (RUN.phase === "play" ? "?" : r.v) + '</b><span class="lab2">' + t("A filled square is 1, an empty square is 0. We add up the values.","Dolu kare 1, boş kare 0. Değerleri topluyoruz.") + '</span>';
+  return '<span class="lab">' + t("Target colour","Hedef renk") + '</span><div class="sws"><span class="swa"><i style="background:' + rgbCss(r.v.c) + '"></i>' + esc(L(r.v.nm)) + '</span>' +
+    '<span class="swa"><i id="mix" style="background:' + rgbCss(mixNow()) + '"></i>' + t("Our colour","Bizim rengimiz") + '</span></div><div class="cnum" id="ctg">' + chanText(r.v.c) + '</div>';
+}
+function chanText(a){ return '<span class="k-r">R</span> <b>' + a[0] + '</b> · <span class="k-g">G</span> <b>' + a[1] + '</b> · <span class="k-b">B</span> <b>' + a[2] + '</b>'; }
 function chrOf(v){ return v >= 33 && v <= 126 ? String.fromCharCode(v) : null; }
 function readoutHTML(){
   var r = RUN.r, n = r.n, lv = LV(), v, d, f, s;
   if (r.blank) return '<div class="sumf">' + t("Get ready","Hazırlanıyoruz") + '</div>';
   if (RUN.phase === "play") {
     if (RUN.mode === "read") return '<div class="rvb">' + bitsHTML(bin(r.v, n)) + '<span class="eq">=</span><b>?</b></div><div class="gap">' + t("We tap the right number below.","Doğru sayıya aşağıda dokunuyoruz.") + '</div>';
+    if (KIND() === "see") return '<div class="gap">' + t("We look at the framed row. Each filled square is 1. Then we tap the right number below.","Çerçeveli satıra bakıyoruz. Her dolu kare 1. Sonra doğru sayıya aşağıda dokunuyoruz.") + '</div>';
+    if (KIND() === "rgb") return rgbLiveHTML();
     v = cur(); f = formula(v, n); d = r.v - v;
     s = '<div class="sumf">' + (v ? f + ' = ' : '') + '<b>' + v + '</b>';
     if (RUN.mode === "letter") { var c = chrOf(v); s += c ? ' <span class="chr">→ ' + esc(c) + '</span>' : ''; }
     s += '</div>';
-    if (RUN.mode === "make" || lv.show || r.hint) s += d === 0 ? '<div class="gap hit">' + t("That's it!","Tamam!") + '</div>' : d > 0 ? '<div class="gap">' + t(d + " to go", d + " eksik") + '</div>' : '<div class="gap over">' + t(-d + " too many. Let's switch a lamp off.", -d + " fazla. Bir lambayı söndürelim.") + '</div>';
+    if (RUN.mode === "make" || RUN.mode === "pic" || lv.show || r.hint) s += d === 0 ? '<div class="gap hit">' + t("That's it!","Tamam!") + '</div>' : d > 0 ? '<div class="gap">' + t(d + " to go", d + " eksik") + '</div>' : '<div class="gap over">' + t(-d + " too many. Let's switch a lamp off.", -d + " fazla. Bir lambayı söndürelim.") + '</div>';
     else s += '<div class="gap">' + (v ? t("We look at the letter after the arrow.","Oktan sonraki harfe bakıyoruz.") : t("We switch lamps on. Their sum becomes a letter.","Lambaları yakıyoruz. Toplamları bir harfe dönüşüyor.")) + '</div>';
     return s;
   }
-  var ok = r.res === "ok", bits = bin(r.v, n);
-  var top = ok ? [t("Right!","Doğru!"), t("Spot on!","Tam isabet!"), t("Great!","Harika!")][RUN.ok % 3] + ' <span class="pts">+' + r.pts + '</span>'
-               : r.res === "time" ? t("Time is up.","Süre doldu.") : r.res === "pass" ? t("We passed this one.","Bu turu geçtik.") : t("Not this one.","Bu değil.");
+  if (KIND() === "rgb") return rgbDoneHTML();
+  var ok = r.res === "ok", bits = bin(r.v, n), top = topText(r);
   s = '<div class="rv ' + (ok ? 'ok' : 'bad') + '"><div class="rvt">' + top + '</div><div class="rvb">' + (ok ? '' : '<span class="eq">' + t("Answer:","Doğrusu:") + '</span>') + bitsHTML(bits) + '<span class="eq">=</span><b>' + r.v + '</b>' + (r.ch ? '<span class="eq">=</span><b>' + esc(r.ch) + '</b>' : '') + '</div>';
-  if ((!ok || RUN.mode === "read") && ones(r.v) > 1) s += '<div class="rvf">' + formula(r.v, n) + ' = ' + r.v + '</div>';
-  if (!ok && RUN.mode === "read" && r.picked != null) s += '<div class="why">' + diag(r.choices[r.picked], r.v) + '</div>';
-  if (!ok && RUN.mode !== "read" && r.mine && r.mine.some(function(b, i){ return b !== r.bits[i]; })) s += '<div class="why">' + t("The framed lamps had to change.","Çerçeveli lambalar değişmeliydi.") + '</div>';
+  if ((!ok || choiceMode()) && ones(r.v) > 1) s += '<div class="rvf">' + formula(r.v, n) + ' = ' + r.v + '</div>';
+  if (!ok && choiceMode() && r.picked != null) s += '<div class="why">' + diag(r.choices[r.picked], r.v) + '</div>';
+  if (!ok && !choiceMode() && r.mine && r.mine.some(function(b, i){ return b !== r.bits[i]; })) s += '<div class="why">' + t("The framed lamps had to change.","Çerçeveli lambalar değişmeliydi.") + '</div>';
+  if (KIND() === "hide") s += '<div class="rvf">' + (ok ? t("Row " + (r.row + 1) + " is drawn.", (r.row + 1) + ". satır çizildi.") : t("Row " + (r.row + 1) + " is drawn with the right bits.", (r.row + 1) + ". satır doğru bitlerle çizildi.")) + '</div>';
+  return s + '</div>';
+}
+function topText(r){
+  return r.res === "ok" ? [t("Right!","Doğru!"), t("Spot on!","Tam isabet!"), t("Great!","Harika!")][RUN.ok % 3] + ' <span class="pts">+' + r.pts + '</span>'
+    : r.res === "time" ? t("Time is up.","Süre doldu.") : r.res === "pass" ? t("We passed this one.","Bu turu geçtik.") : t("Not this one.","Bu değil.");
+}
+/* colour pixel while we play: the three bytes, and the sum of the row we touched last */
+function rgbLiveHTML(){
+  var r = RUN.r, a = mixNow(), c = r.last, v = a[c], d = r.v.c[c] - v, near = Math.abs(d) <= TOL;
+  var g = near ? (d === 0 ? t("right","tamam") : t("close enough","yeterince yakın")) : d > 0 ? t(d + " to go", d + " eksik") : t(-d + " too many", -d + " fazla");
+  return '<div class="sumf c3">' + chanText(a) + '</div><div class="gap' + (near ? ' hit' : d < 0 ? ' over' : '') + '">' + "RGB".charAt(c) + ': ' + (v ? formula(v, 8) + ' = ' : '') + v + ' · ' + g + '</div>';
+}
+function rgbDoneHTML(){
+  var r = RUN.r, ok = r.res === "ok", a = mixNow(), tg = r.v.c, s, c, diffs = [], q;
+  s = '<div class="rv ' + (ok ? 'ok' : 'bad') + '"><div class="rvt">' + topText(r) + '</div>' + (ok ? '' : '<div class="rvf">' + t("Answer:","Doğrusu:") + '</div>');
+  for (c = 0; c < 3; c++) {
+    q = bin(a[c], 8);
+    s += '<div class="cb3"><span class="k-' + "rgb".charAt(c) + '">' + "RGB".charAt(c) + '</span><span class="bits" aria-label="' + q + '">' + q.split("").map(function(x){ return '<span>' + x + '</span>'; }).join("") + '</span><span class="eq">=</span><b>' + a[c] + '</b></div>';
+    if (a[c] !== tg[c]) diffs.push(t("RGB".charAt(c) + ": target " + tg[c] + ", ours " + a[c], "RGB".charAt(c) + ": hedef " + tg[c] + ", bizimki " + a[c]));
+  }
+  if (ok && diffs.length) s += '<div class="rvf">' + diffs.join("; ") + '. ' + t("Our eyes do not see such a small difference.","Bu kadar küçük farkı gözümüz görmez.") + '</div>';
+  s += '<div class="rvf">' + t("3 bytes = 24 bits = 1 colour pixel","3 bayt = 24 bit = 1 renkli piksel") + '</div>';
+  if (!ok && r.mine && r.mine.some(function(b, i){ return b !== r.bits[i]; })) s += '<div class="why">' + t("The framed lamps had to change.","Çerçeveli lambalar değişmeliydi.") + '</div>';
   return s + '</div>';
 }
 function diag(c, v){
   if (!c) return "";
+  if (RUN && RUN.mode === "pic") {
+    if (c.k === "rev") return t("We read the row from the wrong side. The left square is 128, the right square is 1.","Satırı ters taraftan okuduk. En soldaki kare 128, en sağdaki 1.");
+    if (c.k === "count") return t("We counted the filled squares: " + c.v + ". But we add up their values.","Dolu kareleri saydık: " + c.v + " tane. Oysa değerlerini topluyoruz.");
+    if (c.k === "flip") { var q = v ^ c.v; return c.v > v ? t("The " + q + " square is empty.", q + " karesi boş.") : t("The " + q + " square is filled too.", q + " karesi de dolu."); }
+    return t("Let's add up the filled squares again.","Dolu kareleri yeniden toplayalım.");
+  }
   if (c.k === "rev") return t("We read the lamps from the wrong side. The biggest value is on the left.","Lambaları ters taraftan okuduk. En büyük değer en soldadır.");
   if (c.k === "count") return t("We counted the lamps that are on. But we add up their values.","Yanan lambaları saydık. Oysa değerlerini topluyoruz.");
   if (c.k === "flip") { var b = v ^ c.v; return c.v > v ? t("The " + b + " lamp is off.", b + " lambası sönük.") : t("The " + b + " lamp is on too.", b + " lambası da yanık."); }
@@ -816,7 +1174,7 @@ function ctrlsHTML(){
   var r = RUN.r, lv = LV();
   if (r.blank) return "";
   var nx = RUN.phase === "bad" ? '<button class="key go big" type="button" data-act="next">' + IC.play + t("Continue","Devam") + '</button>' : '';
-  if (RUN.mode === "read") return '<div class="choices">' + r.choices.map(function(c, j){
+  if (choiceMode()) return '<div class="choices">' + r.choices.map(function(c, j){
     var cls = RUN.phase === "play" ? "" : c.v === r.v ? " ok" : j === r.picked ? " bad" : "";
     return '<button class="ch' + cls + '" type="button" data-act="pick" data-j="' + j + '"' + (RUN.phase === "play" ? '' : ' disabled') + '>' + c.v + '</button>'; }).join("") + '</div>' + nx;
   if (nx) return nx;
@@ -828,7 +1186,9 @@ function ctrlsHTML(){
 function drawStage(fresh){
   if (!RUN || !$("board")) return;
   var b = $("board"), r = RUN.r;
-  b.className = "board n" + r.n + (RUN.phase === "ok" ? " win" : RUN.phase === "bad" ? " miss" : "");
+  var k = KIND();
+  $("stage").className = "stage k-" + (k || RUN.mode);
+  b.className = "board " + (k === "see" ? "pic" : k === "rgb" ? "rgb" : "n" + r.n) + (RUN.phase === "ok" ? " win" : RUN.phase === "bad" ? " miss" : "");
   b.innerHTML = boardHTML();
   $("prompt").innerHTML = promptHTML();
   var ro = $("readout"); ro.innerHTML = readoutHTML();
@@ -842,65 +1202,99 @@ function showVeil(){
   if (PAUSE.on) h = '<div class="vbox"><div class="lvn">' + t("Paused","Duraklatıldı") + '</div><p>' + t("The time has stopped. We continue when we are ready.","Süre durdu. Hazır olunca devam ediyoruz.") + '</p>' +
     '<div class="row" style="justify-content:center;margin-top:12px"><button class="key go big" type="button" data-act="resume">' + IC.play + t("Resume","Devam") + '</button><button class="key" type="button" data-act="quit">' + IC.home + t("Leave the game","Oyundan çık") + '</button></div>' +
     '<p class="small" style="margin-top:10px">' + t("If we leave, the score of this game is not saved.","Çıkarsak bu oyunun puanı kaydedilmez.") + '</p></div>';
+  else if (RUN.veil === "reveal") h = revealHTML();
   else {
-    var lv = LV(), n = lv.n, ch = "", i, pv = RUN.prev;
+    var lv = LV(), n = Math.min(lv.n, 8), ch = "", i, pv = RUN.prev;
     for (i = 0; i < n; i++) ch += '<span><i style="--d:' + i + '"></i>' + (1 << (n - 1 - i)) + '</span>';
-    h = '<div class="vbox">' + (pv ? '<p class="vdone">' + t("Level " + (pv.li + 1) + " done: " + pv.ok + " / " + pv.total + " right", "Seviye " + (pv.li + 1) + " bitti: " + pv.ok + " / " + pv.total + " doğru") + '</p>' : '') +
+    h = '<div class="vbox">' + (RUN.chain && RUN.li === 0 ? '<p class="vdone">' + t("Next stage. Our score and streak go on: " + nf(RUN.score) + " points, streak " + RUN.streak + ".", "Sonraki aşama. Puanımız ve serimiz devam ediyor: " + nf(RUN.score) + " puan, seri " + RUN.streak + ".") + '</p>' : '') +
+      (pv ? '<p class="vdone">' + t("Level " + (pv.li + 1) + " done: " + pv.ok + " / " + pv.total + " right", "Seviye " + (pv.li + 1) + " bitti: " + pv.ok + " / " + pv.total + " doğru") + '</p>' : '') +
       '<div class="lvn">' + t("Level ","Seviye ") + (RUN.li + 1) + '</div><h2>' + L(lv.ttl) + '</h2>' +
       '<div class="chase' + (REDUCED ? '' : ' run') + '" aria-hidden="true">' + ch + '</div>' +
       '<p>' + L(lv.tx) + '</p><p class="tip">' + L(lv.tip) + '</p>' + (RUN.li === 0 ? '<p class="tl">' + L(STREAK_TIP) + '</p>' : '') +
       '<p class="tl">' + roundsText(lv) + '</p>' +
       '<button class="key go big" type="button" data-act="begin">' + IC.play + t("Start","Başla") + '</button></div>';
   }
-  v.innerHTML = h; v.hidden = false;
+  v.innerHTML = h; v.hidden = false; fitVeil();
+}
+/* the veil lies over the stage; when its text is taller, the stage grows so the button is never cut off */
+function fitVeil(){
+  var v = $("veil"), st = $("stage"); if (!v || !st) return;
+  st.style.minHeight = "";
+  if (v.hidden || !v.firstChild) return;
+  var need = v.firstChild.offsetHeight + 48;
+  if (need > st.offsetHeight) st.style.minHeight = need + "px";
+}
+/* the hidden picture is complete: it glows, its name appears */
+function revealHTML(){
+  var p = RUN.pic, okN = RUN.res.filter(function(x){ return x === "ok"; }).length;
+  return '<div class="vbox vrev"><p class="vdone">' + t("All 8 rows are drawn. Right: " + okN + " / " + RUN.q.length + ".", "8 satır çizildi. Doğru: " + okN + " / " + RUN.q.length + ".") + '</p>' +
+    '<div class="lvn" id="picname">' + esc(L(p.nm)) + '</div>' + (p.ek ? '<p class="tl">' + esc(L(p.ek)) + '</p>' : '') +
+    '<div class="rvl"><div class="glow' + (REDUCED ? '' : ' run') + '">' + pgridHTML(p, "all") + '</div>' +
+    '<div class="rtx2"><p class="eqx">' + t("8\u00a0numbers = 8\u00a0bytes = 64\u00a0bits = 1\u00a0picture","8\u00a0sayı = 8\u00a0bayt = 64\u00a0bit = 1\u00a0resim") + '</p>' +
+    '<p><b>' + t("The numbers were a picture!","Sayılar resimmiş!") + '</b> ' + t("The computer keeps this picture as only these 8 numbers:","Bilgisayar bu resmi yalnız şu 8 sayı olarak saklar:") + '</p>' +
+    '<p class="nlist">' + p.b.join(", ") + '</p>' +
+    '<button class="key go big" type="button" data-act="seen">' + IC.play + t("Continue","Devam") + '</button></div></div></div>';
 }
 function roundsText(lv){
-  var n = RUN.q.length;
-  return n + " " + t("rounds","tur") + " · " + (RUN.timer ? t(lv.time + " seconds for each", "her biri için " + lv.time + " saniye") : t("time bar off","süre çubuğu kapalı"));
+  var n = RUN.q.length, z = KIND() === "hide" ? 8 - n : 0;
+  return n + " " + t("rounds","tur") + (z ? " · " + t(z + (z > 1 ? " empty rows (0) are" : " empty row (0) is") + " already drawn", z + " boş satır (0) hazır çizildi") : "") + " · " + (RUN.timer ? t(lv.time + " seconds for each", "her biri için " + lv.time + " saniye") : t("time bar off","süre çubuğu kapalı"));
 }
-function hideVeil(){ var v = $("veil"); if (v) { v.hidden = true; v.innerHTML = ""; } }
+function hideVeil(){ var v = $("veil"); if (v) { v.hidden = true; v.innerHTML = ""; } fitVeil(); }
 
 function renderResult(){
   var R = P.last; if (!R || !MODES[R.mode]) { SCREEN = "home"; renderHome(); return; }
   var rate = R.total ? R.ok / R.total : 0, lit = rate >= 0.9 ? 3 : rate >= 0.7 ? 2 : rate >= 0.4 ? 1 : 0, lamps = "", i;
   for (i = 0; i < 3; i++) lamps += '<span class="lamp' + (i < lit ? ' on' : '') + '">' + bulbSVG() + '</span>';
   var title = [t("Let's try again","Bir daha deneyelim"), t("A good start","İyi başlangıç"), t("Very good","Çok iyi"), t("Bit Master!","Bit Ustası!")][lit];
-  $("app").innerHTML = '<div class="result"><div class="ticket" id="ticket"><div class="th"><span>Bit Ustası · ' + L(MODES[R.mode].nm) + '</span><span>' + when(R.at) + '</span></div>' +
+  var stage = R.mode === "make" && !R.chain;   /* Make the number is done: the picture is the next stage of the same game */
+  $("app").innerHTML = '<div class="result"><div class="ticket" id="ticket"><div class="th"><span>Bit Ustası · ' + esc(gameName(R)) + '</span><span>' + when(R.at) + '</span></div>' +
     '<div class="rhead"><div class="rate" role="img" aria-label="' + lit + ' / 3">' + lamps + '</div><div><div class="rtx">' + title + '</div>' + (R.rec ? '<span class="rec">' + t("New best score!","Yeni rekor!") + '</span>' : '') + '</div></div>' +
     '<div class="who"><label>' + t("Our name","Adımız") + '<input class="tin" id="rname" maxlength="40" autocomplete="off" value="' + esc(P.name) + '" placeholder="' + t("Name Surname","Ad Soyad") + '"></label>' + (P.name.trim() ? '' : '<span class="small" id="rnameTip">' + t("Let's write our name. It goes into the line.","Adımızı yazalım. Satıra eklenir.") + '</span>') + '</div>' +
     '<div class="stats"><div class="stat"><b>' + nf(R.score) + '</b><span>' + t("score","puan") + '</span></div><div class="stat"><b>' + R.ok + ' / ' + R.total + '</b><span>' + t("right","doğru") + '</span></div><div class="stat"><b>' + R.streak + '</b><span>' + t("best streak","en uzun seri") + '</span></div></div>' +
     '<p class="small">' + t("We can take a screenshot of this card, or copy the line for our teacher.","Bu kartın ekran görüntüsünü alabiliriz ya da satırı öğretmenimiz için kopyalayabiliriz.") + '</p>' +
     '<textarea id="result" rows="3" readonly aria-label="' + t("Result line","Sonuç satırı") + '">' + esc(lineOf(R)) + '</textarea>' +
     '<div class="row" style="margin-top:8px"><button class="key go" type="button" data-act="copy">' + IC.copy + t("Copy the result line","Sonuç satırını kopyala") + '</button><span class="after" id="copied" aria-live="polite"></span></div></div>' +
-    '<div class="row" style="margin-top:16px;justify-content:center"><button class="key go big" type="button" data-act="again">' + IC.again + t("Play again","Bir daha oyna") + '</button><button class="key big" type="button" data-act="home">' + IC.home + t("Main screen","Ana ekran") + '</button></div></div>';
+    '<div class="row" style="margin-top:16px;justify-content:center">' + (stage ? '<button class="key go big" type="button" data-act="stage">' + IC.play + t("Next stage: Hidden picture","Sonraki aşama: Gizli resim") + '</button>' : '') +
+    '<button class="key' + (stage ? '' : ' go') + ' big" type="button" data-act="again">' + IC.again + t("Play again","Bir daha oyna") + '</button><button class="key big" type="button" data-act="home">' + IC.home + t("Main screen","Ana ekran") + '</button></div>' +
+    (stage ? '<p class="small" style="text-align:center;margin-top:8px">' + t("In the next stage our numbers become a picture. Our score and streak go on.","Sonraki aşamada sayılarımız bir resme dönüşüyor. Puanımız ve serimiz devam ediyor.") + '</p>' : '') + '</div>';
 }
 function renderAbout(){
   $("about").innerHTML = '<details><summary>' + t("About this page","Bu sayfa hakkında") + '</summary><p>' +
-    t("One file. It works offline in any modern browser. All drawings were made for this game. The name, the settings, the best scores and the last result are saved only in this browser on this device (localStorage). Nothing is sent anywhere. Sound is off at the start; the Sound button switches it on. The letter numbers come from the ASCII table: A–Z = 65–90, a–z = 97–122, 0–9 = 48–57. Turkish letters like ç, ğ and ş are not in ASCII, so the game does not use them.",
-      "Tek dosya. İnternetsiz, her güncel tarayıcıda çalışır. Tüm çizimler bu oyun için yapıldı. Ad, ayarlar, rekorlar ve son sonuç yalnız bu cihazdaki bu tarayıcıda saklanır (localStorage). Hiçbir yere gönderilmez. Ses kapalı başlar; Ses düğmesiyle açılır. Harf sayıları ASCII tablosundandır: A–Z = 65–90, a–z = 97–122, 0–9 = 48–57. ç, ğ, ş gibi Türkçe harfler ASCII'de yoktur; bu yüzden oyunda geçmez.") + '</p></details>';
+    t("One file. It works offline in any modern browser. All drawings were made for this game, the 20 pictures of 8 × 8 pixels too. The name, the settings, the best scores and the last result are saved only in this browser on this device (localStorage). Nothing is sent anywhere. Sound is off at the start; the Sound button switches it on. The letter numbers come from the ASCII table: A–Z = 65–90, a–z = 97–122, 0–9 = 48–57. Turkish letters like ç, ğ and ş are not in ASCII, so the game does not use them.",
+      "Tek dosya. İnternetsiz, her güncel tarayıcıda çalışır. Tüm çizimler bu oyun için yapıldı; 8 × 8 piksellik 20 resim de. Ad, ayarlar, rekorlar ve son sonuç yalnız bu cihazdaki bu tarayıcıda saklanır (localStorage). Hiçbir yere gönderilmez. Ses kapalı başlar; Ses düğmesiyle açılır. Harf sayıları ASCII tablosundandır: A–Z = 65–90, a–z = 97–122, 0–9 = 48–57. ç, ğ, ş gibi Türkçe harfler ASCII'de yoktur; bu yüzden oyunda geçmez.") + '</p></details>';
 }
 function renderNotes(){
-  var rows = ORDER.map(function(m){ return MODES[m].levels.map(function(lv, i){ return '<tr><td>' + L(MODES[m].nm) + '</td><td>' + (i + 1) + '</td><td>' + L(lv.ttl) + '</td><td>' + (lv.rounds || 5) + '</td><td>' + lv.time + ' ' + t("s","sn") + '</td></tr>'; }).join(""); }).join("");
+  var rows = ORDER.map(function(m){ return MODES[m].levels.map(function(lv, i){ return '<tr><td>' + L(MODES[m].nm) + '</td><td>' + (i + 1) + '</td><td>' + L(lv.ttl) + '</td><td>' + (lv.kind === "hide" ? t("up to 8","en çok 8") : (lv.rounds || 5)) + '</td><td>' + lv.time + ' ' + t("s","sn") + '</td></tr>'; }).join(""); }).join("");
   $("notes").innerHTML = '<details open><summary>' + t("Teacher notes","Öğretmen notları") + '</summary>' +
     '<h3>' + t("Using the game in 5–10 minutes","Oyunu 5–10 dakikada kullanmak") + '</h3><ol>' +
     '<li>' + t("Minute 0–2: switch on Projector and play Make the number, level 1 together. The class says which lamp to switch on: “Does 8 fit in 13? Yes. What is left? 5.”","0–2. dakika: Projeksiyon'u açın, Sayıyı yap 1. seviyeyi birlikte oynayın. Sınıf hangi lambanın yanacağını söylesin: “13'e 8 sığar mı? Sığar. Kalan? 5.”") + '</li>' +
     '<li>' + t("Minute 2–5: students play Make the number on their own device.","2–5. dakika: öğrenciler kendi cihazında Sayıyı yap oynar.") + '</li>' +
     '<li>' + t("Minute 5–7: Read the lights.","5–7. dakika: Işıkları oku.") + '</li>' +
-    '<li>' + t("Minute 7–10: Make the letter. At the end students copy the result line or take a screenshot of the card.","7–10. dakika: Harf yap. Sonda öğrenciler sonuç satırını kopyalar ya da kartın ekran görüntüsünü alır.") + '</li></ol>' +
+    '<li>' + t("Minute 7–10: Make the letter. At the end students copy the result line or take a screenshot of the card.","7–10. dakika: Harf yap. Sonda öğrenciler sonuç satırını kopyalar ya da kartın ekran görüntüsünü alır.") + '</li>' +
+    '<li>' + t("Picture (about 6–10 minutes, an estimate): when Make the number ends, the result card has the button “Next stage: Hidden picture”. The same game goes on: the score and the streak stay. There is no lock: the Picture card on the main screen opens it directly too. The numbers on the cards (1 to 4) are the suggested order.","Resim (yaklaşık 6–10 dakika, tahmin): Sayıyı yap bitince sonuç kartında “Sonraki aşama: Gizli resim” düğmesi çıkar. Aynı oyun sürer: puan ve seri kalır. Kilit yok: ana ekrandaki Resim kartı da doğrudan açar. Kartlardaki 1–4 numaraları önerilen sıradır.") + '</li></ol>' +
     '<p>' + t("These minutes are estimates; the game was not timed with a class yet. With only 5 minutes, play only Make the number. Best after Lesson 02, Part 2.","Bu dakikalar tahmindir; oyun henüz bir sınıfla ölçülmedi. Yalnız 5 dakika varsa yalnız Sayıyı yap oynanır. En iyi yer: Ders 02, Bölüm 2'den sonra.") + '</p>' +
     '<h3>' + t("The answer logic","Cevap mantığı") + '</h3><ul>' +
     '<li>' + t("Making a number: biggest lamp first; if it fits, switch it on and go on with what is left. 165: 128 fits (37 left), 64 does not, 32 fits (5 left), 16 and 8 do not, 4 fits (1 left), 2 does not, 1 fits. So 165 = 10100101.","Sayı yapmak: büyük lambadan başlanır; sığıyorsa yanar, kalanla devam edilir. 165: 128 sığar (kalan 37), 64 sığmaz, 32 sığar (kalan 5), 16 ve 8 sığmaz, 4 sığar (kalan 1), 2 sığmaz, 1 sığar. Yani 165 = 10100101.") + '</li>' +
     '<li>' + t("Reading lamps: add the values of the lamps that are on. The wrong choices are typical mistakes: the lamps read from the wrong side, the number of lamps that are on (level 1), or one lamp misread. After a wrong choice the game names the mistake.","Lamba okumak: yanan lambaların değerleri toplanır. Yanlış seçenekler tipik hatalardır: lambaları ters taraftan okumak, yanan lamba sayısı (1. seviye) ya da tek lambayı yanlış okumak. Yanlış seçimden sonra oyun hatanın adını yazar.") + '</li>' +
     '<li>' + t("Letters (ASCII): A–Z = 65–90, a–z = 97–122, 0–9 = 48–57. A small letter is its capital + 32: the 32 lamp switches on. A digit is 48 + the digit: “7” = 55. Under the lamps the game shows which character the current sum is.","Harfler (ASCII): A–Z = 65–90, a–z = 97–122, 0–9 = 48–57. Küçük harf = büyük harf + 32: 32 lambası yanar. Rakam = 48 + rakam: “7” = 55. Lambaların altında oyun, o anki toplamın hangi karakter olduğunu gösterir.") + '</li></ul>' +
+    '<h3>' + t("Picture mode: what it teaches","Resim modu: ne öğretir?") + '</h3>' +
+    '<p>' + t("A black and white picture is a list of bytes. In an 8 × 8 picture each row is 8 bits = 1 byte: 1 is a filled (dark) square, 0 is an empty (light) square. 8 numbers = 8 bytes = 64 bits = 1 picture. This is the same idea and the same rule (1 = dark) as ","Siyah-beyaz bir resim bir bayt listesidir. 8 × 8 resimde her satır 8 bit = 1 bayttır: 1 dolu (koyu) kare, 0 boş (açık) kare. 8 sayı = 8 bayt = 64 bit = 1 resim. Bu, ") +
+      '<a href="02-dijital-bilgi.html">' + t("Lesson 02, Digital information","Ders 02, Dijital bilgi") + '</a>' + t(", Part 4 (Pictures: the heart and “Send my picture”). The extra task adds colour: one colour pixel is 3 bytes (R, G, B), so a colour 8 × 8 picture is 64 × 3 = 192 bytes, like the question in the Lesson 02 quiz."," dersinin Bölüm 4'üyle (Resim: kalp ve “Resmimi gönder”) aynı fikir ve aynı kural (1 = koyu). Ek görev rengi ekler: tek bir renkli piksel 3 bayttır (R, G, B); renkli 8 × 8 resim 64 × 3 = 192 bayt eder, Ders 02 testindeki soru gibi.") + '</p><ul>' +
+    '<li>' + t("Hidden picture (levels 1 and 2): each row is made like Make the number. When it is right, the row is drawn. If the time runs out or we pass, the row is still drawn with the right bits and its number turns red. Rows that are 0 are drawn at the start and are not rounds. After 8 rows the picture glows and its name appears. Level 1 uses simple pictures: every row is the same on both sides. Level 2 uses harder rows: many rows are not the same on both sides (for example 222 or 145). The same picture does not come twice until all pictures of that level were shown in this browser tab.","Gizli resim (1. ve 2. seviye): her satır Sayıyı yap gibi yapılır. Doğru olunca satır çizilir. Süre biterse ya da pas geçilirse satır yine doğru bitlerle çizilir, sayısı kırmızı olur. 0 olan satırlar baştan çizili gelir, tur sayılmaz. 8 satırın sonunda resim parlar ve adı çıkar. 1. seviye basit resimler: her satırın iki yanı aynı. 2. seviye daha zor satırlar: birçok satırın iki yanı farklı (örneğin 222 ya da 145). Bir resim, o seviyenin bütün resimleri bu sekmede gösterilmeden yeniden gelmez.") + '</li>' +
+    '<li>' + t("Read the picture (level 3): add the column values of the filled squares in the framed row. The wrong choices are typical mistakes: the row read from right to left, the number of filled squares, or one square misread. Each round shows two of these three. After a wrong choice the game names the mistake.","Resmi oku (3. seviye): çerçeveli satırdaki dolu karelerin sütun değerleri toplanır. Yanlış seçenekler tipik hatalardır: satırı sağdan sola okumak, dolu kareleri saymak ya da tek kareyi yanlış okumak. Her turda bu üçünden ikisi seçenek olur. Yanlış seçimden sonra oyun hatanın adını yazar.") + '</li>' +
+    '<li>' + t("Colour pixel (level 4, extra task): three targets, one from each group: red 255, 0, 0 or purple 128, 0, 128; yellow 255, 255, 0, cyan 0, 255, 255 or magenta 255, 0, 255; white 255, 255, 255 or orange 255, 165, 0. Each byte is accepted 8 above or below the target, because the 4, 2 and 1 lamps do not change the colour we see. Black 0, 0, 0 is not a target: every round starts with all lamps off, which is already black.","Renkli piksel (4. seviye, ek görev): her gruptan bir hedef, toplam üç: kırmızı 255, 0, 0 ya da mor 128, 0, 128; sarı 255, 255, 0, camgöbeği 0, 255, 255 ya da macenta 255, 0, 255; beyaz 255, 255, 255 ya da turuncu 255, 165, 0. Her bayt hedefin 8 altı ya da 8 üstüne kadar kabul edilir; 4, 2 ve 1 lambaları gördüğümüz rengi değiştirmez. Siyah 0, 0, 0 hedef değildir: her tur bütün lambalar sönük başlar, renk zaten siyahtır.") + '</li>' +
+    '<li>' + t("The 20 pictures were drawn for this game; each is 8 bytes. All of them, with their numbers, are in the closed part below. The clock tower is a simple outline after the one in Konak, Izmir.","20 resim bu oyun için çizildi; her biri 8 bayt. Hepsi, sayılarıyla birlikte aşağıdaki kapalı bölümde. Saat kulesi, İzmir Konak'taki kuleden esinlenen basit bir siluettir.") + '</li></ul>' +
+    '<details class="galw"><summary>' + t("All 20 pictures (answer key; closed, so students do not see them)","20 resmin hepsi (cevap anahtarı; öğrenciler görmesin diye kapalı)") + '</summary><div class="gal" id="gal">' +
+      PICS.map(function(p){ return '<figure class="gi" data-pic="' + p.id + '">' + pgridHTML(p, "all") + '<figcaption>' + esc(L(p.nm)) + ' · ' + (p.t === 1 ? t("level 1","1. seviye") : t("level 2","2. seviye")) + '</figcaption></figure>'; }).join("") + '</div></details>' +
     '<h3>' + t("Levels","Seviyeler") + '</h3><div class="tw"><table><tr><th>' + t("Game","Oyun") + '</th><th>' + t("Level","Seviye") + '</th><th>' + t("Focus","Odak") + '</th><th>' + t("Rounds","Tur") + '</th><th>' + t("Time","Süre") + '</th></tr>' + rows + '</table></div>' +
     '<p>' + t("Make the number: level 1 uses 1–15, level 2 uses 16–127, level 3 uses 128–255 and always includes 165, level 4 uses 1–255. Make the letter: level 1 shows the number, levels 2 and 3 show a letter strip (every fifth number written) and a hint button.","Sayıyı yap: 1. seviye 1–15, 2. seviye 16–127, 3. seviye 128–255 (165 her zaman var), 4. seviye 1–255. Harf yap: 1. seviyede sayı yazar; 2. ve 3. seviyede harf şeridi (her beşinci sayı yazılı) ve ipucu düğmesi vardır.") + '</p>' +
     '<h3>' + t("Points","Puan") + '</h3><p>' + t("Right answer: 100 points + up to 50 for speed (the time that is left). Streak 3–5: ×1.5, streak 6 or more: ×2. Right answer after a hint: 50 (× streak), no speed points. Time up, wrong answer or pass: 0, and the streak goes back to 0. With the time bar off there are no speed points.","Doğru cevap: 100 puan + hız için en çok 50 (kalan süreye göre). Seri 3–5: ×1,5; seri 6 ve üstü: ×2. İpucuyla doğru: 50 (× seri), hız puanı yok. Süre biterse, yanlışta ya da pas geçince: 0 ve seri sıfırlanır. Süre çubuğu kapalıysa hız puanı yoktur.") + '</p>' +
     '<h3>' + t("Classroom settings","Sınıf için ayarlar") + '</h3><ul>' +
     '<li>' + t("Time bar: can be switched off on the main screen for students who do not want time pressure.","Süre çubuğu: süre baskısı istemeyen öğrenciler için ana ekranda kapatılabilir.") + '</li>' +
     '<li>' + t("Sound is off at the start. Projector: bigger lamps and text, stronger colours.","Ses kapalı başlar. Projeksiyon: daha büyük lamba ve yazı, daha güçlü renk.") + '</li>' +
-    '<li>' + t("Pause: the Pause button, or the P or Esc key. The game also pauses by itself when the tab is hidden. Read the lights: keys 1, 2, 3 pick a choice.","Duraklat: Duraklat düğmesi ya da P veya Esc tuşu. Sekme gizlenince oyun kendiliğinden durur. Işıkları oku: 1, 2, 3 tuşları seçenek seçer.") + '</li>' +
+    '<li>' + t("Pause: the Pause button, or the P or Esc key. The game also pauses by itself when the tab is hidden. Read the lights and Read the picture: keys 1, 2, 3 pick a choice.","Duraklat: Duraklat düğmesi ya da P veya Esc tuşu. Sekme gizlenince oyun kendiliğinden durur. Işıkları oku ve Resmi oku: 1, 2, 3 tuşları seçenek seçer.") + '</li>' +
     '<li>' + t("On devices with reduce motion switched on there is no shaking and no flashing, and the time bar moves second by second.","Hareket azaltma ayarı açık cihazlarda sarsıntı ve parlama yoktur; süre çubuğu saniye saniye azalır.") + '</li>' +
-    '<li>' + t("Saved in this browser (localStorage, key bit-ustasi-v1): name, settings, the best score of each game and the last result. No server.","Bu tarayıcıda saklananlar (localStorage, anahtar bit-ustasi-v1): ad, ayarlar, her oyunun rekoru ve son sonuç. Sunucu yok.") + '</li></ul></details>';
+    '<li>' + t("Saved in this browser (localStorage, key bit-ustasi-v1): name, settings, the best score of each game and the last result. Make the number followed by Picture as one game has its own best score. No server.","Bu tarayıcıda saklananlar (localStorage, anahtar bit-ustasi-v1): ad, ayarlar, her oyunun rekoru ve son sonuç. Sayıyı yap ile Resim tek oyun olarak oynanınca ayrı bir rekoru olur. Sunucu yok.") + '</li></ul></details>';
 }
 function render(){
   document.documentElement.lang = P.lang;
@@ -927,6 +1321,8 @@ document.addEventListener("click", function(e){
   switch (el.dataset.act) {
     case "start": startMode(el.dataset.mode); return;
     case "begin": if (RUN && RUN.phase === "intro" && !PAUSE.on) startRound(); return;
+    case "seen": if (RUN && RUN.phase === "reveal" && !PAUSE.on) { RUN.veil = null; next(); } return;
+    case "stage": var L0 = P.last; if (L0 && L0.mode === "make" && !L0.chain) startMode("pic", {score:L0.score, ok:L0.ok, total:L0.total, streak:L0.end || 0, best:L0.streak, timer:L0.timer}); return;
     case "lamp": toggle(+el.dataset.i); return;
     case "pick": choose(+el.dataset.j); return;
     case "off": allOff(); return;
@@ -940,7 +1336,7 @@ document.addEventListener("click", function(e){
     case "proj": P.proj = !P.proj; save(); applyProj(); renderTop(); return;
     case "timer": P.timer = !P.timer; save(); renderHome(); fitArea(); return;
     case "copy": copyLine(); return;
-    case "again": if (P.last && MODES[P.last.mode]) startMode(P.last.mode); return;
+    case "again": if (P.last && MODES[P.last.mode]) startMode(P.last.chain ? "make" : P.last.mode); return;
     case "home": quit(); return;
   }
 });
@@ -954,8 +1350,9 @@ document.addEventListener("keydown", function(e){
   if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
   if (SCREEN !== "game" || !RUN) return;
   if (e.key === "p" || e.key === "P" || e.key === "Escape") { e.preventDefault(); if (PAUSE.on) resume(); else pause(); return; }
-  if (RUN.mode === "read" && RUN.phase === "play" && !PAUSE.on && /^[123]$/.test(e.key)) { e.preventDefault(); choose(+e.key - 1); }
+  if (choiceMode() && RUN.phase === "play" && !PAUSE.on && /^[123]$/.test(e.key)) { e.preventDefault(); choose(+e.key - 1); }
 });
+window.addEventListener("resize", fitVeil);
 document.addEventListener("visibilitychange", function(){ if (document.hidden && SCREEN === "game" && RUN && !PAUSE.on && (RUN.phase === "play" || RUN.phase === "ok" || RUN.phase === "bad")) pause(); });
 
 render();
