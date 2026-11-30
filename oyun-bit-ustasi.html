@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bit Ustası · İkili sistem oyunu</title>
+<style>
+:root{--ink:#f6f3ff;--mute:#c4bde6;--dim:#958cc6;--line:#3d3570;--amb:#ffc93c;--mint:#3ff0a8;--coral:#ff6f61;--pink:#ff5fa2;--sky:#5cc8ff;--sans:"Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--tgt:84px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:#120e24}
+/* the light of the lamps falls from the top of the room; no pattern on purpose */
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.5 var(--sans);background:#120e24 radial-gradient(ellipse 110% 620px at 50% -180px,#47398a 0,#241c4a 46%,#120e24 100%) no-repeat}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{display:flex;align-items:center;gap:8px;padding:8px 14px;background:rgba(9,7,20,.8);border-bottom:2px solid #2c2558}
+.brand{display:flex;align-items:center;gap:10px;font:900 21px var(--sans);letter-spacing:-.01em;white-space:nowrap}
+.brand b{color:var(--amb)}
+.brand svg{flex:0 0 auto}
+.sp{flex:1}
+.key{background:#2d2659;color:var(--ink);border:2px solid #5a4fa0;border-bottom-width:5px;border-radius:10px;min-height:48px;min-width:48px;padding:6px 14px;font:800 16px var(--sans);display:inline-flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation}
+.key:active{transform:translateY(3px);border-bottom-width:2px}
+.key.go{background:var(--amb);color:#1f1638;border-color:#b98309}
+.key.big{min-height:58px;font-size:19px;padding:8px 26px}
+.key[aria-pressed=true]{background:var(--ink);color:#1f1638;border-color:#a99fe0}
+.key[disabled]{opacity:.55;cursor:default;transform:none;border-bottom-width:5px}
+.key svg{flex:0 0 auto}
+.key:focus-visible,.lamp:focus-visible,.mode:focus-visible,.ch:focus-visible,.tin:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.lang{display:flex;gap:4px}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 24px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.small{font-size:15px;color:var(--mute)}
+
+/* ---------- home ---------- */
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:20px 34px;align-items:center;padding:6px 0 14px}
+.hero h1{font:900 clamp(50px,8.4vw,96px)/.92 var(--sans);letter-spacing:-.035em;margin:0}
+.hero h1 span{color:var(--amb);text-shadow:0 0 34px rgba(255,201,60,.45)}
+.hero .sub{font:800 19px var(--sans);color:var(--mute);margin:10px 0 12px}
+.hero .lead{font-size:18px;margin:0 0 10px}
+.goals{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.goals li{display:flex;gap:10px;align-items:baseline;font-size:16px;color:var(--mute)}
+.goals li::before{content:"";flex:0 0 10px;height:10px;border-radius:50%;background:var(--amb);box-shadow:0 0 8px var(--amb);transform:translateY(-1px)}
+.demo.boot .lamp.on .halo,.demo.boot .lamp.on .lon{animation:boot .35s both;animation-delay:calc(var(--d) * 70ms + .15s)}
+@keyframes boot{from{opacity:0}to{opacity:1}}
+.demo .eqn{text-align:center;font:800 21px/1.3 var(--sans);margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.demo .eqn b{color:var(--amb);font-size:30px}
+.who{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 16px;margin:12px 0 16px}
+.who label{display:grid;gap:4px;font:800 15px var(--sans);color:var(--mute)}
+.tin{min-height:48px;width:280px;max-width:100%;border:2px solid #5a4fa0;border-radius:10px;background:#0f0b21;color:#fff;font:700 18px var(--sans);padding:8px 12px}
+.tin::placeholder{color:#8a81bb}
+.pick{font:900 24px var(--sans);margin:6px 0 10px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mode{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border:2px solid #3f3672;border-bottom-width:7px;border-radius:18px;padding:14px 16px 14px;min-height:262px;overflow:hidden;touch-action:manipulation}
+.mode:active{transform:translateY(3px);border-bottom-width:4px}
+.mode .art{width:100%;height:80px;display:block}
+.mode .nr{position:absolute;top:4px;right:12px;font:900 70px/1 var(--sans);color:rgba(255,255,255,.08)}
+.mode .nm{font:900 27px/1.1 var(--sans);margin-top:4px}
+.mode .ds{font-size:16px;line-height:1.4;color:#e3def8}
+.mode .mt{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 14px;font:700 15px var(--sans);color:var(--mute);align-items:center;width:100%}
+.mode .mt b{color:#fff}
+.mode .gl{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:900 16px var(--sans);padding:8px 14px;border-radius:10px;min-height:44px}
+.mode.make{background:linear-gradient(165deg,#4a3713 0,#2a2148 52%);border-color:#a07a1c}
+.mode.make .gl{background:var(--amb);color:#21180a}
+.mode.read{background:linear-gradient(165deg,#114536 0,#1f2347 52%);border-color:#22936a}
+.mode.read .gl{background:var(--mint);color:#082418}
+.mode.letter{background:linear-gradient(165deg,#4f1840 0,#2a1d48 52%);border-color:#b2457f}
+.mode.letter .gl{background:var(--pink);color:#2a0717}
+.opts{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:18px 0 0}
+.opts .lbl{font:800 16px var(--sans)}
+.lastres{margin-top:18px;border:2px dashed #5a4fa0;border-radius:16px;padding:12px 14px}
+.lastres h3{margin:0 0 6px;font:900 19px var(--sans)}
+
+/* ---------- lamp board ---------- */
+.board{--lamp:64px;position:relative;background:linear-gradient(#2c2558,#1a1536);border:2px solid #4b418a;border-radius:20px;padding:12px 8px 10px;box-shadow:0 22px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);transition:border-color .2s,box-shadow .2s}
+.board.n4{--lamp:80px}
+.lamps{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));max-width:calc(var(--n,8) * 110px);margin:0 auto}
+.lamp{background:none;border:0;border-radius:12px;padding:2px 0 4px;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;gap:1px;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button.lamp:hover .bez{stroke:#a99fe0}
+.lamp .pv{font:900 19px/1.35 var(--sans);color:var(--dim);font-variant-numeric:tabular-nums}
+.lamp .bulb{display:block;width:var(--lamp);max-width:100%;height:auto;aspect-ratio:1;overflow:visible}
+.bulb .halo{opacity:0;transition:opacity .18s .1s}
+.bulb .lon{opacity:0;transition:opacity .12s .1s}
+.bulb .bez{fill:#3a3168;stroke:#6f64ad;stroke-width:2}
+.bulb .loff{fill:#16112d}
+.bulb .rg{fill:none;stroke:rgba(255,255,255,.09);stroke-width:1.4}
+.bulb .hl{fill:#fff;opacity:.16}
+.lamp.on .halo,.lamp.on .lon{opacity:1}
+.lamp.on .bulb .rg{stroke:rgba(255,255,255,.5)}
+.lamp.on .bulb .hl{opacity:.7}
+.lamp .w{position:relative;display:block;width:4px;height:12px;background:#3d3570;border-radius:2px}
+.lamp.on .w{background:var(--amb);box-shadow:0 0 8px rgba(255,201,60,.85)}
+.lamp .w i{position:absolute;left:-4px;bottom:-5px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff,0 0 18px var(--amb);opacity:0}
+.lamp.feed .w i{animation:feed .2s linear}
+@keyframes feed{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-18px);opacity:0}}
+.lamp .sw{display:block;width:calc(var(--lamp) * .7);max-width:100%;height:auto;aspect-ratio:40/48}
+.sw .pl{fill:#110d25;stroke:#4f4590;stroke-width:2}
+.sw .lv{transform-box:view-box;transform-origin:20px 24px;transform:rotate(180deg);transition:transform .12s}
+.lamp.on .sw .lv{transform:rotate(0)}
+.sw .bat{stroke:#aba2da;stroke-width:6;stroke-linecap:round}
+.sw .tp{fill:#d2cbf2}
+.lamp.on .sw .tp{fill:var(--amb)}
+.sw .nut{fill:#5a4fa0;stroke:#8c82c8;stroke-width:1.5}
+.lamp .bd{font:800 26px/1.25 var(--mono);color:#6f66a3}
+.lamp.on .bd,.lamp.on .pv{color:var(--amb)}
+.lamp.fix{background:rgba(255,111,97,.13);box-shadow:inset 0 0 0 2px rgba(255,111,97,.75)}
+.bus{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));max-width:calc(var(--n,8) * 110px);margin:4px auto 0;height:8px;border-radius:4px;background:#100c22;overflow:hidden;position:relative}
+.bus i{display:block;margin:0 2px;border-radius:3px;background:#2a2353}
+.bus i.on{background:var(--amb);box-shadow:0 0 6px var(--amb)}
+.bus::after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(90deg,transparent,#fff,var(--mint),transparent);opacity:0}
+.board.win .bus::after{animation:flow .6s ease-in}
+@keyframes flow{0%{transform:translateX(-100%);opacity:1}100%{transform:translateX(340%);opacity:1}}
+.board.win{border-color:var(--mint);box-shadow:0 0 0 3px rgba(63,240,168,.28),0 22px 50px rgba(0,0,0,.45)}
+.board.miss{border-color:var(--coral)}
+.board.win .lamp.on .bulb{animation:pop .34s ease-out}
+@keyframes pop{40%{transform:scale(1.12)}}
+.shake{animation:sh .38s}
+@keyframes sh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+
+/* ---------- game ---------- */
+.game{max-width:1040px;margin:0 auto}
+.hud{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:8px 18px}
+.hm b{display:block;font:900 24px/1.1 var(--sans)}
+.hm span{font:700 15px var(--sans);color:var(--mute)}
+.score{text-align:right}
+.score small,.flame small{display:block;font:700 13px/1.2 var(--sans);color:var(--mute)}
+.score b{font:900 32px/1 var(--sans);font-variant-numeric:tabular-nums}
+.flame{display:flex;align-items:center;gap:6px;min-width:86px}
+.flame svg{width:34px;height:42px;overflow:visible;transition:transform .2s}
+.flame b{font:900 28px/1 var(--sans);font-variant-numeric:tabular-nums}
+.flame .fo{fill:none;stroke:#5a4fa0;stroke-width:2}
+.flame .fi{fill:none}
+.flame.s1 .fo{fill:#ff9a3d;stroke:#ffbf7a}
+.flame.s1 .fi{fill:#ffdf5a}
+.flame.s3 svg{transform:scale(1.14)}
+.flame.s3 .fo{fill:#ff5f2b;stroke:#ff9a6b}
+.flame.s3 .fi{fill:#ffe98a}
+.flame.s6 svg{transform:scale(1.3)}
+.flame.s6 .fo{fill:#ff2f6d;stroke:#ff8fb0}
+.flame.s6 .fi{fill:#fff6c4}
+.flame .fl{transform-box:view-box;transform-origin:20px 46px}
+.flame.s1 .fl{animation:flk .55s ease-in-out infinite alternate}
+@keyframes flk{from{transform:scale(1,1)}to{transform:scale(.93,1.07)}}
+.paused .flame .fl{animation-play-state:paused}
+.mx{font:900 14px var(--sans);background:var(--coral);color:#fff;border-radius:6px;padding:1px 6px}
+.mx:empty{display:none}
+.tbar{position:relative;height:16px;border-radius:8px;background:#0e0a1f;border:2px solid #3d3570;overflow:hidden;margin-top:8px}
+.tbar i{position:absolute;inset:0;background:linear-gradient(90deg,#3ff0a8,#ffc93c);transform-origin:0 50%}
+.tbar.low i{background:var(--coral)}
+.tbar.off i{background:#2c2558}
+.tline{display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 15px var(--sans);color:var(--mute);margin:5px 2px 10px;min-height:22px}
+.dots{display:flex;gap:6px;align-items:center}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid #5a4fa0;background:#16112d}
+.dots i.ok{background:var(--mint);border-color:#b8ffe0}
+.dots i.bad{background:var(--coral);border-color:#ffc2bb}
+.dots i.cur{border-color:var(--amb);box-shadow:0 0 0 2px rgba(255,201,60,.35)}
+.stage{position:relative;display:grid;gap:12px}
+.prompt{background:#19142f;border:2px solid #3d3570;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px}
+.prompt .lab{font:800 17px var(--sans);color:var(--mute)}
+.prompt .lab2{font-size:15px;color:var(--mute)}
+.prompt .big{font:900 var(--tgt)/1 var(--sans);color:#fff;text-shadow:0 0 30px rgba(255,201,60,.4);font-variant-numeric:tabular-nums}
+.prompt .big.q{color:var(--mint);text-shadow:0 0 30px rgba(63,240,168,.35)}
+.kr{display:flex;align-items:center;gap:14px;margin:4px 0}
+.kc{display:inline-flex;align-items:center;justify-content:center;width:104px;height:100px;border-radius:16px;background:linear-gradient(#fbf9ff,#d4cdf1);color:#1f1638;font:900 70px/1 var(--sans);box-shadow:0 8px 0 #7d74ad,0 14px 24px rgba(0,0,0,.45);margin-bottom:8px}
+.code{font:900 40px var(--sans);font-variant-numeric:tabular-nums;color:#fff}
+.code.q{color:var(--pink)}
+.word{display:flex;gap:6px;justify-content:center;align-items:flex-end;flex-wrap:wrap}
+.word .wl{font:800 15px var(--sans);color:var(--mute);margin-right:4px;align-self:center}
+.word span.c{width:34px;height:42px;border-bottom:4px solid #4b418a;font:900 28px/40px var(--sans);text-align:center;color:#fff}
+.word span.c.ok{color:var(--mint);border-color:var(--mint)}
+.word span.c.bad{color:var(--coral);border-color:var(--coral)}
+.word span.c.cur{color:var(--amb);border-color:var(--amb)}
+.ruler{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:3px;width:100%;max-width:400px;margin:6px 0 2px}
+.ruler.r10{grid-template-columns:repeat(10,minmax(0,1fr))}
+.ruler span{display:flex;flex-direction:column;align-items:center;font:800 15px/1.2 var(--sans);color:var(--dim);border-radius:5px;padding:2px 0 1px;background:#120e26}
+.ruler span small{font:800 11px/1.2 var(--sans);color:var(--amb);min-height:13px}
+.ruler span.an{color:#fff}
+.ruler span.tg{background:var(--pink);color:#2a0717}
+.ruler span.tg small{color:#2a0717}
+.hintx{margin:4px 0 0;font:700 16px var(--sans);color:#ffd2e6}
+.readout{position:relative;min-height:136px;background:#0f0b21;border:2px solid #3d3570;border-radius:16px;padding:10px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;overflow:hidden}
+.sumf{font:800 20px/1.35 var(--sans);font-variant-numeric:tabular-nums;color:var(--mute)}
+.sumf b{font:900 32px var(--sans);color:#fff}
+.sumf .chr{color:var(--pink)}
+.gap{font:800 17px var(--sans);color:var(--mute)}
+.gap.over{color:var(--coral)}
+.gap.hit{color:var(--mint)}
+.rvt{font:900 22px var(--sans)}
+.rv.ok .rvt{color:var(--mint)}
+.rvt .pts{color:#fff;background:rgba(63,240,168,.22);border-radius:7px;padding:0 7px}
+.rv.bad .rvt{color:var(--coral)}
+.rvb{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;font:900 30px var(--sans);font-variant-numeric:tabular-nums}
+.rvb .eq{color:var(--mute);font-weight:700}
+.bw{display:inline-flex;flex-direction:column;align-items:center}
+.bits{display:inline-grid;grid-auto-flow:column;grid-auto-columns:18px;font:800 28px/1.1 var(--mono);color:var(--amb);text-align:center}
+.volt{display:block;width:0;min-width:100%;height:25px}
+.volt .vb{stroke:#3d3570;stroke-width:1}
+.volt .vt{fill:none;stroke:var(--mint);stroke-width:2.6;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:0}
+.rv.go .volt .vt{animation:draw .7s linear}
+@keyframes draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.rvf{font:700 17px var(--sans);color:var(--mute)}
+.why{font:700 16px var(--sans);color:#ffd5cf}
+.fly{position:absolute;right:16px;top:8px;font:900 26px var(--sans);color:var(--mint);pointer-events:none;animation:fly 1s ease-out both}
+@keyframes fly{0%{transform:translateY(16px);opacity:0}25%{opacity:1}100%{transform:translateY(-14px);opacity:0}}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:58px;align-items:center}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+.ch{min-height:74px;border-radius:16px;border:2px solid #5a4fa0;border-bottom-width:7px;background:#2d2659;font:900 36px var(--sans);font-variant-numeric:tabular-nums;touch-action:manipulation}
+.ch:active{transform:translateY(3px);border-bottom-width:4px}
+.ch.ok{background:var(--mint);color:#082418;border-color:#1c9e68}
+.ch.bad{background:var(--coral);color:#2b0d09;border-color:#b9473c}
+.ch[disabled]{cursor:default}
+.veil{position:absolute;inset:-4px;z-index:10;background:rgba(13,9,28,.97);border-radius:20px;display:flex;align-items:flex-start;justify-content:center;padding:22px 16px;text-align:center;overflow:auto}
+.veil[hidden]{display:none}
+.vbox{max-width:600px}
+.vdone{font:800 18px var(--sans);color:var(--mint);margin:0 0 6px}
+.lvn{font:900 clamp(46px,8vw,80px)/1 var(--sans);color:var(--amb);text-shadow:0 0 30px rgba(255,201,60,.4);letter-spacing:-.02em}
+.vbox h2{font:900 28px/1.15 var(--sans);margin:4px 0 8px}
+.vbox p{margin:0 0 8px;font-size:18px}
+.vbox .tip{color:var(--amb);font-weight:700}
+.vbox .tl{color:var(--mute);font-size:16px}
+.chase{display:flex;gap:8px;justify-content:center;margin:12px 0 10px}
+.chase span{display:flex;flex-direction:column;align-items:center;gap:2px;font:800 14px var(--sans);color:var(--mute)}
+.chase i{width:24px;height:24px;border-radius:50%;background:var(--amb);border:2px solid #ffe59a;box-shadow:0 0 12px var(--amb)}
+.chase.run i{animation:lit .5s both;animation-delay:calc(var(--d) * 90ms)}
+@keyframes lit{from{background:#2c2558;border-color:#5a4fa0;box-shadow:none}to{background:var(--amb);border-color:#ffe59a;box-shadow:0 0 12px var(--amb)}}
+
+/* ---------- result ---------- */
+.result{max-width:660px;margin:0 auto}
+.ticket{position:relative;background:#fbf7ea;color:#1f1638;border-radius:20px;padding:18px 18px 16px;box-shadow:0 26px 60px rgba(0,0,0,.5)}
+.ticket::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;border-radius:20px 20px 0 0;background:linear-gradient(90deg,var(--amb),var(--mint),var(--pink))}
+.th{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font:800 16px var(--sans);color:#5b4f8f;margin-top:6px}
+.rhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0}
+.rate{display:flex;gap:4px}
+.rate .lamp{padding:0}
+.rate .bulb{width:52px}
+.rate .bulb .bez{fill:#2c2558}
+.rtx{font:900 30px/1.1 var(--sans)}
+.rec{display:inline-block;background:var(--coral);color:#fff;font:900 16px var(--sans);border-radius:8px;padding:3px 10px}
+.ticket .who{margin:6px 0 10px}
+.ticket .who label{color:#5b4f8f}
+.ticket .tin{background:#fff;color:#1f1638;border-color:#1f1638}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid #1f1638;border-radius:12px;overflow:hidden;margin:8px 0 10px}
+.stat{padding:10px 12px;border-right:2px solid #1f1638;background:#fff}
+.stat:last-child{border-right:0}
+.stat b{display:block;font:900 28px/1.1 var(--sans);font-variant-numeric:tabular-nums}
+.stat span{font:700 14px var(--sans);color:#5b4f8f}
+.ticket .small{color:#4a4070}
+textarea{width:100%;font:15px/1.4 var(--mono);border:2px solid #1f1638;border-radius:10px;padding:10px;resize:none;background:#fff;color:#1f1638}
+.ticket .key{background:#1f1638;color:#fff;border-color:#000}
+.ticket .key.go{background:var(--amb);color:#1f1638;border-color:#8a6100}
+.after{font:700 15px var(--sans);color:#157a47}
+.lastres .after{color:var(--mint)}
+
+/* ---------- about + teacher notes ---------- */
+.about,#notes{max-width:1100px;margin:0 auto;padding:6px 16px 22px;color:var(--mute);font-size:16px}
+.about details{border-top:2px solid #2c2558;padding:8px 0}
+.about summary,#notes summary{cursor:pointer;font:900 17px var(--sans);color:#fff;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.about summary::before,#notes summary::before{content:"+";font:900 20px var(--sans);color:var(--amb);width:20px}
+details[open]>summary::before{content:"\2212"}
+#notes{border-top:2px solid #2c2558;padding-bottom:48px}
+#notes h3{color:#fff;font:900 18px var(--sans);margin:16px 0 4px}
+#notes ol,#notes ul{margin:4px 0 8px;padding-left:22px}
+#notes li{margin:3px 0}
+#notes table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
+#notes td,#notes th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+#notes th{color:#fff}
+.tw{overflow-x:auto}
+.mono{font-family:var(--mono)}
+
+/* ---------- teacher screen / projector ---------- */
+html.proj{--mute:#e6e1ff;--dim:#c4bce9;--tgt:150px}
+html.proj body{background:#0a0716;font-size:20px}
+html.proj main{max-width:1440px}
+html.proj .board{--lamp:88px;border-width:3px}
+html.proj .board.n4{--lamp:120px}
+html.proj .lamps,html.proj .bus{max-width:calc(var(--n,8) * 150px)}
+html.proj .lamp .pv{font-size:28px}
+html.proj .lamp .bd{font-size:38px}
+html.proj .sumf{font-size:28px}
+html.proj .sumf b{font-size:46px}
+html.proj .bits{grid-auto-columns:26px;font-size:40px}
+html.proj .rvb{font-size:42px}
+html.proj .hm b{font-size:30px}
+html.proj .score b,html.proj .flame b{font-size:42px}
+html.proj .kc{width:140px;height:136px;font-size:96px}
+html.proj .code{font-size:56px}
+html.proj .ch{font-size:52px;min-height:100px}
+
+@media (min-width:900px){
+  :root{--tgt:124px}
+  .stage{grid-template-columns:300px minmax(0,1fr);grid-template-areas:"p b" "p r" "p c";align-items:start}
+  html.proj .stage{grid-template-columns:380px minmax(0,1fr)}
+  .stage>.prompt{grid-area:p;align-self:stretch}
+  .stage>.board{grid-area:b}
+  .stage>.readout{grid-area:r;min-height:122px}
+  .stage>.ctrls{grid-area:c}
+  .ch{min-height:64px}
+  .stage .word .wl{flex:0 0 100%;margin:0}
+}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr}
+  .modes{grid-template-columns:1fr}
+  .mode{min-height:0}
+  .mode .art{height:66px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  :root,html.proj{--tgt:64px}
+  .top{padding:6px 8px;gap:6px}
+  .top .lb{display:none}
+  .key.ic{min-width:44px;min-height:44px;padding:4px 8px}
+  .lang .key{min-width:44px;min-height:44px;padding:4px 8px}
+  main{padding:12px 8px 20px}
+  .board,html.proj .board{--lamp:40px;margin:0 -8px;border-left:0;border-right:0;border-radius:0;padding:10px 4px 8px}
+  .board.n4,html.proj .board.n4{--lamp:64px}
+  .veil{inset:-4px -8px}
+  .lamp .pv,html.proj .lamp .pv{font-size:16px}
+  .lamp .bd,html.proj .lamp .bd{font-size:22px}
+  .hud{gap:6px 10px}
+  .hm b,html.proj .hm b{font-size:18px}
+  .hm span{font-size:13px}
+  .score b,.flame b,html.proj .score b,html.proj .flame b{font-size:24px}
+  .flame{min-width:64px;gap:3px}
+  .flame svg{width:26px;height:32px}
+  .hud .key .lb{display:none}
+  .kc,html.proj .kc{width:76px;height:74px;font-size:52px;border-radius:12px}
+  .code,html.proj .code{font-size:32px}
+  .sumf,html.proj .sumf{font-size:17px}
+  .sumf b,html.proj .sumf b{font-size:26px}
+  .rvb,html.proj .rvb{font-size:24px}
+  .bits,html.proj .bits{grid-auto-columns:16px;font-size:24px}
+  .ch,html.proj .ch{font-size:30px;min-height:66px}
+  .word span.c{width:28px;height:36px;font-size:24px;line-height:34px}
+  .stat{padding:8px}
+  .stat b{font-size:22px}
+  .rtx{font-size:24px}
+  .vbox h2{font-size:24px}
+  .vbox p{font-size:17px}
+}
+@media (max-width:400px){
+  .brand svg{display:none}
+  .brand{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<radialGradient id="gLens" cx="44%" cy="40%" r="66%"><stop offset="0" stop-color="#fffef2"/><stop offset=".33" stop-color="#ffe36b"/><stop offset=".78" stop-color="#ffae22"/><stop offset="1" stop-color="#ee7a00"/></radialGradient>
+<radialGradient id="gHalo"><stop offset="0" stop-color="#ffd23f" stop-opacity=".8"/><stop offset=".5" stop-color="#ffb020" stop-opacity=".28"/><stop offset="1" stop-color="#ffb020" stop-opacity="0"/></radialGradient>
+</defs></svg>
+<header class="top" id="top"></header>
+<main id="app"></main>
+<footer class="about" id="about"></footer>
+<section id="notes"></section>
+<script>
+(function(){
+"use strict";
+var KEY = "bit-ustasi-v1";
+var P = {lang:"tr", name:"", sound:false, timer:true, proj:false, best:{}, last:null};
+try { var sv = JSON.parse(localStorage.getItem(KEY) || "{}"); for (var k in sv) if (Object.prototype.hasOwnProperty.call(P, k)) P[k] = sv[k]; } catch (e) {}
+if (P.lang !== "en") P.lang = "tr";
+if (!P.best || typeof P.best !== "object") P.best = {};
+if (typeof P.name !== "string") P.name = "";
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
+function t(en, tr){ return P.lang === "tr" ? tr : en; }
+function L(a){ return a[P.lang === "tr" ? 1 : 0]; }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+function $(id){ return document.getElementById(id); }
+function nf(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, P.lang === "tr" ? "." : ","); }
+function bin(v, n){ var s = v.toString(2); while (s.length < n) s = "0" + s; return s; }
+function when(ms){ var d = new Date(ms), p = function(n){ return String(n).padStart(2, "0"); }; return p(d.getDate()) + "." + p(d.getMonth() + 1) + "." + d.getFullYear() + " " + p(d.getHours()) + ":" + p(d.getMinutes()); }
+function rnd(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+function shuffle(a){ for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+function range(n){ var o = []; for (var i = 0; i < n; i++) o.push(i); return o; }
+function vals(n){ var o = []; for (var i = n - 1; i >= 0; i--) o.push(1 << i); return o; }
+function ones(v){ return bin(v, 8).split("1").length - 1; }
+/* the values of the lamps that are on, biggest first: 165 -> "128 + 32 + 4 + 1" */
+function formula(v, n){ var p = vals(n).filter(function(x){ return v & x; }); return p.length ? p.join(" + ") : "0"; }
+var REDUCED = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches);
+
+/* ---------- DATA ---------- */
+/* letters stay inside ASCII: A–Z, a–z and digits. Turkish words avoid ç ğ ı İ ö ş ü. */
+var WORDS = {
+  up1:{tr:["LAMBA","KABLO","EKRAN","ROBOT","MODEM"], en:["LIGHT","CABLE","PIXEL","ROBOT","SOUND"]},
+  up2:{tr:["ZAMAN","MOTOR","BULUT","ROKET","KALEM"], en:["MOUSE","LEVEL","SPEED","PLANT","RADIO"]},
+  mix:{tr:["bayt8","oyun1","kod42","bit16","renk3"], en:["byte8","game1","code7","bit16","run42"]}
+};
+var STREAK_TIP = ["Right answers in a row make a streak. At 3 the points are ×1.5, at 6 they are ×2.","Üst üste doğrular seri yapar. Seri 3 olunca puan ×1,5, seri 6 olunca ×2 olur."];
+var MODES = {
+  make:{nm:["Make the number","Sayıyı yap"], ds:["A target number appears. We switch lamps on and off to make it before the time runs out.","Bir hedef sayı geliyor. Süre bitmeden lambaları yakıp söndürerek o sayıyı yapıyoruz."],
+    levels:[
+      {n:4, rounds:5, time:20, lo:1, hi:15, ttl:["4 lamps","4 lamba"],
+       tx:["Our lamps are 8, 4, 2 and 1. We tap a lamp to switch it on or off. The lamps that are on are added up. When the sum is the target, we win the round.","Lambalarımız 8, 4, 2 ve 1. Bir lambaya dokunuyoruz; yanıyor ya da sönüyor. Yanan lambalar toplanıyor. Toplam hedefe eşit olunca turu kazanıyoruz."],
+       tip:["We start with the biggest lamp. If it fits, we switch it on.","Büyük lambadan başlıyoruz. Sığıyorsa yakıyoruz."]},
+      {n:8, rounds:5, time:25, lo:16, hi:127, ttl:["8 lamps","8 lamba"],
+       tx:["Four new lamps: 128, 64, 32 and 16. Now we have one byte: eight bits. The numbers are between 16 and 127.","Dört yeni lamba geldi: 128, 64, 32 ve 16. Artık bir baytımız var: sekiz bit. Sayılar 16 ile 127 arasında."],
+       tip:["Example: 100 = 64 + 32 + 4.","Örnek: 100 = 64 + 32 + 4."]},
+      {n:8, rounds:5, time:20, lo:128, hi:255, fixed:165, ttl:["Big numbers","Büyük sayılar"],
+       tx:["The numbers are between 128 and 255. So the 128 lamp is always on. Then we look at what is left.","Sayılar 128 ile 255 arasında. Yani 128 lambası hep yanık. Sonra kalana bakıyoruz."],
+       tip:["Example: 165 = 128 + 32 + 4 + 1 = 10100101.","Örnek: 165 = 128 + 32 + 4 + 1 = 10100101."]},
+      {n:8, rounds:5, time:15, lo:1, hi:255, ttl:["Speed","Hız"],
+       tx:["Any number from 1 to 255 can come. We have less time now.","1 ile 255 arasında her sayı gelebilir. Süremiz kısaldı."],
+       tip:["Big lamps first, then the small ones.","Önce büyük lambalar, sonra küçükler."]}
+    ]},
+  read:{nm:["Read the lights","Işıkları oku"], ds:["The lamps are already on. We add up their values and pick the right number from three.","Lambalar yanık geliyor. Değerlerini topluyoruz ve üç sayıdan doğrusunu seçiyoruz."],
+    levels:[
+      {n:4, rounds:6, time:12, lo:1, hi:15, ttl:["4 lamps","4 lamba"],
+       tx:["Some lamps are on. We add up the values of the lamps that are on. Then we tap the right number.","Bazı lambalar yanıyor. Yanan lambaların değerlerini topluyoruz. Sonra doğru sayıya dokunuyoruz."],
+       tip:["Example: 8 and 2 are on. 8 + 2 = 10.","Örnek: 8 ve 2 yanıyor. 8 + 2 = 10."]},
+      {n:8, rounds:6, time:12, lo:3, hi:255, minOn:2, ttl:["8 lamps","8 lamba"],
+       tx:["Now there are eight lamps. The biggest value, 128, is on the left.","Şimdi sekiz lamba var. En büyük değer, 128, en solda."],
+       tip:["10100101 = 128 + 32 + 4 + 1 = 165.","10100101 = 128 + 32 + 4 + 1 = 165."]},
+      {n:8, rounds:6, time:8, lo:3, hi:255, minOn:2, near:true, ttl:["Fast and close","Hızlı ve yakın"],
+       tx:["The three numbers are very close now. One lamp makes the difference.","Üç sayı artık birbirine çok yakın. Farkı tek bir lamba yapıyor."],
+       tip:["We check every lamp, the small ones too.","Her lambaya bakıyoruz, küçükler dahil."]}
+    ]},
+  letter:{nm:["Make the letter","Harf yap"], ds:["A letter appears. The computer keeps every letter as a number (ASCII). We make that number with the lamps.","Bir harf geliyor. Bilgisayar her harfi bir sayı olarak saklar (ASCII). O sayıyı lambalarla yapıyoruz."],
+    levels:[
+      {n:8, w:"up1", show:true, time:25, ttl:["Capital letters","Büyük harfler"],
+       tx:["The computer keeps every letter as a number. This list of numbers is called ASCII. The number is written next to the letter. We make it with the lamps. The letters make a word.","Bilgisayar her harfi bir sayı olarak saklar. Bu sayı listesinin adı ASCII. Sayı harfin yanında yazıyor. Onu lambalarla yapıyoruz. Harfler bir kelime oluşturuyor."],
+       tip:["A = 65 = 01000001.","A = 65 = 01000001."]},
+      {n:8, w:"up2", show:false, time:25, ttl:["Find the number","Sayıyı bulalım"],
+       tx:["Now the number is hidden. The letters are in order: A = 65, B = 66, C = 67. The letter strip shows some numbers. We count from the nearest one. The hint button shows the number, but the round gives fewer points.","Artık sayı yazmıyor. Harfler sırayla gider: A = 65, B = 66, C = 67. Harf şeridinde bazı sayılar yazıyor. En yakın sayıdan sayıyoruz. İpucu düğmesi sayıyı gösterir, ama o tur daha az puan getirir."],
+       tip:["Under the lamps we see which letter our number is.","Lambaların altında sayımızın hangi harf olduğunu görüyoruz."]},
+      {n:8, w:"mix", show:false, time:20, ttl:["Small letters and digits","Küçük harf ve rakam"],
+       tx:["Small letters start at 97: a = 97. A small letter is always 32 more than its capital. Digits start at 48: 0 = 48, 1 = 49.","Küçük harfler 97'den başlar: a = 97. Küçük harf, büyük hâlinden hep 32 fazladır. Rakamlar 48'den başlar: 0 = 48, 1 = 49."],
+       tip:["The digit 7 is not stored as 7. It is 55.","7 rakamı 7 olarak saklanmaz. 55'tir."]}
+    ]}
+};
+var ORDER = ["make","read","letter"];
+function roundsOf(m){ return MODES[m].levels.reduce(function(s, lv){ return s + (lv.rounds || 5); }, 0); }
+
+/* ---------- ICONS (drawn for this page) ---------- */
+var IC = {
+  play:'<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3l10 6-10 6z" fill="currentColor"/></svg>',
+  pause:'<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="3" width="4.5" height="12" rx="1" fill="currentColor"/><rect x="10.5" y="3" width="4.5" height="12" rx="1" fill="currentColor"/></svg>',
+  sndOn:'<svg width="24" height="20" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 7h4l5-4v14l-5-4H2z" fill="currentColor"/><path d="M14.5 6.5c1.3 1 2 2.2 2 3.5s-.7 2.5-2 3.5M17.5 3.5c2 1.7 3.2 4 3.2 6.5s-1.2 4.8-3.2 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  sndOff:'<svg width="24" height="20" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 7h4l5-4v14l-5-4H2z" fill="currentColor"/><path d="M15 7l6 6M21 7l-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  proj:'<svg width="24" height="20" viewBox="0 0 24 20" aria-hidden="true"><rect x="2" y="2" width="20" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 14v3M7.5 18.5h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  power:'<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5.3 4.8a6 6 0 1 0 7.4 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  skip:'<svg width="20" height="18" viewBox="0 0 20 18" aria-hidden="true"><path d="M2 3.5l7 5.5-7 5.5zM10 3.5l7 5.5-7 5.5z" fill="currentColor"/></svg>',
+  hint:'<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M11.3 11.3l4.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  copy:'<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="6" y="6" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12V4a1 1 0 0 1 1-1h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  home:'<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 8.5L9 2.5l7 6V16h-4.5v-4.5h-5V16H2z" fill="currentColor"/></svg>',
+  again:'<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M14.5 9.5a5.5 5.5 0 1 1-1.7-4.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M14.5 1.5v4.2h-4.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+function logo(){
+  var s = "10100101", h = "";
+  for (var i = 0; i < 8; i++) h += '<circle cx="' + (5 + i * 9) + '" cy="7" r="3.6" fill="' + (s.charAt(i) === "1" ? "#ffc93c" : "#3d3570") + '"/>';
+  return '<svg width="76" height="14" viewBox="0 0 76 14" aria-hidden="true">' + h + '</svg>';
+}
+function bulbSVG(){ return '<svg class="bulb" viewBox="0 0 60 60" aria-hidden="true"><circle class="halo" cx="30" cy="30" r="30" fill="url(#gHalo)"/><circle class="bez" cx="30" cy="30" r="21"/><circle class="loff" cx="30" cy="30" r="15"/><circle class="lon" cx="30" cy="30" r="15" fill="url(#gLens)"/><circle class="rg" cx="30" cy="30" r="10.5"/><circle class="rg" cx="30" cy="30" r="5.5"/><ellipse class="hl" cx="24.5" cy="23.5" rx="4.5" ry="2.6"/></svg>'; }
+function swSVG(){ return '<svg class="sw" viewBox="0 0 40 48" aria-hidden="true"><rect class="pl" x="7" y="4" width="26" height="40" rx="7"/><g class="lv"><line class="bat" x1="20" y1="24" x2="20" y2="10"/><circle class="tp" cx="20" cy="10" r="5"/></g><circle class="nut" cx="20" cy="24" r="5.5"/></svg>'; }
+function flameSVG(){ return '<svg viewBox="0 0 40 48" aria-hidden="true"><g class="fl"><path class="fo" d="M20 2C27 12 36 19 35 32C34 42 27 47 20 47C12 47 5 42 5 32C5 24 11 20 12 11C15 15 17 19 17 23C20 16 22 9 20 2Z"/><path class="fi" d="M20 21C24 27 28 31 27 37C26.5 42 23.5 45 20 45C16 45 13 42 13 37C13 32 17 29 20 21Z"/></g></svg>'; }
+/* one lamp column: value, lamp, wire, switch, bit */
+function lampHTML(i, val, on, live, extra){
+  var tag = live ? "button" : "div";
+  var a = live ? ' type="button" data-act="lamp" aria-pressed="' + !!on + '" aria-label="' + t("Lamp ", "Lamba ") + val + '"'
+               : ' role="img" aria-label="' + val + ': ' + (on ? t("on","yanık") : t("off","sönük")) + '"';
+  return '<' + tag + ' class="lamp' + (on ? ' on' : '') + (extra || '') + '" data-i="' + i + '"' + a + '><span class="pv">' + val + '</span>' + bulbSVG() +
+    '<span class="w"><i></i></span>' + swSVG() + '<span class="bd">' + (on ? 1 : 0) + '</span></' + tag + '>';
+}
+function voltSVG(s){
+  var w = 18, W = s.length * w, d = "", py = null, y, i;
+  for (i = 0; i < s.length; i++) { y = s.charAt(i) === "1" ? 4 : 21; d += (i === 0 ? "M1 " + y : (py !== y ? " V" + y : "")) + " H" + ((i + 1) * w - (i === s.length - 1 ? 1 : 0)); py = y; }
+  return '<svg class="volt" viewBox="0 0 ' + W + ' 25" preserveAspectRatio="none" aria-hidden="true"><path class="vb" vector-effect="non-scaling-stroke" d="M0 21.5 H' + W + '"/><path class="vt" vector-effect="non-scaling-stroke" pathLength="100" d="' + d + '"/></svg>';
+}
+function bitsHTML(s){ return '<span class="bw"><span class="bits" aria-label="' + s + '">' + s.split("").map(function(c){ return '<span>' + c + '</span>'; }).join("") + '</span>' + voltSVG(s) + '</span>'; }
+function artMake(){
+  var on = [1,1,0,1], v = [8,4,2,1], h = "";
+  for (var i = 0; i < 4; i++) { var x = 18 + i * 34;
+    h += '<circle cx="' + x + '" cy="22" r="13" fill="' + (on[i] ? '#ffc93c' : '#1a1536') + '" stroke="' + (on[i] ? '#fff1b8' : '#6f64ad') + '" stroke-width="2"/>' +
+      '<path d="M' + x + ' 36v12" stroke="' + (on[i] ? '#ffc93c' : '#4b418a') + '" stroke-width="3"/><rect x="' + (x - 7) + '" y="48" width="14" height="22" rx="4" fill="#110d25" stroke="#6f64ad" stroke-width="2"/>' +
+      '<path d="M' + x + ' 59V' + (on[i] ? 50 : 68) + '" stroke="' + (on[i] ? '#ffc93c' : '#aba2da') + '" stroke-width="4" stroke-linecap="round"/>'; }
+  return '<svg class="art" viewBox="0 0 220 80" preserveAspectRatio="xMinYMid meet" aria-hidden="true">' + h +
+    '<path d="M150 40h10" stroke="#ffc93c" stroke-width="3"/><rect x="162" y="12" width="54" height="50" rx="10" fill="#110d25" stroke="#ffc93c" stroke-width="2.5"/><text x="189" y="48" text-anchor="middle" font-family="Avenir Next,Segoe UI,Roboto,sans-serif" font-weight="900" font-size="30" fill="#fff">13</text></svg>';
+}
+function artRead(){
+  var on = [1,0,1,0], h = "";
+  for (var i = 0; i < 4; i++) { var x = 18 + i * 34; h += '<circle cx="' + x + '" cy="20" r="13" fill="' + (on[i] ? '#ffc93c' : '#1a1536') + '" stroke="' + (on[i] ? '#fff1b8' : '#6f64ad') + '" stroke-width="2"/>'; }
+  var c = [["5",0],["10",1],["2",0]];
+  c.forEach(function(o, j){ var x = 4 + j * 46; h += '<rect x="' + x + '" y="44" width="40" height="32" rx="8" fill="' + (o[1] ? '#3ff0a8' : '#2d2659') + '" stroke="' + (o[1] ? '#b8ffe0' : '#5a4fa0') + '" stroke-width="2"/><text x="' + (x + 20) + '" y="67" text-anchor="middle" font-family="Avenir Next,Segoe UI,Roboto,sans-serif" font-weight="900" font-size="19" fill="' + (o[1] ? '#082418' : '#fff') + '">' + o[0] + '</text>'; });
+  return '<svg class="art" viewBox="0 0 220 80" preserveAspectRatio="xMinYMid meet" aria-hidden="true">' + h + '</svg>';
+}
+function artLetter(){
+  var s = "01000001", h = '<rect x="4" y="8" width="58" height="56" rx="10" fill="#d4cdf1"/><rect x="4" y="4" width="58" height="54" rx="10" fill="#fbf9ff"/><text x="33" y="45" text-anchor="middle" font-family="Avenir Next,Segoe UI,Roboto,sans-serif" font-weight="900" font-size="38" fill="#1f1638">A</text><path d="M70 32h14m-5-5l5 5-5 5" fill="none" stroke="#ff5fa2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+  for (var i = 0; i < 8; i++) h += '<circle cx="' + (98 + i * 15) + '" cy="20" r="5.5" fill="' + (s.charAt(i) === "1" ? '#ffc93c' : '#2c2558') + '" stroke="' + (s.charAt(i) === "1" ? '#fff1b8' : '#5a4fa0') + '" stroke-width="1.5"/>';
+  return '<svg class="art" viewBox="0 0 220 80" preserveAspectRatio="xMinYMid meet" aria-hidden="true">' + h + '<text x="150" y="62" text-anchor="middle" font-family="Avenir Next,Segoe UI,Roboto,sans-serif" font-weight="900" font-size="26" fill="#fff">= 65</text></svg>';
+}
+var ART = {make:artMake, read:artRead, letter:artLetter};
+
+/* ---------- SOUND: off by default; plays only after the player switched it on and tapped ---------- */
+var AC = null, GESTURE = false;
+function audio(){
+  if (!P.sound || !GESTURE) return null;
+  try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch (e) { AC = null; }
+  return AC;
+}
+function beep(f, d, type, vol, at){
+  var a = audio(); if (!a) return;
+  try {
+    var t0 = a.currentTime + (at || 0), o = a.createOscillator(), g = a.createGain();
+    o.type = type || "sine"; o.frequency.setValueAtTime(f, t0);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol || 0.08, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+    o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0 + d + 0.03);
+  } catch (e) {}
+}
+function sfx(k){
+  if (!P.sound) return;
+  if (k === "on") beep(880, 0.05, "square", 0.03);
+  else if (k === "off") beep(520, 0.05, "square", 0.025);
+  else if (k === "win") { beep(660, 0.09, "triangle", 0.1); beep(990, 0.16, "triangle", 0.1, 0.08); }
+  else if (k === "miss") { beep(196, 0.2, "sawtooth", 0.045); beep(147, 0.26, "sawtooth", 0.04, 0.12); }
+  else if (k === "level") [523, 659, 784, 1047].forEach(function(f, i){ beep(f, 0.13, "triangle", 0.08, i * 0.09); });
+  else if (k === "end") [784, 988, 1175, 1568].forEach(function(f, i){ beep(f, 0.16, "triangle", 0.08, i * 0.11); });
+}
+document.addEventListener("pointerdown", function(){ GESTURE = true; }, true);
+document.addEventListener("keydown", function(){ GESTURE = true; }, true);
+
+/* ---------- GAME STATE ---------- */
+var SCREEN = "home", RUN = null, RAF = 0, PAUSE = {on:false, at:0}, PT = 0;
+/* game clock: stops while paused */
+function gnow(){ return (PAUSE.on ? PAUSE.at : performance.now()) - PT; }
+function M(){ return MODES[RUN.mode]; }
+function LV(){ return M().levels[RUN.li]; }
+function targets(lv){
+  var out = [], tries = 0, v;
+  if (lv.fixed) out.push(lv.fixed);
+  while (out.length < lv.rounds && tries++ < 1000) { v = rnd(lv.lo, lv.hi); if (out.indexOf(v) < 0 && (!lv.minOn || ones(v) >= lv.minOn)) out.push(v); }
+  return shuffle(out);
+}
+/* three choices: the answer and two typical mistakes (wrong side, counting lamps, one lamp misread) */
+function makeChoices(v, n, near){
+  var max = (1 << n) - 1, seen = {}, out = [{v:v, k:"ok"}], s = bin(v, n), i, order;
+  seen[v] = 1;
+  function add(x, k){ if (out.length < 3 && x >= 0 && x <= max && !seen[x]) { seen[x] = 1; out.push({v:x, k:k}); } }
+  if (near) { order = shuffle([0, 1, 2, 3, 4]); for (i = 0; i < order.length; i++) add(v ^ (1 << order[i]), "flip"); }
+  else {
+    add(parseInt(s.split("").reverse().join(""), 2), "rev");
+    if (n === 4) add(s.split("1").length - 1, "count");
+    order = shuffle(range(n)); for (i = 0; i < n; i++) add(v ^ (1 << order[i]), "flip");
+  }
+  for (i = 1; out.length < 3 && i < 300; i++) { add(v + i, "near"); add(v - i, "near"); }
+  return shuffle(out);
+}
+function prepLevel(){
+  var lv = LV();
+  RUN.ri = 0; RUN.res = []; RUN.lvOk = 0;
+  if (RUN.mode === "letter") { var list = WORDS[lv.w][P.lang]; RUN.word = list[rnd(0, list.length - 1)]; RUN.q = RUN.word.split("").map(function(c){ return c.charCodeAt(0); }); }
+  else { RUN.word = null; RUN.q = targets(lv); }
+  RUN.r = blankRound();
+}
+function blankRound(){ var lv = LV(), b = []; for (var i = 0; i < lv.n; i++) b.push(0); return {v:RUN.q[0], n:lv.n, bits:b, lim:lv.time * 1000, t0:0, used:0, hint:false, res:null, pts:0, ch:null, choices:null, picked:null, mine:null, blank:true}; }
+function startMode(mode){
+  RUN = {mode:mode, li:0, ri:0, score:0, shown:0, streak:0, bestStreak:0, ok:0, total:0, phase:"intro", res:[], lvOk:0, timer:!!P.timer, veil:"intro", prev:null};
+  PAUSE = {on:false, at:0}; PT = 0; document.documentElement.classList.remove("paused");
+  prepLevel(); SCREEN = "game"; render(); window.scrollTo(0, 0); loopStart();
+  var b = document.querySelector('[data-act="begin"]'); if (b) b.focus({preventScroll:true});
+}
+function startRound(){
+  var lv = LV(), v = RUN.q[RUN.ri], n = lv.n, bits = [], i;
+  for (i = 0; i < n; i++) bits.push(RUN.mode === "read" ? (v >> (n - 1 - i)) & 1 : 0);
+  RUN.r = {v:v, n:n, bits:bits, lim:lv.time * 1000, t0:gnow(), used:0, hint:false, res:null, pts:0,
+           ch:RUN.mode === "letter" ? String.fromCharCode(v) : null,
+           choices:RUN.mode === "read" ? makeChoices(v, n, lv.near) : null, picked:null, mine:null};
+  RUN.phase = "play"; RUN.veil = null;
+  drawStage(); hideVeil();
+}
+function cur(){ var r = RUN.r, s = 0; for (var i = 0; i < r.n; i++) if (r.bits[i]) s += 1 << (r.n - 1 - i); return s; }
+function mult(){ return RUN.streak >= 6 ? 2 : RUN.streak >= 3 ? 1.5 : 1; }
+function points(r){
+  var base = r.hint ? 50 : 100, sp = (!r.hint && RUN.timer) ? Math.round(50 * Math.max(0, 1 - r.used / r.lim)) : 0;
+  return Math.round((base + sp) * mult());
+}
+function win(){
+  var r = RUN.r; r.used = gnow() - r.t0; r.res = "ok";
+  RUN.streak++; if (RUN.streak > RUN.bestStreak) RUN.bestStreak = RUN.streak;
+  r.pts = points(r); RUN.score += r.pts; RUN.ok++; RUN.lvOk++; RUN.total++; RUN.res.push("ok");
+  RUN.phase = "ok"; RUN.revealEnd = gnow() + (RUN.mode === "letter" ? 1700 : 1500);
+  sfx("win"); drawStage(true);
+}
+function miss(kind, picked){
+  var r = RUN.r, i; r.used = gnow() - r.t0; r.res = kind; r.picked = picked == null ? null : picked;
+  RUN.streak = 0; RUN.total++; RUN.res.push("bad");
+  if (RUN.mode !== "read") { r.mine = r.bits.slice(); for (i = 0; i < r.n; i++) r.bits[i] = (r.v >> (r.n - 1 - i)) & 1; }
+  RUN.phase = "bad"; sfx("miss"); drawStage(true);
+  if (!REDUCED) { var b = $("board"); if (b) { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); } }
+  var nx = document.querySelector('[data-act="next"]'); if (nx) nx.focus({preventScroll:true});
+}
+function next(){
+  RUN.ri++;
+  if (RUN.ri < RUN.q.length) { startRound(); return; }
+  if (RUN.li + 1 < M().levels.length) {
+    RUN.prev = {ok:RUN.lvOk, total:RUN.q.length, li:RUN.li};
+    RUN.li++; prepLevel(); RUN.phase = "intro"; RUN.veil = "intro";
+    drawStage(); showVeil(); sfx("level");
+    var b = document.querySelector('[data-act="begin"]'); if (b) b.focus({preventScroll:true});
+  } else finish();
+}
+function finish(){
+  RUN.phase = "end";
+  var pb = P.best[RUN.mode], rec = RUN.score > 0 && (!pb || RUN.score > pb.score);
+  var R = {mode:RUN.mode, score:RUN.score, ok:RUN.ok, total:RUN.total, streak:RUN.bestStreak, at:Date.now(), rec:rec, timer:RUN.timer};
+  if (rec) P.best[RUN.mode] = {score:R.score, ok:R.ok, total:R.total, streak:R.streak, at:R.at};
+  P.last = R; save(); loopStop(); RUN = null; SCREEN = "result"; render(); window.scrollTo(0, 0); sfx("end");
+}
+function toggle(i){
+  if (!RUN || RUN.phase !== "play" || PAUSE.on || RUN.mode === "read") return;
+  var r = RUN.r; r.bits[i] = r.bits[i] ? 0 : 1;
+  var el = document.querySelector('#board .lamp[data-i="' + i + '"]');
+  if (el) {
+    el.classList.toggle("on", !!r.bits[i]); el.setAttribute("aria-pressed", String(!!r.bits[i]));
+    el.querySelector(".bd").textContent = r.bits[i];
+    if (r.bits[i] && !REDUCED) { el.classList.remove("feed"); void el.offsetWidth; el.classList.add("feed"); }
+    var bi = document.querySelectorAll("#board .bus i")[i]; if (bi) bi.classList.toggle("on", !!r.bits[i]);
+  }
+  sfx(r.bits[i] ? "on" : "off");
+  if (cur() === r.v) win(); else $("readout").innerHTML = readoutHTML();
+}
+function allOff(){
+  if (!RUN || RUN.phase !== "play" || PAUSE.on || RUN.mode === "read") return;
+  for (var i = 0; i < RUN.r.n; i++) RUN.r.bits[i] = 0;
+  $("board").innerHTML = boardHTML(); $("readout").innerHTML = readoutHTML(); sfx("off");
+}
+function choose(j){
+  if (!RUN || RUN.phase !== "play" || PAUSE.on || RUN.mode !== "read") return;
+  var c = RUN.r.choices[j]; if (!c) return;
+  if (c.v === RUN.r.v) { RUN.r.picked = j; win(); } else miss("wrong", j);
+}
+function useHint(){
+  if (!RUN || RUN.phase !== "play" || PAUSE.on || RUN.mode !== "letter" || LV().show || RUN.r.hint) return;
+  RUN.r.hint = true; $("prompt").innerHTML = promptHTML(); $("readout").innerHTML = readoutHTML(); $("ctrls").innerHTML = ctrlsHTML();
+}
+
+/* ---------- clock loop ---------- */
+function loopStart(){ loopStop(); RAF = requestAnimationFrame(loop); }
+function loopStop(){ if (RAF) cancelAnimationFrame(RAF); RAF = 0; }
+function loop(){
+  RAF = requestAnimationFrame(loop);
+  if (!RUN || PAUSE.on) return;
+  var now = gnow();
+  if (RUN.phase === "play") {
+    if (RUN.timer) { var left = RUN.r.lim - (now - RUN.r.t0); if (left <= 0) { setBar(0); miss("time"); return; } setBar(left); }
+  } else if (RUN.phase === "ok" && now >= RUN.revealEnd) next();
+}
+var LASTSEC = null;
+function setBar(left){
+  var bar = $("tbar"), f = $("tfill"), sec = $("tsec"); if (!bar || !f || !RUN) return;
+  if (!RUN.timer) { bar.className = "tbar off"; f.style.transform = "scaleX(1)"; if (sec) sec.textContent = t("Time bar off","Süre çubuğu kapalı"); return; }
+  var lim = RUN.r.lim, s = Math.max(0, Math.ceil(left / 1000)), frac = REDUCED ? s / (lim / 1000) : Math.max(0, left / lim);
+  f.style.transform = "scaleX(" + Math.min(1, frac).toFixed(4) + ")";
+  bar.className = "tbar" + (left < Math.min(4000, lim * 0.3) ? " low" : "");
+  if (sec && s !== LASTSEC) { sec.textContent = s + " " + t("s","sn"); LASTSEC = s; }
+}
+function pause(){
+  if (!RUN || PAUSE.on || SCREEN !== "game") return;
+  PAUSE = {on:true, at:performance.now()}; document.documentElement.classList.add("paused");
+  showVeil(); updPauseBtn();
+  var b = document.querySelector('[data-act="resume"]'); if (b) b.focus({preventScroll:true});
+}
+function resume(){
+  if (!PAUSE.on) return;
+  PT += performance.now() - PAUSE.at; PAUSE = {on:false, at:0}; document.documentElement.classList.remove("paused");
+  if (RUN && RUN.veil === "intro") showVeil(); else hideVeil();
+  updPauseBtn();
+}
+function quit(){ PAUSE = {on:false, at:0}; document.documentElement.classList.remove("paused"); loopStop(); RUN = null; SCREEN = "home"; render(); window.scrollTo(0, 0); }
+
+/* ---------- RENDER: header, home, game, result ---------- */
+function renderTop(){
+  $("top").innerHTML = '<div class="brand">' + logo() + '<span>Bit <b>Ustası</b></span></div><div class="sp"></div>' +
+    '<button class="key ic" type="button" data-act="snd" aria-pressed="' + !!P.sound + '" aria-label="' + t("Sound","Ses") + '" title="' + t("Sound","Ses") + '">' + (P.sound ? IC.sndOn : IC.sndOff) + '<span class="lb">' + (P.sound ? t("Sound on","Ses açık") : t("Sound off","Ses kapalı")) + '</span></button>' +
+    '<button class="key ic" type="button" data-act="proj" aria-pressed="' + !!P.proj + '" aria-label="' + t("Teacher screen / projector","Öğretmen ekranı / projeksiyon") + '" title="' + t("Teacher screen: big text, strong colours","Öğretmen ekranı: büyük yazı, güçlü renk") + '">' + IC.proj + '<span class="lb">' + t("Projector","Projeksiyon") + '</span></button>' +
+    '<div class="lang"><button class="key" type="button" data-lang="en" aria-pressed="' + (P.lang === "en") + '">EN</button><button class="key" type="button" data-lang="tr" aria-pressed="' + (P.lang === "tr") + '">TR</button></div>';
+}
+function demoHTML(){
+  var s = "10100101", h = "";
+  for (var i = 0; i < 8; i++) h += lampHTML(i, 128 >> i, s.charAt(i) === "1", false).replace('class="lamp', 'style="--d:' + i + '" class="lamp');
+  return '<div class="board demo' + (REDUCED ? '' : ' boot') + '"><div class="lamps" style="--n:8">' + h + '</div><p class="eqn">10100101 = 128 + 32 + 4 + 1 = <b>165</b></p></div>';
+}
+function modeTile(m, i){
+  var d = MODES[m], b = P.best[m];
+  return '<button type="button" class="mode ' + m + '" data-act="start" data-mode="' + m + '"><span class="nr" aria-hidden="true">' + (i + 1) + '</span>' + ART[m]() +
+    '<span class="nm">' + L(d.nm) + '</span><span class="ds">' + L(d.ds) + '</span>' +
+    '<span class="mt"><span>' + d.levels.length + ' ' + t("levels","seviye") + ' · ' + roundsOf(m) + ' ' + t("rounds","tur") + '</span>' +
+    '<span>' + (b ? t("Our best: ","Rekorumuz: ") + '<b>' + nf(b.score) + '</b>' : t("Not played yet","Henüz oynamadık")) + '</span>' +
+    '<span class="gl">' + IC.play + t("Start","Başla") + '</span></span></button>';
+}
+function lineOf(R){
+  if (!R) return "";
+  var nm = P.name.trim() || "–";
+  return "Bit Ustası · " + L(MODES[R.mode].nm) + " | " + t("name","ad") + ": " + nm + " | " + t("score","puan") + ": " + nf(R.score) + " | " + t("right","doğru") + ": " + R.ok + "/" + R.total +
+    " | " + t("best streak","en uzun seri") + ": " + R.streak + " | " + t("time bar","süre çubuğu") + ": " + (R.timer === false ? t("off","kapalı") : t("on","açık")) + " | " + t("date","tarih") + ": " + when(R.at);
+}
+function renderHome(){
+  var R = P.last;
+  $("app").innerHTML = '<section class="hero"><div><h1><span>Bit</span> Ustası</h1><p class="sub">' + t("Bit Master: a game of lamps and binary numbers","Lambalarla ikili sistem oyunu") + '</p>' +
+    '<p class="lead">' + t("Each lamp has a value: 128, 64, 32, 16, 8, 4, 2, 1. A lamp that is on is 1, a lamp that is off is 0. We add up the values of the lamps that are on.","Her lambanın bir değeri var: 128, 64, 32, 16, 8, 4, 2, 1. Yanan lamba 1, sönük lamba 0. Yanan lambaların değerlerini topluyoruz.") + '</p>' +
+    '<ul class="goals"><li>' + t("We will see that 10100101 is the number 165.","10100101'in 165 sayısı olduğunu birlikte göreceğiz.") + '</li><li>' + t("We will make any number from 0 to 255 with eight lamps.","Sekiz lambayla 0'dan 255'e her sayıyı yapacağız.") + '</li><li>' + t("We will discover that letters are numbers too: A\u00a0=\u00a065.","Harflerin de birer sayı olduğunu keşfedeceğiz: A\u00a0=\u00a065.") + '</li></ul></div>' +
+    demoHTML() + '</section>' +
+    '<div class="who"><label>' + t("Our name (for the result card)","Adımız (sonuç kartı için)") + '<input class="tin" id="pname" maxlength="40" autocomplete="off" value="' + esc(P.name) + '" placeholder="' + t("Name Surname","Ad Soyad") + '"></label><span class="small">' + t("We can also write it at the end. It stays in this browser.","Sonda da yazabiliriz. Bu tarayıcıda kalır.") + '</span></div>' +
+    '<p class="pick">' + t("Let's pick a game:","Bir oyun seçelim:") + '</p>' +
+    '<div class="modes">' + ORDER.map(modeTile).join("") + '</div>' +
+    '<div class="opts"><span class="lbl">' + t("Time bar:","Süre çubuğu:") + '</span><button class="key" type="button" data-act="timer" aria-pressed="' + !!P.timer + '">' + (P.timer ? t("On","Açık") : t("Off","Kapalı")) + '</button>' +
+    '<span class="small">' + (P.timer ? t("Each round has a time limit. Fast answers get extra points.","Her turun süresi var. Hızlı cevap ek puan getirir.") : t("No time limit. There are no extra points for speed.","Süre sınırı yok. Hız için ek puan yok.")) + '</span>' +
+    (REDUCED ? '<span class="small">' + t("Reduce motion is on: no shaking and no flashing.","Hareket azaltma açık: sarsıntı ve parlama yok.") + '</span>' : '') + '</div>' +
+    (R && MODES[R.mode] ? '<div class="lastres"><h3>' + t("Our last result","Son sonucumuz") + '</h3><textarea id="result" rows="3" readonly aria-label="' + t("Result line","Sonuç satırı") + '">' + esc(lineOf(R)) + '</textarea>' +
+      '<div class="row" style="margin-top:8px"><button class="key" type="button" data-act="copy">' + IC.copy + t("Copy the result line","Sonuç satırını kopyala") + '</button><span class="after" id="copied" aria-live="polite"></span></div></div>' : '');
+}
+function renderGame(){
+  $("app").innerHTML = '<div class="game m-' + RUN.mode + '"><div class="hud"><div class="hm"><b>' + L(M().nm) + '</b><span id="hLv"></span></div>' +
+    '<div class="score"><small>' + t("Score","Puan") + '</small><b id="hScore">' + nf(RUN.score) + '</b></div>' +
+    '<div class="flame" id="hFlame" title="' + t("Right answers in a row","Üst üste doğru") + '">' + flameSVG() + '<div><b id="hStreak">0</b><small>' + t("streak","seri") + '</small></div><span class="mx" id="hMx"></span></div>' +
+    '<button class="key" type="button" id="pauseBtn" data-act="pause"></button></div>' +
+    '<div class="tbar" id="tbar"><i id="tfill"></i></div><div class="tline"><span class="dots" id="dots"></span><span id="tsec"></span></div>' +
+    '<div class="stage" id="stage"><div class="prompt" id="prompt"></div><div class="board" id="board"></div><div class="readout" id="readout" aria-live="polite"></div><div class="ctrls" id="ctrls"></div><div class="veil" id="veil" hidden></div></div></div>';
+  drawStage(); updPauseBtn();
+  if (PAUSE.on || RUN.veil) showVeil();
+}
+function updPauseBtn(){
+  var b = $("pauseBtn"); if (!b) return;
+  b.innerHTML = (PAUSE.on ? IC.play : IC.pause) + '<span class="lb">' + (PAUSE.on ? t("Resume","Devam") : t("Pause","Duraklat")) + '</span>';
+  b.setAttribute("aria-label", PAUSE.on ? t("Resume","Devam") : t("Pause","Duraklat"));
+}
+function updHud(anim){
+  if (!RUN) return;
+  var lv = M().levels, s = RUN.streak, fl = $("hFlame");
+  $("hLv").textContent = t("Level ","Seviye ") + (RUN.li + 1) + " / " + lv.length;
+  $("hStreak").textContent = s;
+  if (fl) fl.className = "flame" + (s >= 6 ? " s1 s3 s6" : s >= 3 ? " s1 s3" : s >= 1 ? " s1" : "");
+  $("hMx").textContent = s >= 6 ? "×2" : s >= 3 ? (P.lang === "tr" ? "×1,5" : "×1.5") : "";
+  var d = "", n = RUN.q.length;
+  for (var i = 0; i < n; i++) d += '<i class="' + (i < RUN.res.length ? RUN.res[i] : (i === RUN.ri && RUN.phase === "play" ? "cur" : "")) + '"></i>';
+  $("dots").innerHTML = d; $("dots").setAttribute("aria-label", t("Round ","Tur ") + Math.min(RUN.ri + 1, n) + " / " + n);
+  setScore(anim);
+  LASTSEC = null;
+  if (RUN.phase === "play") setBar(RUN.r.lim - (gnow() - RUN.r.t0));
+  else if (RUN.phase === "intro") setBar(LV().time * 1000);
+  else if (!RUN.timer) setBar(0);
+}
+function setScore(anim){
+  var el = $("hScore"); if (!el || !RUN) return;
+  var to = RUN.score, from = RUN.shown;
+  if (!anim || REDUCED || from === to) { RUN.shown = to; el.textContent = nf(to); return; }
+  var t0 = performance.now(), run = RUN;
+  (function step(){ var k = Math.min(1, (performance.now() - t0) / 420); el.textContent = nf(Math.round(from + (to - from) * k)); if (k < 1) requestAnimationFrame(step); else run.shown = to; })();
+}
+function boardHTML(){
+  var r = RUN.r, n = r.n, live = RUN.mode !== "read" && RUN.phase === "play", h = "", bus = "", i, fix;
+  for (i = 0; i < n; i++) { fix = RUN.phase === "bad" && r.mine && r.mine[i] !== r.bits[i] ? " fix" : ""; h += lampHTML(i, 1 << (n - 1 - i), !!r.bits[i], live, fix); }
+  for (i = 0; i < n; i++) bus += '<i' + (r.bits[i] ? ' class="on"' : '') + '></i>';
+  return '<div class="lamps" style="--n:' + n + '">' + h + '</div><div class="bus" style="--n:' + n + '">' + bus + '</div>';
+}
+function rulerHTML(c){
+  var code = c.charCodeAt(0), base = c >= "a" ? 97 : c >= "A" ? 65 : 48, cnt = base === 48 ? 10 : 26, h = "", i, an;
+  for (i = 0; i < cnt; i++) { an = i % 5 === 0; h += '<span class="' + (an ? 'an' : '') + (base + i === code ? ' tg' : '') + '">' + String.fromCharCode(base + i) + '<small>' + (an ? base + i : '') + '</small></span>'; }
+  return '<div class="ruler' + (cnt === 10 ? ' r10' : '') + '" role="img" aria-label="' + t("Letter strip","Harf şeridi") + '">' + h + '</div>';
+}
+var SUF = {A:"'dan",F:"'den",K:"'den",P:"'den",U:"'dan",Z:"'den",a:"'dan",f:"'den",k:"'den",p:"'den",u:"'dan",z:"'den","0":"'dan","5":"'ten"};
+function hintText(c){
+  var code = c.charCodeAt(0), base = c >= "a" ? 97 : c >= "A" ? 65 : 48, cnt = base === 48 ? 10 : 26, i = code - base;
+  var a = Math.min(Math.round(i / 5) * 5, Math.floor((cnt - 1) / 5) * 5), d = i - a, ac = String.fromCharCode(base + a), av = base + a;
+  if (d === 0) return t(c + " is on the strip: " + code + ".", c + " şeritte yazıyor: " + code + ".");
+  if (d > 0) return t(c + " comes " + d + " after " + ac + ": " + av + " + " + d + " = " + code + ".", c + ", " + ac + SUF[ac] + " " + d + " sonra gelir: " + av + " + " + d + " = " + code + ".");
+  return t(c + " comes " + (-d) + " before " + ac + ": " + av + " − " + (-d) + " = " + code + ".", c + ", " + ac + SUF[ac] + " " + (-d) + " önce gelir: " + av + " − " + (-d) + " = " + code + ".");
+}
+function wordHTML(){
+  var h = '<span class="wl">' + t("Our word:","Kelimemiz:") + '</span>', w = RUN.word, i, cls, ch;
+  for (i = 0; i < w.length; i++) {
+    cls = i < RUN.res.length ? RUN.res[i] : (i === RUN.ri && !RUN.r.blank ? "cur" : "");
+    ch = i < RUN.res.length || (i === RUN.ri && !RUN.r.blank) ? w.charAt(i) : "";
+    h += '<span class="c ' + cls + '">' + esc(ch) + '</span>';
+  }
+  return '<div class="word">' + h + '</div>';
+}
+function promptHTML(){
+  var r = RUN.r, lv = LV();
+  if (r.blank) return '<span class="lab">' + L(M().nm) + '</span><b class="big">' + (RUN.mode === "letter" ? "A" : "?") + '</b>';
+  if (RUN.mode === "make") return '<span class="lab">' + t("Target","Hedef") + '</span><b class="big" id="tgt">' + r.v + '</b><span class="lab2">' + t("We make this number with the lamps.","Bu sayıyı lambalarla yapıyoruz.") + '</span>';
+  if (RUN.mode === "read") return '<span class="lab">' + t("Which number do these lamps make?","Bu lambalar hangi sayı?") + '</span><b class="big q" id="tgt">' + (RUN.phase === "play" ? "?" : r.v) + '</b><span class="lab2">' + t("We add up the values of the lamps that are on.","Yanan lambaların değerlerini topluyoruz.") + '</span>';
+  var showN = lv.show || r.hint || RUN.phase !== "play";
+  var h = '<span class="lab">' + t("We make this letter","Bu harfi yapıyoruz") + '</span><div class="kr"><span class="kc" id="tgt">' + esc(r.ch) + '</span><span class="code' + (showN ? '' : ' q') + '">= ' + (showN ? r.v : "?") + '</span></div>';
+  if (!lv.show) h += rulerHTML(r.ch) + (r.hint ? '<p class="hintx">' + esc(hintText(r.ch)) + '</p>' : '');
+  return h + wordHTML();
+}
+function chrOf(v){ return v >= 33 && v <= 126 ? String.fromCharCode(v) : null; }
+function readoutHTML(){
+  var r = RUN.r, n = r.n, lv = LV(), v, d, f, s;
+  if (r.blank) return '<div class="sumf">' + t("Get ready","Hazırlanıyoruz") + '</div>';
+  if (RUN.phase === "play") {
+    if (RUN.mode === "read") return '<div class="rvb">' + bitsHTML(bin(r.v, n)) + '<span class="eq">=</span><b>?</b></div><div class="gap">' + t("We tap the right number below.","Doğru sayıya aşağıda dokunuyoruz.") + '</div>';
+    v = cur(); f = formula(v, n); d = r.v - v;
+    s = '<div class="sumf">' + (v ? f + ' = ' : '') + '<b>' + v + '</b>';
+    if (RUN.mode === "letter") { var c = chrOf(v); s += c ? ' <span class="chr">→ ' + esc(c) + '</span>' : ''; }
+    s += '</div>';
+    if (RUN.mode === "make" || lv.show || r.hint) s += d === 0 ? '<div class="gap hit">' + t("That's it!","Tamam!") + '</div>' : d > 0 ? '<div class="gap">' + t(d + " to go", d + " eksik") + '</div>' : '<div class="gap over">' + t(-d + " too many. Let's switch a lamp off.", -d + " fazla. Bir lambayı söndürelim.") + '</div>';
+    else s += '<div class="gap">' + (v ? t("We look at the letter after the arrow.","Oktan sonraki harfe bakıyoruz.") : t("We switch lamps on. Their sum becomes a letter.","Lambaları yakıyoruz. Toplamları bir harfe dönüşüyor.")) + '</div>';
+    return s;
+  }
+  var ok = r.res === "ok", bits = bin(r.v, n);
+  var top = ok ? [t("Right!","Doğru!"), t("Spot on!","Tam isabet!"), t("Great!","Harika!")][RUN.ok % 3] + ' <span class="pts">+' + r.pts + '</span>'
+               : r.res === "time" ? t("Time is up.","Süre doldu.") : r.res === "pass" ? t("We passed this one.","Bu turu geçtik.") : t("Not this one.","Bu değil.");
+  s = '<div class="rv ' + (ok ? 'ok' : 'bad') + '"><div class="rvt">' + top + '</div><div class="rvb">' + (ok ? '' : '<span class="eq">' + t("Answer:","Doğrusu:") + '</span>') + bitsHTML(bits) + '<span class="eq">=</span><b>' + r.v + '</b>' + (r.ch ? '<span class="eq">=</span><b>' + esc(r.ch) + '</b>' : '') + '</div>';
+  if ((!ok || RUN.mode === "read") && ones(r.v) > 1) s += '<div class="rvf">' + formula(r.v, n) + ' = ' + r.v + '</div>';
+  if (!ok && RUN.mode === "read" && r.picked != null) s += '<div class="why">' + diag(r.choices[r.picked], r.v) + '</div>';
+  if (!ok && RUN.mode !== "read" && r.mine && r.mine.some(function(b, i){ return b !== r.bits[i]; })) s += '<div class="why">' + t("The framed lamps had to change.","Çerçeveli lambalar değişmeliydi.") + '</div>';
+  return s + '</div>';
+}
+function diag(c, v){
+  if (!c) return "";
+  if (c.k === "rev") return t("We read the lamps from the wrong side. The biggest value is on the left.","Lambaları ters taraftan okuduk. En büyük değer en soldadır.");
+  if (c.k === "count") return t("We counted the lamps that are on. But we add up their values.","Yanan lambaları saydık. Oysa değerlerini topluyoruz.");
+  if (c.k === "flip") { var b = v ^ c.v; return c.v > v ? t("The " + b + " lamp is off.", b + " lambası sönük.") : t("The " + b + " lamp is on too.", b + " lambası da yanık."); }
+  return t("Let's add up the lamps that are on again.","Yanan lambaları yeniden toplayalım.");
+}
+function ctrlsHTML(){
+  var r = RUN.r, lv = LV();
+  if (r.blank) return "";
+  var nx = RUN.phase === "bad" ? '<button class="key go big" type="button" data-act="next">' + IC.play + t("Continue","Devam") + '</button>' : '';
+  if (RUN.mode === "read") return '<div class="choices">' + r.choices.map(function(c, j){
+    var cls = RUN.phase === "play" ? "" : c.v === r.v ? " ok" : j === r.picked ? " bad" : "";
+    return '<button class="ch' + cls + '" type="button" data-act="pick" data-j="' + j + '"' + (RUN.phase === "play" ? '' : ' disabled') + '>' + c.v + '</button>'; }).join("") + '</div>' + nx;
+  if (nx) return nx;
+  if (RUN.phase !== "play") return "";
+  var h = '<button class="key" type="button" data-act="off">' + IC.power + t("All off","Hepsini söndür") + '</button>';
+  if (RUN.mode === "letter" && !lv.show) h += '<button class="key" type="button" data-act="hint"' + (r.hint ? ' disabled' : '') + '>' + IC.hint + (r.hint ? t("Hint used","İpucu kullanıldı") : t("Hint","İpucu")) + '</button>';
+  return h + '<button class="key" type="button" data-act="pass">' + IC.skip + t("Pass","Pas geç") + '</button>';
+}
+function drawStage(fresh){
+  if (!RUN || !$("board")) return;
+  var b = $("board"), r = RUN.r;
+  b.className = "board n" + r.n + (RUN.phase === "ok" ? " win" : RUN.phase === "bad" ? " miss" : "");
+  b.innerHTML = boardHTML();
+  $("prompt").innerHTML = promptHTML();
+  var ro = $("readout"); ro.innerHTML = readoutHTML();
+  if (fresh && !REDUCED) { var rv = ro.querySelector(".rv"); if (rv) rv.classList.add("go"); if (RUN.phase === "ok") { var fl = document.createElement("span"); fl.className = "fly"; fl.textContent = "+" + r.pts; ro.appendChild(fl); } }
+  $("ctrls").innerHTML = ctrlsHTML();
+  updHud(!!fresh && RUN.phase === "ok");
+}
+function showVeil(){
+  var v = $("veil"); if (!v || !RUN) return;
+  var h;
+  if (PAUSE.on) h = '<div class="vbox"><div class="lvn">' + t("Paused","Duraklatıldı") + '</div><p>' + t("The time has stopped. We continue when we are ready.","Süre durdu. Hazır olunca devam ediyoruz.") + '</p>' +
+    '<div class="row" style="justify-content:center;margin-top:12px"><button class="key go big" type="button" data-act="resume">' + IC.play + t("Resume","Devam") + '</button><button class="key" type="button" data-act="quit">' + IC.home + t("Leave the game","Oyundan çık") + '</button></div>' +
+    '<p class="small" style="margin-top:10px">' + t("If we leave, the score of this game is not saved.","Çıkarsak bu oyunun puanı kaydedilmez.") + '</p></div>';
+  else {
+    var lv = LV(), n = lv.n, ch = "", i, pv = RUN.prev;
+    for (i = 0; i < n; i++) ch += '<span><i style="--d:' + i + '"></i>' + (1 << (n - 1 - i)) + '</span>';
+    h = '<div class="vbox">' + (pv ? '<p class="vdone">' + t("Level " + (pv.li + 1) + " done: " + pv.ok + " / " + pv.total + " right", "Seviye " + (pv.li + 1) + " bitti: " + pv.ok + " / " + pv.total + " doğru") + '</p>' : '') +
+      '<div class="lvn">' + t("Level ","Seviye ") + (RUN.li + 1) + '</div><h2>' + L(lv.ttl) + '</h2>' +
+      '<div class="chase' + (REDUCED ? '' : ' run') + '" aria-hidden="true">' + ch + '</div>' +
+      '<p>' + L(lv.tx) + '</p><p class="tip">' + L(lv.tip) + '</p>' + (RUN.li === 0 ? '<p class="tl">' + L(STREAK_TIP) + '</p>' : '') +
+      '<p class="tl">' + roundsText(lv) + '</p>' +
+      '<button class="key go big" type="button" data-act="begin">' + IC.play + t("Start","Başla") + '</button></div>';
+  }
+  v.innerHTML = h; v.hidden = false;
+}
+function roundsText(lv){
+  var n = RUN.q.length;
+  return n + " " + t("rounds","tur") + " · " + (RUN.timer ? t(lv.time + " seconds for each", "her biri için " + lv.time + " saniye") : t("time bar off","süre çubuğu kapalı"));
+}
+function hideVeil(){ var v = $("veil"); if (v) { v.hidden = true; v.innerHTML = ""; } }
+
+function renderResult(){
+  var R = P.last; if (!R || !MODES[R.mode]) { SCREEN = "home"; renderHome(); return; }
+  var rate = R.total ? R.ok / R.total : 0, lit = rate >= 0.9 ? 3 : rate >= 0.7 ? 2 : rate >= 0.4 ? 1 : 0, lamps = "", i;
+  for (i = 0; i < 3; i++) lamps += '<span class="lamp' + (i < lit ? ' on' : '') + '">' + bulbSVG() + '</span>';
+  var title = [t("Let's try again","Bir daha deneyelim"), t("A good start","İyi başlangıç"), t("Very good","Çok iyi"), t("Bit Master!","Bit Ustası!")][lit];
+  $("app").innerHTML = '<div class="result"><div class="ticket" id="ticket"><div class="th"><span>Bit Ustası · ' + L(MODES[R.mode].nm) + '</span><span>' + when(R.at) + '</span></div>' +
+    '<div class="rhead"><div class="rate" role="img" aria-label="' + lit + ' / 3">' + lamps + '</div><div><div class="rtx">' + title + '</div>' + (R.rec ? '<span class="rec">' + t("New best score!","Yeni rekor!") + '</span>' : '') + '</div></div>' +
+    '<div class="who"><label>' + t("Our name","Adımız") + '<input class="tin" id="rname" maxlength="40" autocomplete="off" value="' + esc(P.name) + '" placeholder="' + t("Name Surname","Ad Soyad") + '"></label>' + (P.name.trim() ? '' : '<span class="small" id="rnameTip">' + t("Let's write our name. It goes into the line.","Adımızı yazalım. Satıra eklenir.") + '</span>') + '</div>' +
+    '<div class="stats"><div class="stat"><b>' + nf(R.score) + '</b><span>' + t("score","puan") + '</span></div><div class="stat"><b>' + R.ok + ' / ' + R.total + '</b><span>' + t("right","doğru") + '</span></div><div class="stat"><b>' + R.streak + '</b><span>' + t("best streak","en uzun seri") + '</span></div></div>' +
+    '<p class="small">' + t("We can take a screenshot of this card, or copy the line for our teacher.","Bu kartın ekran görüntüsünü alabiliriz ya da satırı öğretmenimiz için kopyalayabiliriz.") + '</p>' +
+    '<textarea id="result" rows="3" readonly aria-label="' + t("Result line","Sonuç satırı") + '">' + esc(lineOf(R)) + '</textarea>' +
+    '<div class="row" style="margin-top:8px"><button class="key go" type="button" data-act="copy">' + IC.copy + t("Copy the result line","Sonuç satırını kopyala") + '</button><span class="after" id="copied" aria-live="polite"></span></div></div>' +
+    '<div class="row" style="margin-top:16px;justify-content:center"><button class="key go big" type="button" data-act="again">' + IC.again + t("Play again","Bir daha oyna") + '</button><button class="key big" type="button" data-act="home">' + IC.home + t("Main screen","Ana ekran") + '</button></div></div>';
+}
+function renderAbout(){
+  $("about").innerHTML = '<details><summary>' + t("About this page","Bu sayfa hakkında") + '</summary><p>' +
+    t("One file. It works offline in any modern browser. All drawings were made for this game. The name, the settings, the best scores and the last result are saved only in this browser on this device (localStorage). Nothing is sent anywhere. Sound is off at the start; the Sound button switches it on. The letter numbers come from the ASCII table: A–Z = 65–90, a–z = 97–122, 0–9 = 48–57. Turkish letters like ç, ğ and ş are not in ASCII, so the game does not use them.",
+      "Tek dosya. İnternetsiz, her güncel tarayıcıda çalışır. Tüm çizimler bu oyun için yapıldı. Ad, ayarlar, rekorlar ve son sonuç yalnız bu cihazdaki bu tarayıcıda saklanır (localStorage). Hiçbir yere gönderilmez. Ses kapalı başlar; Ses düğmesiyle açılır. Harf sayıları ASCII tablosundandır: A–Z = 65–90, a–z = 97–122, 0–9 = 48–57. ç, ğ, ş gibi Türkçe harfler ASCII'de yoktur; bu yüzden oyunda geçmez.") + '</p></details>';
+}
+function renderNotes(){
+  var rows = ORDER.map(function(m){ return MODES[m].levels.map(function(lv, i){ return '<tr><td>' + L(MODES[m].nm) + '</td><td>' + (i + 1) + '</td><td>' + L(lv.ttl) + '</td><td>' + (lv.rounds || 5) + '</td><td>' + lv.time + ' ' + t("s","sn") + '</td></tr>'; }).join(""); }).join("");
+  $("notes").innerHTML = '<details open><summary>' + t("Teacher notes","Öğretmen notları") + '</summary>' +
+    '<h3>' + t("Using the game in 5–10 minutes","Oyunu 5–10 dakikada kullanmak") + '</h3><ol>' +
+    '<li>' + t("Minute 0–2: switch on Projector and play Make the number, level 1 together. The class says which lamp to switch on: “Does 8 fit in 13? Yes. What is left? 5.”","0–2. dakika: Projeksiyon'u açın, Sayıyı yap 1. seviyeyi birlikte oynayın. Sınıf hangi lambanın yanacağını söylesin: “13'e 8 sığar mı? Sığar. Kalan? 5.”") + '</li>' +
+    '<li>' + t("Minute 2–5: students play Make the number on their own device.","2–5. dakika: öğrenciler kendi cihazında Sayıyı yap oynar.") + '</li>' +
+    '<li>' + t("Minute 5–7: Read the lights.","5–7. dakika: Işıkları oku.") + '</li>' +
+    '<li>' + t("Minute 7–10: Make the letter. At the end students copy the result line or take a screenshot of the card.","7–10. dakika: Harf yap. Sonda öğrenciler sonuç satırını kopyalar ya da kartın ekran görüntüsünü alır.") + '</li></ol>' +
+    '<p>' + t("These minutes are estimates; the game was not timed with a class yet. With only 5 minutes, play only Make the number. Best after Lesson 02, Part 2.","Bu dakikalar tahmindir; oyun henüz bir sınıfla ölçülmedi. Yalnız 5 dakika varsa yalnız Sayıyı yap oynanır. En iyi yer: Ders 02, Bölüm 2'den sonra.") + '</p>' +
+    '<h3>' + t("The answer logic","Cevap mantığı") + '</h3><ul>' +
+    '<li>' + t("Making a number: biggest lamp first; if it fits, switch it on and go on with what is left. 165: 128 fits (37 left), 64 does not, 32 fits (5 left), 16 and 8 do not, 4 fits (1 left), 2 does not, 1 fits. So 165 = 10100101.","Sayı yapmak: büyük lambadan başlanır; sığıyorsa yanar, kalanla devam edilir. 165: 128 sığar (kalan 37), 64 sığmaz, 32 sığar (kalan 5), 16 ve 8 sığmaz, 4 sığar (kalan 1), 2 sığmaz, 1 sığar. Yani 165 = 10100101.") + '</li>' +
+    '<li>' + t("Reading lamps: add the values of the lamps that are on. The wrong choices are typical mistakes: the lamps read from the wrong side, the number of lamps that are on (level 1), or one lamp misread. After a wrong choice the game names the mistake.","Lamba okumak: yanan lambaların değerleri toplanır. Yanlış seçenekler tipik hatalardır: lambaları ters taraftan okumak, yanan lamba sayısı (1. seviye) ya da tek lambayı yanlış okumak. Yanlış seçimden sonra oyun hatanın adını yazar.") + '</li>' +
+    '<li>' + t("Letters (ASCII): A–Z = 65–90, a–z = 97–122, 0–9 = 48–57. A small letter is its capital + 32: the 32 lamp switches on. A digit is 48 + the digit: “7” = 55. Under the lamps the game shows which character the current sum is.","Harfler (ASCII): A–Z = 65–90, a–z = 97–122, 0–9 = 48–57. Küçük harf = büyük harf + 32: 32 lambası yanar. Rakam = 48 + rakam: “7” = 55. Lambaların altında oyun, o anki toplamın hangi karakter olduğunu gösterir.") + '</li></ul>' +
+    '<h3>' + t("Levels","Seviyeler") + '</h3><div class="tw"><table><tr><th>' + t("Game","Oyun") + '</th><th>' + t("Level","Seviye") + '</th><th>' + t("Focus","Odak") + '</th><th>' + t("Rounds","Tur") + '</th><th>' + t("Time","Süre") + '</th></tr>' + rows + '</table></div>' +
+    '<p>' + t("Make the number: level 1 uses 1–15, level 2 uses 16–127, level 3 uses 128–255 and always includes 165, level 4 uses 1–255. Make the letter: level 1 shows the number, levels 2 and 3 show a letter strip (every fifth number written) and a hint button.","Sayıyı yap: 1. seviye 1–15, 2. seviye 16–127, 3. seviye 128–255 (165 her zaman var), 4. seviye 1–255. Harf yap: 1. seviyede sayı yazar; 2. ve 3. seviyede harf şeridi (her beşinci sayı yazılı) ve ipucu düğmesi vardır.") + '</p>' +
+    '<h3>' + t("Points","Puan") + '</h3><p>' + t("Right answer: 100 points + up to 50 for speed (the time that is left). Streak 3–5: ×1.5, streak 6 or more: ×2. Right answer after a hint: 50 (× streak), no speed points. Time up, wrong answer or pass: 0, and the streak goes back to 0. With the time bar off there are no speed points.","Doğru cevap: 100 puan + hız için en çok 50 (kalan süreye göre). Seri 3–5: ×1,5; seri 6 ve üstü: ×2. İpucuyla doğru: 50 (× seri), hız puanı yok. Süre biterse, yanlışta ya da pas geçince: 0 ve seri sıfırlanır. Süre çubuğu kapalıysa hız puanı yoktur.") + '</p>' +
+    '<h3>' + t("Classroom settings","Sınıf için ayarlar") + '</h3><ul>' +
+    '<li>' + t("Time bar: can be switched off on the main screen for students who do not want time pressure.","Süre çubuğu: süre baskısı istemeyen öğrenciler için ana ekranda kapatılabilir.") + '</li>' +
+    '<li>' + t("Sound is off at the start. Projector: bigger lamps and text, stronger colours.","Ses kapalı başlar. Projeksiyon: daha büyük lamba ve yazı, daha güçlü renk.") + '</li>' +
+    '<li>' + t("Pause: the Pause button, or the P or Esc key. The game also pauses by itself when the tab is hidden. Read the lights: keys 1, 2, 3 pick a choice.","Duraklat: Duraklat düğmesi ya da P veya Esc tuşu. Sekme gizlenince oyun kendiliğinden durur. Işıkları oku: 1, 2, 3 tuşları seçenek seçer.") + '</li>' +
+    '<li>' + t("On devices with reduce motion switched on there is no shaking and no flashing, and the time bar moves second by second.","Hareket azaltma ayarı açık cihazlarda sarsıntı ve parlama yoktur; süre çubuğu saniye saniye azalır.") + '</li>' +
+    '<li>' + t("Saved in this browser (localStorage, key bit-ustasi-v1): name, settings, the best score of each game and the last result. No server.","Bu tarayıcıda saklananlar (localStorage, anahtar bit-ustasi-v1): ad, ayarlar, her oyunun rekoru ve son sonuç. Sunucu yok.") + '</li></ul></details>';
+}
+function render(){
+  document.documentElement.lang = P.lang;
+  document.title = "Bit Ustası · " + t("A binary number game","İkili sistem oyunu");
+  applyProj(); renderTop();
+  if (SCREEN === "game" && RUN) renderGame();
+  else if (SCREEN === "result") renderResult();
+  else { SCREEN = "home"; renderHome(); }
+  renderAbout(); renderNotes(); fitArea();
+}
+function fitArea(){ var ta = $("result"); if (ta) { ta.style.height = "auto"; ta.style.height = (ta.scrollHeight + 4) + "px"; } }
+function applyProj(){ document.documentElement.classList.toggle("proj", !!P.proj); }
+function copyLine(){
+  var ta = $("result"); if (!ta) return;
+  var done = function(){ var c = $("copied"); if (c) c.textContent = t("Copied.","Kopyalandı."); };
+  var old = function(){ ta.focus(); ta.select(); try { document.execCommand("copy"); done(); } catch (e) {} };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(ta.value).then(done, old); else old();
+}
+
+/* ---------- EVENTS ---------- */
+document.addEventListener("click", function(e){
+  var el = e.target.closest("[data-act],[data-lang]"); if (!el || el.disabled) return;
+  if (el.dataset.lang) { if (P.lang !== el.dataset.lang) { P.lang = el.dataset.lang; save(); render(); } return; }
+  switch (el.dataset.act) {
+    case "start": startMode(el.dataset.mode); return;
+    case "begin": if (RUN && RUN.phase === "intro" && !PAUSE.on) startRound(); return;
+    case "lamp": toggle(+el.dataset.i); return;
+    case "pick": choose(+el.dataset.j); return;
+    case "off": allOff(); return;
+    case "pass": if (RUN && RUN.phase === "play" && !PAUSE.on) miss("pass"); return;
+    case "hint": useHint(); return;
+    case "next": if (RUN && RUN.phase === "bad" && !PAUSE.on) next(); return;
+    case "pause": if (PAUSE.on) resume(); else pause(); return;
+    case "resume": resume(); return;
+    case "quit": quit(); return;
+    case "snd": P.sound = !P.sound; save(); renderTop(); if (P.sound) beep(880, 0.08, "triangle", 0.08); return;
+    case "proj": P.proj = !P.proj; save(); applyProj(); renderTop(); return;
+    case "timer": P.timer = !P.timer; save(); renderHome(); fitArea(); return;
+    case "copy": copyLine(); return;
+    case "again": if (P.last && MODES[P.last.mode]) startMode(P.last.mode); return;
+    case "home": quit(); return;
+  }
+});
+document.addEventListener("input", function(e){
+  var id = e.target.id; if (id !== "pname" && id !== "rname") return;
+  P.name = e.target.value.slice(0, 40); save();
+  var ta = $("result"); if (ta && P.last) { ta.value = lineOf(P.last); fitArea(); }
+  var tip = $("rnameTip"); if (tip && P.name.trim()) tip.textContent = "";
+});
+document.addEventListener("keydown", function(e){
+  if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  if (SCREEN !== "game" || !RUN) return;
+  if (e.key === "p" || e.key === "P" || e.key === "Escape") { e.preventDefault(); if (PAUSE.on) resume(); else pause(); return; }
+  if (RUN.mode === "read" && RUN.phase === "play" && !PAUSE.on && /^[123]$/.test(e.key)) { e.preventDefault(); choose(+e.key - 1); }
+});
+document.addEventListener("visibilitychange", function(){ if (document.hidden && SCREEN === "game" && RUN && !PAUSE.on && (RUN.phase === "play" || RUN.phase === "ok" || RUN.phase === "bad")) pause(); });
+
+render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Bilgisayar Ağları · Ders 06</title>
+<style>
+:root{--bg:#eceff0;--ink:#1d2328;--mute:#525d67;--line:#c6cfd5;--wh:#fff;--rack:#262c32;--rack2:#323a41;--hole:#0e1215;--led:#45e07f;--amb:#ffb21e;--or:#e8731f;--ord:#bf5410;--gr:#2a9a55;--grd:#1d7a41;--bl:#2a68cf;--bld:#1f4fa0;--br:#8a5631;--brd:#6e4222;--re:#c63a2b;--sans:"Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:17px/1.5 var(--sans);background:var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer}
+svg{display:block}
+.top{background:#1b2025;color:#fff;display:flex;align-items:center;gap:10px;padding:8px 14px;flex-wrap:wrap}
+.brand{font:800 16px var(--sans)}
+.brand i{font-style:normal;color:var(--amb)}
+.sp{flex:1}
+.timer{font:600 15px var(--mono);color:#d8f5e3;background:var(--hole);padding:5px 9px;border-radius:4px}
+.timer.late{color:var(--amb)}
+.btn{background:var(--wh);color:var(--ink);border:2px solid var(--ink);border-radius:6px;box-shadow:0 3px 0 var(--ink);min-height:44px;min-width:44px;padding:8px 14px;font:700 15px var(--sans);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.btn.go{background:var(--ord);color:#fff}
+.btn.bl{background:var(--bl);color:#fff}
+.btn[disabled]{opacity:.5;cursor:default;box-shadow:none;transform:none}
+.btn[aria-pressed=true]{background:var(--ink);color:#fff}
+.top .btn{box-shadow:none;border-color:#5b6670;background:var(--rack2);color:#fff}
+.top .btn.go{background:var(--ord);border-color:#f3a46c}
+.top .btn[aria-pressed=true]{background:var(--amb);color:var(--ink);border-color:var(--amb)}
+.lang{display:flex;gap:4px}
+.route{position:sticky;top:0;z-index:30;background:var(--rack);border-bottom:3px solid #11151a;display:flex;justify-content:center;gap:2px;padding:3px 6px}
+.pt{background:none;border:0;min-width:48px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:7px;padding:2px 8px;color:#c9d1d8;font:700 14px var(--sans);border-radius:6px}
+.pt:hover{background:var(--rack2)}
+.jk{position:relative;width:36px;height:34px;flex:0 0 auto}
+.jk b{position:absolute;left:3px;top:7px;width:30px;height:26px;background:var(--hole);color:#fff;font:800 14px/20px var(--sans);text-align:center;clip-path:polygon(0 0,100% 0,100% 74%,70% 74%,70% 100%,30% 100%,30% 74%,0 74%)}
+.jk i{position:absolute;top:0;left:3px;width:7px;height:7px;border-radius:50%;background:#4d565f}
+.pt.dn .jk i,.jack.on i{background:var(--led);box-shadow:0 0 6px var(--led)}
+.pt .nm{white-space:nowrap}
+main{max-width:1060px;margin:0 auto;padding:18px 16px 8px}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.05;margin:.1em 0 .25em;letter-spacing:-.02em}
+h2{font-size:clamp(22px,3vw,31px);line-height:1.15;margin:.05em 0 0;letter-spacing:-.01em}
+h3{font-size:19px;margin:1.1em 0 .35em}
+p{margin:.3em 0 .75em}
+.lead{font-size:18px;max-width:46em}
+.gl{color:var(--mute);font-style:italic}
+.term{background:linear-gradient(transparent 60%,#ffd9a8 60%)}
+.intro{display:grid;grid-template-columns:1.2fr .8fr;gap:12px 28px;align-items:center;padding-bottom:16px;border-bottom:3px solid var(--ink)}
+.intro ol{margin:.2em 0;padding-left:1.3em}
+.intro li{margin:.15em 0}
+.hero{width:100%;max-width:360px;height:auto;margin:0 auto}
+.tag{font:800 15px var(--sans);color:var(--mute)}
+.prog{font:600 15px var(--sans);color:var(--mute);margin:8px 0 0}
+section{padding:32px 0 6px;scroll-margin-top:60px}
+.sh{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.jack{position:relative;width:64px;height:58px;background:var(--rack);border-radius:6px;flex:0 0 auto}
+.jack b{position:absolute;left:12px;top:15px;width:40px;height:34px;background:var(--hole);color:#fff;font:800 20px/26px var(--sans);text-align:center;clip-path:polygon(0 0,100% 0,100% 74%,70% 74%,70% 100%,30% 100%,30% 74%,0 74%)}
+.jack i{position:absolute;top:6px;left:9px;width:8px;height:8px;border-radius:50%;background:#59626b}
+.kick{font:700 15px var(--sans);color:var(--mute);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.kick .dn{color:var(--grd);display:inline-flex;gap:4px;align-items:center}
+.bx{position:relative;border:2px solid var(--ink);background:var(--wh);margin:12px 0;padding:10px 12px 10px 30px;max-width:52em}
+.bx::before{content:"";position:absolute;left:0;top:0;bottom:0;width:16px;border-right:2px solid var(--ink);background:repeating-linear-gradient(155deg,var(--c) 0 9px,#fff 9px 14px)}
+.bx .bl{display:block;font:800 15px var(--sans);color:var(--cd);margin-bottom:2px}
+.bx p:last-child{margin-bottom:0}
+.bx.job{--c:var(--or);--cd:#a8470a}
+.bx.pred{--c:var(--bl);--cd:var(--bld)}
+.bx.aha{--c:var(--gr);--cd:var(--grd)}
+.bx.ek{--c:var(--br);--cd:var(--brd)}
+.bx.info{--c:#9aa5ae;--cd:var(--mute)}
+.pred .opt3{display:flex;width:100%;justify-content:flex-start;text-align:left;margin-top:8px;font:600 16px var(--sans)}
+.warn{border:2px solid var(--re);background:#fbe4df;padding:6px 10px;margin:8px 0 0;font-weight:700}
+.unit{position:relative;background:var(--rack);border-radius:8px;padding:12px 32px;margin:10px 0;color:#e8edf1}
+.unit::before,.unit::after{content:"";position:absolute;top:8px;bottom:8px;width:14px;border-radius:3px;background:radial-gradient(ellipse 4px 6px at 50% 16px,var(--hole) 95%,transparent 100%),radial-gradient(ellipse 4px 6px at 50% calc(100% - 16px),var(--hole) 95%,transparent 100%),#3b434b}
+.unit::before{left:8px}
+.unit::after{right:8px}
+.ulab{font:700 14px var(--sans);color:#b8c2ca;margin:0 0 8px;display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap}
+.ulab .led{width:8px;height:8px;border-radius:50%;background:var(--led);box-shadow:0 0 5px var(--led)}
+.unit .row .btn{box-shadow:none}
+.brd{width:100%;height:auto;border-radius:6px;user-select:none;-webkit-user-select:none}
+.dev{pointer-events:none}
+.bwrap{position:relative}
+.dhit{position:absolute;background:transparent;border:0;padding:0;margin:0;border-radius:12px;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dhit:focus-visible{outline:3px solid var(--or);outline-offset:-3px}
+.dev .ring{fill:none;stroke:var(--or);stroke-width:4;stroke-dasharray:9 6;display:none}
+.dev.sel .ring{display:block}
+.dev.warn .ring{display:block;stroke:var(--re);stroke-dasharray:none}
+.dev.over .ring{display:block;stroke:var(--gr);stroke-dasharray:none}
+.lk{cursor:pointer}
+.lk .lc{stroke:var(--bl);stroke-width:6;stroke-linecap:round}
+.lk.dn .lc{stroke:#a9b3bb}
+.lk.cut .lc{stroke:var(--re);stroke-dasharray:10 9}
+.lk.hot .lc{stroke:var(--or);stroke-width:8}
+.lk .lh{stroke:transparent;stroke-width:56;stroke-linecap:round}
+.rub{stroke:var(--or);stroke-width:5;stroke-dasharray:10 7;pointer-events:none}
+.dl{font:800 24px var(--sans);fill:#fff}
+.dt{font:700 17px var(--sans);fill:var(--ink);stroke:#f5f7f8;stroke-width:6px;paint-order:stroke;stroke-linejoin:round}
+.dt.bad{fill:var(--re)}
+.duo{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+.duo>*,.trio>*{min-width:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.fb{font-weight:600;margin:8px 0;min-height:1.5em;scroll-margin:70px 0 16px}
+.fb.ok{color:var(--grd)}
+.fb.no{color:var(--re)}
+.small{font-size:15px;color:var(--mute)}
+.reach{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.reach li{display:flex;gap:6px;align-items:center;border:2px solid var(--line);background:var(--wh);padding:4px 8px;font:600 15px var(--sans)}
+.reach li.y{border-color:var(--gr);color:var(--grd)}
+.reach li.n{color:var(--mute)}
+details{border:2px solid var(--ink);background:rgba(255,255,255,.8);margin:12px 0;padding:0 12px}
+summary{cursor:pointer;font:800 17px var(--sans);min-height:46px;display:flex;align-items:center}
+details.ekd>summary{color:var(--brd)}
+.tps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 12px}
+.tpb{border:2px solid var(--ink);background:var(--wh);padding:8px}
+.tpb h4{margin:0 0 4px;font-size:16px}
+.tpb .st{font:600 15px var(--sans);margin:4px 0}
+.lk2{cursor:pointer}
+.lk2 .lc{stroke:var(--bl);stroke-width:5;stroke-linecap:round}
+.lk2.cut .lc{stroke:var(--re);stroke-dasharray:7 6}
+.lk2 .lh{stroke:transparent;stroke-width:38;stroke-linecap:round}
+.zu svg{background:#cfe2ee}
+.zbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.zbar .btn{box-shadow:none}
+.zlv{display:flex;gap:4px}
+.zlv .btn{min-width:56px;padding:6px 8px}
+.zcap{margin-top:10px;color:#e8edf1;min-height:5.4em}
+.zcap b{font-size:19px;color:#fff}
+.zcap .tp{color:#ffd28f}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px;min-height:48px}
+.chip{background:var(--wh);border:2px solid var(--ink);border-radius:6px;min-height:44px;padding:6px 12px;font:600 15px var(--sans);box-shadow:0 3px 0 var(--ink);touch-action:none;user-select:none;-webkit-user-select:none;text-align:left}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.bins{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.bin{border:2px solid var(--ink);background:rgba(255,255,255,.85);padding:0 8px 8px;min-height:120px;text-align:left;display:block;width:100%;font:inherit;color:inherit;border-radius:6px}
+.bin .bh{display:block;background:var(--rack);color:#fff;margin:0 -8px 6px;padding:6px 8px;font:800 16px var(--sans);border-radius:4px 4px 0 0}
+.bin .bh small{display:block;font:600 13px var(--sans);color:#c3ccd3}
+.bin .in{display:flex;flex-direction:column;gap:4px}
+.bin .in span{font:600 14px/1.25 var(--sans);border-left:5px solid var(--gr);background:#e6f4ea;padding:3px 6px}
+.over{outline:3px solid var(--or);outline-offset:2px}
+.ghost{position:fixed;z-index:99;pointer-events:none;opacity:.92;margin:0;transform:rotate(2deg);box-shadow:4px 6px 0 rgba(29,35,40,.3)}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.shake{animation:shake .4s}
+.mtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.mtabs .btn{box-shadow:none}
+.mtabs .btn[aria-pressed=true]{background:var(--amb);color:var(--ink);border-color:var(--amb)}
+.mtabs .btn .ck{color:var(--led)}
+.mtabs .btn[aria-pressed=true] .ck{color:var(--grd)}
+.mr{font:700 16px var(--mono);fill:var(--ink)}
+.bt{font:700 21px var(--sans);fill:var(--ink)}
+.xs{width:100%;max-width:210px;height:auto;margin:0 auto 6px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;background:var(--wh);margin:8px 0}
+.tbl th,.tbl td{border:2px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}
+.tbl th{background:var(--rack);color:#fff;font-weight:700}
+.sit{border-top:2px solid var(--line);padding:10px 0 4px}
+.sit h4{margin:0 0 6px;font-size:16px}
+.sopts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.sopt{background:var(--wh);border:2px solid var(--ink);border-radius:6px;min-height:44px;padding:4px 6px;font:700 14px var(--sans)}
+.sopt.good{background:#d8f0e0;border-color:var(--gr)}
+.sopt.bad{background:#fbe1dc;border-color:var(--re)}
+.sopt[disabled]{cursor:default}
+.why{font-size:15px;margin:6px 0 0;color:var(--mute)}
+.pk text{font:800 13px var(--sans);fill:#fff}
+.nl{font:700 15px var(--sans);fill:var(--ink)}
+.tray{display:flex;flex-wrap:wrap;gap:8px;min-height:62px;align-items:flex-start;margin:6px 0}
+.pkb{display:flex;flex-direction:column;align-items:stretch;gap:3px;background:var(--wh);border:2px solid var(--ink);border-radius:6px;padding:4px;min-width:96px;min-height:58px;box-shadow:0 3px 0 var(--ink)}
+.pkb b{font:800 14px var(--sans);text-align:left;color:var(--ord)}
+.pkb svg{width:88px;height:auto;border:1px solid var(--line)}
+.tab{background:#1d2328;border-radius:16px;padding:12px 10px;max-width:250px;margin:0 auto}
+.tab svg{width:100%;height:auto;background:#fff;border-radius:3px}
+.addr{font:800 22px var(--mono);background:var(--hole);color:#9ff0c0;padding:6px 10px;border-radius:4px;display:inline-block;margin:4px 0 8px;word-break:break-all}
+.ad{font:700 15px var(--mono)}
+.stg{list-style:none;padding:0;margin:8px 0;counter-reset:s}
+.stg li{display:grid;grid-template-columns:34px 1fr;gap:8px;align-items:start;border:2px solid #3b434b;background:var(--rack2);color:#e8edf1;padding:6px 8px;margin:0 0 6px;border-radius:5px}
+.stg li i{font:800 15px var(--sans);font-style:normal;width:28px;height:28px;border-radius:50%;background:#59626b;color:#fff;display:grid;place-items:center}
+.stg li.here{border-color:var(--amb);background:#3a3322}
+.stg li.here i{background:var(--amb);color:var(--ink)}
+.stg li.seen i{background:var(--ord)}
+.stg li small{display:block;color:#c3ccd3;font-size:14px}
+.now{font:700 16px var(--sans);color:#ffd28f;min-height:1.6em;margin:8px 0 0}
+.cmp{display:grid;gap:8px;margin:10px 0}
+.cmp div{font:700 15px var(--sans)}
+.cmp i{display:block;height:16px;background:var(--ord);margin-top:3px;border-radius:2px}
+.cmp i.air{background:var(--bl);width:2px}
+.vrow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:10px 0}
+.vn{flex:1 1 120px;border:2px solid var(--ink);background:var(--wh);padding:6px 8px;border-radius:5px;font:700 15px var(--sans)}
+.vn small{display:block;font:500 14px var(--sans);color:var(--mute)}
+.vn.tun{background:repeating-linear-gradient(135deg,#e5eefc 0 10px,#fff 10px 18px);border-color:var(--bl)}
+.vn.vp{border-color:var(--bl);border-width:3px}
+.va{align-self:center;font-weight:800;color:var(--mute)}
+.see{width:100%;border-collapse:collapse;background:var(--wh);font-size:15px}
+.see th,.see td{border:2px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}
+.see th{background:var(--rack);color:#fff}
+.see td.cur{background:#fff4d6;font-weight:700}
+.lab{font:800 15px var(--sans);color:var(--mute);margin:12px 0 5px}
+.vdef{border:3px solid var(--ink);background:var(--wh);padding:14px;font-size:19px;font-weight:600;min-height:4.4em;box-shadow:6px 6px 0 var(--bl)}
+.vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.vgrid .btn{flex-direction:column;gap:0;font-size:14px;padding:6px 4px}
+.vgrid .btn small{font:italic 13px var(--sans);font-weight:400;opacity:.8}
+.vgrid .btn[disabled]{text-decoration:line-through;opacity:.4}
+.quiz{border:3px solid var(--ink);background:var(--wh);padding:0 16px 14px;margin:22px 0 8px}
+.quiz-h{background:var(--rack);color:#fff;margin:0 -16px 12px;padding:10px 16px;font:800 18px var(--sans);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.quiz-h span{color:var(--amb)}
+.who{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+.who label{font:700 15px var(--sans);color:var(--mute)}
+.tin{border:2px solid var(--ink);background:var(--wh);color:var(--ink);font:16px var(--sans);padding:8px 10px;min-height:44px;width:100%;border-radius:4px}
+.lockl{border:2px solid var(--re);background:#fbe1dc;padding:8px 10px;margin:10px 0;font-weight:700;scroll-margin:70px 0 16px}
+.q{border-top:2px solid var(--line);padding:10px 0 6px;scroll-margin:70px 0 16px}
+.q h4{margin:0 0 8px;font-size:17px}
+.q h4 span{font-weight:800;color:var(--ord);margin-right:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{display:flex;align-items:center;gap:8px;text-align:left;background:#f3f5f6;border:2px solid var(--ink);border-radius:5px;min-height:48px;padding:6px 10px;font-size:16px}
+.opt[aria-pressed=true]{background:var(--ink);color:#fff}
+.opt.lock{opacity:.5}
+.opt.good{background:#d7f0df;color:var(--ink);border-color:var(--gr);box-shadow:inset 6px 0 0 var(--gr)}
+.opt.bad{background:#fbe1dc;color:var(--ink);border-color:var(--re);box-shadow:inset 6px 0 0 var(--re)}
+.opt[disabled]{cursor:default}
+.pass{border:3px solid var(--ink);background:var(--wh);margin:18px 0;display:grid;grid-template-columns:1fr auto}
+.pass .pm{padding:14px 16px;border-right:3px dashed var(--ink)}
+.pass .pn{font-size:26px;font-weight:800;line-height:1.1;word-break:break-word}
+.pass dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:10px 0 0;font:16px var(--sans)}
+.pass dt{color:var(--mute)}
+.pass dd{margin:0;font-weight:700}
+.pass .ps{padding:14px 18px;display:grid;place-items:center;background:var(--rack);color:#fff;min-width:120px;text-align:center}
+.pass .ps b{font:800 42px/1 var(--sans);display:block;color:var(--led)}
+.pass .ps span{font:800 14px var(--sans)}
+.linebox{font:13px var(--mono);width:100%;min-height:74px;border:2px solid var(--ink);padding:8px;background:#f3f5f6;color:var(--ink);resize:vertical}
+#startMsg{scroll-margin-top:70px}
+footer{border-top:3px solid var(--ink);margin-top:34px;padding:14px 0 40px}
+details ul{padding-left:1.2em;margin:.2em 0 .9em}
+details li{margin:.3em 0;font-size:16px}
+@keyframes blink{0%,60%{opacity:1}70%{opacity:.25}80%,100%{opacity:1}}
+.blink{animation:blink 1.6s infinite}
+@media (max-width:760px){
+.intro,.duo,.who{grid-template-columns:1fr}
+.opts{grid-template-columns:1fr}
+.bins{grid-template-columns:1fr 1fr}
+.vgrid{grid-template-columns:1fr 1fr}
+.pt .nm{display:none}
+.brand i{display:none}
+.pass{grid-template-columns:1fr}
+.pass .pm{border-right:0;border-bottom:3px dashed var(--ink)}
+.sopts{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+.unit{padding:10px 20px}
+.unit::before,.unit::after{width:9px}
+.unit::before{left:5px}.unit::after{right:5px}
+.tps{grid-template-columns:1fr}
+.reach{grid-template-columns:1fr}
+.top{padding:8px 10px;gap:6px}
+.btn{padding:8px 10px}
+.jack{width:54px;height:52px}
+.jack b{left:7px;top:13px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script></head>
+<body>
+<header class="top">
+  <div class="brand" id="brand"></div>
+  <span class="sp"></span>
+  <span class="timer" id="tm" aria-label="timer">00:00 / 40:00</span>
+  <button class="btn go" id="startb" data-act="start"></button>
+  <div class="lang" role="group" aria-label="Language">
+    <button class="btn" data-act="lang" data-l="en" id="len">EN</button>
+    <button class="btn" data-act="lang" data-l="tr" id="ltr">TR</button>
+  </div>
+</header>
+<nav class="route" id="route" aria-label="Bölümler"></nav>
+<main>
+  <div id="intro"></div>
+  <section id="m1"></section>
+  <section id="m2"></section>
+  <section id="m3"></section>
+  <section id="m4"></section>
+  <section id="m5"></section>
+  <section id="m6"></section>
+  <footer id="notes"></footer>
+</main>
+<noscript><p style="padding:16px">This lesson needs JavaScript. Bu ders için JavaScript gerekir.</p></noscript>
+<script>
+(function(){
+"use strict";
+var KEY = "ag-ders-06-v1";
+var FAST = location.hash.indexOf("fast") >= 0;
+var RM = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+var SP = FAST ? 0.03 : (RM ? 0 : 1);
+function dur(n){ return n * SP; }
+
+function fresh(){ return {lang:"tr", start:null,
+  n1:{t:1, L:[], sw:false, star:false, pr:false, pred:null, cut:false, off:false, cutSeen:false, offSeen:false, ek:{bus:[], ring:[], mesh:[], tree:[]}, ekT:{}},
+  n2:{z:0, seen:0, at:{}, miss:0},
+  n3:{med:"utp", sent:{}, ch:{}, miss:0},
+  n4:{pred:null, arr:false, re:false, placed:0, miss:0, rt:0, rmiss:0},
+  n5:{pred:null, sent:false, vpn:false, tog:false, vq:null, vok:false},
+  vc:{i:0, miss:0}, quiz:{}, quizSent:false, sentAt:null, name:"", cls:""}; }
+var S = fresh();
+try { var sv = JSON.parse(localStorage.getItem(KEY) || "{}"); for (var k in sv) if (k in S) { if (S[k] && typeof S[k] === "object" && !Array.isArray(S[k]) && sv[k] && typeof sv[k] === "object" && !Array.isArray(sv[k])) { for (var j in sv[k]) S[k][j] = sv[k][j]; } else S[k] = sv[k]; } } catch (e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+var T = {fb:{}, lastFb:null, sel:null, pick:null, play:{}, near:null, shake:null, flash:null, focus:null, startMsg:false, warn:{}, qfb:"", copied:false, wrong3:{}, camR:null, stage:-1};
+
+function $(id){ return document.getElementById(id); }
+function t(en, tr){ return S.lang === "tr" ? tr : en; }
+function L(x){ return x[S.lang === "tr" ? 1 : 0]; }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+/* Turkish word first, English in brackets; a suffix stays on the Turkish word (trShown) */
+function term(en, tr, trShown){ return S.lang === "tr" ? '<b class="term">' + (trShown || tr) + '</b> <span class="gl" lang="en">(' + en + ')</span>' : '<b class="term">' + en + '</b> <span class="gl" lang="tr">(' + tr + ')</span>'; }
+function pad(n){ return (n < 10 ? "0" : "") + n; }
+function mmss(s){ s = Math.max(0, Math.floor(s)); return pad(Math.floor(s / 60)) + ":" + pad(s % 60); }
+function elapsed(){ if (!S.start) return 0; return ((S.quizSent && S.sentAt ? S.sentAt : Date.now()) - S.start) / 1000; }
+function when(ms0){ var d = new Date(ms0); return pad(d.getDate()) + "." + pad(d.getMonth() + 1) + "." + d.getFullYear() + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()); }
+function narrow(){ return (window.innerWidth || 1024) < 640; }
+
+var IC = {
+  ok:'<path d="M4 12l5 5L20 6"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  copy:'<rect x="8" y="8" width="12" height="12"/><path d="M16 8V4H4v12h4"/>',
+  cut:'<circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.2 16L19 4M15.8 16L5 4"/>',
+  plug:'<path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3"/>',
+  fix:'<path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/>',
+  minus:'<path d="M5 12h14"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  send:'<path d="M3 11l18-8-7 18-3-7z"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  skip:'<path d="M5 5l9 7-9 7zM18 5v14"/>',
+  open:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01"/>'
+};
+function ico(n, sz){ sz = sz || 20; return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + '</svg>'; }
+function okx(ok){ return ok ? ico("ok", 16) : ico("x", 16); }
+
+/* ---------- animation: one token per part; any new action in that part stops the old animation ---------- */
+var RUN = {};
+function anim(sec, d, step, done){
+  var tok = RUN[sec] = (RUN[sec] || 0) + 1; T.play[sec] = true;
+  if (!(d > 0)) { step(1); if (RUN[sec] === tok) { T.play[sec] = false; if (done) done(); } return; }
+  var t0 = null;
+  function f(now){ if (RUN[sec] !== tok) return; if (t0 === null) t0 = now; var p = Math.min(1, (now - t0) / d); step(p); if (p < 1) requestAnimationFrame(f); else { T.play[sec] = false; if (done) done(); } }
+  requestAnimationFrame(f);
+}
+function stopAnim(sec){ RUN[sec] = (RUN[sec] || 0) + 1; T.play[sec] = false; }
+function ease(p){ return p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; }
+function plen(pts){ var a = [], s = 0; for (var i = 1; i < pts.length; i++) { var l = Math.sqrt(Math.pow(pts[i][0] - pts[i-1][0], 2) + Math.pow(pts[i][1] - pts[i-1][1], 2)); a.push(l); s += l; } return {seg:a, tot:s}; }
+function pAt(pts, info, p){ if (pts.length < 2) return pts[0]; var s = p * info.tot, i = 0; while (i < info.seg.length - 1 && s > info.seg[i]) { s -= info.seg[i]; i++; } var f = info.seg[i] ? Math.min(1, s / info.seg[i]) : 1; return [pts[i][0] + (pts[i+1][0] - pts[i][0]) * f, pts[i][1] + (pts[i+1][1] - pts[i][1]) * f]; }
+function place(el, q){ el.setAttribute("transform", "translate(" + q[0].toFixed(1) + "," + q[1].toFixed(1) + ")"); }
+function fly(sec, el, pts, ms0, done){ var info = plen(pts); el.style.display = ""; anim(sec, dur(ms0), function(p){ place(el, pAt(pts, info, ease(p))); }, done); }
+function wait(sec, ms0, done){ anim(sec, dur(ms0), function(){}, done); }
+
+/* ---------- common pieces ---------- */
+var NAMES = [["Classroom","Sınıf ağı"],["Sizes","Boylar"],["Cable and light","Kablo ve ışık"],["Packets","Paketler"],["Journey","Yolculuk"],["Quiz","Test"]];
+var MINS = [8, 5, 6, 7, 8, 6];
+function isDone(n){
+  if (n === 1) return !!(S.n1.pr && S.n1.cutSeen && S.n1.offSeen);
+  if (n === 2) return S.n2.seen >= 3 && ZI.every(function(x){ return S.n2.at[x.id] === x.b; });
+  if (n === 3) return !!(S.n3.sent.utp && S.n3.sent.fib && S.n3.sent.wifi) && SIT.every(function(_, i){ return !!S.n3.ch[i]; });
+  if (n === 4) return S.n4.placed >= 6 && S.n4.rt >= RT.length;
+  if (n === 5) return !!(S.n5.sent && S.n5.vok);
+  if (n === 6) return S.vc.i >= VC.length && !!S.quizSent;
+  return false;
+}
+function doneCount(){ var c = 0; for (var i = 1; i <= 6; i++) if (isDone(i)) c++; return c; }
+function head(n, title){
+  var d = isDone(n);
+  return '<div class="sh"><div class="jack' + (d ? ' on' : '') + '" aria-hidden="true"><i></i><b>' + n + '</b></div><div><div class="kick">' + t("Part", "Bölüm") + ' ' + n + ' · ' + MINS[n-1] + ' ' + t("min", "dk") + (d ? ' · <span class="dn">' + ico("ok", 14) + t("done", "tamam") + '</span>' : '') + '</div><h2>' + title + '</h2></div></div>';
+}
+function box(kind, label, html, id){ return '<div class="bx ' + kind + '"' + (id ? ' id="' + id + '"' : '') + '><b class="bl">' + label + '</b>' + html + '</div>'; }
+function job(n, html){ return box("job", t("Our task", "Görevimiz") + (n ? " · " + t("Task ", "Görev ") + n : ""), '<p>' + html + '</p>'); }
+function fb(key){ var f = T.fb[key]; return '<p class="fb ' + (f ? f.k : "") + '" id="fb' + key + '" aria-live="polite">' + (f ? f.h : "") + '</p>'; }
+function setFb(key, k, h){ T.fb[key] = {k:k, h:h}; T.lastFb = key; }
+function showEl(id){ var el = $(id); if (!el) return; var r = el.getBoundingClientRect(); if (r.top < 60 || r.bottom > window.innerHeight) window.scrollBy(0, r.top - 66); }
+function secOf(el){ var s = el && el.closest ? el.closest("section") : null; return s ? +s.id.slice(1) : 0; }
+function afterRender(m){
+  if (T.shake) { var el = document.querySelector(T.shake); if (el) el.classList.add("shake"); T.shake = null; }
+  if (T.flash) { var fl = document.querySelector(T.flash); if (fl) fl.classList.add("warn"); T.flash = null; }
+  if (m && T.near === m && T.lastFb != null && String(T.lastFb).charAt(0) === String(m)) { var f = $("fb" + T.lastFb); if (f && f.textContent) f.scrollIntoView({block:"nearest"}); }
+  if (T.focus) { var fe = $(T.focus); T.focus = null; if (fe) { fe.scrollIntoView({block:"center"}); try { fe.focus({preventScroll:true}); } catch (e) {} } }
+}
+
+/* ---------- top, route, intro ---------- */
+function rTop(){
+  document.documentElement.lang = S.lang;
+  $("len").setAttribute("aria-pressed", S.lang === "en"); $("ltr").setAttribute("aria-pressed", S.lang === "tr");
+  $("brand").innerHTML = t("Computer Networks <i>· Lesson 06</i>", "Bilgisayar Ağları <i>· Ders 06</i>");
+  document.title = t("Computer Networks · Lesson 06", "Bilgisayar Ağları · Ders 06");
+  $("route").setAttribute("aria-label", t("Parts", "Bölümler"));
+  var sb = $("startb"); sb.textContent = S.start ? t("Lesson running", "Ders sürüyor") : t("Start lesson", "Derse başla"); sb.disabled = !!S.start;
+  tick();
+  var h = "";
+  for (var i = 1; i <= 6; i++) h += '<button class="pt' + (isDone(i) ? " dn" : "") + '" data-act="go" data-n="' + i + '" aria-label="' + t("Part", "Bölüm") + ' ' + i + ': ' + L(NAMES[i-1]) + (isDone(i) ? ", " + t("done", "tamam") : "") + '"><span class="jk" aria-hidden="true"><i></i><b>' + i + '</b></span><span class="nm">' + L(NAMES[i-1]) + '</span></button>';
+  $("route").innerHTML = h;
+  var pg = $("pg"); if (pg) pg.textContent = t("Parts done: ", "Biten bölüm: ") + doneCount() + " / 6";
+}
+function tick(){ var e = elapsed(), el = $("tm"); el.textContent = mmss(e) + " / 40:00"; el.className = "timer" + (e > 2400 ? " late" : ""); }
+function heroArt(){
+  var h = '<svg class="hero" viewBox="0 0 340 232" role="img" aria-label="' + t("The front of a network switch with five cables plugged in", "Beş kablo takılı bir ağ anahtarının önü") + '">';
+  h += '<rect x="4" y="16" width="332" height="80" rx="7" fill="#262c32"/><rect x="4" y="16" width="24" height="80" rx="5" fill="#3b434b"/><rect x="312" y="16" width="24" height="80" rx="5" fill="#3b434b"/>';
+  h += '<ellipse cx="16" cy="34" rx="4" ry="6" fill="#0e1215"/><ellipse cx="16" cy="78" rx="4" ry="6" fill="#0e1215"/><ellipse cx="324" cy="34" rx="4" ry="6" fill="#0e1215"/><ellipse cx="324" cy="78" rx="4" ry="6" fill="#0e1215"/>';
+  var cols = ["#2a68cf", "#e8731f", null, "#2a9a55", "#f2b705", null, "#8a5631", null];
+  var dx = [-18, -6, 0, 4, 14, 0, 22, 0];
+  for (var i = 0; i < 8; i++) {
+    var x = 40 + i * 34;
+    h += '<circle cx="' + (x + 6) + '" cy="38" r="3.6" fill="' + (cols[i] ? "#45e07f" : "#4d565f") + '"' + (cols[i] ? ' class="blink" style="animation-delay:' + (i * 0.37).toFixed(2) + 's"' : '') + '/>';
+    h += '<path d="M' + x + ' 50h26v15h-7v6h-12v-6h-7z" fill="#0e1215"/>';
+    if (cols[i]) {
+      var cx = x + 13;
+      h += '<path d="M' + cx + ' 74 C ' + cx + ' 140 ' + (cx + dx[i]) + ' 150 ' + (cx + dx[i]) + ' 234" fill="none" stroke="#1d2328" stroke-width="13"/><path d="M' + cx + ' 74 C ' + cx + ' 140 ' + (cx + dx[i]) + ' 150 ' + (cx + dx[i]) + ' 234" fill="none" stroke="' + cols[i] + '" stroke-width="9"/>';
+      h += '<rect x="' + (x + 2) + '" y="56" width="22" height="22" rx="3" fill="' + cols[i] + '" stroke="#1d2328" stroke-width="2"/><rect x="' + (x + 6) + '" y="59" width="14" height="6" fill="#fff" opacity=".55"/>';
+    }
+  }
+  for (var n = 0; n < 8; n++) h += '<text x="' + (53 + n * 34 + 6) + '" y="42" font-size="11" font-weight="700" fill="#aeb8c1">' + (n + 1) + '</text>';
+  h += '</svg>';
+  return h;
+}
+function rIntro(){
+  $("intro").innerHTML = '<div class="intro"><div><div class="tag">' + t("Lesson 06 · 40 minutes", "Ders 06 · 40 dakika") + '</div><h1>' + t("Computer networks", "Bilgisayar ağları") + '</h1><p class="lead">' +
+    t("Today we connect a classroom with cables, cut a message into packets and follow one message from our tablet to the other side of the world.", "Bugün bir sınıfı kablolarla birbirine bağlıyoruz, bir mesajı paketlere bölüyoruz ve tabletimizden çıkan bir mesajı dünyanın öbür ucuna kadar izliyoruz.") + '</p>' +
+    '<b>' + t("In this lesson we discover together:", "Bu derste birlikte keşfedeceğiz:") + '</b><ol><li>' +
+    t("what a network is and why devices connect,", "ağın ne olduğunu ve cihazların neden birbirine bağlandığını,") + '</li><li>' +
+    t("why the star shape is the most common one,", "yıldız şeklinin neden en yaygın şekil olduğunu,") + '</li><li>' +
+    t("the difference between PAN, LAN, MAN and WAN,", "PAN, LAN, MAN ve WAN farkını,") + '</li><li>' +
+    t("how bits travel in copper, in glass and through the air,", "bitlerin bakırda, camda ve havada nasıl yol aldığını,") + '</li><li>' +
+    t("how a page travels as packets and finds its way,", "bir sayfanın paketler hâlinde nasıl yol alıp yolunu bulduğunu,") + '</li><li>' +
+    t("how our message crosses an ocean.", "mesajımızın bir okyanusu nasıl geçtiğini.") + '</li></ol><p class="prog" id="pg"></p></div>' + heroArt() + '</div>';
+}
+
+/* ================= PART 1: build the classroom network ================= */
+var DEV = {A:{k:"pc", p:1}, B:{k:"pc", p:1}, C:{k:"pc", p:1}, D:{k:"pc", p:1}, P:{k:"pr", p:1}, S:{k:"sw", p:8}};
+var LAY1 = {w:{vb:[600,392], A:[100,80], B:[500,80], C:[100,300], D:[500,300], P:[300,316], S:[300,184]},
+            n:{vb:[360,530], A:[80,80], B:[280,80], C:[80,345], D:[280,345], P:[180,452], S:[180,214]}};
+var LOC = {A:"A'da", B:"B'de", C:"C'de", D:"D'de", P:"yazıcıda", S:"anahtarda"};
+var FULL = {A:["Computer A has only one port, and it is in use.", "A'nın tek yuvası var ve o yuva dolu."], B:["Computer B has only one port, and it is in use.", "B'nin tek yuvası var ve o yuva dolu."], C:["Computer C has only one port, and it is in use.", "C'nin tek yuvası var ve o yuva dolu."], D:["Computer D has only one port, and it is in use.", "D'nin tek yuvası var ve o yuva dolu."], P:["The printer has only one port, and it is in use.", "Yazıcının tek yuvası var ve o yuva dolu."], S:["All 8 ports of the switch are in use.", "Anahtarın 8 yuvası da dolu."]};
+function lay1(){ return LAY1[narrow() ? "n" : "w"]; }
+function vis1(id){ if (id === "S") return !!S.n1.sw; if (id === "A" || id === "B") return true; return S.n1.t >= 2; }
+function lk(a, b){ return a < b ? a + "-" + b : b + "-" + a; }
+function ends(k){ return k.split("-"); }
+function deg(id){ return S.n1.L.filter(function(k){ var e = ends(k); return e[0] === id || e[1] === id; }).length; }
+function up1(k){ var e = ends(k); if (!vis1(e[0]) || !vis1(e[1])) return false; if (S.n1.off && (e[0] === "S" || e[1] === "S")) return false; if (S.n1.cut && k === "C-S") return false; return true; }
+function route1(a, b){
+  var prev = {}, q = [a]; prev[a] = a;
+  while (q.length) { var x = q.shift(); if (x === b) break; S.n1.L.forEach(function(k){ if (!up1(k)) return; var e = ends(k), y = e[0] === x ? e[1] : (e[1] === x ? e[0] : null); if (y && !(y in prev)) { prev[y] = x; q.push(y); } }); }
+  if (!(b in prev)) return null; var p = [b]; while (p[0] !== a) p.unshift(prev[p[0]]); return p;
+}
+function reachAll(){ return ["A","B","C","D"].every(function(x){ return !!route1(x, "P"); }); }
+function pkArt(){ return '<rect x="-15" y="-10" width="30" height="20" rx="3" fill="#e8731f" stroke="#fff" stroke-width="2.5"/><path d="M-10 -5l10 7 10-7" fill="none" stroke="#fff" stroke-width="2.5"/>'; }
+function pcArt(id, on){
+  return '<rect x="-34" y="-34" width="68" height="48" rx="5" fill="#1d2328"/><rect x="-29" y="-29" width="58" height="38" rx="2" fill="' + (on ? "#2a68cf" : "#44505b") + '"/>' +
+    '<text x="0" y="-10" class="dl" text-anchor="middle" dominant-baseline="middle">' + id + '</text><path d="M-9 14h18l4 9h-26z" fill="#1d2328"/><rect x="-21" y="22" width="42" height="6" rx="2" fill="#1d2328"/>';
+}
+function portMark(x, y, used){ return '<rect x="' + x + '" y="' + y + '" width="13" height="10" fill="' + (used ? "#45e07f" : "#fff") + '" stroke="#1d2328" stroke-width="2"/>'; }
+function devSVG(id, p){
+  var d = DEV[id], used = deg(id), sel = T.sel === id, h = '', lab;
+  lab = id === "P" ? t("Printer", "Yazıcı") : id === "S" ? t("Switch", "Ağ anahtarı") : t("Computer ", "Bilgisayar ") + id;
+  h += '<g class="dev' + (sel ? ' sel' : '') + '" id="d1' + id + '" transform="translate(' + p[0] + ',' + p[1] + ')">';
+  if (d.k === "sw") {
+    h += '<rect x="-90" y="-36" width="180" height="76" fill="transparent"/><rect class="ring" x="-92" y="-38" width="184" height="80" rx="10"/>';
+    h += '<rect x="-82" y="-22" width="164" height="44" rx="5" fill="#262c32" stroke="#1d2328" stroke-width="3"/>';
+    for (var i = 0; i < 8; i++) { var x = -70 + i * 18; h += '<rect x="' + x + '" y="-4" width="14" height="12" fill="#0e1215"/><circle cx="' + (x + 7) + '" cy="-12" r="3" fill="' + (!S.n1.off && i < used ? "#45e07f" : "#4d565f") + '"/>'; }
+    h += '<text x="0" y="42" class="dt" text-anchor="middle">' + t("Switch", "Ağ anahtarı") + '</text>';
+    if (S.n1.off) h += '<text x="0" y="62" class="dt bad" text-anchor="middle">' + t("unplugged", "fişi çekili") + '</text>';
+  } else if (d.k === "pr") {
+    h += '<rect x="-46" y="-44" width="92" height="92" fill="transparent"/><rect class="ring" x="-48" y="-46" width="96" height="96" rx="12"/>';
+    h += '<rect x="-24" y="-34" width="48" height="16" fill="#fff" stroke="#1d2328" stroke-width="3"/><rect x="-38" y="-20" width="76" height="38" rx="6" fill="#5d6a75" stroke="#1d2328" stroke-width="3"/><rect x="-26" y="1" width="52" height="7" rx="2" fill="#1d2328"/>';
+    if (S.n1.pr) h += '<rect x="-21" y="8" width="42" height="28" fill="#fff" stroke="#1d2328" stroke-width="2"/><path d="M-14 16h28M-14 23h22M-14 30h26" stroke="#9aa5ae" stroke-width="3"/>';
+    h += portMark(26, 22, used > 0) + '<text x="0" y="56" class="dt" text-anchor="middle">' + t("Printer", "Yazıcı") + '</text>';
+  } else {
+    h += '<rect x="-46" y="-44" width="92" height="88" fill="transparent"/><rect class="ring" x="-48" y="-46" width="96" height="92" rx="12"/>';
+    h += pcArt(id, used > 0) + portMark(25, 17, used > 0);
+  }
+  return h + '</g>';
+}
+function board1(){
+  var Ly = lay1(), W = Ly.vb[0], H = Ly.vb[1], h = '';
+  h += '<svg id="b1" class="brd" viewBox="0 0 ' + W + ' ' + H + '" aria-label="' + t("Classroom network board", "Sınıf ağı tahtası") + '"><rect width="' + W + '" height="' + H + '" rx="8" fill="#f5f7f8"/>';
+  h += '<path d="M14 ' + (H - 14) + 'h' + (W - 28) + '" stroke="#dde3e7" stroke-width="2"/>';
+  S.n1.L.forEach(function(k){
+    var e = ends(k); if (!vis1(e[0]) || !vis1(e[1])) return;
+    var a = Ly[e[0]], b = Ly[e[1]], cut = S.n1.cut && k === "C-S", u = up1(k), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+    var ln = 'x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '"';
+    h += '<g class="lk' + (cut ? ' cut' : (!u ? ' dn' : '')) + '" id="lk' + k + '" data-act="lk" data-k="' + k + '" role="button" tabindex="0" aria-label="' + t("Cable ", "Kablo ") + e[0] + '–' + e[1] + '"><line class="lh" ' + ln + '/><line class="lc" ' + ln + '/>';
+    if (cut) h += '<g transform="translate(' + mx + ',' + my + ')"><circle r="15" fill="#fff" stroke="#c63a2b" stroke-width="3"/><path d="M-7 -7l14 14M7 -7l-14 14" stroke="#c63a2b" stroke-width="4" stroke-linecap="round"/></g>';
+    h += '</g>';
+  });
+  h += '<line id="rub" class="rub" x1="0" y1="0" x2="0" y2="0" style="display:none"/>';
+  ["S","P","A","B","C","D"].forEach(function(id){ if (vis1(id)) h += devSVG(id, Ly[id]); });
+  h += '<g id="bub1" style="display:none" pointer-events="none"><rect x="-58" y="-26" width="116" height="34" rx="8" fill="#fff" stroke="#1d2328" stroke-width="2.5"/><text x="0" y="-3" class="dt" text-anchor="middle">' + t("Hello!", "Merhaba!") + '</text></g>';
+  h += '<g id="pk1" style="display:none" pointer-events="none">' + pkArt() + '</g></svg>';
+  /* invisible buttons over the devices: they take taps, drags (touch too) and the keyboard */
+  ["S","P","A","B","C","D"].forEach(function(id){ if (!vis1(id)) return; var p = Ly[id], sw = DEV[id].k === "sw", bw = sw ? 180 : 92, bh = sw ? 76 : 92, d = DEV[id];
+    var lab = id === "P" ? t("Printer", "Yazıcı") : id === "S" ? t("Switch", "Ağ anahtarı") : t("Computer ", "Bilgisayar ") + id;
+    h += '<button class="dhit" id="h1' + id + '" data-act="dev" data-dev="' + id + '" aria-pressed="' + (T.sel === id) + '" aria-label="' + lab + ', ' + t("ports in use: ", "dolu yuva: ") + deg(id) + ' / ' + d.p + '" style="left:' + ((p[0] - bw / 2) / W * 100).toFixed(3) + '%;top:' + ((p[1] - bh / 2 + (sw ? 2 : 2)) / H * 100).toFixed(3) + '%;width:' + (bw / W * 100).toFixed(3) + '%;height:' + (bh / H * 100).toFixed(3) + '%"></button>'; });
+  return '<div class="bwrap">' + h + '</div>';
+}
+function pts1(ids){ var Ly = lay1(); return ids.map(function(id){ return Ly[id]; }); }
+function r1(){
+  var n = S.n1, h = head(1, t("We connect our classroom", "Sınıfımızı ağa bağlıyoruz"));
+  h += '<p class="lead">' + t("A ", "Bir ") + term("computer network", "bilgisayar ağı") + t(" is a group of connected devices. Each device in a network is a ", ", birbirine bağlı cihazlardır. Ağdaki her cihaza ") + term("node", "düğüm") + t(": a computer, a printer, a phone. Devices connect with a cable, or without a cable through radio waves. Connected devices share things: a printer, files, the internet connection. Now we build our classroom network ourselves.", " denir: bilgisayar, yazıcı, telefon. Cihazlar bir kabloyla ya da kablosuz, radyo dalgasıyla bağlanır. Bağlanan cihazlar bir şeyleri paylaşır: bir yazıcıyı, dosyaları, internet bağlantısını. Şimdi sınıfımızın ağını kendimiz kuruyoruz.") + '</p>';
+  if (T.startMsg) h += '<p class="fb ok" id="startMsg" role="status">' + t("Timer started. Let's begin with the first task.", "Süre başladı. İlk görevle başlıyoruz.") + '</p>';
+  var side = '';
+  if (n.t === 1) {
+    side += job(1, t("We run a cable from A to B: we tap A, then B. We can also drag from A to B. Then we send a message.", "A'dan B'ye bir kablo çekiyoruz: önce A'ya, sonra B'ye dokunuyoruz. A'dan B'ye sürükleyebiliriz de. Sonra bir mesaj gönderiyoruz."));
+    side += '<div class="row"><button class="btn go" data-act="msg1" id="msg1">' + ico("send", 18) + t("Send a message from A to B", "A'dan B'ye mesaj gönder") + '</button></div>';
+  } else if (n.t === 2) {
+    side += job(2, t("All four computers must reach the printer. Each computer and the printer has only one ", "Dört bilgisayarın hepsi yazıcıya ulaşsın. Her bilgisayarın ve yazıcının yalnız bir ") + term("port", "yuva", "yuvası") + t(": the place where the cable goes in. To remove a cable, we tap the cable.", " var: kablonun takıldığı yer. Bir kabloyu çıkarmak için kablonun üstüne dokunuyoruz."));
+    side += '<ul class="reach" aria-label="' + t("Who reaches the printer?", "Yazıcıya kim ulaşıyor?") + '">';
+    ["A","B","C","D"].forEach(function(x){ var ok = !!route1(x, "P"); side += '<li class="' + (ok ? "y" : "n") + '">' + okx(ok) + x + ' → ' + t("printer", "yazıcı") + '</li>'; });
+    side += '</ul>';
+    if (n.star) side += '<div class="row"><button class="btn go" data-act="print" id="printb">' + ico("send", 18) + t("Print a page from D", "D'den yazdır") + '</button></div>';
+  } else {
+    side += job(3, t("Our network is ready. Now we cut one cable and watch what happens.", "Ağımız hazır. Şimdi bir kabloyu kesip ne olduğuna bakıyoruz."));
+    var pq = '<p>' + t("The cable of computer C breaks. What happens?", "C'nin kablosu kopuyor. Ne olur?") + '</p>';
+    [[t("The whole network stops. Nobody can print.", "Bütün ağ durur. Kimse yazdıramaz.")], [t("Only C leaves the network. The others can still print.", "Yalnız C ağdan kopar. Ötekiler yazdırmaya devam eder.")], [t("Nothing happens. C can still print.", "Hiçbir şey olmaz. C de yazdırabilir.")]].forEach(function(o, i){ pq += '<button class="btn opt3" data-act="pred1" data-i="' + i + '" aria-pressed="' + (n.pred === i) + '"' + (n.cutSeen ? ' disabled' : '') + '>' + "ABC".charAt(i) + ') ' + o[0] + '</button>'; });
+    if (T.warn[1]) pq += '<p class="warn">' + t("Let's choose a guess first.", "Önce bir tahmin seçelim.") + '</p>';
+    side += box("pred", t("What do you think will happen?", "Ne olacak sence?"), pq, "pred1");
+    side += '<div class="row"><button class="btn go" data-act="cut1"' + (n.cut ? ' disabled' : '') + '>' + ico("cut", 18) + t("Cut C's cable", "C'nin kablosunu kes") + '</button>';
+    if (n.cutSeen) side += '<button class="btn go" data-act="off1"' + (n.off ? ' disabled' : '') + '>' + ico("plug", 18) + t("Unplug the switch", "Anahtarın fişini çek") + '</button>';
+    if (n.cut || n.off) side += '<button class="btn" data-act="fix1">' + ico("fix", 18) + t("Repair everything", "Her şeyi onar") + '</button>';
+    side += '</div>';
+  }
+  side += fb(1);
+  if (n.cutSeen) side += box("aha", t("Result", "Sonuç"), '<p>' + t("A's page reached the printer. C's packet stopped at the broken cable. Only C left the network.", "A'nın sayfası yazıcıya ulaştı. C'nin paketi kopan kabloda kaldı. Yalnız C ağdan koptu.") + ' ' + (n.pred === 1 ? t("Our guess was right.", "Tahminimiz doğruydu.") : t("Our guess was different: in a star, every device has its own cable. A broken cable cuts only one device.", "Tahminimiz farklıydı: yıldızda her cihazın kendi kablosu var. Kopan kablo yalnız bir cihazı koparır.")) + '</p>' +
+    (n.offSeen ? '<p>' + t("With the switch unplugged, no packet goes anywhere. Everybody is cut off. The weak point of a star is its centre: if the switch breaks, the whole network stops.", "Anahtarın fişi çekilince hiçbir paket gitmiyor. Herkes koptu. Yıldızın zayıf yeri ortasıdır: anahtar bozulursa bütün ağ durur.") + '</p>' : '<p>' + t("And if the switch in the middle is unplugged?", "Peki ortadaki anahtarın fişi çekilirse?") + '</p>'));
+  h += '<div class="duo"><div class="unit"><div class="ulab"><span class="led"></span>' + t("Our classroom · seen from above", "Sınıfımız · yukarıdan") + '</div>' + board1() + '</div><div class="side">' + side + '</div></div>';
+  if (n.pr) h += box("info", t("This shape is a star", "Bu şeklin adı yıldız"), '<p>' + t("This is a ", "Buna ") + term("star topology", "yıldız topolojisi") + t(": every device connects to the switch in the middle. The switch sends a packet only to its receiver: D's page did not go to A, B or C. If every device had a direct cable to every other device, 5 devices would need 10 cables and 4 ports each. With a switch, 5 cables are enough.", " denir: her cihaz ortadaki anahtara bağlanır. Anahtar paketi yalnız alıcısına yollar: D'nin sayfası A, B ve C'ye gitmedi. Herkes herkese doğrudan bağlansaydı 5 cihaz için 10 kablo ve her cihazda 4 yuva gerekirdi. Anahtarla 5 kablo yetti.") + '</p><p>' +
+    t("Today the star is the most common shape in wired networks. Most of them follow the Ethernet rules: Ethernet cables, ports and switches are made for these rules.", "Bugün kablolu ağlarda en yaygın şekil yıldızdır. Bu ağların çoğu Ethernet kurallarıyla çalışır: Ethernet kablosu, yuvası ve anahtarı bu kurallara göre yapılır.") + '</p>');
+  h += ekPart();
+  var op = $("ek1") && $("ek1").open;
+  $("m1").innerHTML = h;
+  if (op) $("ek1").open = true;
+  afterRender(1);
+}
+function tapDev(id){
+  if (S.n1.star) { T.sel = null; setFb(1, "", t("Our network is ready. We don't change the cables now.", "Ağımız hazır. Kablolara artık dokunmuyoruz.")); r1(); return; }
+  if (T.sel === null) { T.sel = id; setFb(1, "", t("One end of the cable is on " + (id === "P" ? "the printer" : id === "S" ? "the switch" : id) + ". Now we tap the other device.", "Kablonun bir ucu " + LOC[id] + ". Şimdi öbür cihaza dokunuyoruz.")); r1(); return; }
+  if (T.sel === id) { T.sel = null; T.fb[1] = null; r1(); return; }
+  var a = T.sel; T.sel = null; connect(a, id);
+}
+function connect(a, b){
+  if (a === b || S.n1.star) return;
+  var k = lk(a, b);
+  if (S.n1.L.indexOf(k) >= 0) { setFb(1, "no", t("These two are already connected.", "Bu ikisi zaten bağlı.")); r1(); return; }
+  var full = [a, b].filter(function(x){ return deg(x) >= DEV[x].p; });
+  if (full.length) {
+    var f = full[0], m = L(FULL[f]);
+    if (S.n1.t >= 2 && !S.n1.sw) {
+      S.n1.sw = true;
+      m += " " + t("So we bring a network switch: it has 8 ports. Let's connect every device to the switch. To remove a cable, we tap the cable.", "Bu yüzden bir ağ anahtarı (switch) getirdik: 8 yuvası var. Her cihazı anahtara bağlayalım. Bir kabloyu çıkarmak için kabloya dokunuyoruz.");
+      save(); setFb(1, "", m); T.flash = "#d1" + f; r1(); return;
+    }
+    m += " " + t("Let's remove a cable first: we tap the cable.", "Önce bir kabloyu çıkaralım: kabloya dokunuyoruz.");
+    setFb(1, "no", m); T.flash = "#d1" + f; r1(); return;
+  }
+  S.n1.L.push(k);
+  if (S.n1.t === 1) setFb(1, "ok", t("Cable in. A and B are a network now. Let's send a message.", "Kablo takıldı. A ile B artık bir ağ. Şimdi mesaj gönderelim."));
+  else if (reachAll()) { S.n1.star = true; setFb(1, "ok", t("All four computers reach the printer. Now let's print a page from D.", "Dört bilgisayar da yazıcıya ulaşıyor. Şimdi D'den bir sayfa yazdıralım.")); }
+  else setFb(1, "ok", t("Cable in.", "Kablo takıldı."));
+  save(); r1(); rTop();
+}
+function tapLink(k){
+  if (S.n1.star) { setFb(1, "", t("Our network is ready. We don't change the cables now.", "Ağımız hazır. Kablolara artık dokunmuyoruz.")); r1(); return; }
+  var i = S.n1.L.indexOf(k); if (i < 0) return;
+  S.n1.L.splice(i, 1); T.sel = null; setFb(1, "", t("Cable removed.", "Kablo çıkarıldı.")); save(); r1();
+}
+/* extra task: four more shapes */
+var TPO = (function(){
+  var ring = {}, i, a;
+  for (i = 0; i < 5; i++) { a = (-90 + 72 * i) * Math.PI / 180; ring["n" + i] = [120 + 54 * Math.cos(a), 78 + 54 * Math.sin(a)]; }
+  var mesh = [], x, y; for (x = 0; x < 5; x++) for (y = x + 1; y < 5; y++) mesh.push(["n" + x, "n" + y]);
+  return {
+    bus:{n:["Bus", "Veri yolu"], P:{n0:[30,26], n1:[75,128], n2:[120,26], n3:[165,128], n4:[210,26], b0:[30,77], b1:[75,77], b2:[120,77], b3:[165,77], b4:[210,77]}, E:[["n0","b0"],["n1","b1"],["n2","b2"],["n3","b3"],["n4","b4"],["b0","b1"],["b1","b2"],["b2","b3"],["b3","b4"]]},
+    ring:{n:["Ring", "Halka"], P:ring, E:[["n0","n1"],["n1","n2"],["n2","n3"],["n3","n4"],["n4","n0"]]},
+    mesh:{n:["Mesh", "Örgü"], P:ring, E:mesh},
+    tree:{n:["Tree", "Ağaç"], P:{n0:[120,24], n1:[62,78], n2:[178,78], n3:[30,130], n4:[94,130], n5:[178,130]}, E:[["n0","n1"],["n0","n2"],["n1","n3"],["n1","n4"],["n2","n5"]]}
+  };
+})();
+var TPK = ["bus", "ring", "mesh", "tree"];
+function tpLost(k){
+  var g = TPO[k], cut = S.n1.ek[k] || [], seen = {n0:1}, q = ["n0"];
+  while (q.length) { var v = q.shift(); g.E.forEach(function(e, i){ if (cut.indexOf(i) >= 0) return; var w = e[0] === v ? e[1] : (e[1] === v ? e[0] : null); if (w && !seen[w]) { seen[w] = 1; q.push(w); } }); }
+  return Object.keys(g.P).filter(function(id){ return id.charAt(0) === "n" && !seen[id]; });
+}
+function tpSVG(k){
+  var g = TPO[k], cut = S.n1.ek[k] || [], lost = tpLost(k), h = '<svg class="brd" viewBox="0 0 240 156" aria-label="' + L(g.n) + '"><rect width="240" height="156" rx="6" fill="#f5f7f8"/>';
+  g.E.forEach(function(e, i){ var a = g.P[e[0]], b = g.P[e[1]], c = cut.indexOf(i) >= 0, ln = 'x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '"';
+    h += '<g class="lk2' + (c ? ' cut' : '') + '" data-act="ekcut" data-tp="' + k + '" data-i="' + i + '" role="button" tabindex="0" aria-label="' + t("Cable ", "Kablo ") + (i + 1) + (c ? t(", cut", ", kesik") : "") + '"><line class="lh" ' + ln + '/><line class="lc" ' + ln + '/></g>'; });
+  Object.keys(g.P).forEach(function(id){ var p = g.P[id]; if (id.charAt(0) !== "n") return; var gone = lost.indexOf(id) >= 0;
+    if (id === "n0") h += '<g pointer-events="none"><rect x="' + (p[0] - 13) + '" y="' + (p[1] - 15) + '" width="26" height="30" rx="3" fill="#262c32"/><path d="M' + (p[0] - 8) + ' ' + (p[1] - 7) + 'h16M' + (p[0] - 8) + ' ' + (p[1]) + 'h16M' + (p[0] - 8) + ' ' + (p[1] + 7) + 'h16" stroke="#45e07f" stroke-width="2.5"/></g>';
+    else h += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="12" fill="' + (gone ? "#c9d0d5" : "#fff") + '" stroke="' + (gone ? "#c63a2b" : "#1d2328") + '" stroke-width="3" pointer-events="none"/>'; });
+  return h + '</svg>';
+}
+function ekPart(){
+  var all = TPK.every(function(k){ return S.n1.ekT[k]; });
+  var h = '<details class="ekd" id="ek1"><summary>' + t("Extra task: other network shapes", "Ek görev: başka ağ şekilleri") + '</summary>';
+  h += '<p>' + t("The star is not the only shape. Here are four more. In each shape we tap a cable to cut it. The dark box is a server. Grey devices cannot reach the server any more.", "Yıldız tek şekil değil. İşte dört şekil daha. Her şekilde bir kabloya dokunup onu kesiyoruz. Koyu kutu bir sunucu. Gri cihazlar sunucuya artık ulaşamıyor.") + '</p><div class="tps">';
+  TPK.forEach(function(k){ var lost = tpLost(k).length, g = TPO[k];
+    h += '<div class="tpb"><h4>' + (S.lang === "tr" ? g.n[1] + ' <span class="gl" lang="en">(' + g.n[0].toLowerCase() + ')</span>' : g.n[0] + ' <span class="gl" lang="tr">(' + g.n[1].toLocaleLowerCase("tr") + ')</span>') + '</h4>' + tpSVG(k) +
+      '<p class="st">' + t("Cables: ", "Kablo: ") + g.E.length + ' · ' + t("cannot reach the server: ", "sunucuya ulaşamayan: ") + lost + '</p><div class="row" style="margin:4px 0"><button class="btn" data-act="ekfix" data-tp="' + k + '">' + ico("fix", 16) + t("Repair", "Onar") + '</button></div></div>'; });
+  h += '</div>';
+  if (all) h += box("ek", t("What we see", "Ne gördük?"), '<p>' + t("In a mesh every device is connected to every other device. One broken cable cuts nobody, but 5 devices need 10 cables. In a ring, after one break there is still a cable path the other way round; a second break splits it. In a bus and a tree, one cut can cut many devices. When a network mixes several shapes, we call it a hybrid topology.", "Örgüde (mesh) her cihaz her cihaza bağlı: bir kablo kopunca kimse kopmaz, ama 5 cihaz için 10 kablo gerekir. Halkada tek kopuklukta öbür yönden dolaşan bir kablo yolu hâlâ vardır; ikinci kopukluk ağı ikiye böler. Veri yolunda ve ağaçta tek kesik birçok cihazı koparabilir. Bir ağ birkaç şekli bir arada kullanırsa buna karma topoloji (hybrid topology) denir.") + '</p>');
+  return h + '</details>';
+}
+
+/* ================= PART 2: sizes, zooming out ================= */
+var ZL = [
+  {k:"PAN", en:"personal area network", tr:"kişisel alan ağı", d:["Our phone, our wireless earbuds and our smartwatch. They often connect with Bluetooth.", "Telefonumuz, kablosuz kulaklığımız ve akıllı saatimiz. Çoğu zaman Bluetooth ile bağlanırlar."], s:["Size: from a few centimetres to a few metres.", "Boyu: birkaç santimetreden birkaç metreye."]},
+  {k:"LAN", en:"local area network", tr:"yerel alan ağı", d:["A classroom, a school or a home: one building or one campus. The network we built in Part 1 is a LAN. It uses Ethernet cables and Wi-Fi.", "Bir sınıf, bir okul ya da bir ev: tek bina ya da tek kampüs. Bölüm 1'de kurduğumuz ağ bir LAN'dır. Ethernet kablosu ve Wi-Fi kullanır."], s:["Size: one building or one campus.", "Boyu: bir bina ya da bir kampüs."]},
+  {k:"MAN", en:"metropolitan area network", tr:"kentsel alan ağı", d:["A city. It joins LANs in different parts of the city. Example: the campuses of one university in different districts of İzmir.", "Bir şehir. Şehrin farklı yerlerindeki LAN'ları birbirine bağlar. Örnek: bir üniversitenin İzmir'in farklı semtlerindeki kampüsleri."], s:["Size: one city.", "Boyu: bir şehir."]},
+  {k:"WAN", en:"wide area network", tr:"geniş alan ağı", d:["Countries and continents. It joins many LANs and MANs. The internet is the biggest WAN: the network that joins the networks of the world.", "Ülkeler ve kıtalar. Birçok LAN ve MAN'ı birbirine bağlar. İnternet en büyük WAN'dır: dünyadaki ağları birbirine bağlayan ağ."], s:["Size: countries, continents, the whole world.", "Boyu: ülkeler, kıtalar, bütün dünya."]}
+];
+var ZI = [
+  {id:"z1", b:0, n:["A phone and wireless earbuds", "Telefon ve kablosuz kulaklık"]},
+  {id:"z2", b:2, n:["A network that joins the İzmir campuses of one university", "Bir üniversitenin İzmir'deki kampüslerini bağlayan ağ"]},
+  {id:"z3", b:1, n:["The school computer lab", "Okulun bilgisayar laboratuvarı"]},
+  {id:"z4", b:3, n:["The internet", "İnternet"]},
+  {id:"z5", b:0, n:["A phone and a smartwatch", "Telefon ve akıllı saat"]},
+  {id:"z6", b:3, n:["A company network that joins offices in İzmir, Berlin and Tokyo", "Bir şirketin İzmir, Berlin ve Tokyo'daki ofislerini bağlayan ağ"]},
+  {id:"z7", b:1, n:["The Wi-Fi network in our home", "Evimizdeki Wi-Fi ağı"]}
+];
+var ZH = [["It is around one person: a few metres.", "Bu ağ bir kişinin çevresinde: birkaç metre."], ["It is inside one building.", "Bu ağ tek bir binanın içinde."], ["It covers one city.", "Bu ağ bir şehri kaplıyor."], ["It covers countries and continents.", "Bu ağ ülkeleri ve kıtaları kaplıyor."]];
+/* world map: rough outlines from real longitudes and latitudes (equirectangular) */
+var WM = {
+  na:[-168,66,-162,70,-156,71.3,-141,69.7,-128,70,-115,68.5,-95,72,-82,73,-80,68,-90,64,-94,59,-90,57,-80,55,-79,51,-78,58,-77,62,-71,61,-64,60,-61,56,-56,52,-60,47,-64,45,-70,43.5,-70,41.5,-74,40.5,-76,38,-76,35,-81,31,-80,27,-80.5,25,-82,26.5,-83,29,-85,30,-89,30,-94,29.5,-97,27.5,-97.5,24,-97,21,-95,18.5,-91,19,-90.5,21,-87,21.5,-88,18,-88,16,-84,15.5,-83.5,11,-81.5,9,-79.5,9.5,-77.5,8.5,-78,7.5,-80.5,7.5,-83,8.5,-86,11,-87.5,13,-91,14,-94,16,-97,16,-100,17,-105.5,20,-105.5,22.5,-109,25.5,-112,29,-113,31.5,-114.5,30,-112,26,-110,23,-112,24.5,-115,28,-116,31,-117.2,32.7,-118.5,34,-120.6,34.6,-122.5,37.7,-124,40.5,-124.5,43,-124,46,-124.7,48.4,-123,49,-127,51,-130,54.5,-133,57,-137,58.5,-140,59.8,-146,60.8,-150,61,-152,59,-156,57.5,-158,56.5,-162,55,-158,58,-162,59,-165,61,-165,63.5,-161,64.5,-166,65.5],
+  gl:[-73,78,-66,80.5,-55,82,-35,83.5,-20,82,-18,77,-20,73,-22,70,-27,68.5,-32,68,-38,65.5,-42,61,-44,60,-48,61,-50,64,-52,66,-54,70,-56,72.5,-60,76,-68,77],
+  sa:[-77.5,8.5,-76,9.5,-75,11,-72,12,-71,11,-68,10.5,-64,10.5,-62,10.5,-60.5,8.5,-57,6,-53,5.5,-51,4,-50,1.5,-49,0,-47,-0.7,-44,-2.5,-40,-3,-37,-4.8,-35,-5.5,-35,-8,-37,-11,-39,-13.5,-39,-17.5,-40,-20,-41,-22,-43,-23,-45,-23.7,-48,-26,-48.5,-28.5,-50.5,-31,-53,-33.7,-55,-35,-57,-35,-57.5,-38,-62,-39,-62.5,-41,-65,-41,-64,-42.5,-66,-45,-67.5,-46.5,-66,-48,-69,-50,-68.5,-52.5,-66.5,-54,-68,-55.5,-71.5,-54,-74.5,-51,-75.5,-47,-74,-43,-73.5,-39,-73,-37,-72,-33,-71.5,-30,-70.5,-25,-70,-18.5,-71.5,-17,-76,-14,-77.5,-11,-79.5,-7.5,-81,-6,-80.5,-3,-80,-1,-80,1,-79,1.5,-78,3,-77.5,5,-77.5,7],
+  af:[-17,21,-16.5,19,-16.5,16,-17.4,14.7,-16.8,13,-15,11,-13.5,9.5,-12,7.5,-10,6,-7.5,4.4,-4,5.2,-1,5,1.5,6,4,6.4,6,4.5,8,4.5,9.5,3,9.8,1,9.3,-1,11,-3.5,12,-5,12.3,-6.5,13,-9,13.6,-12,12.5,-14.5,11.8,-17,13,-21,14.5,-23,15,-27,16.5,-29,18,-31.5,18.4,-34,20,-34.8,22.5,-34,25.6,-34,27.5,-33,30,-31,31.5,-29,32.5,-27,32.8,-25.5,35.5,-24,35.5,-22,34.8,-20,36.5,-18.5,39,-16.5,40.5,-15,40.5,-11,39.5,-8,39,-6.5,39.5,-4.5,41,-2,43,0,46,2.5,48,5,49.5,8,51,11,50,11.5,45,10.5,43.3,11.7,42.5,12.5,41,14,39.5,15.5,38.5,18,37.3,21,36,23,35.5,24,34,27,33.5,28,32.5,29.9,32.3,31.3,30,31.3,28,31,25,31.6,22,32.8,20,31,19,30.3,16,31.3,13,32.8,11,33.5,10.5,35,11,37,9.5,37.3,7,37,5,36.8,3,36.8,0,35.8,-2,35.1,-5,35.8,-6,35.8,-6.8,34,-8.5,33,-9.6,30.5,-10,29,-11.5,28,-13,27.5,-14.5,26,-15,24.5,-16,23.5,-16.5,22],
+  eu:[-9.5,43,-9,39,-8.9,37,-7.5,37.2,-6,36.5,-5.6,36,-4.5,36.7,-2,36.8,-0.5,38.5,0,39.5,0.8,41,3.2,42,3,43.3,4.5,43.5,6,43,7.5,43.8,8.8,44.4,10,44,10.5,43,11,42.4,12.2,41.7,13.8,41,15.6,40,16,38.9,15.7,38,16.1,37.9,17.1,39,16.6,40,18.5,40.1,18,40.6,16.5,41.3,15.2,41.9,14,42.6,13.6,43.5,12.4,44.3,12.3,45.3,13.6,45.7,14.5,45.3,15.5,44,17.5,43,19,42,19.4,41,19.5,40,20.6,39.2,21.1,38.3,21.7,36.8,22.8,36.5,23.2,37.5,22.8,38.2,24,38.2,23,39,22.6,40.4,24,40.8,26,40.8,26.3,40.1,26.2,39.4,26.8,38.8,26.3,38.3,27.2,37.9,27.3,37,28.2,36.7,29.6,36.2,30.5,36.6,31.5,36.8,32.8,36.1,34.5,36.8,35.9,36.8,36.2,36.5,35.8,35.3,35.9,34.5,35.5,33.6,34.9,32.5,34.5,31.5,34.2,31.2,34.9,29.5,35,28,36.5,26,38,24,39,22,40.5,19.5,42.5,16.5,43.3,13,45,12.8,48.5,14,52,15.6,55,17.2,57,18.9,58.7,20.5,59.8,22.5,58.6,23.7,56.4,24.9,56.3,26.4,55.5,25.5,54,24.2,52,24,51.5,25.3,50,26.5,48.5,28,48,30,49,30.4,50.5,29.5,51,28.5,52.5,27.4,54.5,26.6,56.4,27.1,57.3,25.8,61,25.2,64,25.3,66.6,25.4,67.5,24,68.5,23.5,70,22.5,69,22.3,70.5,20.8,72.8,19,73,17,74,14.8,74.8,12.8,75.8,11,76.6,8.9,77.5,8.1,78.2,8.9,79.3,10.3,79.9,12.5,80.3,15.5,81.3,16.3,82.3,17,84.5,19,86.5,20.2,87,21.5,88.5,21.7,90.5,22.3,91.8,22.3,92.3,20.7,93.7,19,94.4,16.5,94.2,16,95.4,15.8,97.6,16.5,98.5,13.5,98.6,10,98.3,8,100.3,6.3,100.4,3.5,101.3,2.8,103.5,1.4,103.5,4.5,103.4,5.5,102.2,6.2,100.4,7.3,99.2,9.2,99.2,10.3,100,12,100.9,12.7,100.9,13.5,102,12.5,103,11,104.8,8.7,106.7,10.4,109.2,11.6,109.3,13,108.9,15.3,106.5,17.9,105.7,19,106.8,20.7,108.5,21.6,109.8,21.5,110.5,20.3,111.6,21.6,113.5,22.2,116.5,22.9,117.5,24,119,25.5,119.6,26.8,120.8,28,121.9,29.8,121.3,30.7,121.9,31.7,120.9,32.7,120.3,34.5,119.2,35,120.6,36.1,122.5,36.9,121,37.7,118.9,37.4,118,38.3,117.7,39,119,39.2,121.3,40.9,122.3,40.5,121.2,38.9,121.7,39,124.3,40,125.3,39.5,125,37.7,126.5,37.7,126.3,34.7,127.5,34.6,129.4,35.3,129.4,36.8,128.4,38.6,127.5,39.8,129.7,40.9,130.6,42.4,132,43.2,135.5,43.9,138.2,46.4,140.4,48.4,141.4,52.3,140.5,53.4,137.2,54,135.2,54.8,137.7,56.4,140.4,57.8,143.3,59.3,148.5,59.3,152.3,59,155,59.3,156.8,61.6,160,61.5,155.5,57,156.7,51,160,54,162,56.5,163.3,58,165,60,170,60.2,173,61.5,177.5,62.5,179.9,64.5,179.9,69,171,69.9,160,69.6,151,71.2,140,72.5,130,71,128,72.8,114,73.5,113,76,104,77.7,95,76,87,75,80,72.5,72,72.5,68.5,68.2,60,69,54,69,44,67,40.5,64.5,36,64.8,33,66.5,41,67.5,41,69,33,69.4,28,71,24,71,18,70,14,68,12,65.5,8,63,5,61.5,5,59,6,58,8,58,10.6,59.9,11,58.8,12,57.5,12,56.2,13,55.4,14.4,55.6,16.5,56.3,16.7,57.9,18.8,59.4,17.8,60.6,17.3,62.5,21,64.4,22.3,65.8,25.5,65.3,24.6,64.5,21.5,63,21.4,60.8,22.9,59.8,26,60.4,29.5,60.2,28,59.5,23.5,59.2,23.4,58.4,24.4,57.2,21,56.8,21,55.6,19.8,54.4,18.5,54.7,16.5,54.5,14.2,53.9,12,54.2,10.9,53.95,10,54.9,8.1,55.5,8.5,57.1,10.6,57.7,10.5,56,9.8,54.9,8.9,53.9,7,53.5,5.5,53.4,4.7,52.9,4,51.9,3.3,51.4,2.5,51.1,1.6,50.9,1.5,50.1,0.2,49.7,-1.9,49.7,-1.6,48.7,-3.5,48.8,-4.7,48.4,-4.3,47.8,-2.5,47.3,-2,46.5,-1.2,45.6,-1.4,44.5,-1.8,43.4,-3.8,43.4,-6,43.6,-8,43.7,-9.3,43],
+  uk:[-5.5,50,1.5,51,1.7,52.7,0,53.5,-1.5,55,-2,57.5,-3,58.6,-5,58.5,-6,57,-5.5,55.5,-3,54.5,-4.5,53.3,-5.2,51.7,-3,51.4],
+  ie:[-10,51.6,-6,52,-6,54.5,-7.5,55.3,-10,54],
+  is:[-24,65.5,-22,66.4,-16,66.5,-13.5,65,-18,63.4,-22.5,63.8],
+  jp:[130,31,132,34,135,34,140,35,141,38,142,41.5,145,43.5,142,45.5,140,41.5,139.5,38,136.5,36.5,132,35.3,130,33.5],
+  su:[95,5.5,98,4,106,-6,104,-5,100,-1],
+  bo:[109,1.5,117,7,119,5,116,-4,111,-3],
+  ng:[131,-1.5,135,-3.3,138,-1.7,141,-2.6,145.8,-4.9,147.5,-6.2,150,-10.5,147,-10,143.5,-9,141,-9.1,138,-8.4,137.5,-5,133,-4,132,-3],
+  mg:[44,-25,47,-25,50,-15.5,49,-12,44,-17],
+  au:[114,-22,113,-26,115,-34,118,-35,124,-34,131,-31.5,138,-35,141,-38.5,146,-39,150,-37.5,153,-28,153,-25,146,-19,145.5,-15,142.5,-10.7,141,-13,141.5,-17,136,-12,132,-11.5,129,-15,125,-14,122,-17.5],
+  nz:[172.7,-34.5,174.5,-36.5,176,-37.6,178.5,-37.7,177,-39.5,175,-41.5,173,-41,170.5,-44,166.5,-46,169,-46.6,172,-43.8,174,-41.7,172.5,-40.5,174.8,-38]
+};
+var WSEA = [[27.5,42,28,43.5,29.5,45.2,30.8,46.5,33.5,46,32.5,45.4,33.5,44.5,35.5,45.1,36.5,45.3,38,47,39.5,47,38,46.2,37.5,45.3,39,44.2,41.5,41.6,40,41,37,41.2,35,42,33.3,42,31.2,41.1,29,41.2,28,41.6], [47,44.7,49,46.5,51.5,47,53,46.7,53.2,45,51.2,44.5,52.8,42,54,40.8,53,39.3,54,37.5,51.5,36.8,50.4,37.2,49,38,49.5,40.3,48.5,41.8,47.5,43]];
+var CITY = [["İzmir","Izmir",27.14,38.42,1],["Londra","London",-0.13,51.51,1],["New York","New York",-74,40.71,1],["Tokyo","Tokyo",139.69,35.69,1],["Mumbai","Mumbai",72.88,19.08,0],["São Paulo","São Paulo",-46.63,-23.55,1],["Lagos","Lagos",3.38,6.52,0],["Sidney","Sydney",151.21,-33.87,1],["Singapur","Singapore",103.82,1.35,0],["Frankfurt","Frankfurt",8.68,50.11,0]];
+var WLINK = [[0,9],[9,1],[1,2],[2,5],[1,6],[0,4],[4,8],[8,3],[8,7]];
+function prj(lon, lat){ return [(lon + 180) / 360 * 600, (90 - lat) / 180 * 300 + 30]; }
+function polyLL(a){ var s = []; for (var i = 0; i < a.length; i += 2) { var p = prj(a[i], a[i+1]); s.push(p[0].toFixed(1) + "," + p[1].toFixed(1)); } return s.join(" "); }
+var IZ = prj(27.14, 38.42);
+var ZR = (function(){ var R3 = [0,0,600,360], R2 = [IZ[0] - 50, IZ[1] - 30, 100, 60], R1 = [R2[0] + 280 / 6, R2[1] + 232 / 6, 100 / 6, 10], R0 = [R1[0] + 70 / 36, R1[1] + 170 / 36, 100 / 36, 60 / 36]; return [R0, R1, R2, R3]; })();
+function worldArt(){
+  var h = '<rect width="600" height="360" fill="#cfe2ee"/>';
+  for (var k in WM) h += '<polygon points="' + polyLL(WM[k]) + '" fill="#f1ead8" stroke="#b9ad8f" stroke-width=".8"/>';
+  WSEA.forEach(function(a){ h += '<polygon points="' + polyLL(a) + '" fill="#cfe2ee" stroke="#b9ad8f" stroke-width=".6"/>'; });
+  WLINK.forEach(function(l){ var a = prj(CITY[l[0]][2], CITY[l[0]][3]), b = prj(CITY[l[1]][2], CITY[l[1]][3]); h += '<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '" stroke="#bf5410" stroke-width="1.6"/>'; });
+  CITY.forEach(function(c, i){ var p = prj(c[2], c[3]); h += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (i === 0 ? 4 : 3) + '" fill="#fff" stroke="#1d2328" stroke-width="1.5"/>';
+    var fs = narrow() ? (i === 0 ? 19 : 16) : (i === 0 ? 12 : 11);
+    if (c[4]) h += '<text x="' + (p[0] + (i === 0 ? 6 : 5)).toFixed(1) + '" y="' + (p[1] - 4).toFixed(1) + '" font-size="' + fs + '" font-weight="' + (i === 0 ? 800 : 700) + '" fill="#1d2328" stroke="#cfe2ee" stroke-width="3" paint-order="stroke">' + (S.lang === "tr" ? c[0] : c[1]) + '</text>'; });
+  h += '<text x="10" y="350" font-size="11" fill="#4f6273">' + t("rough drawing · example links", "kaba çizim · örnek bağlantılar") + '</text>';
+  return h;
+}
+function cityArt(){
+  var h = '<rect width="600" height="360" fill="#efe8d7"/>';
+  h += '<path d="M0 0 H70 C110 70 160 120 230 140 C300 158 380 158 430 170 C458 177 462 205 440 214 C400 226 330 232 260 244 C190 256 120 270 60 300 L0 330 Z" fill="#bcd8ea"/>';
+  var N = {cg:[200,92,"Çiğli"], ks:[320,128,"Karşıyaka"], by:[492,166,"Bayraklı"], bv:[556,190,"Bornova"], kn:[430,250,"Konak"], bc:[520,306,"Buca"], ok:[330,262,""]};
+  [["cg","ks"],["ks","by"],["by","bv"],["by","kn"],["bv","bc"],["bc","kn"],["kn","ok"]].forEach(function(e){ var a = N[e[0]], b = N[e[1]]; h += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="#bf5410" stroke-width="5"/>'; });
+  for (var k in N) { var p = N[k]; if (k === "ok") h += '<rect x="' + (p[0] - 14) + '" y="' + (p[1] - 12) + '" width="28" height="22" fill="#fff" stroke="#1d2328" stroke-width="3"/><path d="M' + (p[0] - 18) + ' ' + (p[1] - 11) + 'L' + p[0] + ' ' + (p[1] - 24) + 'L' + (p[0] + 18) + ' ' + (p[1] - 11) + '" fill="#e8731f" stroke="#1d2328" stroke-width="3"/><text x="' + p[0] + '" y="' + (p[1] + 36) + '" font-size="20" font-weight="800" text-anchor="middle" fill="#1d2328">' + t("Our school", "Okulumuz") + '</text>';
+    else h += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="10" fill="#fff" stroke="#1d2328" stroke-width="3.5"/><text x="' + p[0] + '" y="' + (p[1] - 18) + '" font-size="21" font-weight="700" text-anchor="middle" fill="#1d2328">' + p[2] + '</text>'; }
+  h += '<text x="590" y="345" font-size="18" text-anchor="end" fill="#6b5a3a">' + t("İzmir · drawing, not to scale", "İzmir · çizim, ölçeksiz") + '</text>';
+  return h;
+}
+function schoolArt(){
+  var h = '<rect width="600" height="360" fill="#e4e8eb"/><rect x="30" y="30" width="540" height="300" fill="#fff" stroke="#1d2328" stroke-width="5"/>';
+  h += '<path d="M50 50h260v190H50zM330 50h220v190H330z" fill="#f7f9fa" stroke="#1d2328" stroke-width="3"/>';
+  h += '<text x="62" y="78" font-size="20" font-weight="800" fill="#1d2328">' + t("Our classroom", "Sınıfımız") + '</text><text x="342" y="78" font-size="20" font-weight="800" fill="#1d2328">' + t("Computer lab", "Laboratuvar") + '</text><text x="62" y="318" font-size="18" font-weight="700" fill="#525d67">' + t("Corridor", "Koridor") + '</text>';
+  var sw = [185, 135], pcs = [[90,108],[280,108],[280,200],[230,215]];
+  pcs.forEach(function(p){ h += '<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + sw[0] + '" y2="' + sw[1] + '" stroke="#2a68cf" stroke-width="4"/>'; });
+  h += '<line x1="185" y1="135" x2="185" y2="190" stroke="#2a68cf" stroke-width="4"/><rect x="170" y="182" width="30" height="20" fill="#5d6a75" stroke="#1d2328" stroke-width="2"/>';
+  pcs.forEach(function(p){ h += '<rect x="' + (p[0] - 16) + '" y="' + (p[1] - 12) + '" width="32" height="22" rx="2" fill="#1d2328"/><rect x="' + (p[0] - 12) + '" y="' + (p[1] - 8) + '" width="24" height="14" fill="#2a68cf"/>'; });
+  h += '<rect x="160" y="126" width="50" height="18" rx="3" fill="#262c32"/>';
+  var lsw = [440, 150];
+  for (var i = 0; i < 6; i++) { var x = 360 + (i % 3) * 80, y = 115 + Math.floor(i / 3) * 90; h += '<line x1="' + x + '" y1="' + y + '" x2="' + lsw[0] + '" y2="' + lsw[1] + '" stroke="#2a68cf" stroke-width="4"/><rect x="' + (x - 16) + '" y="' + (y - 12) + '" width="32" height="22" rx="2" fill="#1d2328"/><rect x="' + (x - 12) + '" y="' + (y - 8) + '" width="24" height="14" fill="#2a68cf"/>'; }
+  h += '<rect x="415" y="141" width="50" height="18" rx="3" fill="#262c32"/>';
+  h += '<path d="M185 144 V262 H440 V159" fill="none" stroke="#2a68cf" stroke-width="4"/><path d="M440 262 H520 V290" fill="none" stroke="#2a68cf" stroke-width="4"/><rect x="500" y="284" width="44" height="22" rx="3" fill="#262c32"/><text x="470" y="300" font-size="15" font-weight="700" text-anchor="end" fill="#1d2328">' + t("router", "yönlendirici") + '</text>';
+  h += '<ellipse cx="300" cy="262" rx="16" ry="7" fill="#fff" stroke="#1d2328" stroke-width="3"/><path d="M276 286a28 28 0 0 1 48 0M266 296a42 42 0 0 1 68 0" fill="none" stroke="#2a68cf" stroke-width="3" stroke-dasharray="5 5"/>';
+  h += '<rect x="226" y="282" width="18" height="26" rx="3" fill="#1d2328"/><rect x="360" y="282" width="18" height="26" rx="3" fill="#1d2328"/>';
+  h += '<rect x="75" y="178" width="90" height="44" rx="3" fill="#d8b98f" stroke="#8a5631" stroke-width="3"/><rect x="114" y="190" width="11" height="20" rx="2" fill="#1d2328"/>';
+  return h;
+}
+function panArt(){
+  var h = '<rect width="600" height="360" fill="#d8b98f"/><path d="M0 70 C150 60 300 85 600 66M0 150 C200 140 380 165 600 146M0 250 C180 240 400 265 600 246M0 320 C220 312 360 330 600 318" fill="none" stroke="#c7a676" stroke-width="5"/>';
+  h += '<path d="M268 160 C220 140 200 150 182 168M332 170 C380 150 410 160 428 176" fill="none" stroke="#1f4fa0" stroke-width="5" stroke-dasharray="10 9"/>';
+  h += '<rect x="262" y="100" width="76" height="150" rx="13" fill="#1d2328"/><rect x="268" y="112" width="64" height="122" rx="4" fill="#2a68cf"/><circle cx="300" cy="242" r="4" fill="#59626b"/>';
+  h += '<g fill="#fff" stroke="#1d2328" stroke-width="3"><ellipse cx="150" cy="168" rx="18" ry="14"/><rect x="143" y="176" width="10" height="34" rx="5"/><ellipse cx="112" cy="196" rx="18" ry="14"/><rect x="105" y="204" width="10" height="34" rx="5"/></g>';
+  h += '<rect x="448" y="120" width="34" height="140" rx="10" fill="#5d6a75"/><rect x="438" y="162" width="54" height="58" rx="12" fill="#1d2328"/><rect x="444" y="168" width="42" height="46" rx="8" fill="#2a9a55"/>';
+  h += '<text x="300" y="296" font-size="22" font-weight="800" text-anchor="middle" fill="#1d2328">' + t("phone", "telefon") + '</text><text x="132" y="270" font-size="22" font-weight="800" text-anchor="middle" fill="#1d2328">' + t("earbuds", "kulaklık") + '</text><text x="465" y="296" font-size="22" font-weight="800" text-anchor="middle" fill="#1d2328">' + t("watch", "saat") + '</text><text x="300" y="60" font-size="24" font-weight="800" text-anchor="middle" fill="#1f4fa0">Bluetooth</text>';
+  return h;
+}
+function zoomSVG(){
+  var R2 = ZR[2];
+  return '<svg id="zsv" class="brd" viewBox="0 0 600 360" role="img" aria-label="' + t("Zoom view from a desk to the whole world", "Masadan bütün dünyaya uzaklaşan görünüm") + '"><g id="zcam">' + worldArt() +
+    '<g id="zc2" opacity="0" transform="translate(' + R2[0].toFixed(3) + ',' + R2[1].toFixed(3) + ') scale(' + (1 / 6) + ')">' + cityArt() +
+    '<g id="zc1" opacity="0" transform="translate(280,232) scale(' + (1 / 6) + ')">' + schoolArt() +
+    '<g id="zc0" opacity="0" transform="translate(70,170) scale(' + (1 / 6) + ')">' + panArt() + '</g></g></g></g></svg>';
+}
+function zOp(id, s, b){ var e = $(id); if (!e) return; var lo = Math.log(b / 4), hi = Math.log(b / 1.5), v = (Math.log(s) - lo) / (hi - lo); e.setAttribute("opacity", Math.max(0, Math.min(1, v)).toFixed(3)); }
+function applyCam(r){ var c = $("zcam"); if (!c) return; var s = 600 / r[2]; c.setAttribute("transform", "translate(" + (-r[0] * s).toFixed(2) + "," + (-r[1] * s).toFixed(2) + ") scale(" + s.toFixed(4) + ")"); zOp("zc2", s, 6); zOp("zc1", s, 36); zOp("zc0", s, 216); T.camR = r; }
+function camAt(a, b, p){
+  var sa = 600 / a[2], sb = 600 / b[2], s = Math.pow(sa, 1 - p) * Math.pow(sb, p), w = 600 / s, f = Math.abs(a[2] - b[2]) < 1e-9 ? p : (a[2] - w) / (a[2] - b[2]);
+  var cx = a[0] + a[2] / 2 + ((b[0] + b[2] / 2) - (a[0] + a[2] / 2)) * f, cy = a[1] + a[3] / 2 + ((b[1] + b[3] / 2) - (a[1] + a[3] / 2)) * f;
+  return [cx - w / 2, cy - w * 0.3, w, w * 0.6];
+}
+function zoomTo(z){
+  z = Math.max(0, Math.min(3, z)); var from = T.camR || ZR[S.n2.z], to = ZR[z], wasDone = isDone(2);
+  S.n2.z = z; if (z > S.n2.seen) S.n2.seen = z; save(); rZoomCtl();
+  anim(2, dur(1300), function(p){ applyCam(camAt(from, to, ease(p))); }, function(){ applyCam(to); if (isDone(2) !== wasDone) { r2(); rTop(); } });
+}
+function zcap(){ var l = ZL[S.n2.z]; return '<b>' + l.k + ' · ' + (S.lang === "tr" ? l.tr + ' <span class="gl" lang="en" style="color:#c3ccd3">(' + l.en + ')</span>' : l.en + ' <span class="gl" lang="tr" style="color:#c3ccd3">(' + l.tr + ')</span>') + '</b><br>' + L(l.d) + ' <span class="tp">' + L(l.s) + '</span>'; }
+function zctl(){
+  var z = S.n2.z, h = '<button class="btn" data-act="zoom" data-d="1"' + (z >= 3 ? ' disabled' : '') + '>' + ico("minus", 18) + t("Zoom out", "Uzaklaş") + '</button><button class="btn" data-act="zoom" data-d="-1"' + (z <= 0 ? ' disabled' : '') + '>' + ico("plus", 18) + t("Zoom in", "Yaklaş") + '</button><span class="zlv">';
+  ZL.forEach(function(l, i){ h += '<button class="btn" data-act="zgo" data-z="' + i + '" aria-pressed="' + (i === z) + '">' + l.k + '</button>'; });
+  return h + '</span>';
+}
+function rZoomCtl(){ var b = $("zbar"), c = $("zcap"); if (b) b.innerHTML = zctl(); if (c) c.innerHTML = zcap(); }
+function r2(){
+  var n = S.n2, h = head(2, t("From earbuds to the world: network sizes", "Kulaklıktan dünyaya: ağın boyu"));
+  h += '<p class="lead">' + t("We name networks by their size. The smallest one is on our body. The biggest one covers the whole world. We start at a desk in our classroom and zoom out.", "Ağlara boylarına göre ad veririz. En küçüğü üstümüzdeki ağdır, en büyüğü bütün dünyayı sarar. Sınıfımızdaki bir masadan başlayıp uzaklaşıyoruz.") + '</p>';
+  h += job(1, t("With Zoom out we see all four sizes, from PAN to WAN.", "Uzaklaş düğmesiyle dört boyun hepsini görelim: PAN'dan WAN'a."));
+  h += '<div class="unit zu"><div class="ulab"><span class="led"></span>' + t("Zoom · not to scale", "Yakınlaştırma · ölçeksiz") + '</div>' + zoomSVG() + '<div class="zbar" id="zbar">' + zctl() + '</div><div class="zcap" id="zcap" aria-live="polite">' + zcap() + '</div></div>';
+  h += job(2, t("We put the seven examples in the right box: first we tap an example, then a box. We can also drag.", "Yedi örneği doğru kutuya koyalım: önce örneğe, sonra kutuya dokunuyoruz. Sürükleyebiliriz de."));
+  h += '<div class="chips" id="zchips">';
+  ZI.forEach(function(x){ if (n.at[x.id] === x.b) return; h += '<button class="chip" id="ch' + x.id + '" data-act="zpick" data-id="' + x.id + '" data-drag="z:' + x.id + '" aria-pressed="' + (T.pick === "z:" + x.id) + '">' + L(x.n) + '</button>'; });
+  if (ZI.every(function(x){ return n.at[x.id] === x.b; })) h += '<span class="small">' + t("All seven examples are in place.", "Yedi örneğin hepsi yerinde.") + '</span>';
+  h += '</div><div class="bins">';
+  ZL.forEach(function(l, b){ h += '<button class="bin" id="zb' + b + '" data-act="zbin" data-b="' + b + '" data-drop="zb:' + b + '"><span class="bh">' + l.k + '<small>' + (S.lang === "tr" ? l.tr : l.en) + '</small></span><span class="in">';
+    ZI.forEach(function(x){ if (n.at[x.id] === b) h += '<span>' + L(x.n) + '</span>'; }); h += '</span></button>'; });
+  h += '</div>' + fb(2);
+  if (ZI.every(function(x){ return n.at[x.id] === x.b; })) h += box("info", t("And VPN?", "Peki VPN?"), '<p>' + t("A VPN (virtual private network) is not one of these four sizes. It is an encrypted tunnel built over the internet. We try it in Part 5.", "VPN, yani sanal özel ağ (virtual private network), bu dört boydan biri değildir. İnternetin üstünden kurulan şifreli bir tüneldir. Bölüm 5'te deneyeceğiz.") + '</p>');
+  $("m2").innerHTML = h; applyCam(T.play[2] && T.camR ? T.camR : ZR[n.z]); afterRender(2);
+}
+function placeZ(id, b){
+  var x = ZI.filter(function(z){ return z.id === id; })[0]; if (!x) return;
+  if (x.b === b) { S.n2.at[id] = b; T.pick = null; setFb(2, "ok", t("Right: ", "Doğru: ") + ZL[b].k + ". " + L(ZH[b])); }
+  else { S.n2.miss++; T.pick = null; setFb(2, "no", t("Not this box. Let's look again. ", "Bu kutu değil. Bir daha bakalım. ") + L(ZH[x.b])); T.shake = "#zb" + b; }
+  save(); r2(); rTop();
+}
+
+/* ================= PART 3: copper, light, radio ================= */
+var BITS = [0,1,0,0,0,0,0,1];
+var MED = {utp:["Copper cable (UTP)", "Bakır kablo (UTP)"], fib:["Fibre optic", "Fiber optik"], wifi:["Wi-Fi (radio)", "Wi-Fi (radyo)"]};
+var MKEYS = ["utp", "fib", "wifi"];
+var SIT = [
+  {q:["Our phone and our earbuds, 30 cm apart.", "Telefonumuz ile kulaklığımız; arada 30 cm var."], a:0, w:["Bluetooth is made for short distances around one person.", "Bluetooth bir kişinin çevresindeki kısa mesafeler için yapılmıştır."]},
+  {q:["25 tablets in a classroom. Students walk from desk to desk.", "Bir sınıfta 25 tablet var. Öğrenciler masadan masaya dolaşıyor."], a:1, w:["The tablets move, so cables are not good here. Wi-Fi reaches the whole room.", "Tabletler yer değiştiriyor; kablo burada uygun değil. Wi-Fi bütün odaya ulaşır."]},
+  {q:["A desktop computer in the lab. The switch is 20 m away.", "Laboratuvarda bir masaüstü bilgisayar. Anahtar 20 m ötede."], a:2, w:["The computer does not move, and 20 m is less than 100 m. A UTP cable is a good choice.", "Bilgisayar yer değiştirmiyor ve 20 m, 100 m'den kısa. UTP kablo iyi bir seçim."]},
+  {q:["Two school buildings, 3 km apart.", "İki okul binası arasında 3 km var."], a:3, w:["A UTP cable can be at most 100 m long. Light in a fibre goes for kilometres.", "UTP kablo en çok 100 m olabilir. Fiberdeki ışık kilometrelerce gider."]}
+];
+var SOPT = [["Bluetooth", "Bluetooth"], ["Wi-Fi", "Wi-Fi"], ["UTP cable", "UTP kablo"], ["Fibre optic", "Fiber optik"]];
+function mGeo(){ var W = narrow() ? 360 : 600; return {W:W, H:214, x0:70, x1:W - 70, bw:(W - 140) / 8}; }
+function train(g, base, m){
+  var h = '', j, x, v;
+  if (m === "utp") {
+    var d = '';
+    for (j = 0; j < 8; j++) { x = base + j * g.bw; v = BITS[j] ? 66 : 112; d += (j === 0 ? 'M' + x.toFixed(1) + ' ' + v : 'V' + v) + 'H' + (x + g.bw).toFixed(1); }
+    h += '<path d="' + d + '" fill="none" stroke="#bf5410" stroke-width="4" stroke-linejoin="round"/>';
+  } else if (m === "fib") {
+    for (j = 0; j < 8; j++) { x = base + j * g.bw; h += BITS[j] ? '<rect x="' + (x + 4).toFixed(1) + '" y="105" width="' + (g.bw - 8).toFixed(1) + '" height="24" rx="12" fill="#ffd23f" stroke="#e0a000" stroke-width="2"/>' : '<rect x="' + (x + 4).toFixed(1) + '" y="105" width="' + (g.bw - 8).toFixed(1) + '" height="24" rx="12" fill="none" stroke="#9fbccb" stroke-width="2" stroke-dasharray="4 4"/>'; }
+  } else {
+    var p = '';
+    for (j = 0; j < 8; j++) { x = base + j * g.bw; var A = BITS[j] ? 30 : 7; for (var s = 0; s <= g.bw; s += 1.5) p += (p ? 'L' : 'M') + (x + s).toFixed(1) + ' ' + (117 - A * Math.sin(2 * Math.PI * s / (g.bw / 3))).toFixed(1); }
+    h += '<path d="' + p + '" fill="none" stroke="#2a68cf" stroke-width="3"/>';
+  }
+  for (j = 0; j < 8; j++) { x = base + j * g.bw; h += '<text x="' + (x + g.bw / 2).toFixed(1) + '" y="46" class="bt" text-anchor="middle">' + BITS[j] + '</text>'; }
+  return h;
+}
+function readTxt(nArr){ var s = ''; for (var j = 0; j < 8; j++) s += j >= 8 - nArr ? BITS[j] : '·'; return t("Receiver: ", "Alıcı: ") + s + (nArr >= 8 ? ' = 65 = A' : ''); }
+function pcMini(x, y){ return '<g transform="translate(' + x + ',' + y + ')"><rect x="-22" y="-20" width="44" height="30" rx="3" fill="#1d2328"/><rect x="-18" y="-16" width="36" height="22" fill="#2a68cf"/><rect x="-12" y="12" width="24" height="5" rx="2" fill="#1d2328"/></g>'; }
+function medSVG(){
+  var g = mGeo(), m = S.n3.med, h = '<svg id="msv" class="brd" viewBox="0 0 ' + g.W + ' ' + g.H + '" role="img" aria-label="' + L(MED[m]) + '"><rect width="' + g.W + '" height="' + g.H + '" rx="8" fill="#f5f7f8"/>';
+  h += '<defs><clipPath id="mclip"><rect x="' + g.x0 + '" y="0" width="' + (g.x1 - g.x0) + '" height="' + g.H + '"/></clipPath></defs>';
+  if (m === "utp") h += '<rect x="' + g.x0 + '" y="142" width="' + (g.x1 - g.x0) + '" height="14" rx="7" fill="#7d8a95"/><text x="' + (g.W / 2) + '" y="176" class="nl" text-anchor="middle">' + t("copper: high voltage = 1, low = 0", "bakır: yüksek gerilim = 1, düşük = 0") + '</text>';
+  else if (m === "fib") h += '<rect x="' + g.x0 + '" y="99" width="' + (g.x1 - g.x0) + '" height="36" rx="18" fill="#e3f3fa" stroke="#86c3dc" stroke-width="2"/><text x="' + (g.W / 2) + '" y="164" class="nl" text-anchor="middle">' + t("glass: light on = 1, light off = 0", "cam: ışık var = 1, ışık yok = 0") + '</text>';
+  else h += '<text x="' + (g.W / 2) + '" y="176" class="nl" text-anchor="middle">' + t("air: big wave = 1, small wave = 0", "hava: büyük dalga = 1, küçük dalga = 0") + '</text>';
+  if (m === "wifi") {
+    h += '<g transform="translate(34,124)"><rect x="-22" y="-8" width="44" height="18" rx="3" fill="#262c32"/><path d="M-12 -8v-18M12 -8v-18" stroke="#262c32" stroke-width="4"/><path d="M18 -30a14 14 0 0 1 0 20M24 -36a24 24 0 0 1 0 32" fill="none" stroke="#2a68cf" stroke-width="3"/></g>';
+    h += '<g transform="translate(' + (g.W - 34) + ',118)"><rect x="-14" y="-22" width="28" height="42" rx="4" fill="#1d2328"/><rect x="-10" y="-17" width="20" height="30" fill="#2a68cf"/></g>';
+  } else h += pcMini(34, 126) + pcMini(g.W - 34, 126);
+  h += '<g clip-path="url(#mclip)"><g id="mtrain">' + train(g, g.x0, m) + '</g></g>';
+  h += '<text id="mread" x="' + (g.W / 2) + '" y="' + (g.H - 12) + '" class="mr" text-anchor="middle">' + (S.n3.sent[m] ? readTxt(8) : t("Press Send.", "Gönder'e basalım.")) + '</text></svg>';
+  return h;
+}
+function xsSVG(m){
+  var h = '<svg class="xs" viewBox="0 0 200 200" role="img" aria-label="' + t("Inside the cable", "Kablonun içi") + '">';
+  if (m === "utp") {
+    h += '<circle cx="100" cy="100" r="88" fill="#8d99a3" stroke="#1d2328" stroke-width="3"/><circle cx="100" cy="100" r="78" fill="#e9edf0"/>';
+    var cols = ["#e8731f", "#2a9a55", "#2a68cf", "#8a5631"];
+    for (var i = 0; i < 4; i++) { var a = (45 + 90 * i) * Math.PI / 180, cx = 100 + 40 * Math.cos(a), cy = 100 + 40 * Math.sin(a), ox = 13 * Math.cos(a + Math.PI / 2), oy = 13 * Math.sin(a + Math.PI / 2);
+      h += '<circle cx="' + (cx + ox).toFixed(1) + '" cy="' + (cy + oy).toFixed(1) + '" r="14" fill="' + cols[i] + '" stroke="#1d2328" stroke-width="2"/><circle cx="' + (cx - ox).toFixed(1) + '" cy="' + (cy - oy).toFixed(1) + '" r="14" fill="#fff" stroke="' + cols[i] + '" stroke-width="6"/>'; }
+  } else if (m === "fib") {
+    h += '<circle cx="100" cy="100" r="88" fill="#f2c94c" stroke="#1d2328" stroke-width="3"/><circle cx="100" cy="100" r="58" fill="#fff" stroke="#1d2328" stroke-width="2"/><circle cx="100" cy="100" r="34" fill="#cfe9f6" stroke="#86c3dc" stroke-width="2"/><circle cx="100" cy="100" r="7" fill="#ffd23f" stroke="#e0a000" stroke-width="2"/>';
+  } else {
+    h += '<rect x="70" y="120" width="60" height="26" rx="4" fill="#262c32"/><path d="M84 120V70M116 120V70" stroke="#262c32" stroke-width="6" stroke-linecap="round"/><path d="M60 80a50 50 0 0 1 80 0M45 64a72 72 0 0 1 110 0M30 48a94 94 0 0 1 140 0" fill="none" stroke="#2a68cf" stroke-width="5" stroke-dasharray="8 8"/>';
+  }
+  return h + '</svg>';
+}
+function xsTxt(m){
+  if (m === "utp") return t("Inside a UTP cable: 8 thin copper wires in four pairs. Each pair is twisted, so the name is twisted pair. The plug at the end is called RJ45. Cat5e and Cat6 are cable classes (categories); Cat6 is made for higher speeds.", "UTP kablonun içi: 8 ince bakır kablo, dört çift. Her çift birbirine bükülüdür; adı buradan gelir: bükülü çift (twisted pair). Ucundaki fişin adı RJ45. Cat5e ve Cat6 kablonun sınıfıdır (category); Cat6 daha yüksek hızlar için yapılmıştır.");
+  if (m === "fib") return t("Inside a fibre: the light travels in the thin glass core in the middle. In long-distance fibre the core is typically 9 µm (micrometres): much thinner than a hair. The glass around it keeps the light inside.", "Fiberin içi: ışık ortadaki ince cam çekirdekte gider. Uzun mesafe fiberinde çekirdek tipik olarak 9 µm (mikrometre): bir saç telinden çok daha ince. Çevresindeki cam ışığı içeride tutar.");
+  return t("Wi-Fi and Bluetooth have no cable. The bits travel through the air as radio waves. Walls and distance make the signal weaker.", "Wi-Fi ve Bluetooth'ta kablo yoktur. Bitler havada radyo dalgası olarak gider. Duvarlar ve uzaklık sinyali zayıflatır.");
+}
+function r3(){
+  var n = S.n3, m = n.med, h = head(3, t("Bits on the road: copper, light, radio", "Bitler yolda: bakır, ışık, radyo"));
+  h += '<p class="lead">' + t("In Lesson 02 we saw that a bit on a wire is a high or a low voltage. In networks, bits travel in three ways: as electricity in a copper cable, as light in a glass fibre, and as radio waves through the air.", "Ders 02'de bir bitin kabloda yüksek ya da düşük gerilim olduğunu gördük. Ağlarda bitler üç yoldan gider: bakır kablodan elektrikle, cam fiberden ışıkla, havadan radyo dalgasıyla.") + '</p>';
+  h += job(1, t("We send the letter A (01000001) in all three ways. We choose a way and press Send.", "A harfini (01000001) üç yoldan da gönderiyoruz. Bir yol seçip Gönder'e basıyoruz."));
+  h += '<div class="duo"><div class="unit"><div class="mtabs" role="group" aria-label="' + t("Ways", "Yollar") + '">';
+  MKEYS.forEach(function(k){ h += '<button class="btn" data-act="med" data-m="' + k + '" aria-pressed="' + (m === k) + '">' + (n.sent[k] ? '<span class="ck">' + ico("ok", 16) + '</span>' : '') + L(MED[k]) + '</button>'; });
+  h += '</div>' + medSVG() + '<div class="row"><button class="btn go" data-act="msend" id="msend">' + ico("send", 18) + t("Send", "Gönder") + '</button><span class="small" style="color:#c3ccd3">' + t("Sent: ", "Gönderildi: ") + MKEYS.filter(function(k){ return n.sent[k]; }).length + ' / 3</span></div></div>';
+  h += '<div>' + xsSVG(m) + '<p>' + xsTxt(m) + '</p></div></div>';
+  h += fb(3);
+  h += '<table class="tbl"><tr><th></th><th>' + t("What carries the bits?", "Bitleri ne taşır?") + '</th><th>' + t("Typical distance", "Tipik uzaklık") + '</th></tr>' +
+    '<tr><td><b>Bluetooth</b></td><td>' + t("radio waves", "radyo dalgası") + '</td><td>' + t("a few metres (typical: around 10 m)", "birkaç metre (tipik: 10 m civarı)") + '</td></tr>' +
+    '<tr><td><b>Wi-Fi</b></td><td>' + t("radio waves", "radyo dalgası") + '</td><td>' + t("a home or a classroom; walls make it shorter", "bir ev ya da bir sınıf; duvarlar kısaltır") + '</td></tr>' +
+    '<tr><td><b>' + t("UTP cable", "UTP kablo") + '</b> (Cat5e, Cat6)</td><td>' + t("electricity in copper", "bakırda elektrik") + '</td><td>' + t("at most 100 m (an Ethernet rule)", "en çok 100 m (Ethernet kuralı)") + '</td></tr>' +
+    '<tr><td><b>' + t("Fibre optic", "Fiber optik") + '</b></td><td>' + t("light in glass", "camda ışık") + '</td><td>' + t("kilometres", "kilometrelerce") + '</td></tr></table>';
+  h += '<p class="small">' + t("The drawings are simplified. Real Ethernet, fibre and Wi-Fi use cleverer codes, but the idea is the same: every bit becomes a change in electricity, light or radio waves. Engineers describe a network with seven layers: the OSI model. In this part we worked on the lowest one, the physical layer: cables, light and radio waves. We don't need to learn the names of the other layers.", "Çizimler sadeleştirilmiştir. Gerçek Ethernet, fiber ve Wi-Fi daha akıllı kodlar kullanır, ama fikir aynıdır: her bit elektrikte, ışıkta ya da radyo dalgasında bir değişikliğe dönüşür. Mühendisler bir ağı yedi katmanla anlatır: OSI modeli. Bu bölümde en alttaki katmanla uğraştık: fiziksel katman (physical layer). Kablo, ışık ve radyo dalgası buradadır. Öbür katmanların adlarını öğrenmemiz gerekmiyor.") + '</p>';
+  h += job(2, t("Which connection would we choose? We tap one answer in each case.", "Hangi bağlantıyı seçerdik? Her durumda bir cevaba dokunuyoruz."));
+  SIT.forEach(function(s, i){
+    var ok = !!n.ch[i];
+    h += '<div class="sit" id="sit' + i + '"><h4>' + (i + 1) + '. ' + L(s.q) + '</h4><div class="sopts">';
+    SOPT.forEach(function(o, z){ var cls = ok && z === s.a ? ' good' : (!ok && T.wrong3[i] === z ? ' bad' : ''); h += '<button class="sopt' + cls + '" data-act="sit" data-i="' + i + '" data-z="' + z + '"' + (ok ? ' disabled' : '') + '>' + L(o) + '</button>'; });
+    h += '</div>' + (ok ? '<p class="why">' + t("Right. ", "Doğru. ") + L(s.w) + '</p>' : (T.wrong3[i] != null ? '<p class="why" style="color:var(--re)">' + t("Not the best choice. Let's look at the distances in the table.", "En iyi seçim bu değil. Tablodaki uzaklıklara bakalım.") + '</p>' : '')) + '</div>';
+  });
+  h += fb("3b");
+  $("m3").innerHTML = h; afterRender(3);
+}
+function sendMed(){
+  var m = S.n3.med, g = mGeo(), tr = $("mtrain"), rd = $("mread"); if (!tr) return;
+  var span = (g.x1 - g.x0) + 8 * g.bw;
+  anim(3, dur(3600), function(p){
+    var base = g.x0 - 8 * g.bw + p * span, n = 0;
+    for (var j = 0; j < 8; j++) if (base + (j + 0.5) * g.bw >= g.x1) n++;
+    tr.innerHTML = train(g, base, m); rd.textContent = readTxt(n);
+  }, function(){ S.n3.sent[m] = true; var left = MKEYS.filter(function(k){ return !S.n3.sent[k]; }); setFb(3, "ok", t("The receiver read 01000001 = 65 = A. ", "Alıcı 01000001 okudu: 65 = A. ") + (left.length ? t("Now let's try another way.", "Şimdi başka bir yol deneyelim.") : t("All three ways carried the same bits.", "Üç yol da aynı bitleri taşıdı."))); save(); r3(); rTop(); });
+}
+
+/* ================= PART 4: packets, client and server, router ================= */
+var LAY4 = {w:{vb:[600,250], T:[55,125], R1:[172,125], R2:[300,52], R3:[300,198], R4:[428,125], SV:[545,125]},
+            n:{vb:[360,410], T:[180,40], R1:[180,122], R2:[78,206], R3:[282,206], R4:[180,290], SV:[180,372]}};
+var E4 = [["T","R1"],["R1","R2"],["R1","R3"],["R2","R3"],["R2","R4"],["R3","R4"],["R4","SV"]];
+var REQ = ["T","R1","R2","R4","SV"];
+var PK4 = [{n:1, p:["SV","R4","R2","R1","T"], d:0.4}, {n:2, p:["SV","R4","R3","R1","T"], d:0}, {n:3, p:["SV","R4","R2","R3","R1","T"], d:0.2}, {n:4, p:["SV","R4","R3"], d:0.5, lost:true}, {n:5, p:["SV","R4","R3","R1","T"], d:0.9}, {n:6, p:["SV","R4","R2","R3","R1","T"], d:0.6}];
+var ARR = [2,1,5,3,6];
+var RT = [["203.0.113.25",0],["198.51.100.7",1],["192.0.2.14",2],["203.0.113.80",0],["198.51.100.200",1]];
+var RTN = [["203.0.113.", "Game servers", "Oyun sunucuları"], ["198.51.100.", "Video site", "Video sitesi"], ["192.0.2.", "Our school", "Okulumuz"]];
+function lay4(){ return LAY4[narrow() ? "n" : "w"]; }
+function pageArt(){
+  return '<defs><linearGradient id="sky4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf8a"/><stop offset="1" stop-color="#ff9d6b"/></linearGradient></defs><g id="pageart">' +
+    '<rect width="240" height="50" fill="#1d2328"/><rect x="14" y="13" width="24" height="24" rx="4" fill="#e8731f"/><text x="48" y="32" font-size="17" font-weight="800" fill="#fff">' + t("Izmir Bay", "İzmir Körfezi") + '</text>' +
+    '<rect y="50" width="240" height="120" fill="url(#sky4)"/><circle cx="170" cy="112" r="24" fill="#fff1a8"/><path d="M0 150 L48 118 L92 140 L138 110 L196 146 L240 124 V170 H0Z" fill="#7a5a6e"/>' +
+    '<rect y="164" width="240" height="36" fill="#2f6f9f"/><path d="M140 172h60M150 182h40M160 192h22" stroke="#ffe7a0" stroke-width="3"/><path d="M68 178h52l-8 12H76z" fill="#fff"/><path d="M95 134v42h28z" fill="#fff"/><path d="M93 138v38H72z" fill="#f4e6c8"/>' +
+    '<rect y="200" width="240" height="50" fill="#fff"/><rect x="16" y="212" width="206" height="8" rx="3" fill="#c6cfd5"/><rect x="16" y="226" width="186" height="8" rx="3" fill="#c6cfd5"/><rect x="16" y="240" width="140" height="8" rx="3" fill="#c6cfd5"/>' +
+    '<rect y="250" width="240" height="50" fill="#fff"/><rect x="16" y="260" width="118" height="30" rx="6" fill="#2a68cf"/><text x="75" y="280" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">' + t("Read more", "Devamını oku") + '</text></g>';
+}
+function strip(k, cls){ return '<svg class="' + (cls || '') + '" viewBox="0 ' + ((k - 1) * 50) + ' 240 50" aria-hidden="true"><use href="#pageart"/></svg>'; }
+function net4(){
+  var Ly = lay4(), W = Ly.vb[0], H = Ly.vb[1], h = '<svg id="n4" class="brd" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + t("Our tablet, four routers and a server", "Tabletimiz, dört yönlendirici ve bir sunucu") + '"><rect width="' + W + '" height="' + H + '" rx="8" fill="#f5f7f8"/>';
+  E4.forEach(function(e){ var a = Ly[e[0]], b = Ly[e[1]]; h += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="#9aa5ae" stroke-width="5"/>'; });
+  ["R1","R2","R3","R4"].forEach(function(r){ var p = Ly[r]; h += '<g transform="translate(' + p[0] + ',' + p[1] + ')"><circle r="22" fill="#2a68cf" stroke="#1d2328" stroke-width="3"/><path d="M0 -3V-13M-4 -9L0 -13L4 -9M0 3V13M-4 9L0 13L4 9M-3 0H-13M-9 -4L-13 0L-9 4M3 0H13M9 -4L13 0L9 4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>'; });
+  var tp = Ly.T, sp = Ly.SV;
+  h += '<g transform="translate(' + tp[0] + ',' + tp[1] + ')"><rect x="-17" y="-25" width="34" height="50" rx="5" fill="#1d2328"/><rect x="-13" y="-20" width="26" height="38" fill="#e8731f"/></g>';
+  h += '<g transform="translate(' + sp[0] + ',' + sp[1] + ')"><rect x="-22" y="-28" width="44" height="56" rx="4" fill="#262c32"/><path d="M-14 -16h28M-14 -4h28M-14 8h28M-14 20h28" stroke="#45e07f" stroke-width="3"/></g>';
+  var nr = narrow();
+  h += '<text x="' + (tp[0] + (nr ? 30 : 0)) + '" y="' + (tp[1] + (nr ? 6 : 44)) + '" class="nl" text-anchor="' + (nr ? "start" : "middle") + '">' + t("tablet (client)", "tablet (istemci)") + '</text>';
+  h += '<text x="' + (sp[0] + (nr ? 30 : 0)) + '" y="' + (sp[1] + (nr ? 6 : 46)) + '" class="nl" text-anchor="' + (nr ? "start" : "middle") + '">' + t("server", "sunucu") + '</text>';
+  h += '<g id="rq4" class="pk" style="display:none"><rect x="-17" y="-11" width="34" height="22" rx="4" fill="#2a68cf" stroke="#fff" stroke-width="2"/><text x="0" y="5" text-anchor="middle" id="rq4t">?</text></g>';
+  PK4.forEach(function(k){ h += '<g id="p4_' + k.n + '" class="pk" style="display:none"><rect x="-15" y="-11" width="30" height="22" rx="4" fill="#bf5410" stroke="#fff" stroke-width="2"/><text x="0" y="5" text-anchor="middle">' + k.n + '</text></g>'; });
+  h += '<g id="x4" style="display:none"><circle r="14" fill="#fff" stroke="#c63a2b" stroke-width="3"/><path d="M-6 -6l12 12M6 -6l-12 12" stroke="#c63a2b" stroke-width="3.5"/></g></svg>';
+  return h;
+}
+function trayList(){ var a = ARR.slice(); if (S.n4.re) a.push(4); return a.filter(function(k){ return k > S.n4.placed; }); }
+function routerSVG(){
+  var h = '<svg id="rt4" class="brd" viewBox="0 0 360 220" role="img" aria-label="' + t("A router with three exits", "Üç çıkışlı bir yönlendirici") + '"><rect width="360" height="220" rx="8" fill="#f5f7f8"/>';
+  h += '<path d="M12 110H150M205 95L290 36M210 110H290M205 125L290 184" stroke="#9aa5ae" stroke-width="6" fill="none"/>';
+  [[312,34],[312,110],[312,186]].forEach(function(p, i){ h += '<g transform="translate(' + p[0] + ',' + p[1] + ')"><rect x="-26" y="-20" width="52" height="40" rx="8" fill="#fff" stroke="#1d2328" stroke-width="3"/><text x="0" y="7" text-anchor="middle" font-size="20" font-weight="800" fill="#1d2328">' + (i + 1) + '</text></g>'; });
+  h += '<g transform="translate(180,110)"><circle r="30" fill="#2a68cf" stroke="#1d2328" stroke-width="3"/><path d="M0 -3V-13M-4 -9L0 -13L4 -9M0 3V13M-4 9L0 13L4 9M-3 0H-13M-9 -4L-13 0L-9 4M3 0H13M9 -4L13 0L9 4" transform="scale(1.35)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>';
+  h += '<g id="rp4" class="pk" transform="translate(60,110)"' + (S.n4.rt >= RT.length ? ' style="display:none"' : '') + '><rect x="-22" y="-13" width="44" height="26" rx="4" fill="#bf5410" stroke="#fff" stroke-width="2"/><path d="M-14 -6l14 9 14-9" fill="none" stroke="#fff" stroke-width="2.5"/></g></svg>';
+  return h;
+}
+function r4(){
+  var n = S.n4, h = head(4, t("A page arrives in packets", "Sayfa paketler hâlinde gelir"));
+  h += '<p class="lead">' + t("When we open a game or a web page, our tablet sends a request: “Send me this page.” The device that asks is the ", "Bir oyunu ya da web sayfasını açtığımızda tabletimiz bir istek gönderir: “Bana bu sayfayı gönder.” İsteyen cihaza ") + term("client", "istemci") + t(". The computer that answers is the ", " denir. Cevap veren bilgisayara ") + term("server", "sunucu") + t(". The answer does not come in one piece. It is cut into small ", " denir. Cevap tek parça gelmez: küçük ") + term("packets", "paketler", "paketlere") + t(". Each packet has a number and an address.", " bölünür. Her paketin bir numarası ve bir adresi vardır.") + '</p>';
+  h += '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + pageArt() + '</svg>';
+  h += job(1, t("We open a page and put its packets in order.", "Bir sayfa açıyoruz ve paketlerini sıraya diziyoruz."));
+  var pq = '<p>' + t("The server cuts the page into 6 packets, numbered 1 to 6. In which order will they arrive?", "Sunucu sayfayı 1'den 6'ya numaralı 6 pakete bölüyor. Paketler hangi sırayla varır?") + '</p>';
+  [t("In order: 1, 2, 3, 4, 5, 6.", "Sırayla: 1, 2, 3, 4, 5, 6."), t("Maybe mixed up.", "Karışık sırayla gelebilir."), t("All together, as one piece.", "Hepsi birlikte, tek parça hâlinde.")].forEach(function(o, i){ pq += '<button class="btn opt3" data-act="pred4" data-i="' + i + '" aria-pressed="' + (n.pred === i) + '"' + (n.arr ? ' disabled' : '') + '>' + "ABC".charAt(i) + ') ' + o + '</button>'; });
+  if (T.warn[4]) pq += '<p class="warn">' + t("Let's choose a guess first.", "Önce bir tahmin seçelim.") + '</p>';
+  h += box("pred", t("What do you think will happen?", "Ne olacak sence?"), pq, "pred4");
+  h += '<div class="duo"><div class="unit"><div class="ulab"><span class="led"></span>' + t("The way between our tablet and the server", "Tabletimiz ile sunucu arasındaki yol") + '</div>' + net4() + '<div class="row"><button class="btn go" data-act="open4"' + (n.arr ? ' disabled' : '') + '>' + ico("open", 18) + t("Open the page", "Sayfayı aç") + '</button>' + (n.arr && !n.re && n.placed >= 3 ? '<button class="btn go" data-act="re4" id="re4">' + ico("fix", 18) + t("Ask again for packet 4", "4. paketi yeniden iste") + '</button>' : '') + '</div></div>';
+  h += '<div><div class="tab"><svg viewBox="0 0 240 300" role="img" aria-label="' + t("Our tablet screen", "Tabletimizin ekranı") + '"><rect width="240" height="300" fill="#fff"/>';
+  for (var k = 1; k <= 6; k++) { if (k <= n.placed) h += '<svg x="0" y="' + ((k - 1) * 50) + '" width="240" height="50" viewBox="0 ' + ((k - 1) * 50) + ' 240 50"><use href="#pageart"/></svg>'; else h += '<rect x="4" y="' + ((k - 1) * 50 + 4) + '" width="232" height="42" fill="' + (k === n.placed + 1 && n.arr ? "#fff4d6" : "#f3f5f6") + '" stroke="#9aa5ae" stroke-width="2" stroke-dasharray="6 5"/><text x="120" y="' + ((k - 1) * 50 + 31) + '" text-anchor="middle" font-size="16" font-weight="700" fill="#7b8791">' + k + '</text>'; }
+  h += '</svg></div></div></div>';
+  if (n.arr) {
+    h += '<div class="lab">' + t("Packets that arrived (tap them in order: 1, 2, 3…)", "Gelen paketler (sırayla dokunalım: 1, 2, 3…)") + '</div><div class="tray" id="tray">';
+    trayList().forEach(function(k){ h += '<button class="pkb" id="pk4b' + k + '" data-act="put4" data-k="' + k + '"><b>' + t("Packet ", "Paket ") + k + '</b>' + strip(k) + '</button>'; });
+    if (n.placed >= 6) h += '<span class="small">' + t("All six packets are in place.", "Altı paketin hepsi yerinde.") + '</span>';
+    h += '</div>';
+  }
+  h += fb(4);
+  if (n.arr && n.placed >= 3) h += box("aha", t("What happened?", "Ne oldu?"), '<p>' + t("The packets arrived as 2, 1, 5, 3, 6. Packet 4 never came: it was lost on the way. ", "Paketler 2, 1, 5, 3, 6 sırasıyla geldi. 4. paket hiç gelmedi: yolda kayboldu. ") + (n.pred === 1 ? t("Our guess was right.", "Tahminimiz doğruydu.") : t("Our guess was different.", "Tahminimiz farklıydı.")) + '</p>' + (n.placed >= 6 ? '<p>' + t("Packets can take different roads. Some are late and some are lost. The receiver puts them in order by their numbers and tells the server what is missing; the server sends that packet again. The rules for this are called TCP. The rules that carry packets to the right address are called IP.", "Paketler farklı yollardan gidebilir. Bazısı geç kalır, bazısı kaybolur. Alıcı paketleri numaralarına göre dizer ve neyin eksik olduğunu sunucuya bildirir; sunucu o paketi yeniden yollar. Bu işin kurallarına TCP denir. Paketleri doğru adrese taşıyan kurallara da IP denir.") + '</p><p>' +
+    t("This was a web page. The Web (World Wide Web) is not the internet itself: it is a service that works on the internet. Web pages live on servers and our browser asks for them. Tim Berners-Lee proposed the Web at CERN in 1989. Online games and messaging apps also use the internet, but they are not web pages.", "Bu bir web sayfasıydı. Web (World Wide Web) internetin kendisi değildir: internetin üstünde çalışan bir hizmettir. Web sayfaları sunucularda durur, tarayıcımız onları ister. Web'i 1989'da CERN'de Tim Berners-Lee önerdi. Çevrim içi oyunlar ve mesajlaşma uygulamaları da interneti kullanır, ama web sayfası değildir.") + '</p>' : ''));
+  h += '<h3>' + t("Task 2 · We are the router", "Görev 2 · Yönlendirici biziz") + '</h3>';
+  h += '<p>' + t("On the way, packets pass through ", "Paketler yolda ") + term("routers", "yönlendirici", "yönlendiricilerden") + t(". A router reads the address on the packet, the ", " geçer. Yönlendirici paketin üstündeki adrese bakar: ") + term("IP address", "IP adresi") + t(", and sends the packet to the next road. An IP address is four numbers with dots between them. Each number is from 0 to 255: one byte. In this example the first three numbers show the network, and the last one shows the device in that network.", ". Sonra paketi bir sonraki yola yollar. IP adresi aralarında nokta olan dört sayıdır. Her sayı 0 ile 255 arasındadır: bir bayt. Bu örnekte ilk üç sayı ağı, sonuncusu o ağdaki cihazı gösterir.") + '</p>';
+  h += job(0, t("A packet arrives. We read its address and send it to the right exit with the table.", "Bir paket geliyor. Adresini okuyup tabloya bakarak doğru çıkışa yolluyoruz."));
+  h += '<div class="duo"><div class="unit">' + routerSVG() + '</div><div>';
+  h += '<table class="tbl"><tr><th>' + t("If the address starts with", "Adres şununla başlıyorsa") + '</th><th>' + t("Exit", "Çıkış") + '</th></tr>';
+  RTN.forEach(function(r, i){ h += '<tr><td><span class="ad">' + r[0] + '…</span></td><td><b>' + (i + 1) + '</b> · ' + t(r[1], r[2]) + '</td></tr>'; });
+  h += '</table>';
+  if (n.rt < RT.length) {
+    h += '<div class="lab">' + t("Packet ", "Paket ") + (n.rt + 1) + ' / ' + RT.length + ' · ' + t("to:", "kime:") + '</div><div class="addr" id="addr4">' + RT[n.rt][0] + '</div><div class="row">';
+    for (var e = 0; e < 3; e++) h += '<button class="btn" id="ex' + e + '" data-act="exit4" data-e="' + e + '">' + t("Exit ", "") + (e + 1) + t("", ". çıkış") + '</button>';
+    h += '</div>';
+  } else h += '<p class="fb ok">' + t("All five packets went to the right network.", "Beş paketin hepsi doğru ağa gitti.") + '</p>';
+  h += fb("4b") + '</div></div>';
+  h += '<p class="small">' + t("These addresses are examples kept for teaching. Our own device at home or at school also has an IP address. Four numbers with dots is the IPv4 form; newer IPv6 addresses are longer.", "Bu adresler öğretim için ayrılmış örnek adreslerdir. Evdeki ya da okuldaki cihazımızın da bir IP adresi vardır. Noktalı dört sayı IPv4 biçimidir; daha yeni IPv6 adresleri daha uzundur.") + '</p>';
+  $("m4").innerHTML = h; afterRender(4);
+}
+function open4(){
+  var Ly = lay4(), rq = $("rq4"); if (!rq) return;
+  $("rq4t").textContent = "?";
+  fly(4, rq, REQ.map(function(id){ return Ly[id]; }), 1400, function(){
+    rq.style.display = "none";
+    var H = 420, total = 0, els = {}, x4 = $("x4");
+    PK4.forEach(function(k){ els[k.n] = $("p4_" + k.n); var e = k.d + k.p.length - 1 + (k.lost ? 0.6 : 0); if (e > total) total = e; });
+    var info = {}; PK4.forEach(function(k){ info[k.n] = plen(k.p.map(function(id){ return Ly[id]; })); });
+    anim(4, dur(total * H), function(p){
+      var tau = p * total;
+      PK4.forEach(function(k){ var el = els[k.n], hops = k.p.length - 1, loc = tau - k.d, pts = k.p.map(function(id){ return Ly[id]; });
+        if (loc < 0 || loc >= hops + (k.lost ? 0.6 : 0)) { el.style.display = "none"; if (k.lost && loc >= hops) { x4.style.display = ""; place(x4, Ly.R3); } return; }
+        el.style.display = ""; place(el, pAt(pts, info[k.n], Math.min(1, loc / hops))); });
+    }, function(){ PK4.forEach(function(k){ els[k.n].style.display = "none"; }); S.n4.arr = true; setFb(4, "", t("The packets arrived. Now we put them in order on our tablet: first packet 1.", "Paketler geldi. Şimdi onları tabletimizde sıraya diziyoruz: önce 1. paket.")); save(); r4(); rTop(); });
+  });
+}
+function re4(){
+  var Ly = lay4(), rq = $("rq4"), p4 = $("p4_4"); if (!rq) return;
+  $("rq4t").textContent = "4?";
+  fly(4, rq, REQ.map(function(id){ return Ly[id]; }), 1100, function(){ rq.style.display = "none"; fly(4, p4, ["SV","R4","R2","R1","T"].map(function(id){ return Ly[id]; }), 1100, function(){ p4.style.display = "none"; S.n4.re = true; setFb(4, "ok", t("Packet 4 arrived. Let's go on with the order.", "4. paket geldi. Sıraya devam edelim.")); save(); r4(); rTop(); }); });
+}
+function put4(k){
+  var nx = S.n4.placed + 1;
+  if (k === nx) { S.n4.placed = nx; setFb(4, "ok", nx >= 6 ? t("The page is complete. We see it on our tablet.", "Sayfa tamamlandı. Tabletimizde görüyoruz.") : (nx === 3 && !S.n4.re ? t("Packet 3 is in place. Next: 4. But where is packet 4?", "3. paket yerinde. Sıradaki 4. Peki 4. paket nerede?") : t("Packet " + k + " is in place. Next: " + (nx + 1) + ".", k + ". paket yerinde. Sıradaki: " + (nx + 1) + "."))); }
+  else { S.n4.miss++; T.shake = "#pk4b" + k; setFb(4, "no", nx === 4 && !S.n4.re ? t("Packet 4 never came. It was lost on the way. Let's ask for it again.", "4. paket hiç gelmedi: yolda kayboldu. Onu yeniden isteyelim.") : t("We look at the numbers: first packet " + nx + ".", "Numaralara bakıyoruz: önce " + nx + ". paket.")); }
+  save(); r4(); rTop();
+}
+function exit4(e){
+  var it = RT[S.n4.rt]; if (!it) return;
+  if (e !== it[1]) { S.n4.rmiss++; T.shake = "#ex" + e; setFb("4b", "no", t("This packet goes to " + it[0] + ". Its start is " + RTN[it[1]][0] + "… Which exit is that in the table?", "Bu paket " + it[0] + " adresine gidiyor. Başı " + RTN[it[1]][0] + "… Tabloda bu hangi çıkış?")); r4(); return; }
+  var ends4 = [[312,34],[312,110],[312,186]], pk = $("rp4");
+  setFb("4b", "ok", t("Right: exit " + (e + 1) + ", " + RTN[e][1].toLowerCase() + ".", "Doğru: " + (e + 1) + ". çıkış, " + RTN[e][2].toLocaleLowerCase("tr") + "."));
+  var fbE = $("fb4b"); if (fbE) { fbE.className = "fb ok"; fbE.textContent = T.fb["4b"].h; }
+  fly(4, pk, [[60,110],[180,110],ends4[e]], 700, function(){ S.n4.rt++; if (S.n4.rt >= RT.length) T.fb["4b"] = null; save(); r4(); rTop(); });
+}
+
+/* ================= PART 5: the journey (the aha) and the VPN tunnel ================= */
+var ST5 = [
+  {m:"air", n:["Tablet → the Wi-Fi access point in our classroom", "Tablet → sınıftaki Wi-Fi erişim noktası"], d:["Radio waves. Example: 10 m.", "Radyo dalgası. Örnek: 10 m."]},
+  {m:"cu", n:["Access point → school router", "Erişim noktası → okulun yönlendiricisi"], d:["Copper cable (UTP).", "Bakır kablo (UTP)."]},
+  {m:"fib", n:["School → our internet service provider (ISP)", "Okul → internet servis sağlayıcımız (İSS)"], d:["Fibre under the streets of İzmir. ISP examples: Türk Telekom, Superonline, Vodafone.", "İzmir'in sokaklarının altından fiber kablo. İSS örnekleri: Türk Telekom, Superonline, Vodafone."]},
+  {m:"fib", n:["Türkiye → Europe", "Türkiye → Avrupa"], d:["Fibre cables on land and under the sea.", "Karadan ve denizin altından fiber kablolar."]},
+  {m:"sea", n:["Across the Atlantic Ocean, on the sea floor", "Atlantik Okyanusu'nun dibinden"], d:["A fibre cable on the sea floor, thousands of kilometres long.", "Denizin dibinde, binlerce kilometre uzunluğunda bir fiber kablo."]},
+  {m:"fib", n:["New York: ISP → our friend's home", "New York: İSS → arkadaşımızın evi"], d:["Fibre and copper cable.", "Fiber ve bakır kablo."]},
+  {m:"air", n:["Home Wi-Fi → our friend's phone", "Evin Wi-Fi'ı → arkadaşımızın telefonu"], d:["Radio waves. Example: 10 m.", "Radyo dalgası. Örnek: 10 m."]}
+];
+var P5 = {
+  w:[[[45,134],[95,86]], [[95,86],[122,86],[122,146]], [[122,152],[122,200],[255,200]], [[255,200],[482,200]], [[482,200],[505,250],[520,292],[760,292],[775,250],[798,200]], [[798,200],[845,200],[845,156]], [[845,150],[868,128]]],
+  n:[[[32,94],[72,55]], [[72,55],[100,55],[100,104]], [[100,112],[100,165],[224,165]], [[224,165],[338,165],[338,240],[40,240]], [[40,240],[40,362],[64,430],[74,552],[268,552],[280,430],[300,378]], [[300,378],[318,378],[318,354]], [[318,350],[340,328]]]
+};
+var MCOL = {air:"#2a68cf", cu:"#e8731f", fib:"#f2b705", sea:"#f2b705"};
+function bld(x, y, w, hh, lab, fill){ return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + hh + '" fill="' + (fill || "#fff") + '" stroke="#1d2328" stroke-width="3"/>' + (lab ? '<text x="' + (x + w / 2) + '" y="' + (y + hh / 2 + 7) + '" text-anchor="middle" font-size="20" font-weight="700" letter-spacing="1" fill="#1d2328">' + lab + '</text>' : ''); }
+function scene5(nr){
+  var h = '';
+  if (!nr) {
+    h += '<rect width="900" height="165" fill="#e4eff6"/><rect y="165" width="900" height="165" fill="#d8cbae"/><rect y="160" width="482" height="6" fill="#8fb36a"/><rect x="798" y="160" width="102" height="6" fill="#8fb36a"/>';
+    h += '<path d="M482 165H798L782 230L768 300H512L496 230Z" fill="#2c6a99"/><path d="M512 300H768L776 330H504Z" fill="#b89d70"/>';
+    var wv = 'M482 167'; for (var x = 482; x < 798; x += 16) wv += 'q4 -5 8 0t8 0'; h += '<path d="' + wv + '" fill="none" stroke="#e4eff6" stroke-width="2"/>';
+    h += '<path d="M8 66L75 30L142 66" fill="#e8731f" stroke="#1d2328" stroke-width="3"/>' + bld(14, 64, 122, 96);
+    h += '<rect x="36" y="121" width="18" height="26" rx="3" fill="#1d2328"/><rect x="39" y="125" width="12" height="17" fill="#2a68cf"/><ellipse cx="95" cy="82" rx="13" ry="5" fill="#fff" stroke="#1d2328" stroke-width="2.5"/><rect x="110" y="145" width="26" height="12" rx="2" fill="#262c32"/>';
+    h += bld(222, 92, 66, 68, t("ISP", "İSS")) + '<path d="M255 160V200" stroke="#9a8a68" stroke-width="3"/>';
+    h += '<rect x="330" y="122" width="34" height="38" fill="#c9cfd4" stroke="#1d2328" stroke-width="2"/><rect x="370" y="104" width="28" height="56" fill="#c9cfd4" stroke="#1d2328" stroke-width="2"/><rect x="404" y="130" width="40" height="30" fill="#c9cfd4" stroke="#1d2328" stroke-width="2"/>';
+    h += '<rect x="802" y="80" width="18" height="80" fill="#c9cfd4" stroke="#1d2328" stroke-width="2"/><rect x="886" y="96" width="14" height="64" fill="#c9cfd4" stroke="#1d2328" stroke-width="2"/><path d="M820 114L852 92L884 114" fill="#bf5410" stroke="#1d2328" stroke-width="3"/>' + bld(824, 112, 58, 48) + '<rect x="833" y="148" width="24" height="10" rx="2" fill="#262c32"/><rect x="862" y="118" width="13" height="22" rx="3" fill="#1d2328"/>';
+    h += '<text x="75" y="22" text-anchor="middle" font-size="19" font-weight="800" fill="#1d2328">İzmir</text><text x="385" y="86" text-anchor="middle" font-size="19" font-weight="800" fill="#1d2328">' + t("Europe", "Avrupa") + '</text><text x="640" y="232" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">' + t("Atlantic Ocean", "Atlantik Okyanusu") + '</text><text x="842" y="64" text-anchor="middle" font-size="19" font-weight="800" fill="#1d2328">New York</text><text x="12" y="320" font-size="12" fill="#6b5a3a">' + t("not to scale · example route", "ölçeksiz çizim · örnek yol") + '</text>';
+  } else {
+    h += '<rect width="360" height="290" rx="6" fill="#e4eff6"/><rect y="120" width="360" height="170" fill="#d8cbae"/><rect y="116" width="360" height="6" fill="#8fb36a"/>';
+    h += '<path d="M6 42L61 18L116 42" fill="#e8731f" stroke="#1d2328" stroke-width="3"/>' + bld(12, 40, 98, 76);
+    h += '<rect x="24" y="82" width="16" height="24" rx="3" fill="#1d2328"/><rect x="27" y="86" width="10" height="15" fill="#2a68cf"/><ellipse cx="72" cy="52" rx="12" ry="5" fill="#fff" stroke="#1d2328" stroke-width="2.5"/><rect x="88" y="102" width="24" height="11" rx="2" fill="#262c32"/>';
+    h += bld(196, 62, 56, 54, t("ISP", "İSS")) + '<path d="M224 116V165" stroke="#9a8a68" stroke-width="3"/>';
+    h += '<text x="154" y="34" text-anchor="middle" font-size="17" font-weight="800" fill="#1d2328">İzmir</text><text x="190" y="226" text-anchor="middle" font-size="17" font-weight="800" fill="#1d2328">' + t("Europe", "Avrupa") + '</text><text x="350" y="282" text-anchor="end" font-size="11" fill="#6b5a3a">' + t("not to scale · example route", "ölçeksiz çizim · örnek yol") + '</text>';
+    h += '<rect y="306" width="360" height="294" rx="6" fill="#e4eff6"/><rect x="0" y="306" width="56" height="294" fill="#d8cbae"/><path d="M56 362H290L282 420L272 560H70L62 420Z" fill="#2c6a99"/><path d="M70 560H272L278 600H64Z" fill="#b89d70"/><path d="M290 358H360V600H278L272 560L282 420Z" fill="#d8cbae"/><rect x="290" y="356" width="70" height="5" fill="#8fb36a"/><rect x="0" y="356" width="56" height="5" fill="#8fb36a"/>';
+    h += '<path d="M296 324L324 304L352 324" fill="#bf5410" stroke="#1d2328" stroke-width="3"/>' + bld(300, 322, 48, 36) + '<rect x="306" y="346" width="22" height="9" rx="2" fill="#262c32"/><rect x="334" y="320" width="12" height="20" rx="3" fill="#1d2328"/>';
+    h += '<text x="166" y="470" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">' + t("Atlantic Ocean", "Atlantik Okyanusu") + '</text><text x="324" y="410" text-anchor="middle" font-size="13" font-weight="800" fill="#1d2328">New</text><text x="324" y="426" text-anchor="middle" font-size="13" font-weight="800" fill="#1d2328">York</text><path d="M40 290V306" stroke="#7b8791" stroke-width="3" stroke-dasharray="3 3"/>';
+  }
+  return h;
+}
+function path5Attr(pts){ return pts.map(function(p){ return p[0] + "," + p[1]; }).join(" "); }
+function mid5(pts){ var info = plen(pts); return pAt(pts, info, 0.5); }
+function svg5(){
+  var nr = narrow(), W = nr ? 360 : 900, H = nr ? 600 : 330, P = P5[nr ? "n" : "w"], sent = S.n5.sent, h = '';
+  h += '<svg id="j5" class="brd" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + t("The road of our message from İzmir to New York", "Mesajımızın İzmir'den New York'a yolu") + '">' + scene5(nr);
+  P.forEach(function(pts, i){ var m = ST5[i].m, L0 = plen(pts).tot;
+    if (m === "air") h += '<polyline id="sp' + i + '" points="' + path5Attr(pts) + '" fill="none" stroke="' + MCOL.air + '" stroke-width="4" stroke-dasharray="4 6" opacity="' + (sent ? 1 : 0) + '"/>';
+    else h += '<polyline id="sp' + i + '" points="' + path5Attr(pts) + '" fill="none" stroke="#1d2328" stroke-width="8" stroke-linejoin="round" stroke-dasharray="' + (sent ? "none" : "0 " + Math.ceil(L0 + 2)) + '"/><polyline id="sq' + i + '" points="' + path5Attr(pts) + '" fill="none" stroke="' + MCOL[m] + '" stroke-width="4.5" stroke-linejoin="round" stroke-dasharray="' + (sent ? "none" : "0 " + Math.ceil(L0 + 2)) + '"/>'; });
+  /* repeaters on the sea-floor part of the cable (they appear with the cable) */
+  if (sent) { var sp = P[4], bi = nr ? 3 : 2, s0 = sp[bi], s1 = sp[bi + 1]; for (var q = 1; q <= 3; q++) { var rx = s0[0] + (s1[0] - s0[0]) * q / 4; h += '<rect x="' + (rx - 8).toFixed(1) + '" y="' + (s0[1] - 5) + '" width="16" height="10" rx="5" fill="#1d2328"/>'; } }
+  P.forEach(function(pts, i){ var c = mid5(pts), seen = sent || T.stage >= i; h += '<g id="sm' + i + '" opacity="' + (seen ? 1 : 0) + '" transform="translate(' + c[0].toFixed(1) + ',' + (c[1] - (i === 3 || i === 2 ? 16 : 0)).toFixed(1) + ')"><circle r="' + (nr ? 11 : 13) + '" fill="#1d2328" stroke="#fff" stroke-width="2"/><text y="' + (nr ? 4.5 : 5) + '" text-anchor="middle" font-size="' + (nr ? 13 : 15) + '" font-weight="800" fill="#fff">' + (i + 1) + '</text></g>'; });
+  h += '<g id="dot5" style="display:none"><circle r="9" fill="#fff" stroke="#bf5410" stroke-width="4"/></g></svg>';
+  return h;
+}
+function stages5(){
+  var h = '<ol class="stg" id="stg5">';
+  ST5.forEach(function(s, i){ var shown = S.n5.sent || T.stage >= i; h += '<li id="st' + i + '" class="' + (T.stage === i && !S.n5.sent ? "here" : (shown ? "seen" : "")) + '"' + (shown ? '' : ' style="display:none"') + '><i>' + (i + 1) + '</i><span>' + L(s.n) + '<small>' + L(s.d) + '</small></span></li>'; });
+  return h + '</ol>';
+}
+function r5(){
+  var n = S.n5, h = head(5, t("How does our message get to New York?", "Mesajımız New York'a nasıl gider?"));
+  h += '<p class="lead">' + t("We send a message from our classroom to a friend in New York. Our tablet is on Wi-Fi. Even in a straight line, İzmir and New York are more than 8,000 km apart.", "Sınıfımızdan New York'taki bir arkadaşımıza mesaj gönderiyoruz. Tabletimiz Wi-Fi'a bağlı. İzmir ile New York arası düz bir çizgiyle bile 8.000 km'den fazla.") + '</p>';
+  var pq = '<p>' + t("How does our message travel for most of the way?", "Mesajımız yolun çoğunu nasıl alır?") + '</p>';
+  [t("Through the air, with Wi-Fi and radio waves", "Havadan: Wi-Fi ve radyo dalgasıyla"), t("Through space, with a satellite", "Uzaydan: bir uydu ile"), t("Through cables, even under the sea", "Kablolardan: denizin altından bile")].forEach(function(o, i){ pq += '<button class="btn opt3" data-act="pred5" data-i="' + i + '" aria-pressed="' + (n.pred === i) + '"' + (n.sent ? ' disabled' : '') + '>' + "ABC".charAt(i) + ') ' + o + '</button>'; });
+  if (T.warn[5]) pq += '<p class="warn">' + t("Let's choose a guess first. Everybody chooses, then we press Send together.", "Önce bir tahmin seçelim. Herkes seçsin, sonra Gönder'e birlikte basalım.") + '</p>';
+  h += job(1, t("We choose a guess, then press Send and follow the message.", "Tahminimizi seçip Gönder'e basıyoruz ve mesajı izliyoruz."));
+  h += box("pred", t("What do you think will happen?", "Ne olacak sence?"), pq, "pred5");
+  h += '<div class="unit" id="u5"><div class="ulab"><span class="led"></span>' + t("The road of one message · side view", "Bir mesajın yolu · yandan görünüş") + '</div>' + svg5();
+  h += '<div class="row"><button class="btn go" data-act="send5" id="send5"' + (n.sent ? ' disabled' : '') + '>' + ico("send", 18) + t("Send", "Gönder") + '</button>' + (T.play[5] ? '<button class="btn" data-act="skip5" id="skip5">' + ico("skip", 18) + t("Skip", "Atla") + '</button>' : '') + '</div>';
+  h += '<p class="now" id="now5" aria-live="polite"></p>' + stages5() + '</div>';
+  h += fb(5);
+  if (n.sent) {
+    h += box("aha", t("Wi-Fi was only the first few metres", "Wi-Fi yalnız ilk birkaç metreydi"), '<p><b>' + t("Wi-Fi reaches only the access point in the room. Almost the whole road is cable: even the ocean is crossed by fibre cables on the sea floor.", "Wi-Fi yalnız odadaki erişim noktasına kadar gider. Yolun neredeyse hepsi kablo: okyanusu bile denizin dibindeki fiber kablolar geçer.") + '</b> ' +
+      (n.pred === 2 ? t("Our guess was right.", "Tahminimiz doğruydu.") : n.pred === 1 ? t("Many of us think so. Satellites do carry internet too, but most of the data between continents goes through cables under the sea.", "Çoğumuz böyle düşünürüz. Uydular da internet taşır, ama kıtalar arasındaki verinin çok büyük bölümü denizaltı kablolarından geçer.") : t("Wi-Fi goes only a few metres: from the tablet to the access point.", "Wi-Fi yalnız birkaç metre gider: tabletten erişim noktasına kadar.")) + '</p>' +
+      '<div class="cmp"><div>' + t("Through the air (Wi-Fi at both ends): about 20 m · example", "Havadan (iki uçta Wi-Fi): yaklaşık 20 m · örnek") + '<i class="air"></i></div><div>' + t("Through cables: more than 8,000 km", "Kablodan: 8.000 km'den fazla") + '<i></i></div></div>' +
+      '<p>' + t("With these example numbers, the air part is not even 3 millionths of the road. On this bar it is too small to see.", "Bu örnek sayılarla havadan giden kısım yolun milyonda 3'ü bile değil. Çubukta görünmeyecek kadar küçük.") + '</p>' +
+      '<p>' + t("Satellites carry internet too; Starlink is a satellite network. They are mostly for places that cables do not reach: ships, planes, far villages.", "Uydular da internet taşır; Starlink böyle bir uydu ağıdır. Uydular çoğunlukla kablonun ulaşmadığı yerler içindir: gemiler, uçaklar, uzak köyler.") + '</p>' +
+      '<p>' + t("Light in glass travels about 200,000 km in one second. For a road of more than 8,000 km that is at least 40 ms (milliseconds). There and back takes at least 80 ms through cables. This is why our ping to a game server in New York cannot be lower than that.", "Işık camın içinde saniyede yaklaşık 200.000 km gider. 8.000 km'den uzun bir yol için bu en az 40 ms (milisaniye) eder. Kablodan gidip gelmek en az 80 ms sürer. New York'taki bir oyun sunucusuna gecikmemiz (ping) bu yüzden bundan düşük olamaz.") + '</p>');
+    h += '<p class="small">' + t("Türkiye first connected to the internet in 1993: one leased line of 64 kilobits per second between ODTÜ in Ankara and the USA. Today one home connection is much faster than that.", "Türkiye internete ilk kez 1993'te bağlandı: Ankara'da ODTÜ ile ABD arasında saniyede 64 kilobitlik kiralık bir hat. Bugün tek bir evin bağlantısı bile bundan çok daha hızlıdır.") + '</p>';
+  }
+  h += '<h3>' + t("Task 2 · The VPN tunnel: who sees what?", "Görev 2 · VPN tüneli: kim neyi görür?") + '</h3>';
+  h += '<p>' + t('A <b class="term">VPN</b> (virtual private network, <span lang="tr">sanal özel ağ</span>) makes an encrypted tunnel from our device to a VPN company\'s server. From there, our packets go on to the website. Let\'s turn it on and off and read the table.', '<b class="term">VPN</b>, yani sanal özel ağ <span class="gl" lang="en">(virtual private network)</span>, cihazımızdan bir VPN şirketinin sunucusuna kadar şifreli bir tünel kurar. Paketlerimiz oradan siteye devam eder. Açıp kapatalım ve tabloya bakalım.') + '</p>';
+  h += '<div class="row"><button class="btn bl" data-act="vpn" id="vpnb" aria-pressed="' + n.vpn + '">' + ico("lock", 18) + (n.vpn ? t("VPN: on", "VPN: açık") : t("VPN: off", "VPN: kapalı")) + '</button></div>';
+  var V = n.vpn, nodes = [[t("Our tablet", "Tabletimiz"), V ? t("starts the tunnel", "tüneli başlatır") : t("sends the request", "isteği gönderir"), V ? "tun" : ""], [t("School network", "Okulun ağı"), V ? t("sees only locked data", "yalnız kilitli veri görür") : t("passes it on", "iletir"), V ? "tun" : ""], [t("ISP", "İSS"), V ? t("sees only locked data", "yalnız kilitli veri görür") : t("passes it on", "iletir"), V ? "tun" : ""]];
+  if (V) nodes.push([t("VPN server", "VPN sunucusu"), t("opens the tunnel, goes on to the site", "tüneli açar, siteye gider"), "vp"]);
+  nodes.push([t("Website", "Web sitesi"), t("answers", "cevap verir"), ""]);
+  h += '<div class="vrow" id="vrow">'; nodes.forEach(function(x, i){ h += (i ? '<span class="va" aria-hidden="true">→</span>' : '') + '<div class="vn ' + x[2] + '">' + (x[2] === "tun" ? ico("lock", 14) + ' ' : '') + x[0] + '<small>' + x[1] + '</small></div>'; }); h += '</div>';
+  var rows = [[t("Can the school network and the ISP see which site we visit?", "Okulun ağı ve İSS hangi siteye girdiğimizi görebilir mi?"), t("Yes, most of the time.", "Evet, çoğu zaman."), t("No. They only see that we use a VPN.", "Hayır. Yalnız bir VPN kullandığımızı görür.")], [t("Can the VPN company see which site we visit?", "VPN şirketi hangi siteye girdiğimizi görebilir mi?"), t("There is no VPN on the road.", "Yolda VPN yok."), t("Yes.", "Evet.")], [t("Which address (IP) does the website see?", "Web sitesi hangi adresi (IP) görür?"), t("Our school's address.", "Okulumuzun adresini."), t("The VPN server's address.", "VPN sunucusunun adresini.")]];
+  h += '<table class="see"><tr><th></th><th>' + t("VPN off", "VPN kapalı") + '</th><th>' + t("VPN on", "VPN açık") + '</th></tr>'; rows.forEach(function(r){ h += '<tr><td>' + r[0] + '</td><td class="' + (!V ? "cur" : "") + '">' + r[1] + '</td><td class="' + (V ? "cur" : "") + '">' + r[2] + '</td></tr>'; }); h += '</table>';
+  h += '<p class="small">' + t("On locked (https) sites the content of the page is encrypted anyway. If we log in to our account, the site knows us, VPN or not.", "Kilitli (https) sitelerde sayfanın içi zaten şifrelidir. Hesabımıza girersek site bizi VPN olsa da tanır.") + '</p>';
+  var vq = '<p>' + t("The VPN is on. Who can see which site we visit?", "VPN açık. Hangi siteye girdiğimizi kim görebilir?") + '</p><div class="sopts">';
+  [t("Nobody", "Hiç kimse"), t("The school network", "Okulun ağı"), t("The VPN company", "VPN şirketi"), t("Our ISP", "İSS'miz")].forEach(function(o, i){ var cls = n.vok && i === 2 ? " good" : (!n.vok && n.vq === i ? " bad" : ""); vq += '<button class="sopt' + cls + '" data-act="vq" data-i="' + i + '"' + (n.vok ? ' disabled' : '') + '>' + o + '</button>'; });
+  vq += '</div>';
+  h += box("pred", t("Question", "Soru"), vq, "vq5") + fb("5b");
+  if (n.vok) h += box("aha", t("A VPN does not make us invisible", "VPN bizi görünmez yapmaz"), '<p>' + t("It hides our traffic from the local network and changes the address that websites see. But the VPN company can see it. We move our trust from the school network and the ISP to a VPN company.", "Trafiğimizi yerel ağdan gizler ve sitelerin gördüğü adresi değiştirir. Ama VPN şirketi görebilir. Güvenimizi okul ağından ve İSS'den alıp bir VPN şirketine veriyoruz.") + '</p>');
+  $("m5").innerHTML = h; afterRender(5);
+}
+function send5(){
+  if (S.n5.pred === null) { T.warn[5] = true; r5(); showEl("pred5"); return; }
+  T.warn[5] = false; T.stage = 0; r5();
+  var nr = narrow(), P = P5[nr ? "n" : "w"], dot = $("dot5"), now = $("now5"), DUR = [900, 900, 1000, 1300, 2600, 900, 900];
+  function stage(i){
+    if (i >= P.length) { finish5(); return; }
+    T.stage = i;
+    var pts = P[i], info = plen(pts), m = ST5[i].m, sp = $("sp" + i), sq = $("sq" + i), sm = $("sm" + i), li = $("st" + i);
+    for (var z = 0; z < P.length; z++) { var o = $("st" + z); if (o) o.className = z < i ? "seen" : (z === i ? "here" : ""); }
+    if (li) li.style.display = ""; if (sm) sm.setAttribute("opacity", 1);
+    now.textContent = (i + 1) + " · " + L(ST5[i].n) + ": " + L(ST5[i].d);
+    dot.style.display = "";
+    anim(5, dur(DUR[i]), function(p){ place(dot, pAt(pts, info, p)); var len = (p * info.tot).toFixed(1);
+      if (m === "air") { if (sp) sp.setAttribute("opacity", p); }
+      else { if (sp) sp.setAttribute("stroke-dasharray", len + " " + Math.ceil(info.tot + 2)); if (sq) sq.setAttribute("stroke-dasharray", len + " " + Math.ceil(info.tot + 2)); } }, function(){ stage(i + 1); });
+  }
+  var sk = $("skip5"); if (!sk) { var row = $("send5").parentNode; row.insertAdjacentHTML("beforeend", '<button class="btn" data-act="skip5" id="skip5">' + ico("skip", 18) + t("Skip", "Atla") + '</button>'); }
+  $("send5").disabled = true;
+  stage(0);
+}
+function finish5(){ stopAnim(5); T.stage = -1; S.n5.sent = true; setFb(5, "ok", t("The message arrived in New York.", "Mesaj New York'a ulaştı.")); save(); r5(); rTop(); var a = document.querySelector("#m5 .bx.aha"); if (a) a.scrollIntoView({block:"nearest"}); }
+
+/* ================= PART 6: words and quiz ================= */
+var VC = [
+  ["network", "ağ", ["Devices that are connected and share information.", "Birbirine bağlı, bilgi paylaşan cihazlar."]],
+  ["node", "düğüm", ["Each device in a network.", "Bir ağdaki her bir cihaz."]],
+  ["switch", "ağ anahtarı", ["It joins the devices of one network in one place and sends each packet only to its receiver.", "Bir ağın cihazlarını tek yerde birleştirir ve her paketi yalnız alıcısına yollar."]],
+  ["router", "yönlendirici", ["It sends packets between networks. It reads the address.", "Paketleri ağlar arasında yollar. Adrese bakar."]],
+  ["server", "sunucu", ["A computer that answers requests and sends pages.", "İsteklere cevap veren, sayfa gönderen bilgisayar."]],
+  ["client", "istemci", ["The device that asks: our tablet or our phone.", "Bir şey isteyen cihaz: tabletimiz ya da telefonumuz."]],
+  ["packet", "paket", ["A small piece of a message with an address on it.", "Bir mesajın, üstünde adres yazan küçük parçası."]],
+  ["fibre optic cable", "fiber optik kablo", ["A glass cable that carries bits as light.", "Bitleri ışıkla taşıyan cam kablo."]]
+];
+var VB = [2, 5, 0, 7, 3, 1, 6, 4];
+var QUIZ = [
+  {q:["In a network, what do we call each device?", "Bir ağdaki her cihaza ne denir?"], o:[["A packet", "Paket"], ["A node", "Düğüm"], ["A cable", "Kablo"], ["A server", "Sunucu"]], a:1, w:["Each device in a network is a node: a computer, a printer, a phone.", "Ağdaki her cihaz bir düğümdür (node): bilgisayar, yazıcı, telefon."]},
+  {q:["All the computers in a classroom connect to one switch in the middle. What is this shape called?", "Sınıftaki bütün bilgisayarlar ortadaki tek bir anahtara bağlı. Bu şeklin adı nedir?"], o:[["Ring", "Halka"], ["Bus", "Veri yolu"], ["Star", "Yıldız"], ["Mesh", "Örgü"]], a:2, w:["Every device goes to the centre. This is a star topology, the most common shape in wired networks today.", "Her cihaz ortaya bağlanır. Bu yıldız topolojisidir; bugün kablolu ağlarda en yaygın şekildir."]},
+  {q:["In a star network, the cable of one computer breaks. What happens?", "Yıldız şeklindeki bir ağda bir bilgisayarın kablosu kopuyor. Ne olur?"], o:[["Only that computer leaves the network.", "Yalnız o bilgisayar ağdan kopar."], ["The whole network stops.", "Bütün ağ durur."], ["The printer breaks.", "Yazıcı bozulur."], ["Nothing changes for anyone.", "Kimse için bir şey değişmez."]], a:0, w:["Every device has its own cable to the switch. One broken cable cuts only one device.", "Her cihazın anahtara giden kendi kablosu var. Kopan kablo yalnız bir cihazı koparır."]},
+  {q:["Our phone and our wireless earbuds make a network. Which one?", "Telefonumuz ve kablosuz kulaklığımız bir ağ kurar. Hangisi?"], o:[["PAN", "PAN"], ["LAN", "LAN"], ["MAN", "MAN"], ["WAN", "WAN"]], a:0, w:["A PAN is the small network around one person, often with Bluetooth.", "PAN, bir kişinin çevresindeki küçük ağdır; çoğu zaman Bluetooth kullanır."]},
+  {q:["The internet is the biggest example of a…", "İnternet hangisinin en büyük örneğidir?"], o:[["PAN", "PAN"], ["LAN", "LAN"], ["MAN", "MAN"], ["WAN", "WAN"]], a:3, w:["A WAN covers countries and continents. The internet joins networks all over the world.", "WAN ülkeleri ve kıtaları kaplar. İnternet dünyadaki ağları birbirine bağlar."]},
+  {q:["How does a fibre optic cable carry bits?", "Fiber optik kablo bitleri neyle taşır?"], o:[["With sound", "Sesle"], ["With water", "Suyla"], ["With radio waves", "Radyo dalgasıyla"], ["With light", "Işıkla"]], a:3, w:["Light on means 1 and light off means 0. The light travels in thin glass.", "Işık var 1, ışık yok 0 demektir. Işık ince bir camın içinde gider."]},
+  {q:["How do Wi-Fi and Bluetooth carry bits?", "Wi-Fi ve Bluetooth bitleri neyle taşır?"], o:[["With radio waves", "Radyo dalgasıyla"], ["With light in glass", "Camdaki ışıkla"], ["With copper cables", "Bakır kabloyla"], ["With sound", "Sesle"]], a:0, w:["They are wireless. The bits travel through the air as radio waves.", "Kablosuzdurlar. Bitler havada radyo dalgası olarak gider."]},
+  {q:["We open a website. Our tablet asks for the page. Which computer answers and sends the page?", "Bir web sitesi açıyoruz. Tabletimiz sayfayı istiyor. Sayfayı hangi bilgisayar gönderir?"], o:[["The client", "İstemci"], ["The server", "Sunucu"], ["The printer", "Yazıcı"], ["The switch", "Anahtar"]], a:1, w:["The tablet is the client: it asks. The server answers.", "Tablet istemcidir: ister. Sunucu cevap verir."]},
+  {q:["How does the page travel on the internet?", "Sayfa internette nasıl yol alır?"], o:[["In one big piece", "Tek büyük parça hâlinde"], ["As a letter on paper", "Kâğıda yazılı bir mektup olarak"], ["In small packets", "Küçük paketler hâlinde"], ["It does not travel; it is already in the tablet", "Yol almaz, zaten tablettedir"]], a:2, w:["The page is cut into small packets. Each packet has a number and an address.", "Sayfa küçük paketlere bölünür. Her paketin bir numarası ve bir adresi vardır."]},
+  {q:["Which device reads the address on a packet and chooses the next road for it?", "Hangi cihaz paketin üstündeki adrese bakıp ona bir sonraki yolu seçer?"], o:[["A router", "Yönlendirici (router)"], ["Earbuds", "Kulaklık"], ["A keyboard", "Klavye"], ["A printer", "Yazıcı"]], a:0, w:["A router reads the IP address and sends the packet towards its network.", "Yönlendirici IP adresine bakar ve paketi ağına doğru yollar."]},
+  {q:["We send a message from İzmir to New York with our tablet on Wi-Fi. How does it travel for most of the way?", "Wi-Fi'a bağlı tabletimizle İzmir'den New York'a mesaj gönderiyoruz. Mesaj yolun çoğunu nasıl alır?"], o:[["Through the air, with Wi-Fi", "Havadan, Wi-Fi ile"], ["Through space, with a satellite", "Uzaydan, uydu ile"], ["With Bluetooth", "Bluetooth ile"], ["Through cables, even under the sea", "Kablolardan, denizin altından bile"]], a:3, w:["Wi-Fi reaches only the access point in the room. Most of the road is fibre cable, and the ocean is crossed by cables on the sea floor.", "Wi-Fi yalnız odadaki erişim noktasına kadar gider. Yolun çoğu fiber kablodur; okyanusu denizin dibindeki kablolar geçer."]},
+  {q:["We turn on a VPN. Which sentence is true?", "VPN'i açıyoruz. Hangisi doğru?"], o:[["Nobody can see which sites we visit.", "Hangi sitelere girdiğimizi kimse göremez."], ["The VPN company can see which sites we visit.", "Hangi sitelere girdiğimizi VPN şirketi görebilir."], ["Our internet always gets faster.", "İnternetimiz her zaman hızlanır."], ["Viruses cannot reach our device.", "Cihazımıza virüs giremez."]], a:1, w:["A VPN hides our traffic from the local network, but the VPN company can see it. A VPN does not make us invisible.", "VPN trafiğimizi yerel ağdan gizler, ama VPN şirketi görebilir. VPN bizi görünmez yapmaz."]}
+];
+function score(){ return QUIZ.filter(function(x, j){ return S.quiz[j] === x.a; }).length; }
+function resultLine(){
+  var nm = S.name.trim() || "–", cl = S.cls.trim() || "–";
+  return t("Computer Networks · L06", "Bilgisayar Ağları · Ders 06") + " | " + t("name", "ad") + ": " + nm + " | " + t("class", "sınıf") + ": " + cl + " | " + t("quiz", "test") + ": " + (S.quizSent ? score() + "/" + QUIZ.length : "–") + " | " + t("date", "tarih") + ": " + (S.sentAt ? when(S.sentAt) : "–") + " | " + t("time spent", "geçen süre") + ": " + (S.start ? mmss(elapsed()) : "–") + " | " + t("parts", "bölüm") + ": " + doneCount() + "/6";
+}
+function passCard(){
+  var nm = S.name.trim() || "–", cl = S.cls.trim() || "–";
+  return '<div class="pm"><div class="tag">' + t("Lesson report · Lesson 06", "Ders raporu · Ders 06") + '</div><div class="pn" id="pname">' + esc(nm) + '</div><dl><dt>' + t("Class", "Sınıf") + '</dt><dd id="pcls">' + esc(cl) + '</dd><dt>' + t("Date and time", "Tarih ve saat") + '</dt><dd id="pdate">' + (S.sentAt ? when(S.sentAt) : "–") + '</dd><dt>' + t("Time spent", "Geçen süre") + '</dt><dd id="ptime">' + (S.quizSent && S.start ? mmss(elapsed()) : "–") + '</dd><dt>' + t("Parts", "Bölümler") + '</dt><dd>' + doneCount() + ' / 6</dd></dl></div><div class="ps"><div><b id="pscore">' + (S.quizSent ? score() + "/" + QUIZ.length : "–") + '</b><span>' + t("quiz score", "test puanı") + '</span></div></div>';
+}
+function r6(){
+  var v = S.vc, h = head(6, t("First the words, then the quiz", "Önce kelimeler, sonra test"));
+  h += job(0, t("We read the meaning and tap the right word. Then everyone writes their name and does the quiz.", "Anlamı okuyup doğru kelimeye dokunuyoruz. Sonra herkes adını yazıp testi çözüyor."));
+  h += '<div class="lab">' + t("Words", "Kelimeler") + ' · ' + Math.min(v.i, VC.length) + ' / ' + VC.length + '</div>';
+  h += '<div class="vdef" id="vdef">' + (v.i >= VC.length ? t("All " + VC.length + " words found. We can say them in two languages now.", VC.length + " kelimenin hepsi bulundu. Artık onları iki dilde söyleyebiliriz.") : L(VC[v.i][2])) + '</div><div class="vgrid">';
+  VB.forEach(function(k){ var used = k < v.i; h += '<button class="btn" id="vb' + k + '" data-act="voc" data-k="' + k + '"' + (used || v.i >= VC.length ? " disabled" : "") + '><span' + (S.lang === "tr" ? '' : ' lang="en"') + '>' + VC[k][S.lang === "tr" ? 1 : 0] + '</span><small lang="' + (S.lang === "tr" ? "en" : "tr") + '">' + VC[k][S.lang === "tr" ? 0 : 1] + '</small></button>'; });
+  h += '</div>' + fb(6);
+  var ans = QUIZ.filter(function(_, j){ return S.quiz[j] != null; }).length;
+  h += '<div class="quiz" id="quiz"><div class="quiz-h">' + t("Quiz · " + QUIZ.length + " questions", "Test · " + QUIZ.length + " soru") + '<span>' + t("answered", "cevaplanan") + ' ' + ans + ' / ' + QUIZ.length + '</span></div>' +
+    '<div class="who"><label>' + t("Your name", "Adın soyadın") + '<input class="tin" id="sname" maxlength="40" autocomplete="off" value="' + esc(S.name) + '"' + (S.quizSent ? " disabled" : "") + '></label><label>' + t("Class (optional)", "Sınıf (isteğe bağlı)") + '<input class="tin" id="scls" maxlength="20" autocomplete="off" placeholder="Prep A" value="' + esc(S.cls) + '"' + (S.quizSent ? " disabled" : "") + '></label></div>' +
+    '<p class="small">' + t("Our name stays in this browser. It is not sent anywhere. We can change our answers until we press Finish the quiz.", "Adımız bu tarayıcıda kalır. Hiçbir yere gönderilmez. Testi bitir'e basana kadar cevaplarımızı değiştirebiliriz.") + '</p>' +
+    '<p class="lockl" id="qlock"' + (S.name.trim() || S.quizSent ? ' style="display:none"' : '') + '>' + t("Let's write our name first. The questions open when the name is written.", "Önce adımızı yazalım. Sorular ad yazılınca açılır.") + '</p>';
+  var named = !!S.name.trim() || S.quizSent;
+  QUIZ.forEach(function(x, j){
+    h += '<div class="q" id="qq' + j + '"><h4><span>' + (j + 1) + '.</span>' + L(x.q) + '</h4><div class="opts">';
+    x.o.forEach(function(o, z){ var cls = ""; if (S.quizSent) cls = z === x.a ? " good" : (S.quiz[j] === z ? " bad" : ""); h += '<button class="opt' + cls + (named ? '' : ' lock') + '" data-act="qa" data-q="' + j + '" data-o="' + z + '" aria-pressed="' + (S.quiz[j] === z) + '"' + (S.quizSent ? " disabled" : "") + '><span>' + L(o) + '</span></button>'; });
+    h += '</div>' + (S.quizSent ? '<p class="why">' + (S.quiz[j] === x.a ? t("Correct. ", "Doğru. ") : t("Not correct. ", "Yanlış. ")) + L(x.w) + '</p>' : '') + '</div>';
+  });
+  h += '<div class="row"><button class="btn go" data-act="qsend"' + (S.quizSent ? " disabled" : "") + '>' + (S.quizSent ? t("Quiz finished", "Test bitti") + ' · ' + score() + ' / ' + QUIZ.length : t("Finish the quiz", "Testi bitir")) + '</button><span class="fb no" id="qfb" aria-live="polite" style="margin:0">' + T.qfb + '</span></div></div>';
+  h += '<div class="pass" id="pass">' + passCard() + '</div>';
+  if (S.quizSent) h += '<label class="lab" for="rline" style="display:block">' + t("Result line for our teacher", "Öğretmenimiz için sonuç satırı") + '</label><textarea class="linebox" id="rline" readonly>' + esc(resultLine()) + '</textarea><div class="row"><button class="btn" data-act="copy">' + ico("copy", 16) + (T.copied ? t("Copied", "Kopyalandı") : t("Copy the line", "Satırı kopyala")) + '</button></div>';
+  $("m6").innerHTML = h; afterRender(6);
+}
+
+/* ---------- teacher notes ---------- */
+function rNotes(){
+  var FL = [
+    ["0–8", "Part 1. Warm-up question: “How many devices in this room are on a network right now?” Then Task 1 alone. In Task 2 let them find out that every computer has only one port; the switch appears when they try. Task 3: hands up for A, B, C before cutting. The extra task (other shapes) only if there is time.", "Bölüm 1. Isınma sorusu: “Şu an bu sınıfta kaç cihaz bir ağa bağlı?” Sonra Görev 1 tek başına. Görev 2'de her bilgisayarın tek yuvası olduğunu kendileri bulsun; anahtar, denedikleri anda gelir. Görev 3: kesmeden önce A, B, C için el kaldırma. Ek görev (başka şekiller) yalnız zaman kalırsa."],
+    ["8–13", "Part 2. Zoom out together on the projector, from the desk to the world. Then pairs sort the seven examples. Mention that VPN is not a size.", "Bölüm 2. Projeksiyonda masadan dünyaya birlikte uzaklaşın. Sonra ikili gruplar yedi örneği ayırır. VPN'in bir boy olmadığını söyleyin."],
+    ["13–19", "Part 3. Send the letter A three ways. Remind them of the cable animation in Lesson 02. Then the four cases.", "Bölüm 3. A harfini üç yoldan gönderin. Ders 02'deki kablo animasyonunu hatırlatın. Sonra dört durum."],
+    ["19–26", "Part 4. Vote on the order before opening the page. Packet 4 is always lost; let them discover it. Then “We are the router”.", "Bölüm 4. Sayfayı açmadan önce sıra tahminini oylatın. 4. paket her zaman kaybolur; kendileri fark etsin. Sonra “Yönlendirici biziz”."],
+    ["26–34", "Part 5, the aha moment. Count hands for A, B and C. Many will choose the satellite. Press Send together on the projector and stop at stage 5, the sea floor. Then the VPN table and question.", "Bölüm 5, aha anı. A, B ve C için el sayın. Birçoğu uyduyu seçecek. Gönder'e projeksiyonda birlikte basın, 5. aşamada (deniz dibi) durup konuşun. Sonra VPN tablosu ve sorusu."],
+    ["34–40", "Part 6. Words, then the quiz. Students write their name first; answers can be changed until Finish the quiz. Then they show or copy the lesson report.", "Bölüm 6. Kelimeler, sonra test. Öğrenciler önce adını yazar; cevaplar Testi bitir'e kadar değiştirilebilir. Sonra ders raporunu gösterir ya da kopyalar."]
+  ];
+  var h = '<div class="tag">' + t("For the teacher", "Öğretmen için") + '</div><details><summary>' + t("40-minute flow", "40 dakikalık akış") + '</summary><ul>';
+  FL.forEach(function(x){ h += '<li><b>' + x[0] + ' ' + t("min", "dk") + '</b> ' + t(x[1], x[2]) + '</li>'; });
+  h += '</ul></details><details><summary>' + t("Answer key", "Cevap anahtarı") + '</summary><ul>' +
+    '<li><b>' + t("Part 1", "Bölüm 1") + '</b> ' + t("Task 2: A, B, C, D and the printer each go to the switch (star). Task 3 guess: B. Extra task: a mesh loses nobody after one cut; a ring loses nobody after one cut.", "Görev 2: A, B, C, D ve yazıcı ayrı ayrı anahtara (yıldız). Görev 3 tahmini: B. Ek görev: örgü tek kesikte kimseyi kaybetmez; halka da tek kesikte kimseyi kaybetmez.") + '</li>' +
+    '<li><b>' + t("Part 2", "Bölüm 2") + '</b> ' + t("PAN: earbuds, smartwatch. LAN: school lab, home Wi-Fi. MAN: university campuses in İzmir. WAN: company offices in three countries, the internet.", "PAN: kulaklık, akıllı saat. LAN: okul laboratuvarı, evdeki Wi-Fi. MAN: üniversitenin İzmir'deki kampüsleri. WAN: üç ülkedeki ofisler, internet.") + '</li>' +
+    '<li><b>' + t("Part 3", "Bölüm 3") + '</b> ' + t("Bluetooth, Wi-Fi, UTP cable, fibre optic.", "Bluetooth, Wi-Fi, UTP kablo, fiber optik.") + '</li>' +
+    '<li><b>' + t("Part 4", "Bölüm 4") + '</b> ' + t("Guess: B. Arrival order 2, 1, 5, 3, 6; packet 4 is asked for again. Router: exits 1, 2, 3, 1, 2.", "Tahmin: B. Geliş sırası 2, 1, 5, 3, 6; 4. paket yeniden istenir. Yönlendirici: çıkışlar 1, 2, 3, 1, 2.") + '</li>' +
+    '<li><b>' + t("Part 5", "Bölüm 5") + '</b> ' + t("Guess: C. VPN question: the VPN company.", "Tahmin: C. VPN sorusu: VPN şirketi.") + '</li>' +
+    '<li><b>' + t("Quiz", "Test") + '</b> ' + QUIZ.map(function(x, j){ return (j + 1) + " " + "ABCD".charAt(x.a); }).join(" · ") + '</li></ul></details>' +
+    '<details><summary>' + t("Small changes from the old slides", "Eski sunuma göre küçük düzeltmeler") + '</summary><ul>' +
+    '<li>' + t("VPN (slide 11): “privacy and anonymity”, “virtually untraceable” and “more privacy than a secured hotspot” are too strong. A VPN hides traffic from the local network and the ISP and changes the IP address that sites see, but the VPN company can see the traffic, and logging in still identifies us. It is also not a network size like PAN or LAN; it is an encrypted tunnel over the internet.", "VPN (11. slayt): “gizlilik ve anonimlik”, “neredeyse izlenemez” ve “şifreli bir Wi-Fi'dan da fazla gizlilik” abartılı. VPN trafiği yerel ağdan ve İSS'den gizler, sitelerin gördüğü IP adresini değiştirir; ama VPN şirketi trafiği görebilir, hesaba girince site bizi yine tanır. VPN ayrıca PAN, LAN gibi bir ağ boyu değildir; internetin üstünde şifreli bir tüneldir.") + '</li>' +
+    '<li>' + t("Router (slide 15): “the best way to keep your system safe” is too strong. The router's firewall is one layer of protection; updates, strong passwords and careful behaviour matter as much.", "Yönlendirici (15. slayt): “sistemini korumanın en iyi yolu” abartılı. Yönlendiricinin güvenlik duvarı bir koruma katmanıdır; güncelleme, güçlü parola ve dikkatli davranış da en az onun kadar önemlidir.") + '</li>' +
+    '<li>' + t("Satellite (slide 16): the picture shows NASA's Earth-observation satellites (Aqua, Aura, CALIPSO, CloudSat…), not communication satellites. Also, most data between continents travels in fibre cables on the sea floor; satellites serve places that cables do not reach. Part 5 is built on this.", "Uydu (16. slayt): resim, iletişim uydularını değil, NASA'nın Dünya gözlem uydularını gösteriyor (Aqua, Aura, CALIPSO, CloudSat…). Ayrıca kıtalar arasındaki verinin çok büyük bölümü deniz dibindeki fiber kablolardan gider; uydular kablonun ulaşmadığı yerlere hizmet eder. Bölüm 5 bunun üstüne kurulu.") + '</li>' +
+    '<li>' + t("Internet (slide 18): “wifi towers”: mobile networks use cell towers (base stations, 4G/5G); Wi-Fi only covers a home or a building.", "İnternet (18. slayt): “wifi towers”: mobil ağlar baz istasyonu (4G/5G) kullanır; Wi-Fi yalnız bir ev ya da bina içindir.") + '</li>' +
+    '<li>' + t("LAN (slide 8): hubs are old. Today a LAN uses switches; a hub copied every packet to every port, a switch sends it only to the receiver (Part 1 shows this).", "LAN (8. slayt): hub eskidi. Bugün LAN'larda anahtar (switch) kullanılır; hub her paketi her yuvaya kopyalardı, anahtar yalnız alıcıya yollar (Bölüm 1 bunu gösteriyor).") + '</li>' +
+    '<li>' + t("Ethernet (slide 4): Ethernet is a family of rules for wired local networks, not “the language of the internet”; the shared language of the internet is IP. Early Ethernet was a bus on one coaxial cable; twisted-pair cables and switches made the star common.", "Ethernet (4. slayt): Ethernet kablolu yerel ağların kural ailesidir, “internetin dili” değildir; internetin ortak dili IP'dir. İlk Ethernet tek bir eş eksenli (koaksiyel) kablo üzerinde veri yoluydu; bükülü çift kablo ve anahtar yıldızı yaygınlaştırdı.") + '</li>' +
+    '<li>' + t("Connection types (slide 12): 802.11n is Wi-Fi 4, an old version; today there are Wi-Fi 5, 6 and 7. For cables, Cat5e and Cat6 are used today rather than plain Cat5.", "Bağlantı türleri (12. slayt): 802.11n, Wi-Fi 4'tür, eski bir sürüm; bugün Wi-Fi 5, 6 ve 7 var. Kablo için bugün düz Cat5 yerine Cat5e ve Cat6 kullanılır.") + '</li>' +
+    '<li>' + t("IP (slide 20): 192.168.1.34 is a private address used inside homes and schools; it is not seen on the internet. The router shares one public address for the whole home. Which part is “network” and which is “host” depends on the subnet mask, so the page says “in this example”. The page uses addresses reserved for documentation (192.0.2.x, 198.51.100.x, 203.0.113.x).", "IP (20. slayt): 192.168.1.34 ev ve okul içinde kullanılan özel bir adrestir; internette görünmez. Yönlendirici bütün ev için tek bir genel adresi paylaştırır. Hangi kısmın “ağ”, hangisinin “cihaz” olduğu alt ağ maskesine bağlıdır; sayfa bu yüzden “bu örnekte” der. Sayfa belgeleme için ayrılmış adresleri kullanır (192.0.2.x, 198.51.100.x, 203.0.113.x).") + '</li>' +
+    '<li>' + t("Switch (slide 14): “traffic cops” is not used (no comparisons in these lessons), and “supports all types of packet protocols” is unclear. The page says: the switch sends each packet only to its receiver inside one network.", "Anahtar (14. slayt): “trafik polisi” benzetmesi kullanılmadı (bu derslerde benzetme yok); “her tür paket protokolünü destekler” belirsiz. Sayfa şunu söylüyor: anahtar bir ağın içinde her paketi yalnız alıcısına yollar.") + '</li>' +
+    '<li>' + t("Slide 21: the name is written Tim Berners-Lee. He proposed the Web at CERN in 1989. The Web is a service on the internet, not the internet itself.", "21. slayt: ad Tim Berners-Lee diye yazılır. Web'i 1989'da CERN'de önerdi. Web internetin kendisi değil, internetin üstündeki bir hizmettir.") + '</li>' +
+    '<li>' + t("Slide 24: one clipping is dated 24.09.1992; the other two clippings and the usual date say 1993 (ODTÜ, a 64 kbit/s leased line to the NSF in the USA). The page writes only “1993”.", "24. slayt: bir kupürün tarihi 24.09.1992; öbür iki kupür ve yaygın kabul 1993 diyor (ODTÜ, ABD'deki NSF'ye 64 kbit/s kiralık hat). Sayfa yalnız “1993” yazıyor.") + '</li></ul></details>' +
+    '<details><summary>' + t("About this page", "Bu sayfa hakkında") + '</summary><p>' + t("One file. It works offline in any modern browser. All drawings were made for this page; the world map is a rough drawing from real longitudes and latitudes, and the İzmir and journey drawings are not to scale. The road in Part 5 is an example: real routes are chosen by ISPs and routers and change. In the extra task, “can reach” means that a cable path still exists; some real ring networks work in one direction only. Typical values are marked “typical” or “example”. The bit animations are simplified. IP addresses are documentation examples. Progress, and the name and class written in the quiz, are saved only in this browser on this device (localStorage). Nothing is sent anywhere. Product and company names are examples only.", "Tek dosya. İnternetsiz, her güncel tarayıcıda çalışır. Tüm çizimler bu sayfa için yapıldı; dünya haritası gerçek boylam ve enlemlerden kaba bir çizimdir, İzmir ve yolculuk çizimleri ölçeksizdir. Bölüm 5'teki yol bir örnektir: gerçek yolu İSS'ler ve yönlendiriciler seçer, yol değişebilir. Ek görevde “ulaşabilir” kablo yolunun hâlâ var olması demektir; bazı gerçek halka ağları tek yönde çalışır. Tipik değerler “tipik” ya da “örnek” diye işaretlidir. Bit animasyonları sadeleştirilmiştir. IP adresleri belgeleme örnekleridir. İlerleme ile testte yazılan ad ve sınıf yalnız bu cihazdaki bu tarayıcıda saklanır (localStorage). Hiçbir yere gönderilmez. Ürün ve şirket adları yalnız örnektir.") + '</p><div class="row"><button class="btn" data-act="reset">' + t("Clear everything and start over", "Her şeyi sil ve baştan başla") + '</button></div></details>';
+  $("notes").innerHTML = h;
+}
+
+var RS = [null, r1, r2, r3, r4, r5, r6];
+function renderAll(){ rIntro(); for (var i = 1; i <= 6; i++) RS[i](); rNotes(); rTop(); }
+
+/* ---------- events ---------- */
+var lastDrag = 0;
+document.addEventListener("click", function(e){
+  T.cx = e.clientX; T.cy = e.clientY; T.kb = e.detail === 0;
+  var a = e.target.closest ? e.target.closest("[data-act]") : null;
+  if (!a || a.disabled) return;
+  if (Date.now() - lastDrag < 350) return;
+  var sec = secOf(a);
+  T.near = sec;
+  try { onClick(a, sec); } finally { T.near = null; }
+});
+function onClick(a, sec){
+  var act = a.getAttribute("data-act"), g = function(k){ return a.getAttribute("data-" + k); }, i;
+  if (act === "go") { var s = $("m" + g("n")); if (s) s.scrollIntoView(); return; }
+  if (act === "skip5") { if (T.play[5] || T.stage >= 0) finish5(); return; }
+  if (sec && T.play[sec] && act !== "zoom" && act !== "zgo") { stopAnim(sec); if (sec === 5) finish5(); }
+  if (act === "lang") { for (i = 1; i <= 6; i++) stopAnim(i); T.stage = -1; S.lang = g("l"); T.fb = {}; T.qfb = ""; save(); renderAll(); return; }
+  if (act === "reset") { if (confirm(t("Clear all answers and start over?", "Tüm cevaplar silinsin ve baştan başlansın mı?"))) { try { localStorage.setItem(KEY, JSON.stringify({lang:S.lang})); } catch (er) {} location.reload(); } return; }
+  if (act === "start") { if (S.start) return; S.start = Date.now(); T.startMsg = true; save(); rTop(); r1(); var sm = $("startMsg") || $("m1"); window.scrollBy(0, sm.getBoundingClientRect().top - 66); return; }
+  /* Part 1 */
+  if (act === "dev") { tapDev(g("dev")); return; }
+  if (act === "lk") { tapLink(g("k")); return; }
+  if (act === "msg1") {
+    var pth = route1("A", "B"); if (!pth) { setFb(1, "no", t("First we connect A and B with a cable.", "Önce A ile B'yi bir kabloyla bağlayalım.")); r1(); return; }
+    T.fb[1] = null; var fbE = $("fb1"); if (fbE) fbE.textContent = "";
+    fly(1, $("pk1"), pts1(pth), 1000, function(){ var b = $("bub1"), p = lay1().B; place(b, [p[0], p[1] - 56]); b.style.display = ""; $("pk1").style.display = "none";
+      wait(1, 900, function(){ S.n1.t = 2; setFb(1, "ok", t("The message arrived. Task 1 is done. Now more devices come into the classroom.", "Mesaj ulaştı. Görev 1 tamam. Şimdi sınıfa başka cihazlar geliyor.")); save(); r1(); rTop(); }); });
+    return;
+  }
+  if (act === "print") {
+    var lk1 = $("lkD-S"), lk2 = $("lkP-S"); if (lk1) lk1.classList.add("hot"); if (lk2) lk2.classList.add("hot");
+    fly(1, $("pk1"), pts1(route1("D", "P")), 1100, function(){ S.n1.pr = true; S.n1.t = 3; setFb(1, "ok", t("The page is printed. The switch sent it only to the printer, not to A, B or C.", "Sayfa yazdırıldı. Anahtar onu yalnız yazıcıya yolladı; A, B ve C'ye gitmedi.")); save(); r1(); rTop(); });
+    return;
+  }
+  if (act === "pred1") { if (S.n1.cutSeen) return; S.n1.pred = +g("i"); T.warn[1] = false; setFb(1, "", t("Guess saved. Now let's cut the cable.", "Tahmin kaydedildi. Şimdi kabloyu keselim.")); save(); r1(); return; }
+  if (act === "cut1") {
+    if (S.n1.pred === null) { T.warn[1] = true; r1(); showEl("pred1"); return; }
+    S.n1.cut = true; T.fb[1] = null; save(); r1();
+    var Ly = lay1(), mC = [(Ly.C[0] + Ly.S[0]) / 2, (Ly.C[1] + Ly.S[1]) / 2], pk = $("pk1");
+    fly(1, pk, [Ly.A, Ly.S, Ly.P], 1100, function(){ fly(1, pk, [Ly.C, mC], 700, function(){ S.n1.cutSeen = true; setFb(1, "no", t("C's packet stopped at the broken cable.", "C'nin paketi kopan kabloda kaldı.")); save(); r1(); rTop(); }); });
+    return;
+  }
+  if (act === "off1") {
+    S.n1.off = true; T.fb[1] = null; save(); r1();
+    var Ly2 = lay1(), mA = [(Ly2.A[0] + Ly2.S[0]) / 2, (Ly2.A[1] + Ly2.S[1]) / 2];
+    fly(1, $("pk1"), [Ly2.A, mA], 700, function(){ S.n1.offSeen = true; setFb(1, "no", t("A's packet cannot pass: the switch is off.", "A'nın paketi geçemiyor: anahtar kapalı.")); save(); r1(); rTop(); });
+    return;
+  }
+  if (act === "fix1") { S.n1.cut = false; S.n1.off = false; setFb(1, "ok", t("Everything is repaired.", "Her şey onarıldı.")); save(); r1(); return; }
+  if (act === "ekcut") { var tp = g("tp"); i = +g("i");
+    /* cables in a mesh lie close together: a tap cuts the cable nearest to the finger, not the one drawn on top */
+    var tsv = a.ownerSVGElement; if (!T.kb && tsv) { var pt = svgPt(tsv, T.cx, T.cy), best = 1e9; TPO[tp].E.forEach(function(e, j){ var d0 = segDist([pt.x, pt.y], TPO[tp].P[e[0]], TPO[tp].P[e[1]]); if (d0 < best) { best = d0; i = j; } }); } var c = S.n1.ek[tp] || (S.n1.ek[tp] = []), at = c.indexOf(i); if (at >= 0) c.splice(at, 1); else c.push(i); S.n1.ekT[tp] = 1; save(); r1(); return; }
+  if (act === "ekfix") { S.n1.ek[g("tp")] = []; save(); r1(); return; }
+  /* Part 2 */
+  if (act === "zoom") { zoomTo(S.n2.z + (+g("d"))); return; }
+  if (act === "zgo") { zoomTo(+g("z")); return; }
+  if (act === "zpick") { var id = g("id"); T.pick = T.pick === "z:" + id ? null : "z:" + id; T.fb[2] = null; r2(); return; }
+  if (act === "zbin") { if (!T.pick || T.pick.indexOf("z:") !== 0) { setFb(2, "no", t("Let's tap an example first.", "Önce bir örneğe dokunalım.")); r2(); return; } placeZ(T.pick.slice(2), +g("b")); return; }
+  /* Part 3 */
+  if (act === "med") { S.n3.med = g("m"); T.fb[3] = null; save(); r3(); return; }
+  if (act === "msend") { var fb3 = $("fb3"); if (fb3) { fb3.textContent = ""; fb3.className = "fb"; } sendMed(); return; }
+  if (act === "sit") { i = +g("i"); var z = +g("z"); if (S.n3.ch[i]) return; if (z === SIT[i].a) { S.n3.ch[i] = true; delete T.wrong3[i]; setFb("3b", "ok", t("Right.", "Doğru.")); } else { S.n3.miss++; T.wrong3[i] = z; setFb("3b", "no", t("Not the best choice for case " + (i + 1) + ".", (i + 1) + ". durum için en iyi seçim bu değil.")); } save(); r3(); rTop(); return; }
+  /* Part 4 */
+  if (act === "pred4") { if (S.n4.arr) return; S.n4.pred = +g("i"); T.warn[4] = false; setFb(4, "", t("Guess saved. Now let's open the page.", "Tahmin kaydedildi. Şimdi sayfayı açalım.")); save(); r4(); return; }
+  if (act === "open4") { if (S.n4.pred === null) { T.warn[4] = true; r4(); showEl("pred4"); return; } if (S.n4.arr) return; T.fb[4] = null; r4(); open4(); return; }
+  if (act === "re4") { if (S.n4.re) return; re4(); return; }
+  if (act === "put4") { put4(+g("k")); return; }
+  if (act === "exit4") { exit4(+g("e")); return; }
+  /* Part 5 */
+  if (act === "pred5") { if (S.n5.sent) return; S.n5.pred = +g("i"); T.warn[5] = false; setFb(5, "", t("Guess saved. Now we press Send.", "Tahmin kaydedildi. Şimdi Gönder'e basıyoruz.")); save(); r5(); return; }
+  if (act === "send5") { if (S.n5.sent) return; send5(); return; }
+  if (act === "vpn") { S.n5.vpn = !S.n5.vpn; S.n5.tog = true; save(); r5(); return; }
+  if (act === "vq") { if (S.n5.vok) return; i = +g("i"); S.n5.vq = i; if (i === 2) { S.n5.vok = true; setFb("5b", "ok", t("Right: the VPN company.", "Doğru: VPN şirketi.")); } else setFb("5b", "no", t("Let's look again: where does the tunnel end? The company at the end of the tunnel sees where we go.", "Bir daha bakalım: tünel nerede bitiyor? Tünelin sonundaki şirket nereye gittiğimizi görür.")); save(); r5(); rTop(); return; }
+  /* Part 6 */
+  if (act === "voc") { i = +g("k"); if (i === S.vc.i) { S.vc.i++; setFb(6, "ok", VC[i][0] + " = " + VC[i][1]); } else { S.vc.miss++; setFb(6, "no", t("Not this word. Let's read the meaning again.", "Bu kelime değil. Anlamı yeniden okuyalım.")); T.shake = "#vb" + i; } save(); r6(); rTop(); return; }
+  if (act === "qa") { if (S.quizSent) return; if (!S.name.trim()) { T.shake = "#qlock"; T.focus = "sname"; r6(); return; } S.quiz[+g("q")] = +g("o"); T.qfb = ""; save(); var sy = window.scrollY; r6(); window.scrollTo(0, sy); return; }
+  if (act === "qsend") {
+    if (!S.name.trim()) { T.qfb = t("Let's write our name at the top of the quiz first.", "Önce testin başına adımızı yazalım."); T.shake = "#qlock"; T.focus = "sname"; r6(); return; }
+    for (i = 0; i < QUIZ.length && S.quiz[i] != null; i++) {}
+    if (i < QUIZ.length) { T.qfb = t("Let's answer all " + QUIZ.length + " questions first. Question " + (i + 1) + " is empty.", "Önce " + QUIZ.length + " sorunun hepsini cevaplayalım. " + (i + 1) + ". soru boş."); r6(); var qe = $("qq" + i); if (qe) qe.scrollIntoView({block:"center"}); return; }
+    S.quizSent = true; S.sentAt = Date.now(); T.qfb = ""; save(); r6(); rTop(); var ps = $("pass"); if (ps) ps.scrollIntoView({block:"center"}); return;
+  }
+  if (act === "copy") {
+    var ta = $("rline"); T.copied = true;
+    var fin = function(){ r6(); };
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(fin, function(){ ta.select(); try { document.execCommand("copy"); } catch (e2) {} fin(); }); else { ta.select(); document.execCommand("copy"); fin(); } } catch (e1) { fin(); }
+    return;
+  }
+}
+document.addEventListener("keydown", function(e){ if ((e.key === "Enter" || e.key === " ") && e.target.getAttribute && e.target.getAttribute("role") === "button") { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", {bubbles:true})); } });
+document.addEventListener("input", function(e){
+  var el = e.target;
+  if (el.id === "sname" || el.id === "scls") { S.name = $("sname").value.slice(0, 40); S.cls = $("scls").value.slice(0, 20); save(); var ps = $("pass"); if (ps) ps.innerHTML = passCard();
+    var nm = !!S.name.trim(), ql = $("qlock"); if (ql) ql.style.display = nm ? "none" : ""; [].forEach.call(document.querySelectorAll("#quiz .opt"), function(b){ b.classList.toggle("lock", !nm); }); }
+});
+
+/* drag with pointer events: a cable from device to device (Part 1) and example cards into boxes (Part 2) */
+var drag = null, overEl = null;
+function segDist(p, a, b){ var dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy, u = l ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l)) : 0, x = a[0] + u * dx - p[0], y = a[1] + u * dy - p[1]; return Math.sqrt(x * x + y * y); }
+function svgPt(svg, x, y){ var p = svg.createSVGPoint(); p.x = x; p.y = y; var m = svg.getScreenCTM(); return m ? p.matrixTransform(m.inverse()) : {x:0, y:0}; }
+function endDrag(){ if (drag && drag.ghost && drag.ghost.parentNode) drag.ghost.parentNode.removeChild(drag.ghost); if (drag && drag.src) drag.src.style.opacity = ""; if (overEl) overEl.classList.remove("over"); overEl = null; var r = $("rub"); if (r) r.style.display = "none"; drag = null; }
+document.addEventListener("pointerdown", function(e){
+  if (drag) return;
+  var dv = e.target.closest ? e.target.closest("[data-dev]") : null;
+  if (dv) { if (!S.n1.star) drag = {mode:"cable", id:dv.getAttribute("data-dev"), x:e.clientX, y:e.clientY, pid:e.pointerId, on:false}; return; }
+  var el = e.target.closest ? e.target.closest("[data-drag]") : null; if (!el || el.disabled) return;
+  drag = {mode:"chip", el:el, key:el.getAttribute("data-drag"), x:e.clientX, y:e.clientY, pid:e.pointerId, on:false, ghost:null, src:null};
+});
+document.addEventListener("pointermove", function(e){
+  if (!drag || e.pointerId !== drag.pid) return;
+  if (!drag.on) { if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 10) return; drag.on = true;
+    if (drag.mode === "chip") { var src = drag.el, r = src.getBoundingClientRect(), gh = src.cloneNode(true); gh.removeAttribute("id"); gh.classList.add("ghost"); gh.style.width = r.width + "px"; gh.style.height = r.height + "px"; drag.ox = drag.x - r.left; drag.oy = drag.y - r.top; drag.ghost = gh; drag.src = src; src.style.opacity = ".35"; document.body.appendChild(gh); }
+    else { if (T.play[1]) stopAnim(1); T.sel = null; } }
+  if (drag.mode === "cable") {
+    var svg = $("b1"), rub = $("rub"); if (!svg || !rub) return; var p0 = lay1()[drag.id], p1 = svgPt(svg, e.clientX, e.clientY);
+    rub.setAttribute("x1", p0[0]); rub.setAttribute("y1", p0[1]); rub.setAttribute("x2", p1.x.toFixed(1)); rub.setAttribute("y2", p1.y.toFixed(1)); rub.style.display = "";
+    var hit = document.elementFromPoint(e.clientX, e.clientY), dv = hit && hit.closest ? hit.closest("[data-dev]") : null; if (dv && dv.getAttribute("data-dev") === drag.id) dv = null;
+    var dg = dv ? $("d1" + dv.getAttribute("data-dev")) : null;
+    if (dg !== overEl) { if (overEl) overEl.classList.remove("over"); overEl = dg; if (dg) dg.classList.add("over"); }
+  } else {
+    drag.ghost.style.left = (e.clientX - drag.ox) + "px"; drag.ghost.style.top = (e.clientY - drag.oy) + "px";
+    var h2 = document.elementFromPoint(e.clientX, e.clientY), dz = h2 && h2.closest ? h2.closest("[data-drop]") : null;
+    if (dz !== overEl) { if (overEl) overEl.classList.remove("over"); overEl = dz; if (dz) dz.classList.add("over"); }
+  }
+  e.preventDefault();
+}, {passive:false});
+document.addEventListener("pointerup", function(e){
+  if (!drag || e.pointerId !== drag.pid) return;
+  if (!drag.on) { drag = null; return; }
+  var d = drag, x = e.clientX, y = e.clientY; endDrag(); lastDrag = Date.now();
+  var hit = document.elementFromPoint(x, y);
+  if (d.mode === "cable") { var dv = hit && hit.closest ? hit.closest("[data-dev]") : null; if (dv && dv.getAttribute("data-dev") !== d.id) { T.near = 1; connect(d.id, dv.getAttribute("data-dev")); T.near = null; } else r1(); return; }
+  var dz = hit && hit.closest ? hit.closest("[data-drop]") : null, k = d.key.split(":");
+  if (k[0] === "z" && dz) { var b = dz.getAttribute("data-drop").split(":"); if (b[0] === "zb") { T.near = 2; placeZ(k[1], +b[1]); T.near = null; } }
+});
+document.addEventListener("pointercancel", function(){ endDrag(); });
+
+var lastNarrow = narrow();
+window.addEventListener("resize", function(){ var nn = narrow(); if (nn !== lastNarrow) { lastNarrow = nn; for (var i = 1; i <= 6; i++) stopAnim(i); T.stage = -1; renderAll(); } });
+
+renderAll();
+setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
