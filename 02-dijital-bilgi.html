@@ -310,9 +310,9 @@ var MINI = {
     {q:["Why can a video file be much smaller than all its pictures added together?","Bir video dosyası, bütün karelerinin toplamından neden çok daha küçük olabilir?"], o:[["The screen is small","Ekran küçüktür"],["Video has no colours","Videoda renk yoktur"],["Sound takes no space","Ses yer tutmaz"],["Most pixels stay the same between frames, so only the changes are stored","Piksellerin çoğu kareler arasında aynı kalır; yalnız değişenler saklanır"]], a:3, w:["This is the main idea of video compression.","Video sıkıştırmanın ana fikri budur."]}
   ],
   siz: [
-    {q:["How many bits are there in 1 kB?","1 kB içinde kaç bit vardır?"],
-     o:[["1,000","1.000"],["8,000","8.000"],["1,024","1.024"],["8","8"]], a:1,
-     w:["1 kB is 1,000 bytes. Each byte is 8 bits. So 8,000 bits.","1 kB 1.000 bayttır. Her bayt 8 bittir. Yani 8.000 bit."]}
+    {q:["How many bits are there in 1 KB?","1 KB içinde kaç bit vardır?"],
+     o:[["1,024","1.024"],["8,192","8.192"],["8,000","8.000"],["8","8"]], a:1,
+     w:["1 KB is 1,024 bytes. Each byte is 8 bits. 1,024 × 8 = 8,192 bits.","1 KB 1.024 bayttır. Her bayt 8 bittir. 1.024 × 8 = 8.192 bit."]}
   ]
 };
 
@@ -704,7 +704,7 @@ function st4(i){
     '<div class="sw2"><div><span class="lbl">' + t("Our colour","Bizim rengimiz") + '</span><div class="swatch" id="swatch" style="background:rgb(' + S.rgb.join(",") + ')"></div></div><div><span class="lbl">' + t("Target","Hedef") + '</span><div class="swatch" style="background:rgb(255,255,0)"></div></div></div>' + rows +
     '<div class="row" style="margin-top:8px"><button class="key go" data-act="rgbchk">' + t("Check colour","Rengi kontrol et") + '</button></div>' +
     fb("rgb", "Three bytes go to the screen for this one pixel.", "Bu tek piksel için ekrana üç bayt gider.") + '</div></div>' +
-    '<div class="calc">' + t("One full screen (Full HD):","Tek bir tam ekran (Full HD):") + '<br>' + nf(SCREEN.w) + ' × ' + nf(SCREEN.h) + ' = ' + nf(px) + ' ' + t("pixels","piksel") + '<br>' + nf(px) + ' × 3 ' + t("bytes","bayt") + ' = <b>' + nf(FRAME) + ' ' + t("bytes","bayt") + ' ≈ ' + nf(FRAME / 1e6, 1) + ' MB</b> ' + t("(not compressed)","(sıkıştırılmamış)") + '</div>';
+    '<div class="calc">' + t("One full screen (Full HD):","Tek bir tam ekran (Full HD):") + '<br>' + nf(SCREEN.w) + ' × ' + nf(SCREEN.h) + ' = ' + nf(px) + ' ' + t("pixels","piksel") + '<br>' + nf(px) + ' × 3 ' + t("bytes","bayt") + ' = <b>' + nf(FRAME) + ' ' + t("bytes","bayt") + ' ≈ ' + nf(FRAME / 1048576, 1) + ' MB</b> ' + t("(not compressed)","(sıkıştırılmamış)") + '</div>';
 }
 function sendPicture(){
   if (TELE && TELE.step < 8) return;
@@ -809,7 +809,7 @@ function st5(i){
     '<div class="out" id="samp" style="min-height:0;font-size:14px">' + sampHTML() + '</div>' + viewSw() +
     '<div class="row" style="margin-top:6px"><button class="key" data-act="play" data-k="orig">' + IC.spk + ' ' + t("Smooth sound","Düzgün ses") + '</button><button class="key" data-act="play" data-k="samp">' + IC.spk + ' ' + t("Sampled copy","Örneklenmiş kopya") + '</button></div>' +
     '<p class="small" style="margin:8px 0 0">' + t("Sound plays only when we press. It is quiet and short. The numbers here use 8 bits to keep them short. A CD uses 16 bits for each sample.","Ses yalnız basınca çalar. Kısık ve kısadır. Buradaki sayılar kısa olsun diye 8 bit kullanır. CD her örnek için 16 bit kullanır.") + '</p></div></div>' +
-    '<div class="calc">' + t("CD sound, not compressed:","CD sesi, sıkıştırılmamış:") + '<br>' + nf(44100) + ' ' + t("samples","örnek") + ' × 2 ' + t("bytes","bayt") + ' × 2 ' + t("channels","kanal") + ' = <b>' + nf(CD_BPS) + ' ' + t("bytes each second","bayt / saniye") + '</b><br>≈ ' + nf(CD_BPS * 60 / 1e6, 1) + ' MB ' + t("each minute","/ dakika") + '</div>' +
+    '<div class="calc">' + t("CD sound, not compressed:","CD sesi, sıkıştırılmamış:") + '<br>' + nf(44100) + ' ' + t("samples","örnek") + ' × 2 ' + t("bytes","bayt") + ' × 2 ' + t("channels","kanal") + ' = <b>' + nf(CD_BPS) + ' ' + t("bytes each second","bayt / saniye") + '</b><br>≈ ' + nf(CD_BPS * 60 / 1048576, 1) + ' MB ' + t("each minute","/ dakika") + '</div>' +
     extra("vid", t("Video is many pictures each second","Video saniyede birçok resimdir"),
       '<div class="duo"><div>' +
       '<p class="lead">' + t("A video does not move. It shows still pictures very fast, one after another. One picture is called a frame (kare). A video file is frames plus sound.","Video aslında hareket etmez. Duran resimleri çok hızlı, art arda gösterir. Tek bir resme kare (frame) denir. Video dosyası, kareler ve sesten oluşur.") + '</p>' +
@@ -818,7 +818,7 @@ function st5(i){
       '</div><div class="inst"><div class="inst-h"><span>' + t("Frame viewer","Kare görüntüleyici") + '</span><span>8 × 8</span></div><div id="vid">' + vidHTML() + '</div>' +
       '<div class="row" style="margin-top:10px"><button class="key" data-act="vnext">' + t("Next frame","Sonraki kare") + '</button><button class="key" data-act="vplay" aria-pressed="' + !!VID.timer + '">' + IC.play + ' ' + (VID.timer ? t("Stop","Durdur") : t("Play","Oynat")) + '</button><button class="key" data-act="vdiff" aria-pressed="' + !!S.vdiff + '">' + t("Show changes","Değişeni göster") + '</button></div>' +
       '<p class="small" style="margin:8px 0 0">' + t("Red frames mark the pixels that are different from the frame before.","Kırmızı çerçeveler, bir önceki kareden farklı olan pikselleri gösterir.") + '</p></div></div>' +
-      '<div class="duo"><div><div class="calc">' + t("Full HD video, not compressed:","Full HD video, sıkıştırılmamış:") + '<br>' + nf(FRAME / 1e6, 1) + ' MB × ' + FPS + ' ' + t("frames","kare") + ' = <b>' + nf(FRAME * FPS / 1e6, 0) + ' MB</b> ' + t("each second","her saniye") + '<br>× 2 ' + t("hours","saat") + ' = <b>' + nf(FILM / 1e9, 0) + ' GB</b><br>' + t("A real 2-hour HD film file: about 4 GB (typical)","Gerçek 2 saatlik HD film dosyası: yaklaşık 4 GB (tipik)") + '</div>' +
+      '<div class="duo"><div><div class="calc">' + t("Full HD video, not compressed:","Full HD video, sıkıştırılmamış:") + '<br>' + nf(FRAME / 1048576, 1) + ' MB × ' + FPS + ' ' + t("frames","kare") + ' = <b>' + nf(FRAME * FPS / 1048576, 0) + ' MB</b> ' + t("each second","her saniye") + '<br>× 2 ' + t("hours","saat") + ' = <b>' + nf(FILM / 1073741824, 0) + ' GB</b><br>' + t("A real 2-hour HD film file: about 4 GB (typical)","Gerçek 2 saatlik HD film dosyası: yaklaşık 4 GB (tipik)") + '</div>' +
       note(t("How can it be so small?","Nasıl bu kadar küçük olabiliyor?"), t("We saw it: most pixels stay the same from one frame to the next. A video file stores mostly the changes. This is called compression (sıkıştırma).","Gördük: piksellerin çoğu bir kareden ötekine aynı kalır. Video dosyası çoğunlukla değişenleri saklar. Buna sıkıştırma (compression) denir.")) + '</div>' +
       '<div>' + mcq("vid", MINI.vid) + '</div></div>');
 }
@@ -854,26 +854,26 @@ function play(kind){
 function st6(i){
   var f = FB.ord || {c:"", m:t("Let's tap the smallest one first.","Önce en küçüğüne dokunalım.")};
   if (S.order.length === SIZES.length) f = {c:"ok", m:t("Correct order. A 100 GB game has as many bytes as 100 billion letters.","Doğru sıra. 100 GB'lık bir oyunda 100 milyar harf kadar bayt vardır.")};
-  var ord = SZSHUF.map(function(j){ var k = S.order.indexOf(j), sz = SIZES[j].s ? L(SIZES[j].s) : t("about ","yaklaşık ") + nf(SONG / 1e6, 0) + " MB";
+  var ord = SZSHUF.map(function(j){ var k = S.order.indexOf(j), sz = SIZES[j].s ? L(SIZES[j].s) : t("about ","yaklaşık ") + nf(SONG / 1048576, 0) + " MB";
     return '<button class="obtn' + (k >= 0 ? ' ok' : '') + '" data-act="ord" data-i="' + j + '"><span class="n">' + (k >= 0 ? (k+1) + '.' : '') + '</span><span>' + esc(L(SIZES[j].t)) + '</span>' + (k >= 0 ? '<span class="sz">' + esc(sz) + '</span>' : '') + '</button>'; }).join("");
   var units = [
     ["bit (b)", ["one 0 or 1","tek bir 0 ya da 1"]],
     [t("byte (B)","bayt (B)"), ["8 bits","8 bit"]],
-    [t("kilobyte (kB or KB)","kilobayt (kB ya da KB)"), ["1,000 bytes","1.000 bayt"]],
-    [t("megabyte (MB)","megabayt (MB)"), ["1,000 kB = 1 million bytes","1.000 kB = 1 milyon bayt"]],
-    [t("gigabyte (GB)","gigabayt (GB)"), ["1,000 MB = 1 billion bytes","1.000 MB = 1 milyar bayt"]],
-    [t("terabyte (TB)","terabayt (TB)"), ["1,000 GB","1.000 GB"]],
-    [t("petabyte (PB)","petabayt (PB)"), ["1,000 TB","1.000 TB"]]
+    [t("kilobyte (KB)","kilobayt (KB)"), ["1,024 bytes","1.024 bayt"]],
+    [t("megabyte (MB)","megabayt (MB)"), ["1,024 KB = 1,048,576 bytes","1.024 KB = 1.048.576 bayt"]],
+    [t("gigabyte (GB)","gigabayt (GB)"), ["1,024 MB ≈ 1.07 billion bytes","1.024 MB ≈ 1,07 milyar bayt"]],
+    [t("terabyte (TB)","terabayt (TB)"), ["1,024 GB","1.024 GB"]],
+    [t("petabyte (PB)","petabayt (PB)"), ["1,024 TB","1.024 TB"]]
   ].map(function(r){ return '<tr><th style="color:var(--ink)">' + esc(r[0]) + '</th><td>' + esc(L(r[1])) + '</td></tr>'; }).join("");
   return kick(i) +
     '<h2>' + t("From 1 byte to a 100 GB game","1 bayttan 100 GB'lık oyuna") + '</h2>' +
-    '<p class="lead">' + t("Every file is a long row of bytes. Kilo, mega, giga and tera each mean 1,000 times more. It is the same as in kilometre and kilogram.","Her dosya uzun bir bayt dizisidir. Kilo, mega, giga ve tera, her biri 1.000 kat fazlası demektir. Kilometre ve kilogramdaki gibidir.") + '</p>' +
+    '<p class="lead">' + t("Every file is a long row of bytes. Kilo, mega, giga and tera each mean 1,024 times more: 1 KB = 1,024 bytes, 1 MB = 1,024 KB.","Her dosya uzun bir bayt dizisidir. Kilo, mega, giga ve tera, her biri 1.024 kat fazlası demektir: 1 KB = 1.024 bayt, 1 MB = 1.024 KB.") + '</p>' +
     mission(1, "Let's put the six things in order, from the smallest to the biggest.","Altı şeyi en küçükten en büyüğe sıralayalım.") +
     '<div class="duo"><div><div class="ladder">' + ord + '</div><div class="fb ' + f.c + '" data-fb="ord" aria-live="polite">' + f.m + '</div>' +
     '<p class="small">' + t("These sizes are typical examples. Real files are all different.","Bu boyutlar tipik örneklerdir. Gerçek dosyaların hepsi farklıdır.") + '</p></div>' +
     '<div><table>' + units + '</table>' +
-    whyn("kib", t("1,000 or 1,024?","1.000 mi, 1.024 mü?"), t("Computers like powers of 2, and 1,024 is 2 multiplied by itself 10 times. So there is a second family of units: 1 KiB = 1,024 bytes, 1 MiB = 1,024 KiB, 1 GiB = 1,024 MiB. Windows counts with these units but writes “GB”. So a new 1 TB disk shows about ","Bilgisayarlar 2'nin kuvvetlerini sever; 1.024 de 2'nin 10 kez kendisiyle çarpımıdır. Bu yüzden ikinci bir birim ailesi vardır: 1 KiB = 1.024 bayt, 1 MiB = 1.024 KiB, 1 GiB = 1.024 MiB. Windows bu birimlerle sayar ama “GB” yazar. Bu yüzden yeni bir 1 TB'lık disk Windows'ta yaklaşık ") + nf(1e12 / Math.pow(2, 30), 0) + t(" “GB” in Windows. Nothing is missing."," “GB” görünür. Eksik bir şey yoktur.")) +
-    note(t("Small b or big B?","Küçük b mi, büyük B mi?"), t("Internet speed is in bits. A 100 Mbit/s line downloads 12.5 MB each second at most (100 ÷ 8).","İnternet hızı bit ile verilir. 100 Mbit/sn'lik bir hat saniyede en çok 12,5 MB indirir (100 ÷ 8).")) + '</div></div>' +
+    whyn("kib", t("1,000 or 1,024?","1.000 mi, 1.024 mü?"), t("Computers count in powers of 2, and 1,024 is 2 multiplied by itself 10 times. So in computing 1 KB = 1,024 bytes, and Windows counts like this. Disk makers (and macOS) count with 1,000 instead. So a new disk with “1 TB” on the box shows about ","Bilgisayarlar 2'nin kuvvetleriyle sayar; 1.024 de 2'nin 10 kez kendisiyle çarpımıdır. Bu yüzden bilgisayarda 1 KB = 1.024 bayttır; Windows da böyle sayar. Disk üreticileri (ve macOS) ise 1.000 ile sayar. Bu yüzden kutusunda “1 TB” yazan yeni bir disk Windows'ta yaklaşık ") + nf(1e12 / Math.pow(2, 30), 0) + t(" GB in Windows. Nothing is missing: there are two ways of counting. To avoid confusion, the 1,024 units are sometimes written KiB, MiB, GiB."," GB görünür. Eksik bir şey yoktur; iki ayrı sayma biçimi vardır. Karışmasın diye 1.024'lük birimler bazen KiB, MiB, GiB diye de yazılır.")) +
+    note(t("Small b or big B?","Küçük b mi, büyük B mi?"), t("Internet speed is in bits. A 100 Mbit/s line downloads at most 12.5 million bytes each second (100 ÷ 8), about 12 MB.","İnternet hızı bit ile verilir. 100 Mbit/sn'lik bir hat saniyede en çok 12,5 milyon bayt indirir (100 ÷ 8); bu yaklaşık 12 MB eder.")) + '</div></div>' +
     mcq("siz", MINI.siz, 2);
 }
 /* ---------- QUESTIONS + PART 7 ---------- */
@@ -982,7 +982,7 @@ function renderFooter(){
     ["12–18","Part 3. Gamer tags first. Ask who has a Turkish letter and how many bytes it needs. Then the door lock, in pairs. Let students switch the bit view to lamps and voltage.","Bölüm 3. Önce oyuncu adları. Adında Türkçe harf olanlara kaç bayt gerektiğini sorun. Sonra ikili gruplarla kapı kilidi. Öğrenciler bit görünümünü lamba ve gerilime çevirsin."],
     ["18–27","Part 4. Students guess first. Then the heart, then their own picture and Send. This is the key moment of the lesson: stop and let two students say what they saw. Then the yellow mix.","Bölüm 4. Önce öğrenciler tahmin eder. Sonra kalp, sonra kendi resimleri ve Gönder. Dersin kilit anı budur: durun, iki öğrenci ne gördüğünü anlatsın. Sonra sarı karışımı."],
     ["27–31","Part 5. The sample-rate slider, at least three rates. Play both sounds once on the classroom speakers.","Bölüm 5. Örnekleme sürgüsü, en az üç hız. İki sesi sınıf hoparlöründen birer kez çalın."],
-    ["31–34","Part 6. Ordering and one question. Explain kB and KiB with the 1 TB disk.","Bölüm 6. Sıralama ve bir soru. kB ile KiB farkını 1 TB'lık diskle açıklayın."],
+    ["31–34","Part 6. Ordering and one question. Explain 1,024 and why a 1 TB disk shows about 931 GB.","Bölüm 6. Sıralama ve bir soru. 1.024'ü ve 1 TB'lık diskin neden yaklaşık 931 GB göründüğünü açıklayın."],
     ["34–40","Part 7. Words, then the quiz. Students write their name first (the questions are locked until then), finish the quiz and show or copy the result card.","Bölüm 7. Kelimeler, sonra test. Öğrenciler önce adını yazar (sorular o zamana kadar kilitlidir), testi bitirir ve sonuç kartını gösterir ya da kopyalar."]
   ].map(function(r){ return '<tr><td class="mono" style="white-space:nowrap">' + r[0] + '</td><td>' + esc(t(r[1], r[2])) + '</td></tr>'; }).join("");
   var xtra = [
@@ -1003,7 +1003,7 @@ function renderFooter(){
     '<p>' + t("Part 2: ","Bölüm 2: ") + CH.map(function(v){ return v + " = " + b8(v); }).join(" · ") + t("; then 255 + 1 gives 0 (overflow). Speed-run targets are random.","; sonra 255 + 1 = 0 (taşma). Hız turu hedefleri rastgeledir.") + '</p>' +
     '<p>' + t("Part 3: door lock ","Bölüm 3: kapı kilidi ") + SECRET.split("").map(function(c){ return c.charCodeAt(0); }).join(", ") + ' = ' + SECRET + '. ' + t("Part 4: guess B (a list of numbers); the picture is a heart; yellow is R 255, G 255, B 0 (accepted: R and G at least 235, B at most 20).","Bölüm 4: tahmin B (bir sayı listesi); resim bir kalp; sarı R 255, G 255, B 0 (kabul: R ve G en az 235, B en çok 20).") + '</p>' +
     '<p>' + t("Part 5, extra video task: between frames 4 or 6 of the 64 pixels change; video question: D. Part 6 question: B. Size order: letter, message, photo, CD-quality song, HD film, game.","Bölüm 5, ek video görevi: kareler arasında 64 pikselin 4'ü ya da 6'sı değişir; video sorusu: D. Bölüm 6 sorusu: B. Boyut sırası: harf, mesaj, fotoğraf, CD kalitesinde şarkı, HD film, oyun.") + '</p></details>' +
-    '<details><summary>' + t("About this page","Bu sayfa hakkında") + '</summary><p>' + t("One file. It works offline in any modern browser. All drawings were made for this page. Progress, the gamer tag and the name and class written in the quiz are saved only in this browser on this device (localStorage). Nothing is sent anywhere. Units are SI (1 kB = 1,000 bytes); the 1,024 family is written KiB, MiB, GiB. Sizes marked “typical” are rough examples. Screen, video and CD sizes are calculated and not compressed. The oscilloscopes are simple models: one middle line, noise limited to the slider value, the left bit sent first, no start or stop bits. Real video compression is more complex than “store only the changes”, but this is its main idea.","Tek dosya. İnternetsiz, her güncel tarayıcıda çalışır. Tüm çizimler bu sayfa için yapıldı. İlerleme, oyuncu adı ve testte yazılan ad ile sınıf yalnız bu cihazdaki bu tarayıcıda saklanır (localStorage). Hiçbir yere gönderilmez. Birimler SI'dır (1 kB = 1.000 bayt); 1.024'lük aile KiB, MiB, GiB diye yazılır. “Tipik” denen boyutlar yaklaşık örneklerdir. Ekran, video ve CD boyutları hesaplanmıştır ve sıkıştırılmamış değerlerdir. Osiloskoplar basit modellerdir: tek eşik, sürgü değeriyle sınırlı gürültü, önce en soldaki bit, başlangıç ve bitiş biti yok. Gerçek video sıkıştırma “yalnız değişeni sakla”dan daha karmaşıktır, ama ana fikri budur.") + '</p></details>';
+    '<details><summary>' + t("About this page","Bu sayfa hakkında") + '</summary><p>' + t("One file. It works offline in any modern browser. All drawings were made for this page. Progress, the gamer tag and the name and class written in the quiz are saved only in this browser on this device (localStorage). Nothing is sent anywhere. Units follow the computing convention: 1 KB = 1,024 bytes (teacher's decision, 30 Nov). Counting with 1,000 (SI, disk makers) is explained in the “1,000 or 1,024?” note. Sizes marked “typical” are rough examples. Screen, video and CD sizes are calculated and not compressed. The oscilloscopes are simple models: one middle line, noise limited to the slider value, the left bit sent first, no start or stop bits. Real video compression is more complex than “store only the changes”, but this is its main idea.","Tek dosya. İnternetsiz, her güncel tarayıcıda çalışır. Tüm çizimler bu sayfa için yapıldı. İlerleme, oyuncu adı ve testte yazılan ad ile sınıf yalnız bu cihazdaki bu tarayıcıda saklanır (localStorage). Hiçbir yere gönderilmez. Birimler bilgisayardaki gibidir: 1 KB = 1.024 bayt (öğretmen kararı, 30 Kas). 1.000 ile sayma (SI, disk üreticileri) “1.000 mi, 1.024 mü?” notunda anlatılır. “Tipik” denen boyutlar yaklaşık örneklerdir. Ekran, video ve CD boyutları hesaplanmıştır ve sıkıştırılmamış değerlerdir. Osiloskoplar basit modellerdir: tek eşik, sürgü değeriyle sınırlı gürültü, önce en soldaki bit, başlangıç ve bitiş biti yok. Gerçek video sıkıştırma “yalnız değişeni sakla”dan daha karmaşıktır, ama ana fikri budur.") + '</p></details>';
 }
 function renderAll(){
   renderIntro(); renderHeader(); renderRail(); renderFooter();
