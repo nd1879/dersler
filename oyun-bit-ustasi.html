@@ -231,6 +231,8 @@ button.lamp:hover .bez{stroke:#a99fe0}
 .scr{position:relative;display:grid;grid-template-columns:repeat(8,var(--c));gap:1px;padding:3px;background:#cfc8ea;border:3px solid #4b418a;border-radius:10px}
 .scr .c{width:var(--c);height:var(--c);background:#fbf7ea}
 .scr .c.on{background:#1f1638}
+.scr.paint .c{background:#fff}
+.scr.paint .c.on{background:var(--ink)}
 .scr .c.td{background:#5d5598}
 .scr .c.on.nw{animation:pxin .45s both;animation-delay:calc(var(--k) * 45ms)}
 @keyframes pxin{0%{background:#fff3c4;box-shadow:0 0 12px var(--amb)}50%{background:var(--amb)}}
@@ -281,6 +283,10 @@ button.lamp:hover .bez{stroke:#a99fe0}
 .swa i{display:block;width:96px;height:96px;border-radius:18px;border:3px solid rgba(255,255,255,.35);box-shadow:0 10px 24px rgba(0,0,0,.4)}
 .cnum{font:800 18px var(--sans);font-variant-numeric:tabular-nums;color:var(--mute)}
 .cnum b{color:#fff}
+.swa.sm i{width:64px;height:64px;border-radius:14px}
+.sizel{font:800 17px/1.4 var(--sans);color:#fff;background:rgba(92,200,255,.14);border:2px solid rgba(92,200,255,.5);border-radius:12px;padding:8px 10px}
+.cpx .cnum{font-size:17px}
+.chip{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid rgba(255,255,255,.5);vertical-align:-2px;margin-right:4px}
 .k-r{color:#ff6b5e}
 .k-g{color:#58f29b}
 .k-b{color:#6aa6ff}
@@ -427,6 +433,9 @@ html.proj .rl .dt{width:32px;height:32px}
   .pt{flex:1 1 0;min-width:0}
   .pq .big{font-size:58px}
   .pq .lab2{font-size:14px;line-height:1.3}
+  .pt .cnum{font-size:14px}
+  .swa.sm i{width:52px;height:52px}
+  .sizel{font-size:15px}
   .vbox .eqx{font-size:18px}
   .board.pic .pg,html.proj .board.pic .pg{--c:30px}
   .rvl .pg,html.proj .rvl .pg{--c:24px}
@@ -550,10 +559,10 @@ var MODES = {
   pic:{nm:["Picture","Resim"], ds:["Eight numbers hide a picture. We make each number with the lamps, and the picture appears row by row.","Sekiz sayının içinde bir resim saklı. Her sayıyı lambalarla yapıyoruz; resim satır satır ortaya çıkıyor."],
     levels:[
       {kind:"hide", tier:1, n:8, rounds:8, time:25, ttl:["Hidden picture","Gizli resim"],
-       tx:["Next to the picture there are 8 numbers, one for each row. We make each number with the lamps. When it is right, that row is drawn: a lamp that is on is a filled square (1), a lamp that is off is an empty square (0). After 8 rows we see the hidden picture.","Resmin yanında 8 sayı var, her satır için bir sayı. Her sayıyı lambalarla yapıyoruz. Doğru olunca o satır çiziliyor: yanan lamba dolu kare (1), sönük lamba boş kare (0). Sekiz satırın sonunda gizli resmi görüyoruz."],
+       tx:["Next to the picture there are 8 numbers, one for each row. We make each number with the lamps. When it is right, that row is drawn: a lamp that is on is a filled square (1), a lamp that is off is an empty square (0). After 8 rows we see the hidden picture. Then we paint it with a colour of 3 bytes.","Resmin yanında 8 sayı var, her satır için bir sayı. Her sayıyı lambalarla yapıyoruz. Doğru olunca o satır çiziliyor: yanan lamba dolu kare (1), sönük lamba boş kare (0). Sekiz satırın sonunda gizli resmi görüyoruz. Sonra onu 3 baytlık bir renkle boyuyoruz."],
        tip:["Like in Lesson 02: 1 is a dark square, 0 is a light square. A row that is 0 is empty, so it is already drawn.","Ders 02'deki gibi: 1 koyu kare, 0 açık kare. 0 olan satır boştur; onu hazır çizdik."]},
       {kind:"hide", tier:2, n:8, rounds:8, time:20, ttl:["A harder picture","Daha zor resim"],
-       tx:["The rows of this picture are not so simple. The two sides of a row are not always the same, so the numbers are less regular.","Bu resmin satırları o kadar basit değil. Bir satırın iki yanı her zaman aynı değil; sayılar daha karışık."],
+       tx:["The rows of this picture are not so simple. The two sides of a row are not always the same, so the numbers are less regular. At the end we paint it again.","Bu resmin satırları o kadar basit değil. Bir satırın iki yanı her zaman aynı değil; sayılar daha karışık. Sonda yine renklendiriyoruz."],
        tip:["Big lamps first: 219 = 128 + 64 + 16 + 8 + 2 + 1.","Önce büyük lambalar: 219 = 128 + 64 + 16 + 8 + 2 + 1."]},
       {kind:"see", n:8, rounds:5, time:15, ttl:["Read the picture","Resmi oku"],
        tx:["Now the picture is finished. One row has a yellow frame. Above each column we see its value: 128 on the left, 1 on the right. We add up the values of the filled squares and tap the right number.","Şimdi resim hazır. Bir satırın çerçevesi sarı. Her sütunun üstünde değeri yazıyor: solda 128, sağda 1. Dolu karelerin değerlerini topluyoruz ve doğru sayıya dokunuyoruz."],
@@ -565,28 +574,28 @@ var MODES = {
 };
 var ORDER = ["make","read","letter","pic"];
 /* 8 × 8 pictures drawn for this game. One byte for each row, top to bottom; 1 = filled (dark) pixel.
-   t:1 = simple (symmetric, few lamps), t:2 = harder rows. */
+   t:1 = simple (every row the same on both sides), t:2 = harder rows. col = the colour of the filled pixels in the colour step (3 bytes). */
 var PICS = [
-  {id:"kalp", t:1, nm:["Heart","Kalp"], b:[102,255,255,255,126,60,24,0]},
-  {id:"ok", t:1, nm:["Arrow","Ok"], b:[24,60,126,255,24,24,24,24]},
-  {id:"a", t:1, nm:["The letter A","A harfi"], b:[24,36,66,66,126,66,66,0]},
-  {id:"ekran", t:1, nm:["Computer screen","Bilgisayar ekranı"], b:[255,129,129,129,255,24,126,0]},
-  {id:"agac", t:1, nm:["Tree","Ağaç"], b:[24,60,126,60,126,255,24,24]},
-  {id:"elmas", t:1, nm:["Diamond","Elmas"], b:[24,60,126,255,255,126,60,24]},
-  {id:"kupa", t:2, nm:["Trophy","Kupa"], b:[255,189,189,126,60,24,24,126]},
-  {id:"zil", t:1, nm:["School bell","Okul zili"], b:[24,60,60,126,126,255,0,24]},
-  {id:"kule", t:1, nm:["Clock tower","Saat kulesi"], ek:["A simple outline, after the clock tower in Konak, Izmir","İzmir Konak'taki saat kulesinden esinlenen basit bir siluet"], b:[24,60,36,36,60,60,102,255]},
-  {id:"ev", t:2, nm:["House","Ev"], b:[24,60,126,255,66,90,90,126]},
-  {id:"gulen", t:2, nm:["Smiling face","Gülen yüz"], b:[60,66,165,129,165,153,66,60]},
-  {id:"gunes", t:2, nm:["Sun","Güneş"], b:[24,66,60,189,189,60,66,24]},
-  {id:"kedi", t:2, nm:["Cat face","Kedi yüzü"], b:[66,231,255,219,255,231,126,60]},
-  {id:"roket", t:2, nm:["Rocket","Roket"], b:[24,60,36,60,60,126,219,36]},
-  {id:"yildiz", t:2, nm:["Star","Yıldız"], b:[24,24,255,126,60,126,102,129]},
-  {id:"anahtar", t:2, nm:["Key","Anahtar"], b:[56,68,68,56,16,24,16,24]},
-  {id:"semsiye", t:2, nm:["Umbrella","Şemsiye"], b:[24,126,255,145,16,16,80,32]},
-  {id:"nota", t:2, nm:["Music note","Nota"], b:[12,10,9,8,8,56,120,48]},
-  {id:"balik", t:2, nm:["Fish","Balık"], b:[0,56,125,222,254,125,56,0]},
-  {id:"tekne", t:2, nm:["Sailing boat","Yelkenli"], ek:["Like the boats in the Bay of Izmir","İzmir Körfezi'ndeki tekneler gibi"], b:[16,24,28,30,16,255,126,60]}
+  {id:"kalp", t:1, nm:["Heart","Kalp"], b:[102,255,255,255,126,60,24,0], col:{nm:["Red","Kırmızı"], c:[255,0,0]}},
+  {id:"ok", t:1, nm:["Arrow","Ok"], b:[24,60,126,255,24,24,24,24], col:{nm:["Blue","Mavi"], c:[0,0,255]}},
+  {id:"a", t:1, nm:["The letter A","A harfi"], b:[24,36,66,66,126,66,66,0], col:{nm:["Purple","Mor"], c:[128,0,128]}},
+  {id:"ekran", t:1, nm:["Computer screen","Bilgisayar ekranı"], b:[255,129,129,129,255,24,126,0], col:{nm:["Navy blue","Lacivert"], c:[0,0,128]}},
+  {id:"agac", t:1, nm:["Tree","Ağaç"], b:[24,60,126,60,126,255,24,24], col:{nm:["Green","Yeşil"], c:[0,128,0]}},
+  {id:"elmas", t:1, nm:["Diamond","Elmas"], b:[24,60,126,255,255,126,60,24], col:{nm:["Cyan","Camgöbeği"], c:[0,255,255]}},
+  {id:"kupa", t:2, nm:["Trophy","Kupa"], b:[255,189,189,126,60,24,24,126], col:{nm:["Gold","Altın sarısı"], c:[255,215,0]}},
+  {id:"zil", t:1, nm:["School bell","Okul zili"], b:[24,60,60,126,126,255,0,24], col:{nm:["Gold","Altın sarısı"], c:[255,215,0]}},
+  {id:"kule", t:1, nm:["Clock tower","Saat kulesi"], ek:["A simple outline, after the clock tower in Konak, Izmir","İzmir Konak'taki saat kulesinden esinlenen basit bir siluet"], b:[24,60,36,36,60,60,102,255], col:{nm:["Grey","Gri"], c:[128,128,128]}},
+  {id:"ev", t:2, nm:["House","Ev"], b:[24,60,126,255,66,90,90,126], col:{nm:["Brown","Kahverengi"], c:[128,64,0]}},
+  {id:"gulen", t:2, nm:["Smiling face","Gülen yüz"], b:[60,66,165,129,165,153,66,60], col:{nm:["Yellow","Sarı"], c:[255,255,0]}},
+  {id:"gunes", t:2, nm:["Sun","Güneş"], b:[24,66,60,189,189,60,66,24], col:{nm:["Yellow","Sarı"], c:[255,255,0]}},
+  {id:"kedi", t:2, nm:["Cat face","Kedi yüzü"], b:[66,231,255,219,255,231,126,60], col:{nm:["Orange","Turuncu"], c:[255,165,0]}},
+  {id:"roket", t:2, nm:["Rocket","Roket"], b:[24,60,36,60,60,126,219,36], col:{nm:["Red","Kırmızı"], c:[255,0,0]}},
+  {id:"yildiz", t:2, nm:["Star","Yıldız"], b:[24,24,255,126,60,126,102,129], col:{nm:["Yellow","Sarı"], c:[255,255,0]}},
+  {id:"anahtar", t:2, nm:["Key","Anahtar"], b:[56,68,68,56,16,24,16,24], col:{nm:["Grey","Gri"], c:[128,128,128]}},
+  {id:"semsiye", t:2, nm:["Umbrella","Şemsiye"], b:[24,126,255,145,16,16,80,32], col:{nm:["Red","Kırmızı"], c:[255,0,0]}},
+  {id:"nota", t:2, nm:["Music note","Nota"], b:[12,10,9,8,8,56,120,48], col:{nm:["Magenta","Macenta"], c:[255,0,255]}},
+  {id:"balik", t:2, nm:["Fish","Balık"], b:[0,56,125,222,254,125,56,0], col:{nm:["Orange","Turuncu"], c:[255,165,0]}},
+  {id:"tekne", t:2, nm:["Sailing boat","Yelkenli"], ek:["Like the boats in the Bay of Izmir","İzmir Körfezi'ndeki tekneler gibi"], b:[16,24,28,30,16,255,126,60], col:{nm:["Blue","Mavi"], c:[0,0,255]}}
 ];
 /* colour targets: only colours with a clear name. Black (0, 0, 0) is not a target: every round starts with all lamps off, which is already black. */
 var COLORS = [
@@ -594,7 +603,9 @@ var COLORS = [
   [{nm:["Yellow","Sarı"], c:[255,255,0]}, {nm:["Cyan","Camgöbeği"], c:[0,255,255]}, {nm:["Magenta","Macenta"], c:[255,0,255]}],
   [{nm:["White","Beyaz"], c:[255,255,255]}, {nm:["Orange","Turuncu"], c:[255,165,0]}]
 ];
-var TOL = 8;   /* each colour byte may be 8 away from the target: the 4, 2 and 1 lamps do not change the colour we see */
+var TOL = 8;
+var PAINT_T = 45;   /* seconds for the colour step of a hidden picture */
+var WHITE = [255, 255, 255];   /* the ground of a coloured picture */   /* each colour byte may be 8 away from the target: the 4, 2 and 1 lamps do not change the colour we see */
 var SEEN = {}, SEENN = 0;   /* pictures shown in this page session: new ones first, then the ones seen longest ago */
 function roundsOf(m){ return MODES[m].levels.reduce(function(s, lv){ return s + (lv.rounds || 5); }, 0); }
 
@@ -707,7 +718,11 @@ function gnow(){ return (PAUSE.on ? PAUSE.at : performance.now()) - PT; }
 function M(){ return MODES[RUN.mode]; }
 function LV(){ return M().levels[RUN.li]; }
 /* picture mode levels: "hide" (hidden picture), "see" (read the picture), "rgb" (colour pixel) */
-function KIND(){ return RUN && RUN.mode === "pic" ? LV().kind : null; }
+function KIND(){
+  if (!RUN || RUN.mode !== "pic") return null;
+  var k = LV().kind;
+  return k === "hide" && RUN.r && RUN.r.paint ? "rgb" : k;   /* the colour step after a hidden picture uses the colour lamps */
+}
 function choiceMode(){ return RUN.mode === "read" || KIND() === "see"; }
 function rev8(v){ return parseInt(bin(v, 8).split("").reverse().join(""), 2); }
 /* the byte of one colour row (0 = R, 1 = G, 2 = B) */
@@ -779,6 +794,7 @@ function prepLevel(){
       RUN.pic = p; RUN.rowRes = p.b.map(function(v){ return v ? null : "z"; });   /* rows that are 0 are drawn at the start */
       RUN.qrow = range(8).filter(function(i){ return p.b[i]; });
       RUN.q = RUN.qrow.map(function(i){ return p.b[i]; });
+      RUN.q.push(p.col); RUN.qrow.push(-1);   /* last round: colour the picture, 3 bytes */
     } else if (lv.kind === "see") {
       var asym = pickPics(3, function(x){ return x.b.some(function(v){ return v && v !== 255 && ones(v) >= 2 && rev8(v) !== v; }); });
       RUN.qpic = shuffle(asym.concat(pickPics(lv.rounds - asym.length, function(){ return true; })));
@@ -802,9 +818,9 @@ function startMode(mode, carry){
   var b = document.querySelector('[data-act="begin"]'); if (b) b.focus({preventScroll:true});
 }
 function startRound(){
-  var lv = LV(), v = RUN.q[RUN.ri], n = lv.n, bits = [], i;
+  var lv = LV(), v = RUN.q[RUN.ri], paint = lv.kind === "hide" && RUN.ri === RUN.q.length - 1, n = paint ? 24 : lv.n, bits = [], i;
   for (i = 0; i < n; i++) bits.push(RUN.mode === "read" || lv.kind === "see" ? (v >> (n - 1 - i)) & 1 : 0);
-  RUN.r = {v:v, n:n, bits:bits, lim:lv.time * 1000, t0:gnow(), used:0, hint:false, res:null, pts:0,
+  RUN.r = {v:v, n:n, bits:bits, lim:(paint ? PAINT_T : lv.time) * 1000, t0:gnow(), used:0, hint:false, res:null, pts:0, paint:paint,
            ch:RUN.mode === "letter" ? String.fromCharCode(v) : null,
            choices:RUN.mode === "read" ? makeChoices(v, n, lv.near) : lv.kind === "see" ? picChoices(v) : null, picked:null, mine:null,
            row:RUN.qrow ? RUN.qrow[RUN.ri] : null, pic:RUN.qpic ? RUN.qpic[RUN.ri] : RUN.pic, last:0};
@@ -839,8 +855,8 @@ function miss(kind, picked){
   var nx = document.querySelector('[data-act="next"]'); if (nx) nx.focus({preventScroll:true});
 }
 function next(){
-  /* the last row of a hidden picture: first the reveal, then the next level */
-  if (KIND() === "hide" && RUN.ri + 1 >= RUN.q.length && RUN.phase !== "reveal") { reveal(); return; }
+  /* a hidden picture: after the last row the black and white reveal, then the colour step, then the colour reveal */
+  if (RUN.mode === "pic" && LV().kind === "hide" && RUN.phase !== "reveal" && RUN.ri + 2 >= RUN.q.length) { reveal(); return; }
   RUN.ri++;
   if (RUN.ri < RUN.q.length) { startRound(); return; }
   if (RUN.li + 1 < M().levels.length) {
@@ -900,6 +916,7 @@ function choose(j){
 function updRow(){ var w = $("pgw"); if (w && RUN && RUN.pic) w.innerHTML = pgridHTML(RUN.pic, "hide"); }
 function updMix(){
   var m = $("mix"); if (m) m.style.background = rgbCss(mixNow());
+  var sc = document.querySelector("#pgw .scr.paint"); if (sc) sc.style.setProperty("--ink", rgbCss(mixNow()));
   for (var c = 0; c < 3; c++) { var e = $("cv" + c); if (e) e.textContent = chan(c); }
 }
 function useHint(){
@@ -1032,7 +1049,7 @@ function boardHTML(){
   return '<div class="lamps" style="--n:' + n + '">' + h + '</div><div class="bus" style="--n:' + n + '">' + bus + '</div>';
 }
 /* the 8 × 8 screen. how: "hide" = the hidden picture while we play, "see" = finished picture with one framed row, "all" = the reveal */
-function pgridHTML(p, how){
+function pgridHTML(p, how, ink){
   var r = RUN ? RUN.r : {blank:true}, rr = RUN ? RUN.rowRes : null, play = !!RUN && RUN.phase === "play", cells = "", nums = "", hl = -1, i, k, row, drawn, on, cls;
   for (i = 0; i < 8; i++) {
     var curRow = how === "hide" && i === r.row && !r.blank;
@@ -1051,7 +1068,7 @@ function pgridHTML(p, how){
   if ((how === "hide" && play && !r.blank) || how === "see") hl = r.row;
   var head = how === "see" ? '<div class="pgh" aria-hidden="true">' + vals(8).map(function(v){ return '<span>' + v + '</span>'; }).join("") + '</div>' : '';
   var lab = how === "all" ? L(p.nm) + ": " + p.b.join(", ") : t("Picture, 8 × 8 pixels","Resim, 8 × 8 piksel");
-  return '<div class="pg' + (how === "see" ? ' see' : '') + '" role="img" aria-label="' + esc(lab) + '"><div class="pcol">' + head + '<div class="scr">' + cells +
+  return '<div class="pg' + (how === "see" ? ' see' : '') + '" role="img" aria-label="' + esc(lab) + '"><div class="pcol">' + head + '<div class="scr' + (ink ? ' paint" style="--ink:' + rgbCss(ink) : '') + '">' + cells +
     (hl >= 0 ? '<i class="hl" style="--r:' + hl + '"></i>' : '') + '</div></div><div class="nums" aria-hidden="true">' + nums + '</div></div>';
 }
 /* colour pixel: three rows of 8 lamps; each row is one byte of the colour */
@@ -1103,6 +1120,8 @@ function promptHTML(){
 }
 function picPromptHTML(){
   var r = RUN.r, k = KIND();
+  if (r.paint) return '<div class="pq"><div class="pt"><span class="lab">' + t("Let's colour our picture","Resmimizi renklendirelim") + '</span><span class="swa sm"><i style="background:' + rgbCss(r.v.c) + '"></i>' + esc(L(r.v.nm)) + '</span><div class="cnum" id="ctg">' + chanText(r.v.c) + '</div>' +
+    '<span class="lab2">' + t("Every pixel is 3 bytes (R, G, B). The ground stays white: 255, 255, 255.","Her piksel 3 bayt (R, G, B). Zemin beyaz kalıyor: 255, 255, 255.") + '</span></div><div id="pgw">' + pgridHTML(RUN.pic, "hide", mixNow()) + '</div></div>';
   if (k === "hide") return '<div class="pq"><div class="pt"><span class="lab">' + t("Row ","Satır ") + (r.row + 1) + ' / 8</span><b class="big" id="tgt">' + r.v + '</b><span class="lab2">' + t("We make this number. The row is drawn.","Bu sayıyı yapıyoruz; satır çiziliyor.") + '</span></div><div id="pgw">' + pgridHTML(RUN.pic, "hide") + '</div></div>';
   if (k === "see") return '<span class="lab">' + t("Which number is the framed row?","Çerçeveli satır hangi sayı?") + '</span><b class="big q" id="tgt">' + (RUN.phase === "play" ? "?" : r.v) + '</b><span class="lab2">' + t("A filled square is 1, an empty square is 0. We add up the values.","Dolu kare 1, boş kare 0. Değerleri topluyoruz.") + '</span>';
   return '<span class="lab">' + t("Target colour","Hedef renk") + '</span><div class="sws"><span class="swa"><i style="background:' + rgbCss(r.v.c) + '"></i>' + esc(L(r.v.nm)) + '</span>' +
@@ -1153,7 +1172,7 @@ function rgbDoneHTML(){
     if (a[c] !== tg[c]) diffs.push(t("RGB".charAt(c) + ": target " + tg[c] + ", ours " + a[c], "RGB".charAt(c) + ": hedef " + tg[c] + ", bizimki " + a[c]));
   }
   if (ok && diffs.length) s += '<div class="rvf">' + diffs.join("; ") + '. ' + t("Our eyes do not see such a small difference.","Bu kadar küçük farkı gözümüz görmez.") + '</div>';
-  s += '<div class="rvf">' + t("3 bytes = 24 bits = 1 colour pixel","3 bayt = 24 bit = 1 renkli piksel") + '</div>';
+  s += '<div class="rvf">' + (r.paint ? t("The filled pixels get this colour: 3 bytes each.","Dolu pikseller bu renge boyandı: her biri 3 bayt.") : t("3 bytes = 24 bits = 1 colour pixel","3 bayt = 24 bit = 1 renkli piksel")) + '</div>';
   if (!ok && r.mine && r.mine.some(function(b, i){ return b !== r.bits[i]; })) s += '<div class="why">' + t("The framed lamps had to change.","Çerçeveli lambalar değişmeliydi.") + '</div>';
   return s + '</div>';
 }
@@ -1226,18 +1245,33 @@ function fitVeil(){
 }
 /* the hidden picture is complete: it glows, its name appears */
 function revealHTML(){
-  var p = RUN.pic, okN = RUN.res.filter(function(x){ return x === "ok"; }).length;
-  return '<div class="vbox vrev"><p class="vdone">' + t("All 8 rows are drawn. Right: " + okN + " / " + RUN.q.length + ".", "8 satır çizildi. Doğru: " + okN + " / " + RUN.q.length + ".") + '</p>' +
+  var p = RUN.pic, rows = RUN.q.length - 1, okN = RUN.res.slice(0, rows).filter(function(x){ return x === "ok"; }).length;
+  if (RUN.r && RUN.r.paint) return colourRevealHTML();
+  return '<div class="vbox vrev"><p class="vdone">' + t("All 8 rows are drawn. Right: " + okN + " / " + rows + ".", "8 satır çizildi. Doğru: " + okN + " / " + rows + ".") + '</p>' +
     '<div class="lvn" id="picname">' + esc(L(p.nm)) + '</div>' + (p.ek ? '<p class="tl">' + esc(L(p.ek)) + '</p>' : '') +
     '<div class="rvl"><div class="glow' + (REDUCED ? '' : ' run') + '">' + pgridHTML(p, "all") + '</div>' +
     '<div class="rtx2"><p class="eqx">' + t("8\u00a0numbers = 8\u00a0bytes = 64\u00a0bits = 1\u00a0picture","8\u00a0sayı = 8\u00a0bayt = 64\u00a0bit = 1\u00a0resim") + '</p>' +
     '<p><b>' + t("The numbers were a picture!","Sayılar resimmiş!") + '</b> ' + t("The computer keeps this picture as only these 8 numbers:","Bilgisayar bu resmi yalnız şu 8 sayı olarak saklar:") + '</p>' +
     '<p class="nlist">' + p.b.join(", ") + '</p>' +
+    '<p class="tip" id="nextpaint">' + t("Now let's colour our picture: every pixel is 3 bytes (R, G, B).","Şimdi resmimizi renklendirelim: her piksel 3 bayt (R, G, B).") + '</p>' +
+    '<button class="key go big" type="button" data-act="seen">' + IC.play + t("Colour it","Renklendir") + '</button></div></div></div>';
+}
+/* the picture in colour: the same 64 pixels, now 3 bytes each */
+function colourRevealHTML(){
+  var p = RUN.pic, r = RUN.r, mix = mixNow();
+  return '<div class="vbox vrev"><p class="vdone">' + (r.res === "ok" ? t("The colour is right.","Renk doğru.") : t("Here is the right colour.","Doğru renk bu.")) + '</p>' +
+    '<div class="lvn" id="picname">' + esc(L(p.nm)) + '</div>' +
+    '<div class="rvl"><div class="glow' + (REDUCED ? '' : ' run') + '">' + pgridHTML(p, "all", mix) + '</div>' +
+    '<div class="rtx2"><p class="eqx">' + t("1\u00a0pixel = 3\u00a0bytes (R,\u00a0G,\u00a0B)","1\u00a0piksel = 3\u00a0bayt (R,\u00a0G,\u00a0B)") + '</p>' +
+    '<p class="cpx">' + t("Filled pixels: ","Dolu pikseller: ") + '<span class="cnum">' + chanText(mix) + '</span><br>' + t("Ground: ","Zemin: ") + '<span class="cnum">' + chanText(WHITE) + '</span></p>' +
+    '<p class="sizel" id="sizel">' + t("Black and white: 64 pixels × 1 bit = 8 bytes · Colour: 64 pixels × 3 bytes = 192 bytes · Colour takes 24 times the space.","Siyah-beyaz: 64 piksel × 1 bit = 8 bayt · Renkli: 64 piksel × 3 bayt = 192 bayt · Renk 24 kat yer tutar.") + '</p>' +
     '<button class="key go big" type="button" data-act="seen">' + IC.play + t("Continue","Devam") + '</button></div></div></div>';
 }
 function roundsText(lv){
-  var n = RUN.q.length, z = KIND() === "hide" ? 8 - n : 0;
-  return n + " " + t("rounds","tur") + (z ? " · " + t(z + (z > 1 ? " empty rows (0) are" : " empty row (0) is") + " already drawn", z + " boş satır (0) hazır çizildi") : "") + " · " + (RUN.timer ? t(lv.time + " seconds for each", "her biri için " + lv.time + " saniye") : t("time bar off","süre çubuğu kapalı"));
+  var n = RUN.q.length, hide = RUN.mode === "pic" && lv.kind === "hide", z = hide ? 9 - n : 0;
+  if (hide) return t((n - 1) + " rows + 1 colour", (n - 1) + " satır + 1 renk") + (z ? " · " + t(z + (z > 1 ? " empty rows (0) are" : " empty row (0) is") + " already drawn", z + " boş satır (0) hazır çizildi") : "") + " · " +
+    (RUN.timer ? t(lv.time + " seconds for each row, " + PAINT_T + " for the colour", "satır başına " + lv.time + " saniye, renk için " + PAINT_T) : t("time bar off","süre çubuğu kapalı"));
+  return n + " " + t("rounds","tur") + " · " + (RUN.timer ? t(lv.time + " seconds for each", "her biri için " + lv.time + " saniye") : t("time bar off","süre çubuğu kapalı"));
 }
 function hideVeil(){ var v = $("veil"); if (v) { v.hidden = true; v.innerHTML = ""; } fitVeil(); }
 
@@ -1264,14 +1298,14 @@ function renderAbout(){
       "Tek dosya. İnternetsiz, her güncel tarayıcıda çalışır. Tüm çizimler bu oyun için yapıldı; 8 × 8 piksellik 20 resim de. Ad, ayarlar, rekorlar ve son sonuç yalnız bu cihazdaki bu tarayıcıda saklanır (localStorage). Hiçbir yere gönderilmez. Ses kapalı başlar; Ses düğmesiyle açılır. Harf sayıları ASCII tablosundandır: A–Z = 65–90, a–z = 97–122, 0–9 = 48–57. ç, ğ, ş gibi Türkçe harfler ASCII'de yoktur; bu yüzden oyunda geçmez.") + '</p></details>';
 }
 function renderNotes(){
-  var rows = ORDER.map(function(m){ return MODES[m].levels.map(function(lv, i){ return '<tr><td>' + L(MODES[m].nm) + '</td><td>' + (i + 1) + '</td><td>' + L(lv.ttl) + '</td><td>' + (lv.kind === "hide" ? t("up to 8","en çok 8") : (lv.rounds || 5)) + '</td><td>' + lv.time + ' ' + t("s","sn") + '</td></tr>'; }).join(""); }).join("");
+  var rows = ORDER.map(function(m){ return MODES[m].levels.map(function(lv, i){ return '<tr><td>' + L(MODES[m].nm) + '</td><td>' + (i + 1) + '</td><td>' + L(lv.ttl) + '</td><td>' + (lv.kind === "hide" ? t("up to 8 + 1 colour","en çok 8 + 1 renk") : (lv.rounds || 5)) + '</td><td>' + lv.time + ' ' + t("s","sn") + (lv.kind === "hide" ? ' (' + t("colour: ","renk: ") + PAINT_T + ' ' + t("s","sn") + ')' : '') + '</td></tr>'; }).join(""); }).join("");
   $("notes").innerHTML = '<details open><summary>' + t("Teacher notes","Öğretmen notları") + '</summary>' +
     '<h3>' + t("Using the game in 5–10 minutes","Oyunu 5–10 dakikada kullanmak") + '</h3><ol>' +
     '<li>' + t("Minute 0–2: switch on Projector and play Make the number, level 1 together. The class says which lamp to switch on: “Does 8 fit in 13? Yes. What is left? 5.”","0–2. dakika: Projeksiyon'u açın, Sayıyı yap 1. seviyeyi birlikte oynayın. Sınıf hangi lambanın yanacağını söylesin: “13'e 8 sığar mı? Sığar. Kalan? 5.”") + '</li>' +
     '<li>' + t("Minute 2–5: students play Make the number on their own device.","2–5. dakika: öğrenciler kendi cihazında Sayıyı yap oynar.") + '</li>' +
     '<li>' + t("Minute 5–7: Read the lights.","5–7. dakika: Işıkları oku.") + '</li>' +
     '<li>' + t("Minute 7–10: Make the letter. At the end students copy the result line or take a screenshot of the card.","7–10. dakika: Harf yap. Sonda öğrenciler sonuç satırını kopyalar ya da kartın ekran görüntüsünü alır.") + '</li>' +
-    '<li>' + t("Picture (about 6–10 minutes, an estimate): when Make the number ends, the result card has the button “Next stage: Hidden picture”. The same game goes on: the score and the streak stay. There is no lock: the Picture card on the main screen opens it directly too. The numbers on the cards (1 to 4) are the suggested order.","Resim (yaklaşık 6–10 dakika, tahmin): Sayıyı yap bitince sonuç kartında “Sonraki aşama: Gizli resim” düğmesi çıkar. Aynı oyun sürer: puan ve seri kalır. Kilit yok: ana ekrandaki Resim kartı da doğrudan açar. Kartlardaki 1–4 numaraları önerilen sıradır.") + '</li></ol>' +
+    '<li>' + t("Picture (about 8–12 minutes, an estimate): when Make the number ends, the result card has the button “Next stage: Hidden picture”. The same game goes on: the score and the streak stay. There is no lock: the Picture card on the main screen opens it directly too. The numbers on the cards (1 to 4) are the suggested order.","Resim (yaklaşık 8–12 dakika, tahmin): Sayıyı yap bitince sonuç kartında “Sonraki aşama: Gizli resim” düğmesi çıkar. Aynı oyun sürer: puan ve seri kalır. Kilit yok: ana ekrandaki Resim kartı da doğrudan açar. Kartlardaki 1–4 numaraları önerilen sıradır.") + '</li></ol>' +
     '<p>' + t("These minutes are estimates; the game was not timed with a class yet. With only 5 minutes, play only Make the number. Best after Lesson 02, Part 2.","Bu dakikalar tahmindir; oyun henüz bir sınıfla ölçülmedi. Yalnız 5 dakika varsa yalnız Sayıyı yap oynanır. En iyi yer: Ders 02, Bölüm 2'den sonra.") + '</p>' +
     '<h3>' + t("The answer logic","Cevap mantığı") + '</h3><ul>' +
     '<li>' + t("Making a number: biggest lamp first; if it fits, switch it on and go on with what is left. 165: 128 fits (37 left), 64 does not, 32 fits (5 left), 16 and 8 do not, 4 fits (1 left), 2 does not, 1 fits. So 165 = 10100101.","Sayı yapmak: büyük lambadan başlanır; sığıyorsa yanar, kalanla devam edilir. 165: 128 sığar (kalan 37), 64 sığmaz, 32 sığar (kalan 5), 16 ve 8 sığmaz, 4 sığar (kalan 1), 2 sığmaz, 1 sığar. Yani 165 = 10100101.") + '</li>' +
@@ -1281,11 +1315,12 @@ function renderNotes(){
     '<p>' + t("A black and white picture is a list of bytes. In an 8 × 8 picture each row is 8 bits = 1 byte: 1 is a filled (dark) square, 0 is an empty (light) square. 8 numbers = 8 bytes = 64 bits = 1 picture. This is the same idea and the same rule (1 = dark) as ","Siyah-beyaz bir resim bir bayt listesidir. 8 × 8 resimde her satır 8 bit = 1 bayttır: 1 dolu (koyu) kare, 0 boş (açık) kare. 8 sayı = 8 bayt = 64 bit = 1 resim. Bu, ") +
       '<a href="02-dijital-bilgi.html">' + t("Lesson 02, Digital information","Ders 02, Dijital bilgi") + '</a>' + t(", Part 4 (Pictures: the heart and “Send my picture”). The extra task adds colour: one colour pixel is 3 bytes (R, G, B), so a colour 8 × 8 picture is 64 × 3 = 192 bytes, like the question in the Lesson 02 quiz."," dersinin Bölüm 4'üyle (Resim: kalp ve “Resmimi gönder”) aynı fikir ve aynı kural (1 = koyu). Ek görev rengi ekler: tek bir renkli piksel 3 bayttır (R, G, B); renkli 8 × 8 resim 64 × 3 = 192 bayt eder, Ders 02 testindeki soru gibi.") + '</p><ul>' +
     '<li>' + t("Hidden picture (levels 1 and 2): each row is made like Make the number. When it is right, the row is drawn. If the time runs out or we pass, the row is still drawn with the right bits and its number turns red. Rows that are 0 are drawn at the start and are not rounds. After 8 rows the picture glows and its name appears. Level 1 uses simple pictures: every row is the same on both sides. Level 2 uses harder rows: many rows are not the same on both sides (for example 222 or 145). The same picture does not come twice until all pictures of that level were shown in this browser tab.","Gizli resim (1. ve 2. seviye): her satır Sayıyı yap gibi yapılır. Doğru olunca satır çizilir. Süre biterse ya da pas geçilirse satır yine doğru bitlerle çizilir, sayısı kırmızı olur. 0 olan satırlar baştan çizili gelir, tur sayılmaz. 8 satırın sonunda resim parlar ve adı çıkar. 1. seviye basit resimler: her satırın iki yanı aynı. 2. seviye daha zor satırlar: birçok satırın iki yanı farklı (örneğin 222 ya da 145). Bir resim, o seviyenin bütün resimleri bu sekmede gösterilmeden yeniden gelmez.") + '</li>' +
+    '<li>' + t("Colour step (after each hidden picture): the black and white picture uses 1 bit for each pixel: 64 pixels × 1 bit = 64 bits = 8 bytes. Now we colour it: every pixel needs 3 bytes (R, G, B), so 64 pixels × 3 bytes = 192 bytes, 24 times more. This is the same sum as the 192-byte question in the Lesson 02 quiz. The player makes the colour of the filled pixels with three rows of lamps; the ground stays white (255, 255, 255). Each picture has its own colour (in the closed list below), for example umbrella red 255, 0, 0, tree green 0, 128, 0, sun yellow 255, 255, 0. Each byte is accepted 8 above or below. Points and streak work as in every round; time 45 s. Wrong colour, pass or time up: the picture is painted with the right colour.","Renklendirme (her gizli resimden sonra): siyah-beyaz resimde her piksel 1 bittir: 64 piksel × 1 bit = 64 bit = 8 bayt. Şimdi renklendiriyoruz: her piksel 3 bayt ister (R, G, B); 64 piksel × 3 bayt = 192 bayt, yani 24 kat. Bu, Ders 02 testindeki 192 bayt sorusuyla aynı hesaptır. Oyuncu dolu piksellerin rengini üç sıra lambayla yapar; zemin beyaz kalır (255, 255, 255). Her resmin kendi rengi var (aşağıdaki kapalı listede), örneğin şemsiye kırmızı 255, 0, 0, ağaç yeşil 0, 128, 0, güneş sarı 255, 255, 0. Her bayt 8 altına ya da 8 üstüne kadar kabul edilir. Puan ve seri her turdaki gibidir; süre 45 sn. Renk yanlışsa, pas geçilirse ya da süre biterse resim doğru renkle boyanır.") + '</li>' +
     '<li>' + t("Read the picture (level 3): add the column values of the filled squares in the framed row. The wrong choices are typical mistakes: the row read from right to left, the number of filled squares, or one square misread. Each round shows two of these three. After a wrong choice the game names the mistake.","Resmi oku (3. seviye): çerçeveli satırdaki dolu karelerin sütun değerleri toplanır. Yanlış seçenekler tipik hatalardır: satırı sağdan sola okumak, dolu kareleri saymak ya da tek kareyi yanlış okumak. Her turda bu üçünden ikisi seçenek olur. Yanlış seçimden sonra oyun hatanın adını yazar.") + '</li>' +
-    '<li>' + t("Colour pixel (level 4, extra task): three targets, one from each group: red 255, 0, 0 or purple 128, 0, 128; yellow 255, 255, 0, cyan 0, 255, 255 or magenta 255, 0, 255; white 255, 255, 255 or orange 255, 165, 0. Each byte is accepted 8 above or below the target, because the 4, 2 and 1 lamps do not change the colour we see. Black 0, 0, 0 is not a target: every round starts with all lamps off, which is already black.","Renkli piksel (4. seviye, ek görev): her gruptan bir hedef, toplam üç: kırmızı 255, 0, 0 ya da mor 128, 0, 128; sarı 255, 255, 0, camgöbeği 0, 255, 255 ya da macenta 255, 0, 255; beyaz 255, 255, 255 ya da turuncu 255, 165, 0. Her bayt hedefin 8 altı ya da 8 üstüne kadar kabul edilir; 4, 2 ve 1 lambaları gördüğümüz rengi değiştirmez. Siyah 0, 0, 0 hedef değildir: her tur bütün lambalar sönük başlar, renk zaten siyahtır.") + '</li>' +
+    '<li>' + t("Colour pixel (level 4, extra task, kept): only colours, no picture; it practises mixing light (yellow = red + green). Three targets, one from each group: red 255, 0, 0 or purple 128, 0, 128; yellow 255, 255, 0, cyan 0, 255, 255 or magenta 255, 0, 255; white 255, 255, 255 or orange 255, 165, 0. Each byte is accepted 8 above or below the target, because the 4, 2 and 1 lamps do not change the colour we see. Black 0, 0, 0 is not a target: every round starts with all lamps off, which is already black.","Renkli piksel (4. seviye, ek görev, kaldı): yalnız renk, resim yok; ışık karıştırmayı çalıştırır (sarı = kırmızı + yeşil). Her gruptan bir hedef, toplam üç: kırmızı 255, 0, 0 ya da mor 128, 0, 128; sarı 255, 255, 0, camgöbeği 0, 255, 255 ya da macenta 255, 0, 255; beyaz 255, 255, 255 ya da turuncu 255, 165, 0. Her bayt hedefin 8 altı ya da 8 üstüne kadar kabul edilir; 4, 2 ve 1 lambaları gördüğümüz rengi değiştirmez. Siyah 0, 0, 0 hedef değildir: her tur bütün lambalar sönük başlar, renk zaten siyahtır.") + '</li>' +
     '<li>' + t("The 20 pictures were drawn for this game; each is 8 bytes. All of them, with their numbers, are in the closed part below. The clock tower is a simple outline after the one in Konak, Izmir.","20 resim bu oyun için çizildi; her biri 8 bayt. Hepsi, sayılarıyla birlikte aşağıdaki kapalı bölümde. Saat kulesi, İzmir Konak'taki kuleden esinlenen basit bir siluettir.") + '</li></ul>' +
     '<details class="galw"><summary>' + t("All 20 pictures (answer key; closed, so students do not see them)","20 resmin hepsi (cevap anahtarı; öğrenciler görmesin diye kapalı)") + '</summary><div class="gal" id="gal">' +
-      PICS.map(function(p){ return '<figure class="gi" data-pic="' + p.id + '">' + pgridHTML(p, "all") + '<figcaption>' + esc(L(p.nm)) + ' · ' + (p.t === 1 ? t("level 1","1. seviye") : t("level 2","2. seviye")) + '</figcaption></figure>'; }).join("") + '</div></details>' +
+      PICS.map(function(p){ return '<figure class="gi" data-pic="' + p.id + '">' + pgridHTML(p, "all") + '<figcaption>' + esc(L(p.nm)) + ' · ' + (p.t === 1 ? t("level 1","1. seviye") : t("level 2","2. seviye")) + '<br><span class="chip" style="background:' + rgbCss(p.col.c) + '"></span>' + esc(L(p.col.nm)) + ' ' + p.col.c.join(", ") + '</figcaption></figure>'; }).join("") + '</div></details>' +
     '<h3>' + t("Levels","Seviyeler") + '</h3><div class="tw"><table><tr><th>' + t("Game","Oyun") + '</th><th>' + t("Level","Seviye") + '</th><th>' + t("Focus","Odak") + '</th><th>' + t("Rounds","Tur") + '</th><th>' + t("Time","Süre") + '</th></tr>' + rows + '</table></div>' +
     '<p>' + t("Make the number: level 1 uses 1–15, level 2 uses 16–127, level 3 uses 128–255 and always includes 165, level 4 uses 1–255. Make the letter: level 1 shows the number, levels 2 and 3 show a letter strip (every fifth number written) and a hint button.","Sayıyı yap: 1. seviye 1–15, 2. seviye 16–127, 3. seviye 128–255 (165 her zaman var), 4. seviye 1–255. Harf yap: 1. seviyede sayı yazar; 2. ve 3. seviyede harf şeridi (her beşinci sayı yazılı) ve ipucu düğmesi vardır.") + '</p>' +
     '<h3>' + t("Points","Puan") + '</h3><p>' + t("Right answer: 100 points + up to 50 for speed (the time that is left). Streak 3–5: ×1.5, streak 6 or more: ×2. Right answer after a hint: 50 (× streak), no speed points. Time up, wrong answer or pass: 0, and the streak goes back to 0. With the time bar off there are no speed points.","Doğru cevap: 100 puan + hız için en çok 50 (kalan süreye göre). Seri 3–5: ×1,5; seri 6 ve üstü: ×2. İpucuyla doğru: 50 (× seri), hız puanı yok. Süre biterse, yanlışta ya da pas geçince: 0 ve seri sıfırlanır. Süre çubuğu kapalıysa hız puanı yoktur.") + '</p>' +
