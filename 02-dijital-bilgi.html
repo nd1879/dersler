@@ -305,7 +305,7 @@ var MINI = {
 };
 
 var QUIZ = [
-  {q:["A wire carries a 1. Noise shakes the voltage a little. What does the receiver read?","Bir kablo 1 taşıyor. Gürültü gerilimi biraz oynatıyor. Alıcı ne okur?"], o:[["A random bit","Rastgele bir bit"],["Still 1, if the voltage stays above the threshold","Gerilim eşiğin üstünde kalırsa yine 1"],["Always 0","Her zaman 0"],["Half a bit","Yarım bit"]], a:1, w:["The receiver only asks: above or below the threshold? Small noise does not matter.","Alıcı yalnız şunu sorar: eşiğin üstü mü, altı mı? Küçük gürültü önemli değildir."]},
+  {q:["A wire carries a 1. Noise shakes the voltage a little. What does the receiver read?","Bir kablo 1 taşıyor. Gürültü gerilimi biraz oynatıyor. Alıcı ne okur?"], o:[["A random bit","Rastgele bir bit"],["Still 1, if the voltage stays above the middle line","Gerilim eşiğin üstünde kalırsa yine 1"],["Always 0","Her zaman 0"],["Half a bit","Yarım bit"]], a:1, w:["The receiver only asks: above or below the middle line? Small noise does not matter.","Alıcı yalnız şunu sorar: eşiğin üstü mü, altı mı? Küçük gürültü önemli değildir."]},
   {q:["How many different values can one byte (8 bits) hold?","Bir bayt (8 bit) kaç farklı değer tutabilir?"], o:[["8","8"],["255","255"],["1,024","1.024"],["256","256"]], a:3, w:["2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 256. The values are 0 to 255.","2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 256. Değerler 0'dan 255'e kadardır."]},
   {q:["What is the binary number 00001101 in decimal?","İkili 00001101 sayısı onluk sistemde kaçtır?"], o:[["13","13"],["11","11"],["14","14"],["26","26"]], a:0, w:["8 + 4 + 1 = 13.","8 + 4 + 1 = 13."]},
   {q:["A game keeps a counter in one byte. The counter is 255. The game adds 1. What does the counter show?","Bir oyun bir sayacı tek baytta tutuyor. Sayaç 255. Oyun 1 ekliyor. Sayaç ne gösterir?"], o:[["256","256"],["255","255"],["0","0"],["1,000","1.000"]], a:2, w:["This is overflow. 256 does not fit in 8 bits, so the byte goes back to 0.","Buna taşma denir. 256 sekiz bite sığmaz, bayt yeniden 0 olur."]},
@@ -315,8 +315,8 @@ var QUIZ = [
   {q:["A microphone takes twice as many samples each second. What happens to the sound file?","Bir mikrofon saniyede iki kat örnek alıyor. Ses dosyasına ne olur?"], o:[["It gets about two times bigger","Yaklaşık iki kat büyür"],["It gets smaller","Küçülür"],["It stays the same","Aynı kalır"],["Only the volume changes","Yalnız ses yüksekliği değişir"]], a:0, w:["Two times more samples means two times more numbers to store.","İki kat örnek, saklanacak iki kat sayı demektir."]}
 ];
 
-var VOCAB = [["Binary","İkili sistem"],["Bit","Tek bir 0 ya da 1"],["Byte","Bayt (8 bit)"],["Voltage","Gerilim"],["Threshold","Eşik"],["Overflow","Taşma"],["Pixel","Piksel"],["Frame","Kare (videoda tek görüntü)"],["Sample","Örnek (tek ses ölçümü)"],["Transistor","Transistör"]];
-var VSHUF = [4, 9, 0, 6, 2, 7, 1, 5, 8, 3];
+var VOCAB = [["Binary","İkili sistem"],["Bit","Tek bir 0 ya da 1"],["Byte","Bayt (8 bit)"],["Voltage","Gerilim"],["Overflow","Taşma"],["Pixel","Piksel"],["Frame","Kare (videoda tek görüntü)"],["Sample","Örnek (tek ses ölçümü)"],["Transistor","Transistör"]];
+var VSHUF = [8, 0, 5, 2, 6, 1, 4, 7, 3];
 
 var IC = {
   play:'<svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1 L11 7 L1 13 Z" fill="currentColor"/></svg>',
@@ -410,7 +410,7 @@ function serCheck(){
 function guide1(){
   var k = S.err ? 2 : (S.flip >= 2 ? 1 : 0), c = "", m;
   if (k === 2) { c = " ok"; m = '<b>' + t("What we found:","Bulduğumuz şey:") + '</b> ' + t("Wrong bits come only when the noise is bigger than 50%. Smaller noise changes nothing. The receiver throws it away at every reading. This is why a digital copy stays perfect.","Yanlış bitler yalnız gürültü %50'den büyükken gelir. Daha küçük gürültü hiçbir şeyi değiştirmez. Alıcı onu her okumada atar. Dijital kopyanın kusursuz kalmasının nedeni budur."); }
-  else if (k === 1) m = t("High is 1. Low is 0. One 1 or 0 is called a bit.","Yüksek 1'dir. Düşük 0'dır. Tek bir 1 ya da 0'a bit denir.") + ' <b>' + t("Task 2:","Görev 2:") + '</b> ' + t("now we raise the noise slowly. The dashed line is the threshold (eşik). When does the first wrong bit come?","şimdi gürültüyü yavaş yavaş artırıyoruz. Kesikli çizgi eşiktir (threshold). İlk yanlış bit ne zaman geliyor?");
+  else if (k === 1) m = t("High is 1. Low is 0. One 1 or 0 is called a bit.","Yüksek 1'dir. Düşük 0'dır. Tek bir 1 ya da 0'a bit denir.") + ' <b>' + t("Task 2:","Görev 2:") + '</b> ' + t("now we raise the noise slowly. The dashed line is the middle line (eşik). When does the first wrong bit come?","şimdi gürültüyü yavaş yavaş artırıyoruz. Kesikli çizgi eşiktir. İlk yanlış bit ne zaman geliyor?");
   else m = '<b>' + t("Task 1:","Görev 1:") + '</b> ' + t("let's flip the switch a few times. The green line shows the voltage on the wire.","anahtarı birkaç kez çevirelim. Yeşil çizgi kablodaki gerilimi gösteriyor.");
   return '<div class="fb guide' + c + '" id="g1" data-k="' + k + '" aria-live="polite">' + m + '</div>';
 }
@@ -440,14 +440,14 @@ function st1(i){
     '<div id="s1status">' + status1() + '</div>' +
     '</div><div class="inst"><div class="inst-h"><span>' + t("Scope 1 · voltage on the wire","Osiloskop 1 · kablodaki gerilim") + '</span><span>' + t("time →","zaman →") + '</span></div>' +
     guide1() +
-    '<canvas id="scope" style="height:210px" role="img" aria-label="' + t("Live voltage line with a threshold","Eşik çizgisiyle canlı gerilim izi") + '"></canvas>' +
+    '<canvas id="scope" style="height:210px" role="img" aria-label="' + t("Live voltage line with a dashed middle line","Eşik çizgisiyle canlı gerilim izi") + '"></canvas>' +
     '<div class="ctl"><button class="lever' + (S.sw ? ' on' : '') + '" id="lever" data-act="sw" aria-pressed="' + S.sw + '"><span class="slot"><i></i></span><span>' + t("Switch","Anahtar") + '<br><span id="swtxt" class="a">' + (S.sw ? t("HIGH = 1","YÜKSEK = 1") : t("LOW = 0","DÜŞÜK = 0")) + '</span></span></button>' + noiseKnob() + '</div>' +
     '<div class="ctl"><span class="read">' + t("Receiver reads","Alıcı okuyor") + ' <span class="led" id="rled"></span><b id="rbit">0</b></span><span class="read">' + t("bits read","okunan bit") + ' <span id="rn" class="g">0</span> · ' + t("wrong","yanlış") + ' <span id="re" class="r">0</span></span></div>' +
-    '<p class="small" style="margin:10px 0 0">' + t("What is the % of noise? It is a part of the distance between low and high. The threshold is in the middle, so it is 50% away from each level.","Gürültüdeki % nedir? Düşük ile yüksek arasındaki farkın yüzdesidir. Eşik tam ortadadır, yani her seviyeden %50 uzaktadır.") + '</p>' +
-    '<p class="small" style="margin:6px 0 0">' + t("Example: low is 0 V, high is for example 3.3 V, and the threshold is in the middle. Real chips use different voltages.","Örnek: düşük 0 V, yüksek örneğin 3,3 V, eşik ortada. Gerçek çipler (yongalar) farklı gerilimler kullanır.") + '</p></div></div>' +
+    '<p class="small" style="margin:10px 0 0">' + t("What is the % of noise? It is a part of the distance between low and high. The dashed line is in the middle, so it is 50% away from each level.","Gürültüdeki % nedir? Düşük ile yüksek arasındaki farkın yüzdesidir. Eşik tam ortadadır, yani her seviyeden %50 uzaktadır.") + '</p>' +
+    '<p class="small" style="margin:6px 0 0">' + t("Example: low is 0 V, high is for example 3.3 V, and the dashed line is in the middle. Real chips use different voltages.","Örnek: düşük 0 V, yüksek örneğin 3,3 V, eşik ortada. Gerçek çipler (yongalar) farklı gerilimler kullanır.") + '</p></div></div>' +
     '<div class="duo" style="margin-top:4px"><div>' +
     '<h3>' + t("What did we see on the screen?","Ekranda ne gördük?") + '</h3>' +
-    '<p>' + t("This screen is an oscilloscope (osiloskop). It draws the voltage on one wire. The dashed line is the threshold (eşik). Above the line, the receiver (alıcı) reads 1. Below the line, it reads 0.","Bu ekran bir osiloskoptur (oscilloscope). Tek bir kablodaki gerilimi çizer. Kesikli çizgi eşiktir (threshold). Çizginin üstünde alıcı (receiver) 1 okur. Altında 0 okur.") + '</p>' +
+    '<p>' + t("This screen is an oscilloscope (osiloskop). It draws the voltage on one wire. The dashed line is the middle line (eşik). Above the line, the receiver (alıcı) reads 1. Below the line, it reads 0.","Bu ekran bir osiloskoptur (oscilloscope). Tek bir kablodaki gerilimi çizer. Kesikli çizgi eşiktir. Çizginin üstünde alıcı (receiver) 1 okur. Altında 0 okur.") + '</p>' +
     '<p>' + t("The white dots are clock ticks (saat vuruşu). The receiver reads the wire only at each tick. So a signal is a row of bits in time.","Beyaz noktalar saat vuruşlarıdır (clock tick). Alıcı kabloyu yalnız her vuruşta okur. Yani sinyal, zaman içinde sıralanmış bitlerdir.") + '</p>' +
     '</div><div>' +
     whyn("two", t("Only two levels","Yalnız iki seviye"), t("Voltage is never perfectly steady. Two levels are easy to tell apart, even with some noise. Ten levels would be too close to each other, and the computer would make mistakes.","Gerilim hiçbir zaman tam sabit değildir. İki seviye, biraz gürültü olsa da kolayca ayırt edilir. On seviye birbirine çok yakın olurdu ve bilgisayar hata yapardı.")) +
@@ -477,7 +477,7 @@ function drawScope(){
   }
   /* labels are drawn last, on a dark plate, so a noisy trace cannot hide them */
   g.font = "600 12px ui-monospace,Menlo,monospace";
-  tagTxt(g, t("threshold","eşik"), 8, Y(0.5) - 6, "#ffc247");
+  tagTxt(g, t("middle line","eşik"), 8, Y(0.5) - 6, "#ffc247");
   tagTxt(g, t("high = 1","yüksek = 1"), 8, 18, "#c9ecd8");
   tagTxt(g, t("low = 0","düşük = 0"), 8, H - 8, "#c9ecd8");
 }
@@ -920,11 +920,11 @@ function renderFooter(){
     '<table><tr><th>' + t("Where","Nerede") + '</th><th>' + t("min","dk") + '</th><th>' + t("Extra task","Ek görev") + '</th></tr>' + xtra + '</table></details>' +
     '<details><summary>' + t("Teacher: answer key","Öğretmen: cevap anahtarı") + '</summary>' +
     '<p>' + t("Quiz: ","Test: ") + key + '</p>' +
-    '<p>' + t("Part 1: wrong bits can appear only when the noise is above ±50% (the distance from each level to the threshold). In this model the noise is never bigger than the slider value, so below 50% the error count stays at 0.","Bölüm 1: yanlış bitler yalnız gürültü ±%50'nin (her seviyenin eşiğe uzaklığı) üstündeyken görülebilir. Bu modelde gürültü sürgü değerini aşmaz; %50'nin altında hata sayısı 0 kalır.") + '</p>' +
+    '<p>' + t("Part 1: wrong bits can appear only when the noise is above ±50% (the distance from each level to the middle line). In this model the noise is never bigger than the slider value, so below 50% the error count stays at 0.","Bölüm 1: yanlış bitler yalnız gürültü ±%50'nin (her seviyenin eşiğe uzaklığı) üstündeyken görülebilir. Bu modelde gürültü sürgü değerini aşmaz; %50'nin altında hata sayısı 0 kalır.") + '</p>' +
     '<p>' + t("Part 2: ","Bölüm 2: ") + CH.map(function(v){ return v + " = " + b8(v); }).join(" · ") + t("; then 255 + 1 gives 0 (overflow). Speed-run targets are random.","; sonra 255 + 1 = 0 (taşma). Hız turu hedefleri rastgeledir.") + '</p>' +
     '<p>' + t("Part 3: door lock ","Bölüm 3: kapı kilidi ") + SECRET.split("").map(function(c){ return c.charCodeAt(0); }).join(", ") + ' = ' + SECRET + '. ' + t("Part 4: guess B (a list of numbers); the picture is a heart; yellow is R 255, G 255, B 0 (accepted: R and G at least 235, B at most 20).","Bölüm 4: tahmin B (bir sayı listesi); resim bir kalp; sarı R 255, G 255, B 0 (kabul: R ve G en az 235, B en çok 20).") + '</p>' +
     '<p>' + t("Part 5, extra video task: between frames 4 or 6 of the 64 pixels change; video question: D. Part 6 question: B. Size order: letter, message, photo, CD-quality song, HD film, game.","Bölüm 5, ek video görevi: kareler arasında 64 pikselin 4'ü ya da 6'sı değişir; video sorusu: D. Bölüm 6 sorusu: B. Boyut sırası: harf, mesaj, fotoğraf, CD kalitesinde şarkı, HD film, oyun.") + '</p></details>' +
-    '<details><summary>' + t("About this page","Bu sayfa hakkında") + '</summary><p>' + t("One file. It works offline in any modern browser. All drawings were made for this page. Progress, the gamer tag and the name and class written in the quiz are saved only in this browser on this device (localStorage). Nothing is sent anywhere. Units are SI (1 kB = 1,000 bytes); the 1,024 family is written KiB, MiB, GiB. Sizes marked “typical” are rough examples. Screen, video and CD sizes are calculated and not compressed. The oscilloscopes are simple models: one threshold, noise limited to the slider value, the left bit sent first, no start or stop bits. Real video compression is more complex than “store only the changes”, but this is its main idea.","Tek dosya. İnternetsiz, her güncel tarayıcıda çalışır. Tüm çizimler bu sayfa için yapıldı. İlerleme, oyuncu adı ve testte yazılan ad ile sınıf yalnız bu cihazdaki bu tarayıcıda saklanır (localStorage). Hiçbir yere gönderilmez. Birimler SI'dır (1 kB = 1.000 bayt); 1.024'lük aile KiB, MiB, GiB diye yazılır. “Tipik” denen boyutlar yaklaşık örneklerdir. Ekran, video ve CD boyutları hesaplanmıştır ve sıkıştırılmamış değerlerdir. Osiloskoplar basit modellerdir: tek eşik, sürgü değeriyle sınırlı gürültü, önce en soldaki bit, başlangıç ve bitiş biti yok. Gerçek video sıkıştırma “yalnız değişeni sakla”dan daha karmaşıktır, ama ana fikri budur.") + '</p></details>';
+    '<details><summary>' + t("About this page","Bu sayfa hakkında") + '</summary><p>' + t("One file. It works offline in any modern browser. All drawings were made for this page. Progress, the gamer tag and the name and class written in the quiz are saved only in this browser on this device (localStorage). Nothing is sent anywhere. Units are SI (1 kB = 1,000 bytes); the 1,024 family is written KiB, MiB, GiB. Sizes marked “typical” are rough examples. Screen, video and CD sizes are calculated and not compressed. The oscilloscopes are simple models: one middle line, noise limited to the slider value, the left bit sent first, no start or stop bits. Real video compression is more complex than “store only the changes”, but this is its main idea.","Tek dosya. İnternetsiz, her güncel tarayıcıda çalışır. Tüm çizimler bu sayfa için yapıldı. İlerleme, oyuncu adı ve testte yazılan ad ile sınıf yalnız bu cihazdaki bu tarayıcıda saklanır (localStorage). Hiçbir yere gönderilmez. Birimler SI'dır (1 kB = 1.000 bayt); 1.024'lük aile KiB, MiB, GiB diye yazılır. “Tipik” denen boyutlar yaklaşık örneklerdir. Ekran, video ve CD boyutları hesaplanmıştır ve sıkıştırılmamış değerlerdir. Osiloskoplar basit modellerdir: tek eşik, sürgü değeriyle sınırlı gürültü, önce en soldaki bit, başlangıç ve bitiş biti yok. Gerçek video sıkıştırma “yalnız değişeni sakla”dan daha karmaşıktır, ama ana fikri budur.") + '</p></details>';
 }
 function renderAll(){
   renderIntro(); renderHeader(); renderRail(); renderFooter();
@@ -1117,6 +1117,7 @@ if (["01","led","volt"].indexOf(S.view) < 0) S.view = "01";
 if (!S.mini || typeof S.mini !== "object") S.mini = {};
 if (!S.mini.vid) S.mini.vid = {};
 if (!S.mini.siz) S.mini.siz = {};
+S.vocab = (Array.isArray(S.vocab) ? S.vocab : []).filter(function(j){ return j >= 0 && j < VOCAB.length; });
 upd();
 renderAll();
 setInterval(tick, 200);
