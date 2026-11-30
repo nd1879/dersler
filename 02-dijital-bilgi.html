@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Signal Lab: Binary &amp; Data · Lesson 02</title>
+<title>Dijital Bilgi · Ders 02</title>
 <style>
 :root{--bench:#141920;--ink:#e9eef3;--mute:#aab5c1;--rule:#394451;--panel:#262e38;--panel2:#1a2028;--edge:#4b5766;--ptxt:#e8edf2;--pmute:#aeb9c5;--grn:#58f29b;--amb:#ffc247;--red:#ff9084;--sheet:#edf1f4;--sink:#1a2027;--smute:#44505c;--sans:"Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box}
@@ -899,7 +899,7 @@ function quizStats(){
 function when(ms){ var d = new Date(ms), p = function(n){ return String(n).padStart(2, "0"); }; return p(d.getDate()) + "." + p(d.getMonth() + 1) + "." + d.getFullYear() + " " + p(d.getHours()) + ":" + p(d.getMinutes()); }
 function resultCard(){
   var q = quizStats(), nm = S.name.trim() || "–", cl = S.cls.trim() || "–", dt = S.sentAt ? when(S.sentAt) : "–", sc = S.quizSent ? q.score + "/" + QUIZ.length : "–", xs = xcount() + "/3";
-  var line = "Signal Lab · Binary & Data · L02 | " + t("name","ad") + ": " + nm + " | " + t("class","sınıf") + ": " + cl + " | " + t("quiz","test") + ": " + sc + " | " + t("date","tarih") + ": " + dt + " | " + t("time spent","geçen süre") + ": " + q.el + " | " + t("parts","bölüm") + ": " + q.doneN + "/" + SECS.length + " | " + t("right at first try","ilk denemede doğru") + ": " + q.acc + " | " + t("extra tasks","ek görev") + ": " + xs + " | " + t("speed run","hız turu") + ": " + q.best;
+  var line = t("Digital Information · L02 | ","Dijital Bilgi · Ders 02 | ") + t("name","ad") + ": " + nm + " | " + t("class","sınıf") + ": " + cl + " | " + t("quiz","test") + ": " + sc + " | " + t("date","tarih") + ": " + dt + " | " + t("time spent","geçen süre") + ": " + q.el + " | " + t("parts","bölüm") + ": " + q.doneN + "/" + SECS.length + " | " + t("right at first try","ilk denemede doğru") + ": " + q.acc + " | " + t("extra tasks","ek görev") + ": " + xs + " | " + t("speed run","hız turu") + ": " + q.best;
   var st = function(b, l){ return '<div class="stat"><b>' + esc(b) + '</b><span>' + l + '</span></div>'; };
   return '<div class="rname"><b>' + esc(nm) + '</b><span>' + t("class","sınıf") + ': ' + esc(cl) + ' · ' + esc(dt) + '</span></div><div class="sum">' +
     st(sc, t("quiz score","test puanı")) + st(q.el, t("time spent","geçen süre")) + st(q.doneN + "/" + SECS.length, t("parts done","biten bölüm")) + st(q.acc, t("right at first try","ilk denemede doğru")) + st(xs, t("extra tasks","ek görev")) + '</div>' +
@@ -956,8 +956,8 @@ function track(){
 }
 function renderHeader(){
   document.documentElement.lang = S.lang;
-  document.title = t("Signal Lab: Binary & Data · Lesson 02","Sinyal Laboratuvarı: Dijital Bilgi · Ders 02");
-  $("brand").innerHTML = esc(t("Signal Lab","Sinyal Laboratuvarı")) + ' <span>/ ' + t("Binary & Data · Lesson 02","Dijital Bilgi · Ders 02") + '</span>';
+  document.title = t("Digital Information · Lesson 02","Dijital Bilgi · Ders 02");
+  $("brand").innerHTML = esc(t("Digital Information","Dijital Bilgi")) + ' <span>/ ' + t("Lesson 02","Ders 02") + '</span>';
   $("startBtn").textContent = S.start ? t("Start over","Baştan başla") : t("Start lesson","Derse başla");
   [].forEach.call(document.querySelectorAll("[data-lang]"), function(b){ b.setAttribute("aria-pressed", String(b.dataset.lang === S.lang)); });
   var n = SECS.filter(function(s){ return S.done[s.id]; }).length, p = $("prog");
