@@ -131,6 +131,15 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--amb)}
 .run b{font-size:30px;color:var(--grn)}
 .chal{margin:10px 0 0;font-size:17px;font-weight:600}
 /* part 3 */
+.asc{border:1px solid #4b5766;border-radius:8px;background:#121820;padding:12px;margin:10px 0 14px}
+.asc .ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:4px;margin:10px 0}
+.asc .ac{min-height:52px;border:1px solid #3a4552;border-radius:5px;background:#1b222b;color:var(--ptxt);display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 20px var(--mono);padding:2px;cursor:pointer}
+.asc .ac small{font:600 12px var(--mono);color:#9fb0c2}
+.asc .ac.up{background:#21402e}.asc .ac.lo{background:#1f3150}.asc .ac.dg{background:#43381a}
+.asc .ac.sel{outline:3px solid var(--amb);outline-offset:-1px;background:#3a3015}
+.asc .out{font:700 20px var(--mono);color:var(--amb);display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-height:44px}
+.asc .key2{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:#c0cad5}
+.asc .key2 i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px;border:1px solid #3a4552}
 .tin{border:0;border-bottom:2px solid var(--amb);background:#0e1318;padding:8px 10px;font:18px var(--mono);min-height:44px;width:240px;max-width:100%;color:#fff;border-radius:4px 4px 0 0}
 .tin::placeholder{color:#93a0ae}
 table{border-collapse:collapse;width:100%;font-size:16px;margin-top:8px}
@@ -332,7 +341,7 @@ var FB = {}, QFB = "", VSEL = {en:null, tr:null}, shakeSel = null, LOCKIN = "", 
 var buf = [], marks = [], RN = 0, RE = 0, tickN = 0, lastRead = 0;
 var SER = {ch:null, bits:[], nz:[], rx:[], step:0, amp:0, busy:false};
 var RUN = {on:false, idx:0, target:0, t0:0};
-var TELE = null, VID = {f:0, timer:null};
+var TELE = null, VID = {f:0, timer:null}, ASC = {open:false, sel:65};
 
 /* ---------- HELPERS ---------- */
 function binVal(){ var v = 0; for (var i = 0; i < 8; i++) if (S.bits[i]) v += 128 >> i; return v; }
@@ -590,6 +599,20 @@ function tagHTML(){
     (multi ? note(t("More than one byte","Birden fazla bayt"), t("Let's look at “" + esc(multi.c) + "”. It needs " + multi.n + " bytes. The old ASCII table has only 128 characters. Letters like ç, ğ and ş need 2 bytes each (in UTF-8). Many emoji need 4.", "“" + esc(multi.c) + "” karakterine bakalım. " + multi.n + " bayt istiyor. Eski ASCII tablosunda yalnız 128 karakter vardır. ç, ğ, ş gibi harfler 2'şer bayt ister (UTF-8'de). Birçok emoji 4 bayt ister."))
            : '<p class="small">' + t("Now let's add a Turkish letter like ç, ğ or ş. We count the bytes again.","Şimdi ç, ğ, ş gibi bir Türkçe harf ekleyelim. Baytları yeniden sayalım.") + '</p>');
 }
+/* ASCII table: every character we can type on an English keyboard has a number from 32 to 126 */
+function ascOut(n){ var c = n === 32 ? t("space","boşluk") : String.fromCharCode(n); return '<span>' + esc(c) + ' = ' + n + ' = ' + b8(n) + '</span>' + bv(b8(n)); }
+function asciiHTML(){
+  var cells = "", n, c, k;
+  for (n = 32; n <= 126; n++) {
+    c = n === 32 ? "␣" : String.fromCharCode(n); k = n >= 65 && n <= 90 ? " up" : n >= 97 && n <= 122 ? " lo" : n >= 48 && n <= 57 ? " dg" : "";
+    cells += '<button class="ac' + k + (ASC.sel === n ? ' sel' : '') + '" data-act="asc" data-n="' + n + '" aria-label="' + esc(n === 32 ? t("space","boşluk") : c) + ' ' + n + '">' + esc(c) + '<small>' + n + '</small></button>';
+  }
+  return '<div class="asc" id="ascii"><p style="margin:0 0 6px">' + t("This is the ASCII table. Computers give every letter, digit and sign a number. We tap a character and see its number and its bits.","Bu ASCII tablosudur. Bilgisayarlar her harfe, rakama ve işarete bir sayı verir. Bir karaktere dokunup sayısını ve bitlerini görelim.") + '</p>' +
+    '<div class="out" id="ascout" aria-live="polite">' + ascOut(ASC.sel) + '</div>' +
+    '<div class="ag">' + cells + '</div>' +
+    '<div class="key2"><span><i style="background:#21402e"></i>' + t("capital letters 65–90","büyük harfler 65–90") + '</span><span><i style="background:#1f3150"></i>' + t("small letters 97–122","küçük harfler 97–122") + '</span><span><i style="background:#43381a"></i>' + t("digits 48–57","rakamlar 48–57") + '</span></div>' +
+    '<p class="small" style="margin:8px 0 0">' + t("A small letter is always 32 more than its capital: A is 65, a is 97. The Turkish letters ç, ğ, ı, ö, ş, ü are not in this table. They have numbers in a much bigger table (Unicode).","Küçük harfin sayısı büyük harfinkinden hep 32 fazladır: A 65, a 97'dir. Türkçe ç, ğ, ı, ö, ş, ü bu tabloda yoktur. Onların sayıları çok daha büyük bir tabloda (Unicode) durur.") + '</p></div>';
+}
 function st3(i){
   var h = S.lockOk ? 2 : (+S.hint || 0);
   var rows = SECRET.split("").map(function(ch){ var n = ch.charCodeAt(0);
@@ -599,6 +622,8 @@ function st3(i){
   return kick(i) +
     '<h2>' + t("The A on our keyboard is the number 65","Klavyemizdeki A harfi 65 sayısıdır") + '</h2>' +
     '<p class="lead">' + t("A wire cannot carry the shape of a letter. So every character has a number. The number travels as bits.","Kablo bir harfin şeklini taşıyamaz. Bu yüzden her karakterin bir sayısı vardır. Sayı, bitler hâlinde yol alır.") + '</p>' +
+    '<p><button class="key" data-act="ascii" aria-expanded="' + ASC.open + '">' + (ASC.open ? t("Close the ASCII table","ASCII tablosunu kapat") : t("Open the ASCII table","ASCII tablosunu aç")) + '</button></p>' +
+    (ASC.open ? asciiHTML() : '') +
     viewSw() +
     '<div class="duo"><div>' +
     mission(1, "Let's type our gamer tag. We look at the number and the bits of each character.","Oyuncu adımızı yazalım. Her karakterin sayısına ve bitlerine bakıyoruz.") +
@@ -1066,6 +1091,11 @@ document.addEventListener("click", function(ev){
       after(2); return;
     case "lkdel":
       LOCKIN = LOCKIN.slice(0, -1); after(2); return;
+    case "ascii":
+      ASC.open = !ASC.open; renderSection(2); return;
+    case "asc":
+      ASC.sel = +el.dataset.n; var ao = $("ascout"); if (ao) ao.innerHTML = ascOut(ASC.sel);
+      document.querySelectorAll("#ascii .ac.sel").forEach(function(x){ x.classList.remove("sel"); }); el.classList.add("sel"); return;
     case "hint":
       S.hint = Math.min(2, (+S.hint || 0) + 1); after(2); see("#st-2 .lockrow"); return;
     case "pred":
