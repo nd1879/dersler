@@ -3,47 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How a game runs · Lesson 03</title>
+<title>Bir oyun nasıl çalışır? · Ders 03</title>
 <style>
-:root{--bg:#0a0e16;--pan:#121a28;--pan2:#1a2538;--line:#2c3d5a;--ink:#edf2fb;--mute:#a3b3cc;--acc:#3ddc97;--amb:#ffc94d;--bad:#ff8273;--cy:#6ccbff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+:root{--bg:#0a0e16;--pan:#121a28;--pan2:#1a2538;--line:#2c3d5a;--ink:#edf2fb;--mute:#a3b3cc;--acc:#3ddc97;--amb:#ffc94d;--bad:#ff8273;--cy:#6ccbff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:"Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;--hudh:70px}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--sans)}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
 .hud{position:sticky;top:0;z-index:20;background:#060910;border-bottom:2px solid var(--acc);display:flex;align-items:center;gap:10px;padding:8px 16px;flex-wrap:wrap}
-.brand{font-family:var(--mono);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:15px}
+.brand{font-weight:800;font-size:16px}
 .brand span{color:var(--acc)}
 .sp{flex:1}
 .timer{font-family:var(--mono);font-weight:700;color:var(--acc)}
-.tbtn{background:transparent;border:1px solid var(--line);padding:6px 12px;min-height:44px;min-width:44px;font-family:var(--mono);font-size:14px;text-transform:uppercase;letter-spacing:.05em}
+.tbtn{background:transparent;border:1px solid var(--line);padding:6px 12px;min-height:44px;min-width:44px;font-size:14px;font-weight:700}
 .tbtn[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#04130c;font-weight:700}
 .lang{display:flex}
 .wrap{display:grid;grid-template-columns:214px minmax(0,1fr);gap:22px;max-width:1180px;margin:0 auto;padding:18px 16px}
 .menu{position:sticky;top:76px;align-self:start}
-.mt{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--mute);text-transform:uppercase;margin:0 0 8px}
+.mt{font-size:15px;font-weight:800;color:var(--mute);margin:0 0 8px}
 .lvls{display:grid;gap:4px}
 .lvl{text-align:left;background:transparent;border:0;border-left:4px solid var(--line);padding:8px 10px;min-height:52px;color:var(--mute)}
-.lvl small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em}
+.lvl small{display:block;font-size:12.5px;font-weight:700}
 .lvl b{font-weight:600;font-size:15px}
 .lvl.on{border-color:var(--acc);background:var(--pan2);color:var(--ink)}
-.lvl.done small::after{content:"  OK";color:var(--acc);font-weight:700}
+.lvl.done small::after{content:"  \2713";color:var(--acc);font-weight:800}
 .xp{display:flex;gap:3px;margin:14px 0 6px}
 .xp i{flex:1;height:10px;background:var(--pan2);border:1px solid var(--line)}
 .xp i.f{background:var(--acc);border-color:var(--acc)}
-.prog{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.prog{font-size:13.5px;font-weight:600;color:var(--mute)}
 .who{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-bottom:12px}
 .who label{font-size:14px;color:var(--mute)}
 .who input{display:block;width:100%;margin-top:4px;background:#060910;border:1px solid var(--line);color:var(--ink);padding:9px 10px;font:inherit;min-height:46px}
-.opt:disabled{opacity:.5;cursor:default}
+.opt:disabled{cursor:default}
+.opt.lock{opacity:.5}
+.opt.sel{border-color:var(--cy);background:#12304a;box-shadow:inset 5px 0 0 var(--cy)}
 .rcard{border:2px solid var(--acc);padding:14px;background:#0c1a17;margin-bottom:10px}
 .rname{font-size:24px;font-weight:700}
-.rname small{font-family:var(--mono);font-size:14px;color:var(--cy);margin-left:8px}
+.rname small{font-size:15px;font-weight:700;color:var(--cy);margin-left:8px}
 section{display:none}
 section.on{display:block}
-.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.kicker{font-size:15px;color:var(--acc);font-weight:800}
 h1{font-size:clamp(26px,3.6vw,38px);line-height:1.12;margin:.15em 0 .35em;letter-spacing:-.01em}
-h2{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--cy);margin:0 0 10px;font-weight:700}
+h2{font-size:18px;line-height:1.25;color:var(--cy);margin:0 0 10px;font-weight:800}
 h3{font-size:19px;margin:0 0 6px}
 p{margin:.2em 0 .7em}
 .lead{font-size:18px;max-width:46em}
@@ -51,10 +53,10 @@ p{margin:.2em 0 .7em}
 .note{font-size:15px;color:var(--mute)}
 .tm i{font-style:normal;color:var(--cy);font-size:.88em}
 .words{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
-.words span{font-family:var(--mono);font-size:13px;border:1px dashed var(--line);padding:3px 8px;color:var(--mute)}
+.words span{font-size:14px;border:1px dashed var(--line);padding:3px 8px;color:var(--mute)}
 .words b{color:var(--ink)}
 .task{border:1px solid var(--amb);background:#2a2208;padding:10px 14px;margin:0 0 16px}
-.task b{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--amb);text-transform:uppercase;display:block}
+.task b{font-size:15px;font-weight:800;color:var(--amb);display:block}
 .pan{background:var(--pan);border:1px solid var(--line);padding:16px;margin:0 0 16px}
 .pan.edge{border-top:3px solid var(--cy)}
 .pan.hot{border:2px solid var(--amb)}
@@ -64,13 +66,13 @@ p{margin:.2em 0 .7em}
 .screen{background:#000;border:2px solid var(--line);padding:4px}
 canvas{display:block;width:100%;height:auto}
 .scbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.btn{background:var(--acc);color:#04130c;border:0;padding:10px 18px;font-weight:700;min-height:46px;text-transform:uppercase;letter-spacing:.05em;font-size:15px;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.btn{background:var(--acc);color:#04130c;border:0;padding:10px 18px;font-weight:700;min-height:46px;font-weight:800;font-size:16px;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
 .btn.ghost{background:var(--pan2);color:var(--ink);clip-path:none;border:1px solid var(--line)}
-.btn.sm{min-height:44px;padding:6px 12px;font-size:13px}
+.btn.sm{min-height:44px;padding:6px 12px;font-size:14px}
 .btn:disabled{opacity:.45;cursor:default}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .ctl{display:grid;gap:5px;margin:0 0 12px}
-.cl{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.cl{font-size:14.5px;font-weight:700;color:var(--mute)}
 .seg{display:flex;flex-wrap:wrap;gap:4px}
 .sbtn{flex:1 1 auto;border:1px solid var(--line);background:var(--pan2);padding:8px 10px;min-height:44px;min-width:54px;font-weight:600}
 .sbtn.on{background:var(--cy);border-color:var(--cy);color:#04121c}
@@ -85,14 +87,14 @@ canvas{display:block;width:100%;height:auto}
 .fb{min-height:48px;padding:10px 14px;margin-top:12px;background:var(--pan2);border-left:4px solid var(--line);color:var(--mute)}
 .fb.ok{border-color:var(--acc);color:var(--ink);background:#0f2a20}
 .fb.bad{border-color:var(--bad);color:var(--ink);background:#33161a}
-.fb b{font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;font-size:14px}
+.fb b{font-weight:800}
 .fb.ok b{color:var(--acc)}
 .fb.bad b{color:var(--bad)}
 .shake{animation:sh .35s}
 @keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .steps{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .step{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);padding:9px 12px;background:var(--pan2);color:var(--mute)}
-.step b.n{flex:0 0 28px;height:28px;background:#0a0e16;display:grid;place-items:center;font-family:var(--mono);font-size:14px}
+.step b.n{flex:0 0 28px;height:28px;background:#0a0e16;display:grid;place-items:center;font-weight:800;font-size:15px}
 .step.lit{border-color:var(--amb);color:var(--ink)}
 .step.lit b.n{background:var(--amb);color:#1c1500}
 .step.okm{border-color:#1f6b4c;color:var(--ink)}
@@ -106,14 +108,14 @@ canvas{display:block;width:100%;height:auto}
 .apps{display:grid;grid-template-columns:1fr;gap:6px}
 .app{min-width:0;display:flex;align-items:center;text-align:left;border:1px solid var(--line);background:var(--pan2);padding:8px 10px;min-height:52px;color:var(--mute);line-height:1.25}
 .app span{flex:1}
-.app em{font-style:normal;font-family:var(--mono);font-size:12px;letter-spacing:.06em;padding-left:6px}
+.app em{font-style:normal;font-size:13px;font-weight:800;padding-left:6px}
 .app.on{color:var(--ink);border-color:var(--acc)}
 .app.on em{color:var(--acc)}
 .app:disabled{cursor:default}
 .cells{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}
 .cells i{height:26px;background:#0a0e16;border:1px solid var(--line)}
 .cells.ssd i{border-color:#ff5a48;background-image:repeating-linear-gradient(45deg,transparent 0 5px,#0008 5px 10px)}
-.cap{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--mute);text-transform:uppercase;margin:10px 0 4px}
+.cap{font-size:14.5px;font-weight:700;color:var(--mute);margin:10px 0 4px}
 .cap.badc{color:var(--bad)}
 .sl{display:block;margin-bottom:10px}
 .sl span{display:block}
@@ -121,17 +123,17 @@ canvas{display:block;width:100%;height:auto}
 .sl b{font-family:var(--mono);color:var(--cy)}
 .sl input{width:100%;height:44px;margin:0;accent-color:var(--cy)}
 .lane{display:grid;grid-template-columns:128px 1fr 76px;gap:10px;align-items:center;margin:8px 0}
-.play .lane{grid-template-columns:72px 1fr 60px}
+.play .lane{grid-template-columns:96px 1fr 60px}
 .track{height:22px;background:#0a0e16;border:1px solid var(--line);overflow:hidden}
 .bar{height:100%;width:0;max-width:100%;background:var(--acc)}
 .lane .t{font-family:var(--mono);font-weight:700;text-align:right}
 .loadscr{background:linear-gradient(180deg,#151a3a,#0a0e16);border:2px solid var(--line);padding:18px;margin-bottom:16px}
-.loadscr h3{font-family:var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--amb)}
+.loadscr h3{font-size:21px;font-weight:800;color:var(--amb)}
 .order{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .obtn{text-align:left;border:1px solid var(--line);background:var(--pan2);padding:10px 12px;min-height:52px}
 .obtn.ok{border-color:var(--acc);background:#0f2a20}
-.obtn .n{display:inline-block;min-width:22px;font-family:var(--mono);font-weight:700;color:var(--acc)}
-.chain{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-family:var(--mono);font-weight:700;margin-bottom:12px}
+.obtn .n{display:inline-block;min-width:22px;font-weight:800;color:var(--acc)}
+.chain{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-weight:800;margin-bottom:12px}
 .chain span{border:2px solid var(--cy);padding:6px 10px;color:var(--cy)}
 .chain i{font-style:normal;color:var(--mute)}
 table{border-collapse:collapse;width:100%;font-size:16px;margin-top:8px}
@@ -139,17 +141,18 @@ td,th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertic
 th{color:var(--mute);font-weight:600}
 td.r,th.r{text-align:right;font-family:var(--mono)}
 .ticket{border:1px dashed var(--amb);padding:12px 14px;background:#1d1a10;margin-bottom:12px}
-.ticket small{font-family:var(--mono);color:var(--amb);letter-spacing:.1em;text-transform:uppercase}
+.ticket small{font-size:14.5px;font-weight:800;color:var(--amb)}
 .ticket q{display:block;font-size:19px;margin-top:4px}
 .picks{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .pick{border:1px solid var(--line);background:var(--pan2);min-height:52px;padding:6px;font-weight:700}
 .hp{display:flex;gap:4px;margin:6px 0 14px}
-.hp i{flex:1;height:16px;background:#5a1d1d;border:1px solid #ff5a48}
+.hp i{flex:1;height:16px;background:#2a3246;border:1px solid var(--line)}
+.hp i.a{background:var(--cy);border-color:var(--cy)}
 .hp i.w{background:var(--acc);border-color:var(--acc)}
-.hp i.l{background:#2a3246;border-color:var(--line)}
+.hp i.l{background:#8a2b22;border-color:#ff5a48}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .opt{text-align:left;border:1px solid var(--line);background:var(--pan2);padding:10px 12px;min-height:52px;display:flex;gap:10px;align-items:flex-start}
-.opt b{font-family:var(--mono);color:var(--cy)}
+.opt b{font-weight:800;color:var(--cy)}
 .opt.ok{border-color:var(--acc);background:#0f2a20}
 .opt.bad{border-color:var(--bad);background:#33161a}
 .match{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -163,16 +166,24 @@ td.r,th.r{text-align:right;font-family:var(--mono)}
 .stat span{font-size:13px;color:var(--mute)}
 textarea{width:100%;font:14px/1.4 var(--mono);background:#060910;color:var(--ink);border:1px solid var(--line);padding:10px;resize:none}
 .foot{display:flex;justify-content:space-between;gap:10px;margin:8px 0 28px}
-.board{display:grid;gap:4px;margin-top:10px;font-family:var(--mono);font-size:14px}
+.board{display:grid;gap:4px;margin-top:10px;font-size:15px;font-weight:600}
 .board div{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);padding:7px 10px;flex-wrap:wrap}
 .board .w{border-color:var(--acc)}
 .board .l{border-color:var(--bad)}
-.pcount{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-family:var(--mono);font-size:14px;margin-top:8px}
-.pcount b{display:block;color:var(--cy);text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.pcount{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:15px;margin-top:8px}
+.pcount span{font-family:var(--mono);font-weight:700}
+.pcount b{display:block;color:var(--cy);font-size:14.5px;font-weight:800}
 #cvP.live{touch-action:none;cursor:crosshair}
 footer{max-width:1180px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:15px}
 details{background:var(--pan);border:1px solid var(--line);padding:10px 14px;margin:6px 0}
-summary{cursor:pointer;font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);min-height:28px}
+summary{cursor:pointer;font-size:16px;font-weight:800;color:var(--ink);min-height:28px}
+.q{border-top:1px solid var(--line);padding:12px 0 8px}
+.q h3{font-size:18px;margin:0 0 8px}
+.why{margin:8px 0 0;padding:8px 12px;border-left:4px solid var(--line);background:var(--pan2);font-size:16px}
+.why.ok{border-color:var(--acc)}
+.why.bad{border-color:var(--bad)}
+.mini{display:none}
+.play,.task,.pan,.who,.q,.fb,.ctl,.screen,#startMsg{scroll-margin-top:calc(var(--hudh) + 8px);scroll-margin-bottom:12px}
 @media (max-width:880px){
   .wrap{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px}
   .menu{position:static}
@@ -183,10 +194,17 @@ summary{cursor:pointer;font-family:var(--mono);font-size:13px;letter-spacing:.1e
   .menu .meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
   .xp{flex:1 1 150px;margin:8px 0}
   .play{grid-template-columns:minmax(0,1fr)}
+  .mini{display:block;position:sticky;top:var(--hudh);z-index:6;background:#060910;border:1px solid var(--cy);padding:6px 8px;margin:-4px -4px 10px;font-size:14.5px;line-height:1.3}
+  .mini.bad{border-color:var(--bad)}
+  .mini b{font-family:var(--mono)}
+  .mini .meter{height:16px;margin:4px 0 2px}
+  .mini .cells{grid-template-columns:repeat(16,1fr);gap:2px;margin:4px 0 2px}
+  .mini .cells i{height:11px}
+  .mini .cells.ssd{margin-top:3px}
 }
 @media (max-width:560px){
   body{font-size:16px}
-  .brand{font-size:13px}
+  .brand{font-size:14px}
   .opts,.order,.who{grid-template-columns:1fr}
   .sum{grid-template-columns:1fr 1fr}
   .picks{grid-template-columns:repeat(3,1fr)}
@@ -222,9 +240,10 @@ summary{cursor:pointer;font-family:var(--mono);font-size:13px;letter-spacing:.1e
 (function(){
 "use strict";
 var KEY = "oyun-donanim-ders-03-v2";
-var S = {lang:"tr",tab:0,start:null,done:{},fps:30,fseen:[30],guess:0,calc:{res:1,fps:60},pred:false,pr:{n:4,res:{}},
+var S = {lang:"tr",tab:0,start:null,qdone:null,done:{},fps:30,fseen:[30],guess:0,calc:{res:1,fps:60},pred:false,pr:{n:4,res:{}},
   v:{card:4,tex:0,res:0},r:{size:8,on:{os:1}},b:{cpu:25,gpu:8},bpred:null,mis:{v:[],r:[],b:[]},race:false,order:[],lat:60,pm:0,first:{},quiz:{},vocab:[],name:"",cls:"",qtime:null};
 try { var saved = JSON.parse(localStorage.getItem(KEY) || "{}"); for (var k in saved) S[k] = saved[k]; } catch (e) {}
+if (S.qdone == null) S.qdone = !!(S.qtime && S.name && String(S.name).trim() && Object.keys(S.quiz || {}).length >= 8);
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function L(a){ return Array.isArray(a) ? a[S.lang === "tr" ? 1 : 0] : a; }
 function t(en, tr){ return S.lang === "tr" ? tr : en; }
@@ -234,7 +253,8 @@ function num(x, d){ var s = d == null ? String(Math.round(x)) : x.toFixed(d), p 
   p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, S.lang === "tr" ? "." : ","); return p.join(S.lang === "tr" ? "," : "."); }
 function nfps(x){ return num(x, Math.abs(x - Math.round(x)) < 0.05 ? 0 : 1); }
 /* a key term with its translation next to it */
-function tm(en, tr){ return '<span class="tm">' + (S.lang === "tr" ? tr + ' <i>(' + en + ')</i>' : en + ' <i>(' + tr + ')</i>') + '</span>'; }
+/* trShown: the Turkish word as it stands in the sentence (capital letter or suffix); the suffix never goes after the bracket */
+function tm(en, tr, trShown){ return '<span class="tm">' + (S.lang === "tr" ? (trShown || tr) + ' <i lang="en">(' + en + ')</i>' : en + ' <i lang="tr">(' + tr + ')</i>') + '</span>'; }
 function lines(arr){ return '<p class="lead">' + arr.map(function(x){ return '<span>' + x + '</span>'; }).join("") + '</p>'; }
 function words(list){ return '<div class="words">' + list.map(function(w){ return '<span><b>' + esc(w[0]) + '</b> = ' + esc(w[1]) + '</span>'; }).join("") + '</div>'; }
 var RM = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -301,19 +321,19 @@ var MIS = {
      ok:["Everything fits: 11 GB of 16 GB. More RAM does not make the game faster. It stops the slowdown.","Hepsi sığdı: 16 GB'ın 11 GB'ı. Daha çok RAM oyunu hızlandırmaz. Yavaşlamayı önler."]}
   ],
   b: [
-    {t:["Let's test our prediction. We leave the CPU at 25 ms. We move only the GPU slider down to 4 ms. Let's watch the FPS.","Tahminimizi sınayalım. İşlemciyi 25 ms'de bırakıyoruz. Yalnız GPU sürgüsünü 4 ms'ye indiriyoruz. FPS'ye bakalım."],
+    {t:["Let's test our prediction. We leave the CPU at 25 ms. We move only the GPU slider down to 4 ms. Let's watch the FPS.","Tahminimizi sınayalım. İşlemciyi 25 ms'de bırakıyoruz. Yalnız ekran kartı sürgüsünü 4 ms'ye indiriyoruz. FPS'ye bakalım."],
      chk:function(){ if (S.bpred == null) return ["First we make a prediction in the yellow box.","Önce sarı kutuda tahminimizi yapalım."];
        if (S.b.cpu !== 25) return ["We leave the CPU at 25 ms for this test.","Bu denemede işlemciyi 25 ms'de bırakıyoruz."];
-       return S.b.gpu <= 4 ? null : ["Let's move the GPU slider down to 4 ms.","GPU sürgüsünü 4 ms'ye indirelim."]; },
-     ok:function(){ return (S.bpred === 40 ? t("Your prediction was right.","Tahminin doğruydu.") : t("You said " + S.bpred + " fps.", "Sen " + S.bpred + " fps demiştin.")) + " " +
-       t("It is still 40 fps. Nothing changed! The CPU is the bottleneck. The faster GPU only waits longer.","Hâlâ 40 fps. Hiçbir şey değişmedi! Darboğaz işlemcide. Hızlı GPU yalnızca daha uzun bekliyor."); }},
+       return S.b.gpu <= 4 ? null : ["Let's move the GPU slider down to 4 ms.","Ekran kartı sürgüsünü 4 ms'ye indirelim."]; },
+     ok:function(){ return (S.bpred === 40 ? t("Our prediction was right.","Tahminimiz doğruydu.") : t("We said " + S.bpred + " fps.", "Tahminimiz " + S.bpred + " fps idi.")) + " " +
+       t("It is still 40 fps. Nothing changed! The CPU is the bottleneck. The faster GPU only waits longer.","Hâlâ 40 fps. Hiçbir şey değişmedi! Darboğaz işlemcide. Hızlı ekran kartı yalnızca daha uzun bekliyor."); }},
     {t:["Now let's reach 60 fps or more.","Şimdi 60 fps ya da üstüne çıkalım."],
      chk:function(){ return bFps() >= 60 ? null : ["Not yet. The slower part still needs more than 16.7 ms.","Henüz değil. Yavaş olan parça hâlâ 16,7 ms'den fazla istiyor."]; },
      ok:["Both parts must finish in 16.7 ms. One fast part is not enough.","İki parça da 16,7 ms içinde bitirmeli. Tek bir hızlı parça yetmez."]},
-    {t:["Last one: let's make the GPU the bottleneck. We stay at 30 fps or more.","Sonuncu: darboğaz GPU olsun. 30 fps'nin altına düşmeyelim."],
-     chk:function(){ if (S.b.gpu <= S.b.cpu) return ["The GPU is not the slower part yet.","GPU henüz yavaş olan parça değil."];
-       return bFps() >= 30 ? null : ["The GPU is the bottleneck. But the game is under 30 fps.","Darboğaz GPU. Ama oyun 30 fps'nin altında."]; },
-     ok:["Now a faster CPU changes nothing. Only less GPU work helps: for example a lower resolution.","Artık daha hızlı bir işlemci hiçbir şeyi değiştirmez. Yalnız daha az GPU işi yardım eder: örneğin daha düşük çözünürlük."]}
+    {t:["Last one: let's make the GPU the bottleneck. We stay at 30 fps or more.","Sonuncu: darboğaz ekran kartı olsun. 30 fps'nin altına düşmeyelim."],
+     chk:function(){ if (S.b.gpu <= S.b.cpu) return ["The GPU is not the slower part yet.","Ekran kartı henüz yavaş olan parça değil."];
+       return bFps() >= 30 ? null : ["The GPU is the bottleneck. But the game is under 30 fps.","Darboğaz ekran kartı. Ama oyun 30 fps'nin altında."]; },
+     ok:["Now a faster CPU changes nothing. Only less GPU work helps: for example a lower resolution.","Artık daha hızlı bir işlemci hiçbir şeyi değiştirmez. Yalnız daha az ekran kartı işi yardım eder: örneğin daha düşük çözünürlük."]}
   ]
 };
 
@@ -327,34 +347,36 @@ var STEPS = [
   ["We press the mouse button.","Fare düğmesine basarız."],
   ["The mouse sends a signal to the computer.","Fare bilgisayara bir sinyal gönderir."],
   ["CPU: the game reads the click and updates the world.","İşlemci: oyun tıklamayı okur ve dünyayı günceller."],
-  ["GPU: draws a new frame.","GPU: yeni bir kare çizer."],
+  ["GPU: draws a new frame.","Ekran kartı: yeni bir kare çizer."],
   ["Monitor: shows the new frame. We see it.","Monitör: yeni kareyi gösterir. Biz de görürüz."]
 ];
 var SHUF = [3, 0, 4, 2, 1];
 
-var PARTS5 = [["GPU","GPU"],["CPU","İşlemci"],["RAM","RAM"],["VRAM","VRAM"],["SSD + RAM","SSD + RAM"]];
+var PARTS5 = [["GPU","Ekran kartı"],["CPU","İşlemci"],["RAM","RAM"],["VRAM","VRAM"],["SSD (loading)","SSD (yükleme)"]];
+var PJOB = [["The GPU paints the pixels.","Ekran kartı pikselleri boyar."],["The CPU runs the game rules.","İşlemci oyun kurallarını çalıştırır."],["RAM holds the open programs.","RAM açık programları tutar."],["VRAM holds the textures.","VRAM dokuları tutar."],["The SSD keeps the files. It matters while the game loads.","SSD dosyaları saklar. Oyun yüklenirken önemlidir."]];
 var PM = [
-  {s:["I changed 1080p to 4K. Now my game is slow.","1080p'den 4K'ya geçtim. Şimdi oyunum yavaş."], a:0, w:["4K has 4 times more pixels. Painting pixels is GPU work.","4K'da 4 kat piksel var. Piksel boyamak GPU'nun işidir."]},
-  {s:["The map is huge. The loading screen takes two minutes.","Harita kocaman. Yükleme ekranı iki dakika sürüyor."], a:4, w:["The data comes from storage (SSD) and must fit in RAM.","Veri depolamadan (SSD) gelir ve RAM'e sığmalıdır."]},
+  {s:["I changed 1080p to 4K. Now my game is slow.","1080p'den 4K'ya geçtim. Şimdi oyunum yavaş."], a:0, w:["4K has 4 times more pixels. Painting pixels is GPU work.","4K'da 4 kat piksel var. Piksel boyamak ekran kartının işidir."]},
+  {s:["The map is huge. The loading screen takes two minutes.","Harita kocaman. Yükleme ekranı iki dakika sürüyor."], a:4, w:["The files come from storage: the SSD. A faster SSD makes loading shorter.","Dosyalar depolamadan, yani SSD'den gelir. Hızlı bir SSD yüklemeyi kısaltır."]},
   {s:["200 enemies attack at once. Then my fps drops.","200 düşman aynı anda saldırıyor. O zaman fps'm düşüyor."], a:1, w:["Every enemy has to think and move. That is CPU work.","Her düşmanın düşünmesi ve hareket etmesi gerekir. Bu işlemcinin işidir."]},
-  {s:["I set textures to Ultra. Now the game stutters.","Dokuları Ultra yaptım. Şimdi oyun takılıyor."], a:3, w:["Bigger textures need more memory on the graphics card: VRAM.","Büyük dokular ekran kartında daha çok bellek ister: VRAM."]},
+  {s:["I set textures to Ultra. I did not change the resolution. Now the game stutters.","Dokuları Ultra yaptım. Çözünürlüğü değiştirmedim. Şimdi oyun takılıyor."], a:3, w:["Bigger textures need more memory on the graphics card: VRAM.","Büyük dokular ekran kartında daha çok bellek ister: VRAM."]},
   {s:["I play with 20 browser tabs open. Sometimes the game freezes.","20 tarayıcı sekmesi açıkken oynuyorum. Oyun bazen donuyor."], a:2, w:["Every open tab takes some RAM. Full RAM means paging to the SSD.","Açık her sekme biraz RAM alır. RAM dolunca veri SSD'ye taşınır."]}
 ];
 
 var QUIZ = [
-  {q:["What is a frame?","Kare (frame) nedir?"], o:[["One picture of the game","Oyunun tek bir resmi"],["The edge of the monitor","Monitörün kenarı"],["A memory chip","Bir bellek yongası"],["A saved game","Bir oyun kaydı"]], a:0, w:["A game shows many frames every second. You see movement.","Oyun her saniye birçok kare gösterir. Sen hareket görürsün."]},
+  {q:["What is a frame?","Kare (frame) nedir?"], o:[["One picture of the game","Oyunun tek bir resmi"],["The edge of the monitor","Monitörün kenarı"],["A memory chip","Bir bellek çipi"],["A saved game","Bir oyun kaydı"]], a:0, w:["A game shows many frames every second. We see movement.","Oyun her saniye birçok kare gösterir. Biz hareket görürüz."]},
   {q:["A game runs at 50 fps. How long is one frame?","Bir oyun 50 fps'de çalışıyor. Bir kare ne kadar sürer?"], o:[["50 ms","50 ms"],["5 ms","5 ms"],["20 ms","20 ms"],["2 ms","2 ms"]], a:2, w:["1000 ms ÷ 50 = 20 ms.","1000 ms ÷ 50 = 20 ms."]},
-  {q:["Which part paints the pixels of every frame?","Her karenin piksellerini hangi parça boyar?"], o:[["SSD","SSD"],["RAM","RAM"],["Power supply","Güç kaynağı"],["GPU","GPU"]], a:3, w:["The GPU has thousands of small cores. They paint at the same time.","GPU'da binlerce küçük çekirdek vardır. Aynı anda boyarlar."]},
-  {q:["Where are textures while you play?","Oynarken dokular nerededir?"], o:[["In the monitor","Monitörde"],["In VRAM, on the graphics card","VRAM'de, ekran kartında"],["In the keyboard","Klavyede"],["In the power supply","Güç kaynağında"]], a:1, w:["The GPU needs them close. So they are copied into VRAM.","GPU onlara yakın olmalı. Bu yüzden VRAM'e kopyalanırlar."]},
+  {q:["Which part paints the pixels of every frame?","Her karenin piksellerini hangi parça boyar?"], o:[["SSD","SSD"],["RAM","RAM"],["Power supply","Güç kaynağı"],["GPU","Ekran kartı"]], a:3, w:["The GPU has thousands of small cores. They paint at the same time.","Ekran kartında binlerce küçük çekirdek vardır. Aynı anda boyarlar."]},
+  {q:["Where are textures while you play?","Oynarken dokular nerededir?"], o:[["In the monitor","Monitörde"],["In VRAM, on the graphics card","VRAM'de, ekran kartında"],["In the keyboard","Klavyede"],["In the power supply","Güç kaynağında"]], a:1, w:["The GPU needs them close. So they are copied into VRAM.","Ekran kartı dokulara hemen ulaşmalıdır. Bu yüzden dokular VRAM'e kopyalanır."]},
   {q:["RAM is full while you play. What does the computer do?","Oynarken RAM doldu. Bilgisayar ne yapar?"], o:[["It deletes the game","Oyunu siler"],["It makes new RAM","Yeni RAM üretir"],["It moves some data to the SSD. The game can freeze.","Bir kısım veriyi SSD'ye taşır. Oyun donabilir."],["It makes the screen brighter","Ekranı parlatır"]], a:2, w:["This is paging. The SSD is much slower than RAM.","Buna sayfalama denir. SSD, RAM'den çok daha yavaştır."]},
-  {q:["CPU: 10 ms for a frame. GPU: 20 ms. Which is true?","İşlemci: kare başına 10 ms. GPU: 20 ms. Hangisi doğru?"], o:[["CPU is the bottleneck, 100 fps","Darboğaz işlemci, 100 fps"],["GPU is the bottleneck, 50 fps","Darboğaz GPU, 50 fps"],["GPU is the bottleneck, 100 fps","Darboğaz GPU, 100 fps"],["CPU is the bottleneck, 50 fps","Darboğaz işlemci, 50 fps"]], a:1, w:["The slower part decides: 1000 ÷ 20 = 50 fps.","Yavaş olan belirler: 1000 ÷ 20 = 50 fps."]},
+  {q:["CPU: 10 ms for a frame. GPU: 20 ms. Which is true?","İşlemci: kare başına 10 ms. Ekran kartı: 20 ms. Hangisi doğru?"], o:[["CPU is the bottleneck, 100 fps","Darboğaz işlemci, 100 fps"],["GPU is the bottleneck, 50 fps","Darboğaz ekran kartı, 50 fps"],["GPU is the bottleneck, 100 fps","Darboğaz ekran kartı, 100 fps"],["CPU is the bottleneck, 50 fps","Darboğaz işlemci, 50 fps"]], a:1, w:["The slower part decides: 1000 ÷ 20 = 50 fps.","Yavaş olan belirler: 1000 ÷ 20 = 50 fps."]},
   {q:["What gets better with an SSD?","SSD ile ne iyileşir?"], o:[["The number of pixels","Piksel sayısı"],["The monitor size","Monitör boyutu"],["The texture quality","Doku kalitesi"],["Loading times","Yükleme süreleri"]], a:3, w:["An SSD reads game files much faster than a hard disk.","SSD oyun dosyalarını sabit diskten çok daha hızlı okur."]},
-  {q:["Which one is a job for the CPU?","Hangisi işlemcinin işidir?"], o:[["Moving the enemies","Düşmanları hareket ettirmek"],["Painting every pixel","Her pikseli boyamak"],["Keeping your saves when the PC is off","Bilgisayar kapalıyken kayıtlarını saklamak"],["Showing the picture","Görüntüyü göstermek"]], a:0, w:["CPU: game rules. GPU: drawing. Storage: keeping. Monitor: showing.","İşlemci: oyun kuralları. GPU: çizim. Depolama: saklama. Monitör: gösterme."]}
+  {q:["Which one is a job for the CPU?","Hangisi işlemcinin işidir?"], o:[["Moving the enemies","Düşmanları hareket ettirmek"],["Painting every pixel","Her pikseli boyamak"],["Keeping your saves when the PC is off","Bilgisayar kapalıyken kayıtlarını saklamak"],["Showing the picture","Görüntüyü göstermek"]], a:0, w:["CPU: game rules. GPU: drawing. Storage: keeping. Monitor: showing.","İşlemci: oyun kuralları. Ekran kartı: çizim. Depolama: saklama. Monitör: gösterme."]}
 ];
 var VOCAB = [["frame","kare"],["frame rate (fps)","kare hızı"],["resolution","çözünürlük"],["texture","doku"],["bottleneck","darboğaz"],["VRAM (video memory)","ekran kartı belleği"],["loading screen","yükleme ekranı"],["input lag","giriş gecikmesi"]];
 var VSHUF = [4, 0, 6, 2, 7, 1, 5, 3];
 
 /* ---------- UI STATE (not saved) ---------- */
+var SHOW = null, FOCUS = null, STARTMSG = false, QFB = null;
 var MFB = {v:null, r:null, b:null}, OFB = null, PFB = null, TFB = null, GFB = null, RFB = null, QSHOW = null, VSEL = {en:null, tr:null}, shakeSel = null;
 var G = {on:false};
 var SC = {clock:0, next:0, tq:0, frame:0, hist:[], paused:RM, lastFps:0};
@@ -488,7 +510,7 @@ function drawPaint(){
   var a = $("prL"), b = $("prR"), ms = $("prT");
   if (a) a.textContent = (idle ? (res ? res.px : 0) : PR.you) + " / " + CELLS;
   if (b) b.textContent = steps * n + " / " + CELLS;
-  if (ms && !idle) ms.textContent = num(PR.el / 1000, 1) + " " + t("s","sn") + (PR.gpuDone ? " · " + t("The GPU has finished!","GPU bitirdi!") : "");
+  if (ms && !idle) ms.textContent = num(PR.el / 1000, 1) + " " + t("s","sn") + (PR.gpuDone ? " · " + t("The GPU has finished!","Ekran kartı bitirdi!") : "");
 }
 function paintCell(i){
   if (!PR.run || i < 0 || i >= CELLS || PR.cells[i]) return;
@@ -498,8 +520,9 @@ function endRace(fin){
   if (!PR.run) return; PR.run = false;
   var n = S.pr.n, gs = gpuNeed() * GSTEP / 1000, win = fin && PR.el / 1000 < gs;
   S.pr.res[n] = {px:PR.you, s:fin ? Math.round(PR.el / 100) / 10 : null, win:win};
-  RFB = win ? {c:"ok", m:"<b>" + t("You win!","Kazandın!") + "</b> " + t("One fast painter can beat " + n + " slow painters. Now let's try more painters.", "Tek bir hızlı ressam " + n + " yavaş ressamı geçebilir. Şimdi daha çok ressamla deneyelim.")}
-    : {c:"bad", m:"<b>" + t("The GPU wins.","GPU kazandı.") + "</b> " + t(n + " slow painters finished in " + num(gs, 1) + " s. You painted " + PR.you + " of 240 pixels.", n + " yavaş ressam " + num(gs, 1) + " sn'de bitirdi. Sen 240 pikselin " + PR.you + " tanesini boyadın.")};
+  RFB = win ? {c:"ok", m:"<b>" + t("We win!","Kazandık!") + "</b> " + t("One fast painter can beat " + n + " slow painters. Now let's try more painters.", "Tek bir hızlı ressam " + n + " yavaş ressamı geçebilir. Şimdi daha çok ressamla deneyelim.")}
+    : {c:"bad", m:"<b>" + t("The GPU wins: we painted " + PR.you + " / 240.","Ekran kartı kazandı: biz " + PR.you + " / 240 boyadık.") + "</b> " + t(n + " slow painters finished in " + num(gs, 1) + " s.", n + " yavaş ressam " + num(gs, 1) + " sn'de bitirdi.") + (n < 60 ? "" : " " + t("Nobody can beat 60 painters.","60 ressamı kimse geçemez."))};
+  SHOW = {s:"#rfb"};
   after();
 }
 function paint(){ if (S.tab === 1) { drawRes(); drawPaint(); } else drawSc(); }
@@ -511,7 +534,7 @@ function animOn(){
 function loop(ts){
   raf = null; if (!animOn()) return;
   var dt = last ? Math.min(100, ts - last) : 0; last = ts; window.__frames++;
-  if (S.tab === 1) { PR.el += dt; if (!PR.gpuDone && PR.el >= gpuNeed() * GSTEP) PR.gpuDone = true; drawPaint(); }
+  if (S.tab === 1) { PR.el += dt; if (PR.el >= gpuNeed() * GSTEP) { PR.gpuDone = true; drawPaint(); endRace(false); return; } drawPaint(); }
   else { scAdvance(dt, scCfg()); drawSc(); }
   raf = requestAnimationFrame(loop);
 }
@@ -519,12 +542,13 @@ function kickAnim(){ last = 0; if (raf == null && animOn()) raf = requestAnimati
 document.addEventListener("visibilitychange", kickAnim);
 
 /* ---------- SHARED UI ---------- */
-function kick(i){ return '<div class="kicker">' + t("Level","Bölüm") + ' 0' + (i+1) + ' · ' + SECS[i].min + ' ' + t("min","dk") + '</div>'; }
+function kick(i){ return '<div class="kicker">' + t("Part","Bölüm") + ' ' + (i+1) + ' · ' + SECS[i].min + ' ' + t("min","dk") + '</div>'; }
+function startMsg(){ return STARTMSG ? '<div class="fb ok" id="startMsg" role="status" style="margin:0 0 12px"><b>' + t("Timer started.","Süre başladı.") + '</b> ' + t("Let's begin with the first task.","İlk görevle başlıyoruz.") + '</div>' : ''; }
 function task(en, tr){ return '<div class="task"><b>' + t("Our task","Görevimiz") + '</b>' + t(en, tr) + '</div>'; }
 function seg(p, opts, cur, dis){
   return '<div class="seg" role="group">' + opts.map(function(o){ return '<button class="sbtn' + (o[0] === cur ? ' on' : '') + '" data-act="set" data-p="' + p + '" data-v="' + o[0] + '" aria-pressed="' + (o[0] === cur) + '"' + (dis ? ' disabled' : '') + '>' + esc(o[1]) + '</button>'; }).join("") + '</div>';
 }
-function ctl(label, inner){ return '<div class="ctl"><span class="cl">' + label + '</span>' + inner + '</div>'; }
+function ctl(label, inner, id){ return '<div class="ctl"' + (id ? ' id="' + id + '"' : '') + '><span class="cl">' + label + '</span>' + inner + '</div>'; }
 function screen(i, label){
   return '<div class="screen"><canvas id="cv-' + i + '" role="img" aria-label="' + esc(label) + '"></canvas></div>' +
     '<div class="scbar"><button class="btn ghost sm" data-act="pause">' + (SC.paused ? t("Play","Oynat") : t("Pause","Duraklat")) + '</button>' +
@@ -541,7 +565,7 @@ function misUI(k){
   var f = MFB[k] || (cur === list.length ? {c:"ok", m:"<b>" + t("All missions complete.","Bütün görevler tamam.") + "</b>"} : {c:"", m:t("Let's change the settings. Then we press Check.","Ayarları değiştirelim. Sonra Kontrol et'e basalım.")});
   return '<h2>' + t("Missions","Görevler") + '</h2><ol class="steps">' + list.map(function(m, i){ return '<li class="step' + (done[i] ? ' okm' : i === cur ? ' lit' : '') + '"><b class="n">' + (done[i] ? '✓' : i + 1) + '</b><span>' + esc(L(m.t)) + '</span></li>'; }).join("") + '</ol>' +
     '<div class="row" style="margin-top:12px"><button class="btn" data-act="mis" data-k="' + k + '"' + (cur === list.length ? ' disabled' : '') + '>' + t("Check","Kontrol et") + (cur < list.length ? ' ' + (cur + 1) : '') + '</button></div>' +
-    '<div class="fb ' + f.c + '" aria-live="polite">' + f.m + '</div>';
+    '<div class="fb ' + f.c + '" id="mfb-' + k + '" aria-live="polite">' + f.m + '</div>';
 }
 
 /* ---------- LEVELS ---------- */
@@ -551,19 +575,19 @@ function secFrames(i){
     lines([t("Nothing really moves on our screen. The computer draws a new picture again and again.","Ekranımızda aslında hiçbir şey hareket etmez. Bilgisayar tekrar tekrar yeni bir resim çizer."),
       t("One picture is one ","Tek bir resme ") + tm("frame","kare") + t(".", " denir."),
       t("60 frames in one second = 60 fps. This number is the ","Bir saniyede 60 kare = 60 fps. Bu sayıya ") + tm("frame rate","kare hızı") + t(".", " denir.")]) +
-    task("Let's watch the game at 15, 30 and 60 fps. Then we win 3 mystery rounds.","Oyunu 15, 30 ve 60 fps'de izliyoruz. Sonra 3 gizemli turu kazanalım.") +
+    startMsg() + task("Let's watch the game at 15, 30 and 60 fps. Then we win 3 mystery rounds.","Oyunu 15, 30 ve 60 fps'de izliyoruz. Sonra 3 gizemli turu kazanalım.") +
     '<div class="play"><div class="pan">' + screen(i, t("A robot game running at the chosen frame rate","Seçilen kare hızında çalışan robot oyunu")) + '</div>' +
     '<div class="pan edge"><h2>' + t("Display settings","Görüntü ayarları") + '</h2>' +
     ctl(tm("Frame rate","Kare hızı"), seg("fps", FPSV.map(function(x){ return [x, x + " fps" + (S.fseen.indexOf(x) >= 0 ? " ✓" : "")]; }), S.fps, G.on)) +
     (G.on ? '<div class="big amb">?? ms</div><div class="sub">' + t("mystery round","gizemli tur") + '</div>'
       : '<div class="big" id="ftBig">' + num(ft, 1) + ' ms</div><div class="sub">' + t("One frame stays on the screen this long.","Bir kare ekranda bu kadar kalır.") + ' <code>1000 ms ÷ ' + S.fps + '</code></div>') +
     '<p class="note" style="margin-top:12px">' + t("ms = millisecond. 1 second = 1000 ms.","ms = milisaniye. 1 saniye = 1000 ms.") + '</p></div></div>' +
-    '<div class="pan"><h2>' + t("Mystery round","Gizemli tur") + ' ' + Math.min(S.guess + 1, 3) + ' / 3</h2>' +
+    '<div class="pan" id="gpan"><h2>' + t("Mystery round","Gizemli tur") + ' ' + Math.min(S.guess + 1, 3) + ' / 3</h2>' +
     (S.guess >= 3 ? '' : G.on
       ? '<p>' + t("What is the frame rate of the game now?","Oyunun kare hızı şimdi kaç?") + '</p><div class="seg">' + FPSV.map(function(x){ return '<button class="sbtn" data-act="guess" data-v="' + x + '">' + x + ' fps</button>'; }).join("") + '</div>'
       : '<button class="btn" data-act="gstart">' + t("Start round","Turu başlat") + ' ' + (S.guess + 1) + '</button>') +
-    '<div class="fb ' + f.c + '" aria-live="polite">' + f.m + '</div></div>' +
-    '<p class="note">' + t("Our monitor has a limit too. A 60 Hz monitor shows 60 pictures in one second, not more. Films use 24 fps.","Monitörümüzün de bir sınırı var. 60 Hz'lik bir monitör bir saniyede 60 resim gösterir, daha fazlasını değil. Filmler 24 fps kullanır.") + '</p>' +
+    '<div class="fb ' + f.c + '" id="gfb" aria-live="polite">' + f.m + '</div></div>' +
+    '<p class="note">' + t("Our monitor has a limit too. Hz (hertz) tells us how many times the monitor shows a new picture in one second. A 60 Hz monitor shows 60 pictures in one second, not more. Films use 24 fps.","Monitörümüzün de bir sınırı var. Hz (hertz), monitörün bir saniyede kaç kez yeni resim gösterdiğini söyler. 60 Hz'lik bir monitör bir saniyede 60 resim gösterir, daha fazlasını değil. Filmler 24 fps kullanır.") + '</p>' +
     words([["frame","kare"],["frame rate","kare hızı"],["smooth","akıcı"]]);
 }
 
@@ -572,33 +596,34 @@ function secGpu(i){
   var pf = S.pred ? {c:"ok", m:"<b>4 ×</b> " + t("8,294,400 ÷ 2,073,600 = 4. Two times wider and two times taller.","8.294.400 ÷ 2.073.600 = 4. İki kat geniş ve iki kat yüksek.")} : (PFB || {c:"", m:t("Let's use the two big numbers above.","Yukarıdaki iki büyük sayıyı kullanalım.")});
   var rf = RFB || {c:"", m:t("We press Start. Then we drag a finger or the mouse over the left picture.","Başlat'a basıyoruz. Sonra parmağımızı ya da fareyi sol resmin üzerinde sürüklüyoruz.")};
   var board = [4, 16, 60].map(function(m){ var x = S.pr.res[m], g = CELLS / m * GSTEP / 1000;
-    return '<div class="' + (x ? (x.win ? 'w' : 'l') : '') + '"><span>' + m + ' ' + t("painters","ressam") + ' · GPU ' + num(g, 1) + ' ' + t("s","sn") + '</span><span>' + (x ? (x.win ? t("you won","kazandın") : t("GPU won","GPU kazandı")) + ' · ' + (x.s != null ? num(x.s, 1) + ' ' + t("s","sn") : x.px + ' px') : t("not played","oynanmadı")) + '</span></div>'; }).join("");
+    return '<div class="' + (x ? (x.win ? 'w' : 'l') : '') + '"><span>' + m + ' ' + t("painters","ressam") + ' · ' + t("GPU","ekran kartı") + ' ' + num(g, 1) + ' ' + t("s","sn") + '</span><span>' + (x ? (x.win ? t("we won","biz kazandık") : t("GPU won","ekran kartı kazandı")) + ' · ' + (x.s != null ? num(x.s, 1) + ' ' + t("s","sn") : x.px + ' px') : t("not played","oynanmadı")) + '</span></div>'; }).join("");
   return kick(i) + '<h1>' + t("Who paints 8 million pixels?","8 milyon pikseli kim boyuyor?") + '</h1>' +
     lines([t("A frame is made of very small colour dots. One dot is a ","Kare, çok küçük renk noktalarından oluşur. Tek bir noktaya ") + tm("pixel","piksel") + t(".", " denir."),
-      t("The ","") + tm("graphics card","ekran kartı") + t(" (GPU) chooses a colour for every pixel. It does this for every frame."," (GPU) her piksel için bir renk seçer. Bunu her karede yapar.")]) +
-    task("1. Let's compare 1080p and 4K. 2. We race the GPU with 4 painters and with 60 painters.","1. 1080p ile 4K'yı karşılaştıralım. 2. GPU ile yarışıyoruz: önce 4 ressam, sonra 60 ressam.") +
+      (S.lang === "tr" ? '<span class="tm">Ekran kartı <i lang="en">(GPU, graphics card)</i></span>' : 'The <span class="tm">graphics card <i>(GPU; <span lang="tr">ekran kartı</span>)</i></span>') + t(" chooses a colour for every pixel. It does this for every frame."," her piksel için bir renk seçer. Bunu her karede yapar.")]) +
+    task("1. Let's compare 1080p and 4K. 2. We race the GPU with 4 painters and with 60 painters.","1. 1080p ile 4K'yı karşılaştıralım. 2. Ekran kartıyla yarışıyoruz: önce 4 ressam, sonra 60 ressam.") +
     '<div class="play"><div class="pan"><div class="screen"><canvas id="cvR" role="img" aria-label="' + t("The game picture at the chosen resolution","Seçilen çözünürlükte oyun görüntüsü") + '"></canvas></div>' +
     '<p class="note" style="margin:6px 0 0">' + t("Model picture. 1 square here = 32 × 32 real pixels.","Model resim. Buradaki 1 kare = 32 × 32 gerçek piksel.") + '</p></div>' +
     '<div class="pan edge"><h2>' + t("Graphics settings","Grafik ayarları") + '</h2>' +
     ctl(tm("Resolution","Çözünürlük"), seg("calc.res", RES.map(function(x, j){ return [j, x.id]; }), S.calc.res)) +
-    '<div class="big" id="pxF">' + num(px) + '</div><div class="sub">' + t("pixels in one frame","bir karedeki piksel") + ' <code>' + r.w + ' × ' + r.h + '</code></div><br>' +
+    '<div class="big" id="pxF">' + num(px) + '</div><div class="sub">' + t("pixels in one frame","bir karedeki piksel") + ' <code>' + r.w + ' × ' + r.h + '</code></div>' +
+    '<p class="note" style="margin:6px 0 12px">' + t("1080p: the picture is 1,080 pixels tall. 4K: the picture is about 4,000 pixels wide (3,840).","1080p: resim 1.080 piksel yüksekliğindedir. 4K: resim yaklaşık 4.000 piksel genişliğindedir (3.840).") + '</p>' +
     ctl(tm("Frame rate","Kare hızı") + ' (fps)', seg("calc.fps", HZ.map(function(x){ return [x, String(x)]; }), S.calc.fps)) +
     '<div class="big amb" id="pxS">' + num(px * S.calc.fps) + '</div><div class="sub">' + t("pixels every second","her saniyedeki piksel") + ' <code>× ' + S.calc.fps + '</code></div></div></div>' +
     '<div class="pan"><h2>' + t("Let's guess first","Önce tahmin edelim") + '</h2><p>' + t("4K has how many times more pixels than 1080p?","4K'da 1080p'ye göre kaç kat piksel var?") + '</p>' +
     '<div class="seg">' + [2, 3, 4, 8].map(function(x){ return '<button class="sbtn' + (S.pred && x === 4 ? ' on' : '') + '" data-act="pred" data-v="' + x + '"' + (S.pred ? ' disabled' : '') + '>' + x + ' ×</button>'; }).join("") + '</div>' +
-    '<div class="fb ' + pf.c + '" aria-live="polite">' + pf.m + '</div></div>' +
-    '<div class="pan edge"><h2>' + t("Painter race: you against the GPU","Ressam yarışı: sen GPU'ya karşı") + '</h2>' +
+    '<div class="fb ' + pf.c + '" id="pfb" aria-live="polite">' + pf.m + '</div></div>' +
+    '<div class="pan edge"><h2>' + t("Painter race: we race the GPU","Ressam yarışı: ekran kartıyla yarışıyoruz") + '</h2>' +
     lines([t("Each of us is one fast painter, like one CPU core. We paint the left picture: 240 pixels.","Her birimiz tek bir hızlı ressamız, tek bir işlemci çekirdeği gibi. Sol resmi boyuyoruz: 240 piksel."),
-      t("The GPU has many slow painters. Each one paints only 1 pixel in 0.4 seconds.","GPU'da çok sayıda yavaş ressam var. Her biri 0,4 saniyede yalnız 1 piksel boyar.")]) +
-    ctl(t("GPU painters","GPU ressamları"), seg("pr.n", [[4, "4"], [16, "16"], [60, "60"]], n, PR.run)) +
+      t("The GPU has many slow painters. Each one paints only 1 pixel in 0.4 seconds. The race ends when the GPU finishes.","Ekran kartında çok sayıda yavaş ressam var. Her biri 0,4 saniyede yalnız 1 piksel boyar. Ekran kartı bitirince yarış biter.")]) +
+    ctl(t("GPU painters","Ekran kartının ressamları"), seg("pr.n", [[4, "4"], [16, "16"], [60, "60"]], n, PR.run), "raceCtl") +
     '<div class="row">' + (PR.run
       ? '<button class="btn" data-act="pone">' + t("Paint 1 pixel","1 piksel boya") + '</button><button class="btn ghost" data-act="pstop">' + t("Give up","Pes et") + '</button><b id="prT" style="font-family:var(--mono)"></b>'
       : '<button class="btn" data-act="paint">' + t("Start","Başlat") + '</button><span class="note">' + t(n + " painters finish in " + num(gs, 1) + " s.", n + " ressam " + num(gs, 1) + " sn'de bitirir.") + '</span>') + '</div>' +
-    '<div class="screen" style="margin-top:10px"><canvas id="cvP" class="' + (PR.run ? 'live' : '') + '" role="img" aria-label="' + t("Left: your picture. Right: the GPU's picture.","Sol: senin resmin. Sağ: GPU'nun resmi.") + '"></canvas></div>' +
-    '<div class="pcount"><div><b>' + t("You: 1 painter","Sen: 1 ressam") + '</b><span id="prL"></span> px</div><div><b>GPU: ' + n + ' ' + t("painters","ressam") + '</b><span id="prR"></span> px</div></div>' +
-    '<div class="fb ' + rf.c + '" aria-live="polite">' + rf.m + '</div>' +
+    '<div class="screen" style="margin-top:10px"><canvas id="cvP" class="' + (PR.run ? 'live' : '') + '" role="img" aria-label="' + t("Left: our picture. Right: the GPU's picture.","Sol: bizim resmimiz. Sağ: ekran kartının resmi.") + '"></canvas></div>' +
+    '<div class="pcount"><div><b>' + t("We: 1 painter","Biz: 1 ressam") + '</b><span id="prL"></span> px</div><div><b>' + t("GPU","Ekran kartı") + ': ' + n + ' ' + t("painters","ressam") + '</b><span id="prR"></span> px</div></div>' +
+    '<div class="fb ' + rf.c + '" id="rfb" aria-live="polite">' + rf.m + '</div>' +
     '<div class="board">' + board + '</div>' +
-    '<p class="note" style="margin-top:12px">' + t("A real computer works with the same idea. One CPU core is fast and clever. A CPU has about 4 to 16 cores. One GPU core is simple. But a GPU has thousands of them. Every pixel can be painted alone, so the work is easy to share.","Gerçek bilgisayar da aynı fikirle çalışır. Tek bir işlemci çekirdeği hızlı ve yeteneklidir. Bir işlemcide yaklaşık 4–16 çekirdek olur. Tek bir GPU çekirdeği basittir. Ama bir GPU'da bunlardan binlerce vardır. Her piksel tek başına boyanabilir, bu yüzden iş kolayca paylaştırılır.") + '</p></div>' +
+    '<p class="note" style="margin-top:12px">' + t("A real computer works with the same idea. One CPU core is fast and clever. A CPU has about 4 to 16 cores. One GPU core is simple. But a GPU has thousands of them. Every pixel can be painted alone, so the work is easy to share.","Gerçek bilgisayar da aynı fikirle çalışır. Tek bir işlemci çekirdeği hızlı ve yeteneklidir. Bir işlemcide yaklaşık 4–16 çekirdek olur. Ekran kartının tek bir çekirdeği basittir. Ama bir ekran kartında bunlardan binlerce vardır. Her piksel tek başına boyanabilir, bu yüzden iş kolayca paylaştırılır.") + '</p></div>' +
     words([["pixel","piksel"],["resolution","çözünürlük"],["graphics card (GPU)","ekran kartı"],["core","çekirdek"]]);
 }
 
@@ -606,7 +631,7 @@ function secVram(i){
   var used = vUsed(), over = used > S.v.card, segs = [{v:TEX[S.v.tex].gb, c:"#6ccbff", t:t("textures","dokular")}, {v:VRES[S.v.res].gb, c:"#c08bff", t:t("frames and other data","kareler ve öbür veriler")}];
   var rows = [1024, 2048, 4096].map(function(n){ return '<tr><td>' + n + ' × ' + n + '</td><td class="r">' + num(n * n * 4 / 1e6, 1) + ' MB</td></tr>'; }).join("");
   return kick(i) + '<h1>' + t("Will Ultra textures fit on this card?","Ultra dokular bu karta sığar mı?") + '</h1>' +
-    lines([t("A ","") + tm("texture","doku") + t(" is a picture on a 3D object: wood on a box, grass on the ground.",", 3B bir nesnenin üzerindeki resimdir: kutuda tahta, zeminde çimen."),
+    lines([t("A ","") + tm("texture","doku","Doku") + t(" is a picture on a 3D object: wood on a box, grass on the ground.",", 3B bir nesnenin üzerindeki resimdir: kutuda tahta, zeminde çimen."),
       t("While we play, textures wait in VRAM. VRAM is the memory on the graphics card.","Biz oynarken dokular VRAM'de bekler. VRAM, ekran kartının üzerindeki bellektir.")]) +
     task("Let's change the texture quality. We look at the boxes and the ground. Then we do the 3 missions.","Doku kalitesini değiştiriyoruz. Kutulara ve zemine bakalım. Sonra 3 görevi yapıyoruz.") +
     '<div class="play"><div class="pan">' + screen(i, t("The game with the chosen texture quality","Seçilen doku kalitesiyle oyun")) +
@@ -615,7 +640,7 @@ function secVram(i){
     '<div class="fb ' + (over ? 'bad' : 'ok') + '" id="vState">' + (over
       ? '<b>' + t("Not enough VRAM.","VRAM yetmiyor.") + '</b> ' + t(num(used - S.v.card, 1) + " GB does not fit. The game stutters. Or it shows blurry textures.", num(used - S.v.card, 1) + " GB sığmıyor. Oyun takılır. Ya da bulanık dokular gösterir.")
       : '<b>' + t("It fits.","Sığıyor.") + '</b> ' + t(num(S.v.card - used, 1) + " GB is free.", num(S.v.card - used, 1) + " GB boş.")) + '</div></div>' +
-    '<div class="pan edge"><h2>' + t("Graphics settings","Grafik ayarları") + '</h2>' +
+    '<div class="pan edge"><div class="mini' + (over ? ' bad' : '') + '" aria-hidden="true"><b>VRAM ' + num(used, 1) + ' / ' + S.v.card + ' GB</b> · ' + (over ? t("not enough: the game stutters","yetmiyor: oyun takılıyor") : t("it fits","sığıyor")) + meter(segs, S.v.card, 12) + '</div><h2>' + t("Graphics settings","Grafik ayarları") + '</h2>' +
     ctl(t("Graphics card memory (VRAM)","Ekran kartı belleği (VRAM)"), seg("v.card", CARDS.map(function(c){ return [c, c + " GB"]; }), S.v.card)) +
     ctl(t("Texture quality","Doku kalitesi"), seg("v.tex", TEX.map(function(x, j){ return [j, L(x.t)]; }), S.v.tex)) +
     ctl(tm("Resolution","Çözünürlük"), seg("v.res", VRES.map(function(x, j){ return [j, x.t]; }), S.v.res)) +
@@ -635,9 +660,9 @@ function secRam(i){
   for (q = 0; q < cap * 2; q++) ram += '<i' + (cells[q] ? ' style="background:' + cells[q] + ';border-color:' + cells[q] + '"' : '') + '></i>';
   for (q = cap * 2; q < cells.length; q++) ssd += '<i style="background-color:' + cells[q] + '"></i>';
   var apps = APPS.map(function(a){ var on = !!S.r.on[a.id];
-    return '<button class="app' + (on ? ' on' : '') + '" data-act="tog" data-id="' + a.id + '" aria-pressed="' + on + '"' + (a.fixed ? ' disabled' : '') + '><i style="background:' + a.c + '"></i><span>' + esc(L(a.t)) + '<br><small>' + num(a.gb, 1) + ' GB</small></span><em>' + (a.fixed ? t("ALWAYS","HEP AÇIK") : on ? t("ON","AÇIK") : t("OFF","KAPALI")) + '</em></button>'; }).join("");
+    return '<button class="app' + (on ? ' on' : '') + '" data-act="tog" data-id="' + a.id + '" aria-pressed="' + on + '"' + (a.fixed ? ' disabled' : '') + '><i style="background:' + a.c + '"></i><span>' + esc(L(a.t)) + '<br><small>' + num(a.gb, 1) + ' GB</small></span><em>' + (a.fixed ? t("always on","hep açık") : on ? t("on","açık") : t("off","kapalı")) + '</em></button>'; }).join("");
   return kick(i) + '<h1>' + t("What else is using our RAM?","RAM'imizi başka ne kullanıyor?") + '</h1>' +
-    lines([t("RAM is the computer's ","RAM, bilgisayarın ") + tm("working memory","geçici bellek") + t(".", "idir."),
+    lines([t("RAM is the computer's ","RAM, bilgisayarın ") + tm("working memory","geçici bellek","geçici belleğidir") + t(".", "."),
       t("The game is in RAM: its map, its sounds, its rules.","Oyun RAM'dedir: haritası, sesleri, kuralları."),
       t("But the operating system and all our open programs are in RAM too.","Ama işletim sistemi ve açık bütün programlarımız da RAM'dedir.")]) +
     task("We tap programs to start or close them. Let's watch the blocks. Then we do the 3 missions.","Programları açmak ya da kapatmak için dokunuyoruz. Bloklara bakalım. Sonra 3 görevi yapıyoruz.") +
@@ -647,44 +672,45 @@ function secRam(i){
     '<div class="fb ' + (over ? 'bad' : 'ok') + '" id="rState">' + (over
       ? '<b>' + t("RAM is full.","RAM doldu.") + '</b> ' + t("The computer moves some data to the SSD. This is called paging. The SSD is much slower than RAM. So the game freezes again and again.","Bilgisayar bir kısım veriyi SSD'ye taşır. Buna sayfalama (paging) denir. SSD, RAM'den çok daha yavaştır. Bu yüzden oyun tekrar tekrar donar.")
       : '<b>' + t("Everything fits.","Hepsi sığıyor.") + '</b> ' + t(num(cap - used, 1) + " GB is free.", num(cap - used, 1) + " GB boş.")) + '</div></div>' +
-    '<div class="pan edge"><h2>' + t("Running programs","Çalışan programlar") + '</h2>' +
+    '<div class="pan edge"><div class="mini' + (over ? ' bad' : '') + '" aria-hidden="true"><b>RAM ' + num(used, 1) + ' / ' + cap + ' GB</b> · ' + (!S.r.on.game ? t("game closed","oyun kapalı") : over ? t("full: the game freezes","doldu: oyun donuyor") : t("it fits: the game runs","sığıyor: oyun akıyor")) + '<div class="cells">' + ram + '</div>' + (over ? '<div class="cells ssd">' + ssd + '</div>' : '') + '</div><h2>' + t("Running programs","Çalışan programlar") + '</h2>' +
     ctl(t("RAM in this computer","Bu bilgisayardaki RAM"), seg("r.size", [[8, "8 GB"], [16, "16 GB"]], S.r.size)) +
     '<div class="apps">' + apps + '</div>' +
     '<p class="note" style="margin-top:10px">' + t("Example sizes. Real programs are different.","Örnek boyutlar. Gerçek programlar farklıdır.") + '</p></div></div>' +
     '<div class="pan">' + misUI("r") + '</div>' +
-    '<p class="note">' + t("RAM and VRAM are two different memories. RAM is on the motherboard. All programs share it. VRAM is on the graphics card. Only the GPU uses it. A computer without a graphics card uses part of its RAM as VRAM.","RAM ile VRAM iki ayrı bellektir. RAM anakarttadır. Bütün programlar onu paylaşır. VRAM ekran kartındadır. Onu yalnız GPU kullanır. Ekran kartı olmayan bir bilgisayar RAM'inin bir bölümünü VRAM olarak kullanır.") + '</p>' +
+    '<p class="note">' + t("RAM and VRAM are two different memories. RAM is on the motherboard. All programs share it. VRAM is on the graphics card. Only the GPU uses it. A computer without a graphics card uses part of its RAM as VRAM.","RAM ile VRAM iki ayrı bellektir. RAM anakarttadır. Bütün programlar onu paylaşır. VRAM ekran kartındadır. Onu yalnız ekran kartı kullanır. Ekran kartı olmayan bir bilgisayar RAM'inin bir bölümünü VRAM olarak kullanır.") + '</p>' +
     words([["working memory (RAM)","geçici bellek"],["paging","sayfalama"],["operating system","işletim sistemi"],["to freeze","donmak"]]);
 }
 
 function bnOut(){
   var c = S.b.cpu, g = S.b.gpu, m = Math.max(c, g), fps = 1000 / m;
   function bar(lbl, v, slow){ return '<div class="lane"><b>' + lbl + '</b><div class="track"><div class="bar" style="width:' + (v / 40 * 100) + '%;background:' + (slow ? '#ff6b5e' : '#6ccbff') + '"></div></div><span class="t">' + v + ' ms</span></div>'; }
-  var who = c === g ? t("No bottleneck. Nobody waits.","Darboğaz yok. Kimse beklemiyor.") : c > g ? t("Bottleneck: CPU. The GPU waits.","Darboğaz: işlemci. GPU bekliyor.") : t("Bottleneck: GPU. The CPU waits.","Darboğaz: GPU. İşlemci bekliyor.");
-  return bar(t("CPU","İşlemci"), c, c > g) + bar("GPU", g, g > c) +
+  var who = c === g ? t("No bottleneck. Nobody waits.","Darboğaz yok. Kimse beklemiyor.") : c > g ? t("Bottleneck: CPU. The GPU waits.","Darboğaz: işlemci. Ekran kartı bekliyor.") : t("Bottleneck: GPU. The CPU waits.","Darboğaz: ekran kartı. İşlemci bekliyor.");
+  return bar(t("CPU","İşlemci"), c, c > g) + bar(t("GPU","Ekran kartı"), g, g > c) +
     '<div class="big' + (fps >= 50 ? '' : fps >= 28 ? ' amb' : ' bad') + '" id="bnFps">' + nfps(fps) + ' fps</div><div class="sub"><code>1000 ms ÷ ' + m + ' ms</code></div>' +
     '<div class="fb ' + (c === g ? 'ok' : 'bad') + '" id="bnWho">' + who + '</div>';
 }
+function bnMini(){ var c = S.b.cpu, g = S.b.gpu; return '<b>' + nfps(1000 / Math.max(c, g)) + ' fps</b> · ' + (c === g ? t("no bottleneck","darboğaz yok") : c > g ? t("bottleneck: CPU","darboğaz: işlemci") : t("bottleneck: GPU","darboğaz: ekran kartı")); }
 function slider(k, lbl, hint){ return '<label class="sl"><span>' + lbl + ': <b id="sv-' + k + '">' + S.b[k] + ' ms</b></span><small>' + hint + '</small><input type="range" min="2" max="40" step="1" value="' + S.b[k] + '" data-sl="' + k + '"></label>'; }
 function secCpu(i){
   var pf = S.bpred == null ? {c:"", m:t("Let's choose one answer. Then we test it with the sliders.","Bir cevap seçelim. Sonra sürgülerle sınayalım.")}
-    : S.mis.b[0] ? (S.bpred === 40 ? {c:"ok", m:"<b>" + t("You were right.","Haklıydın.") + "</b> " + t("40 fps before, 40 fps after.","Önce 40 fps, sonra 40 fps.")} : {c:"bad", m:"<b>" + t("Surprise.","Sürpriz.") + "</b> " + t("You said " + S.bpred + " fps. The game stayed at 40 fps.", "Sen " + S.bpred + " fps demiştin. Oyun 40 fps'de kaldı.")})
-    : {c:"", m:t("You said " + S.bpred + " fps. Now let's do mission 1 and see.", "Sen " + S.bpred + " fps dedin. Şimdi 1. görevi yapalım ve görelim.")};
-  return kick(i) + '<h1>' + t("CPU or GPU: which one is slowing the game?","İşlemci mi, GPU mu: oyunu hangisi yavaşlatıyor?") + '</h1>' +
+    : S.mis.b[0] ? (S.bpred === 40 ? {c:"ok", m:"<b>" + t("The prediction was right.","Tahmin doğruydu.") + "</b> " + t("40 fps before, 40 fps after.","Önce 40 fps, sonra 40 fps.")} : {c:"bad", m:"<b>" + t("Surprise.","Sürpriz.") + "</b> " + t("We said " + S.bpred + " fps. The game stayed at 40 fps.", "Tahminimiz " + S.bpred + " fps idi. Oyun 40 fps'de kaldı.")})
+    : {c:"", m:t("We said " + S.bpred + " fps. Now let's do mission 1 and see.", "Tahminimiz " + S.bpred + " fps. Şimdi 1. görevi yapalım ve görelim.")};
+  return kick(i) + '<h1>' + t("CPU or GPU: which one is slowing the game?","İşlemci mi, ekran kartı mı: oyunu hangisi yavaşlatıyor?") + '</h1>' +
     lines([t("The CPU (","İşlemci (") + (S.lang === "tr" ? "CPU" : "işlemci") + t(") runs the game rules. It moves the enemies, checks the hits and reads our keys.",") oyun kurallarını çalıştırır. Düşmanları hareket ettirir, vuruşları kontrol eder ve tuşlarımızı okur."),
-      t("Then it tells the GPU what to draw.","Sonra GPU'ya neyi çizeceğini söyler.")]) +
+      t("Then it tells the GPU what to draw.","Sonra ekran kartına neyi çizeceğini söyler.")]) +
     '<div class="pan hot"><h2>' + t("Let's predict first","Önce tahmin edelim") + '</h2>' +
-    '<p>' + t("This game runs at 40 fps. The CPU needs 25 ms for a frame. The GPU needs 8 ms. A friend says: \"Buy a graphics card that is two times faster!\"","Bu oyun 40 fps'de çalışıyor. İşlemci bir kare için 25 ms istiyor. GPU 8 ms istiyor. Bir arkadaşımız diyor ki: \"İki kat hızlı bir ekran kartı al!\"") + '</p>' +
+    '<p>' + t("This game runs at 40 fps. The CPU needs 25 ms for a frame. The GPU needs 8 ms. A friend says: \"Buy a graphics card that is two times faster!\"","Bu oyun 40 fps'de çalışıyor. İşlemci bir kare için 25 ms istiyor. Ekran kartı 8 ms istiyor. Bir arkadaşımız diyor ki: \"İki kat hızlı bir ekran kartı al!\"") + '</p>' +
     '<p><b>' + t("With the faster graphics card, what will the frame rate be?","Hızlı ekran kartıyla kare hızı kaç olur?") + '</b></p>' +
     '<div class="seg">' + [40, 60, 80].map(function(x){ return '<button class="sbtn' + (S.bpred === x ? ' on' : '') + '" data-act="bpred" data-v="' + x + '"' + (S.bpred != null ? ' disabled' : '') + '>' + x + ' fps</button>'; }).join("") + '</div>' +
-    '<div class="fb ' + pf.c + '" aria-live="polite">' + pf.m + '</div></div>' +
+    '<div class="fb ' + pf.c + '" id="bpfb" aria-live="polite">' + pf.m + '</div></div>' +
     '<div class="play"><div class="pan">' + screen(i, t("The game. Its frame rate follows the two sliders.","Oyun. Kare hızı iki sürgüye göre değişir.")) + '</div>' +
-    '<div class="pan edge"><h2>' + t("Work for one frame","Bir kare için iş") + '</h2>' +
+    '<div class="pan edge"><div class="mini" id="bnMini" aria-hidden="true">' + bnMini() + '</div><h2>' + t("Work for one frame","Bir kare için iş") + '</h2>' +
     slider("cpu", t("CPU","İşlemci"), t("more enemies = more CPU work","daha çok düşman = daha çok işlemci işi")) +
-    slider("gpu", "GPU", t("more effects and pixels = more GPU work","daha çok efekt ve piksel = daha çok GPU işi")) +
+    slider("gpu", t("GPU","Ekran kartı"), t("more effects and pixels = more GPU work","daha çok efekt ve piksel = daha çok ekran kartı işi")) +
     '<div id="bnOut">' + bnOut() + '</div></div></div>' +
     '<div class="pan">' + misUI("b") + '</div>' +
     lines([t("The slower part decides the frame rate. It is called the ","Kare hızını yavaş olan parça belirler. Ona ") + tm("bottleneck","darboğaz") + t(".", " denir.")]) +
-    '<p class="note">' + t("This is a simple model. The CPU prepares the next frame while the GPU draws this one. So the frame time is the bigger number. Real games are more complex. The idea is the same.","Bu basit bir modeldir. GPU bu kareyi çizerken işlemci sonraki kareyi hazırlar. Bu yüzden kare süresi büyük olan sayıdır. Gerçek oyunlar daha karmaşıktır. Fikir aynıdır.") + '</p>' +
+    '<p class="note">' + t("This is a simple model. The CPU prepares the next frame while the GPU draws this one. So the frame time is the bigger number. Real games are more complex. The idea is the same.","Bu basit bir modeldir. Ekran kartı bu kareyi çizerken işlemci sonraki kareyi hazırlar. Bu yüzden kare süresi büyük olan sayıdır. Gerçek oyunlar daha karmaşıktır. Fikir aynıdır.") + '</p>' +
     words([["bottleneck","darboğaz"],["CPU","işlemci"],["enemy","düşman"],["to wait","beklemek"]]);
 }
 
@@ -692,26 +718,27 @@ function secLoad(i){
   var lanes = LANES.map(function(l){ var sec = GAME_MB / l.mbs;
     return '<div class="lane"><b>' + esc(L(l.t)) + '</b><div class="track"><div class="bar" data-s="' + sec + '" style="background:' + l.c + ';' + (S.race ? 'width:100%' : '') + '"></div></div><span class="t" style="visibility:' + (S.race ? 'visible' : 'hidden') + '">' + num(sec, 1) + ' ' + t("s","sn") + '</span></div>'; }).join("");
   var f = OFB || {c:"", m:t("Let's tap the first step.","İlk adıma dokunalım.")};
-  if (S.order.length === STEPS.length) f = {c:"ok", m:"<b>" + t("Correct.","Doğru.") + "</b> " + t("Mouse, CPU, GPU, monitor.","Fare, işlemci, GPU, monitör.")};
+  if (S.order.length === STEPS.length) f = {c:"ok", m:"<b>" + t("Correct.","Doğru.") + "</b> " + t("Mouse, CPU, GPU, monitor.","Fare, işlemci, ekran kartı, monitör.")};
   var ord = SHUF.map(function(j){ var k = S.order.indexOf(j); return '<button class="obtn' + (k >= 0 ? ' ok' : '') + '" data-act="ord" data-i="' + j + '"><span class="n">' + (k >= 0 ? (k+1) + '.' : '') + '</span> ' + esc(L(STEPS[j])) + '</button>'; }).join("");
-  var ft = 1000 / S.lat, parts = [[t("Mouse","Fare"), 2], [t("CPU: 1 frame","İşlemci: 1 kare"), ft], [t("GPU: 1 frame","GPU: 1 kare"), ft], [t("Monitor","Monitör"), 5]], total = 2 + 2 * ft + 5;
+  var ft = 1000 / S.lat, parts = [[t("Mouse","Fare"), 2], [t("CPU: 1 frame","İşlemci: 1 kare"), ft], [t("GPU: 1 frame","Ekran kartı: 1 kare"), ft], [t("Monitor","Monitör"), 5]], total = 2 + 2 * ft + 5;
   return kick(i) + '<h1>' + t("Why is the loading screen so long?","Yükleme ekranı neden bu kadar uzun?") + '</h1>' +
     lines([t("The game files are on an SSD or a hard disk. This is called ","Oyun dosyaları bir SSD'de ya da sabit diskte durur. Buna ") + tm("storage","depolama") + t(".", " denir."),
-      t("To start a level, the computer copies the files into RAM and VRAM. We wait.","Bir bölümü başlatmak için bilgisayar dosyaları RAM'e ve VRAM'e kopyalar. Biz bekleriz."),
+      t("To open a map, the computer copies the files into RAM and VRAM. We wait.","Bir haritayı açmak için bilgisayar dosyaları RAM'e ve VRAM'e kopyalar. Biz bekleriz."),
       t("That is the ","Buna ") + tm("loading screen","yükleme ekranı") + t(".", " denir.")]) +
-    task("1. Let's load the level from three drives. 2. We put the path of a mouse click in order.","1. Bölümü üç ayrı sürücüden yüklüyoruz. 2. Bir fare tıklamasının yolunu sıraya koyalım.") +
-    '<div class="loadscr"><div class="row" style="justify-content:space-between"><h3>' + t("Loading level 3","Bölüm 3 yükleniyor") + ' · 10 GB</h3><button class="btn" data-act="race">' + t("Load","Yükle") + '</button></div>' + lanes +
+    task("1. Let's load the map from three drives. 2. We put the path of a mouse click in order.","1. Haritayı üç ayrı sürücüden yüklüyoruz. 2. Bir fare tıklamasının yolunu sıraya koyalım.") +
+    '<div class="loadscr"><div class="row" style="justify-content:space-between"><h3>' + t("Loading map 3","Harita 3 yükleniyor") + ' · 10 GB</h3><button class="btn" data-act="race">' + t("Load","Yükle") + '</button></div>' + lanes +
+    '<p class="note">' + t("SATA and NVMe are two ways to connect an SSD to the computer. NVMe is newer and faster.","SATA ve NVMe, SSD'nin bilgisayara bağlanma biçimleridir. NVMe daha yenidir ve daha hızlıdır.") + '</p>' +
     '<p class="note">' + t("Typical read speeds: HDD about 150 MB/s, SATA SSD about 550 MB/s, NVMe SSD about 3,500 MB/s. Time = 10,000 MB ÷ speed. The bars run 10 times faster than real time. In a real game the CPU must also unpack the files, so the difference is often smaller.","Tipik okuma hızları: HDD yaklaşık 150 MB/sn, SATA SSD yaklaşık 550 MB/sn, NVMe SSD yaklaşık 3.500 MB/sn. Süre = 10.000 MB ÷ hız. Çubuklar gerçek zamandan 10 kat hızlı ilerler. Gerçek oyunda işlemcinin dosyaları açması da gerekir, bu yüzden fark çoğu zaman daha küçüktür.") + '</p>' +
     '<p class="note">' + t("An SSD makes loading short. It does not paint pixels. So it does not give us more fps.","SSD yüklemeyi kısaltır. Piksel boyamaz. Bu yüzden bize daha çok fps vermez.") + '</p></div>' +
     '<div class="pan edge"><h2>' + t("From our click to the screen","Tıklamamızdan ekrana") + '</h2>' +
-    '<div class="chain"><span>' + t("MOUSE","FARE") + '</span><i>→</i><span>' + t("CPU","İŞLEMCİ") + '</span><i>→</i><span>GPU</span><i>→</i><span>' + t("MONITOR","MONİTÖR") + '</span></div>' +
-    '<p>' + t("Let's tap the steps from first to last.","Adımlara ilkinden sonuncusuna doğru dokunalım.") + '</p><div class="order">' + ord + '</div><div class="fb ' + f.c + '" aria-live="polite">' + f.m + '</div></div>' +
+    '<div class="chain"><span>' + t("Mouse","Fare") + '</span><i>→</i><span>' + t("CPU","İşlemci") + '</span><i>→</i><span>' + t("GPU","Ekran kartı") + '</span><i>→</i><span>' + t("Monitor","Monitör") + '</span></div>' +
+    '<p>' + t("Let's tap the steps from first to last.","Adımlara ilkinden sonuncusuna doğru dokunalım.") + '</p><div class="order">' + ord + '</div><div class="fb ' + f.c + '" id="ofb" aria-live="polite">' + f.m + '</div></div>' +
     '<div class="pan"><h2>' + t("How long is this path?","Bu yol ne kadar sürer?") + '</h2>' +
     '<p>' + t("The time from our click to the picture is called ","Tıklamamızdan görüntüye kadar geçen süreye ") + tm("input lag","giriş gecikmesi") + t(".", " denir.") + '</p>' +
     ctl(tm("Frame rate","Kare hızı"), seg("lat", [[30, "30 fps"], [60, "60 fps"], [120, "120 fps"]], S.lat)) +
     '<div class="big' + (S.lat >= 60 ? '' : ' amb') + '" id="latT">' + num(total, 1) + ' ms</div><div class="sub">' + t("example input lag","örnek giriş gecikmesi") + '</div>' +
     '<table>' + parts.map(function(p){ return '<tr><td>' + esc(p[0]) + '</td><td class="r">' + num(p[1], 1) + ' ms</td></tr>'; }).join("") + '</table>' +
-    '<p class="note" style="margin-top:10px">' + t("A simple example. Mouse 2 ms and monitor 5 ms are example values. The CPU and the GPU each need one frame time. More fps means a faster reaction.","Basit bir örnek. Fare 2 ms ve monitör 5 ms örnek değerlerdir. İşlemci ve GPU birer kare süresi ister. Daha çok fps, daha hızlı tepki demektir.") + '</p></div>' +
+    '<p class="note" style="margin-top:10px">' + t("A simple example. Mouse 2 ms and monitor 5 ms are example values. The CPU and the GPU each need one frame time. More fps means a faster reaction.","Basit bir örnek. Fare 2 ms ve monitör 5 ms örnek değerlerdir. İşlemci ve ekran kartı birer kare süresi ister. Daha çok fps, daha hızlı tepki demektir.") + '</p></div>' +
     words([["storage","depolama"],["loading screen","yükleme ekranı"],["input lag","giriş gecikmesi"],["hard disk","sabit disk"]]);
 }
 
@@ -723,53 +750,56 @@ function spent(){ return S.start ? fmt((S.qtime || Date.now()) - S.start) : "-";
 function resultLine(){
   var doneN = SECS.filter(function(s){ return S.done[s.id]; }).length;
   return "Games & Hardware L03 | " + t("name","ad") + ": " + (S.name.trim() || "-") + " | " + t("class","sınıf") + ": " + (S.cls.trim() || "-") + " | " + t("quiz","test") + ": " + qScore() + "/" + QUIZ.length +
-    " | " + t("levels","bölüm") + ": " + doneN + "/" + SECS.length + " | " + t("first try","ilk deneme") + ": " + firstAcc() + " | " + t("date","tarih") + ": " + (S.qtime ? when(S.qtime) : "-") + " | " + t("time","süre") + ": " + spent();
+    " | " + t("parts","bölüm") + ": " + doneN + "/" + SECS.length + " | " + t("first try","ilk deneme") + ": " + firstAcc() + " | " + t("date","tarih") + ": " + (S.qtime ? when(S.qtime) : "-") + " | " + t("time","süre") + ": " + spent();
 }
 function resultCard(){
-  var quizDone = qCount() === QUIZ.length, named = !!S.name.trim(), score = qScore(), doneN = SECS.filter(function(s){ return S.done[s.id]; }).length;
-  if (!quizDone) return '<p class="note">' + t("Finish the quiz. Your result card will appear here.","Testi bitir. Sonuç kartın burada görünecek.") + '</p>';
-  if (!named) return '<div class="fb bad"><b>' + t("Name missing.","Ad eksik.") + '</b> ' + t("Write your name above to get your result.","Sonucunu almak için yukarıya adını yaz.") + '</div>';
+  var score = qScore(), doneN = SECS.filter(function(s){ return S.done[s.id]; }).length;
+  if (!S.qdone) return '<p class="note">' + t("The result card appears here when we finish the quiz.","Testi bitirince sonuç kartı burada görünür.") + '</p>';
   return '<div class="rcard"><div class="rname">' + esc(S.name.trim()) + (S.cls.trim() ? ' <small>' + esc(S.cls.trim()) + '</small>' : '') + '</div>' +
     '<div class="big' + (score >= 6 ? '' : ' amb') + '">' + score + ' / ' + QUIZ.length + '</div><div class="sub">' + t("quiz score","test puanı") + '</div>' +
-    '<div class="sum"><div class="stat"><b>' + doneN + '/' + SECS.length + '</b><span>' + t("levels","bölüm") + '</span></div>' +
+    '<div class="sum"><div class="stat"><b>' + doneN + '/' + SECS.length + '</b><span>' + t("parts","bölüm") + '</span></div>' +
     '<div class="stat"><b>' + firstAcc() + '</b><span>' + t("right on the first try","ilk denemede doğru") + '</span></div>' +
     '<div class="stat"><b>' + spent() + '</b><span>' + t("time spent","harcanan süre") + '</span></div>' +
     '<div class="stat"><b style="font-size:15px">' + esc(when(S.qtime)) + '</b><span>' + t("date and time","tarih ve saat") + '</span></div></div></div>' +
     '<textarea id="result" rows="5" readonly>' + esc(resultLine()) + '</textarea>' +
     '<div class="row" style="margin-top:8px"><button class="btn" data-act="copy">' + t("Copy result","Sonucu kopyala") + '</button><span class="note" id="copied"></span></div>' +
-    '<p class="note" style="margin-top:8px">' + t("Take a screenshot or copy the line for your teacher.","Öğretmenin için ekran görüntüsü al ya da satırı kopyala.") + '</p>';
+    '<p class="note" style="margin-top:8px">' + t("Let's take a screenshot or copy the line for our teacher.","Öğretmenimiz için ekran görüntüsü alalım ya da satırı kopyalayalım.") + '</p>';
 }
 function secFinal(i){
-  var answered = qCount(), score = qScore(), named = !!S.name.trim();
+  var answered = qCount(), score = qScore(), named = !!S.name.trim(), fin = !!S.qdone;
   var pf = TFB || (S.pm >= PM.length ? {c:"ok", m:"<b>" + t("All five PCs fixed.","Beş bilgisayar da onarıldı.") + "</b>"} : {c:"", m:t("Which part has the problem? Let's tap it.","Sorun hangi parçada? Ona dokunalım.")});
   var tk = S.pm < PM.length ? '<div class="ticket"><small>' + t("Player","Oyuncu") + ' ' + (S.pm + 1) + ' / ' + PM.length + '</small><q>' + esc(L(PM[S.pm].s)) + '</q></div><div class="picks">' + PARTS5.map(function(p, j){ return '<button class="pick" data-act="tk" data-v="' + j + '">' + esc(L(p)) + '</button>'; }).join("") + '</div>' : '';
-  var qi = QSHOW != null ? QSHOW : answered, quiz = "";
-  if (qi < QUIZ.length) { var x = QUIZ[qi], shown = S.quiz[qi] != null;
-    quiz = '<h3>' + t("Question","Soru") + ' ' + (qi + 1) + ' / ' + QUIZ.length + '</h3><p style="font-size:19px">' + esc(L(x.q)) + '</p><div class="opts">' + x.o.map(function(o, j){ var c = shown ? (j === x.a ? ' ok' : S.quiz[qi] == j ? ' bad' : '') : '';
-      return '<button class="opt' + c + '" data-act="bq" data-q="' + qi + '" data-o="' + j + '"' + (named ? '' : ' disabled') + '><b>' + "ABCD"[j] + '</b><span>' + esc(L(o)) + '</span></button>'; }).join("") + '</div>' +
-      '<p class="note" id="qlock" style="margin-top:8px' + (named ? ';display:none' : '') + '">' + t("Write your name first. Then you can answer.","Önce adını yaz. Sonra cevaplayabilirsin.") + '</p>' +
-      (shown ? '<div class="fb ' + (S.quiz[qi] == x.a ? 'ok' : 'bad') + '"><b>' + (S.quiz[qi] == x.a ? t("Correct.","Doğru.") : t("Not correct.","Yanlış.")) + '</b> ' + esc(L(x.w)) + '</div><div class="row" style="margin-top:10px"><button class="btn" data-act="bnext">' + (qi + 1 < QUIZ.length ? t("Next question","Sonraki soru") : t("See my result","Sonucumu gör")) + '</button></div>' : '');
-  } else quiz = '<div class="fb ok"><b>' + t("Quiz finished","Test bitti") + ' · ' + score + ' / ' + QUIZ.length + '</b></div>';
-  var hp = QUIZ.map(function(q, j){ return '<i class="' + (S.quiz[j] == null ? '' : S.quiz[j] == q.a ? 'w' : 'l') + '"></i>'; }).join("");
-  var en = VOCAB.map(function(v, j){ var ok = S.vocab.indexOf(j) >= 0; return '<button class="mbtn' + (ok ? ' ok' : '') + (VSEL.en === j ? ' sel' : '') + '" data-act="vm" data-side="en" data-id="' + j + '">' + esc(v[0]) + '</button>'; }).join("");
-  var tr = VSHUF.map(function(j){ var ok = S.vocab.indexOf(j) >= 0; return '<button class="mbtn' + (ok ? ' ok' : '') + (VSEL.tr === j ? ' sel' : '') + '" data-act="vm" data-side="tr" data-id="' + j + '">' + esc(VOCAB[j][1]) + '</button>'; }).join("");
+  var quiz = QUIZ.map(function(x, qi){
+    var right = S.quiz[qi] == x.a;
+    return '<div class="q" id="q' + qi + '"><h3>' + (qi + 1) + '. ' + esc(L(x.q)) + '</h3><div class="opts">' + x.o.map(function(o, j){
+      var c = fin ? (j === x.a ? ' ok' : S.quiz[qi] == j ? ' bad' : '') : (S.quiz[qi] == j ? ' sel' : '');
+      return '<button class="opt' + c + (named || fin ? '' : ' lock') + '" data-act="bq" data-q="' + qi + '" data-o="' + j + '" aria-pressed="' + (S.quiz[qi] == j) + '"' + (fin ? ' disabled' : '') + '><b>' + "ABCD"[j] + '</b><span>' + esc(L(o)) + '</span></button>'; }).join("") + '</div>' +
+      (fin ? '<p class="why ' + (right ? 'ok' : 'bad') + '"><b>' + (right ? t("Correct.","Doğru.") : t("Not correct.","Yanlış.")) + '</b> ' + esc(L(x.w)) + '</p>' : '') + '</div>';
+  }).join("");
+  var qf = QFB || {c:"", m:t("We can change our answers until we press Finish the quiz.","Testi bitir'e basana kadar cevaplarımızı değiştirebiliriz.")};
+  var hp = QUIZ.map(function(q, j){ return '<i class="' + (S.quiz[j] == null ? '' : !fin ? 'a' : S.quiz[j] == q.a ? 'w' : 'l') + '"></i>'; }).join("");
+  var en = VOCAB.map(function(v, j){ var ok = S.vocab.indexOf(j) >= 0; return '<button class="mbtn' + (ok ? ' ok' : '') + (VSEL.en === j ? ' sel' : '') + '" lang="en" data-act="vm" data-side="en" data-id="' + j + '">' + esc(v[0]) + '</button>'; }).join("");
+  var tr = VSHUF.map(function(j){ var ok = S.vocab.indexOf(j) >= 0; return '<button class="mbtn' + (ok ? ' ok' : '') + (VSEL.tr === j ? ' sel' : '') + '" lang="tr" data-act="vm" data-side="tr" data-id="' + j + '">' + esc(VOCAB[j][1]) + '</button>'; }).join("");
   return kick(i) + '<h1>' + t("Let's fix five gaming PCs. Then we take the quiz.","Beş oyun bilgisayarını onarıyoruz. Sonra testi çözüyoruz.") + '</h1>' +
-    '<div class="pan edge"><h2>' + t("Warm-up 1: help desk","Isınma 1: yardım masası") + ' · ' + S.pm + ' / ' + PM.length + '</h2>' + tk + '<div class="fb ' + pf.c + '" aria-live="polite">' + pf.m + '</div></div>' +
-    '<div class="pan"><h2>' + t("Warm-up 2: match the words","Isınma 2: kelimeleri eşleştir") + ' · ' + S.vocab.length + ' / ' + VOCAB.length + '</h2><p>' + t("We tap an English word. Then we tap the Turkish word.","Bir İngilizce kelimeye dokunuyoruz. Sonra Türkçesine dokunuyoruz.") + '</p><div class="match"><div class="col">' + en + '</div><div class="col">' + tr + '</div></div></div>' +
-    '<div class="pan hot" id="quizPan"><h2>' + t("Quiz: 8 questions","Test: 8 soru") + ' · ' + answered + ' / ' + QUIZ.length + '</h2>' +
-    '<div class="who"><label>' + t("Your name","Adın") + '<input data-f="name" value="' + esc(S.name) + '" autocomplete="off" maxlength="40"></label>' +
-    '<label>' + t("Class (optional)","Sınıf (isteğe bağlı)") + '<input data-f="cls" value="' + esc(S.cls) + '" autocomplete="off" maxlength="20" placeholder="Prep A"></label></div>' +
-    '<div class="hp" aria-hidden="true">' + hp + '</div>' + quiz + '</div>' +
-    '<div class="pan edge"><h2>' + t("Your result","Sonucun") + '</h2><div id="resBox">' + resultCard() + '</div></div>';
+    '<div class="pan edge"><h2>' + t("Warm-up 1: help desk","Isınma 1: yardım masası") + ' · ' + S.pm + ' / ' + PM.length + '</h2>' + tk + '<div class="fb ' + pf.c + '" id="tfb" aria-live="polite">' + pf.m + '</div></div>' +
+    '<div class="pan"><h2>' + t("Warm-up 2: let's match the words","Isınma 2: kelimeleri eşleştirelim") + ' · ' + S.vocab.length + ' / ' + VOCAB.length + '</h2><p>' + t("We tap an English word. Then we tap the Turkish word.","Bir İngilizce kelimeye dokunuyoruz. Sonra Türkçesine dokunuyoruz.") + '</p><div class="match"><div class="col">' + en + '</div><div class="col">' + tr + '</div></div></div>' +
+    '<div class="pan hot" id="quizPan"><h2>' + t("Quiz: 8 questions","Test: 8 soru") + ' · <span id="qans">' + answered + '</span> / ' + QUIZ.length + '</h2>' +
+    '<div class="who"><label>' + t("Your name","Adın") + '<input id="qname" data-f="name" value="' + esc(S.name) + '" autocomplete="off" maxlength="40"' + (fin ? ' disabled' : '') + '></label>' +
+    '<label>' + t("Class (optional)","Sınıf (isteğe bağlı)") + '<input data-f="cls" value="' + esc(S.cls) + '" autocomplete="off" maxlength="20" placeholder="Prep A"' + (fin ? ' disabled' : '') + '></label></div>' +
+    '<div class="fb bad" id="qlock" style="margin:0 0 12px' + (named || fin ? ';display:none' : '') + '">' + t("Let's write our name first. The questions open when the name is written.","Önce adımızı yazalım. Sorular ad yazılınca açılır.") + '</div>' +
+    '<div class="hp" aria-hidden="true">' + hp + '</div>' + quiz +
+    (fin ? '<div class="fb ok" id="qfb"><b>' + t("Quiz finished","Test bitti") + ' · ' + score + ' / ' + QUIZ.length + '</b></div>'
+      : '<div class="row" style="margin-top:12px"><button class="btn" data-act="qfin">' + t("Finish the quiz","Testi bitir") + '</button></div><div class="fb ' + qf.c + '" id="qfb" aria-live="polite">' + qf.m + '</div>') + '</div>' +
+    '<div class="pan edge" id="resPan"><h2>' + t("Our result","Sonucumuz") + '</h2><div id="resBox">' + resultCard() + '</div></div>';
 }
 
 var SECS = [
   {id:"frames", min:5, n:["Frames","Kareler"], f:secFrames},
-  {id:"gpu", min:7, n:["Pixels and the GPU","Pikseller ve GPU"], f:secGpu},
+  {id:"gpu", min:7, n:["Pixels and the GPU","Pikseller ve ekran kartı"], f:secGpu},
   {id:"vram", min:5, n:["Textures and VRAM","Dokular ve VRAM"], f:secVram},
   {id:"ram", min:6, n:["RAM","RAM"], f:secRam},
   {id:"cpu", min:6, n:["CPU and bottleneck","İşlemci ve darboğaz"], f:secCpu},
-  {id:"load", min:5, n:["Loading and input","Yükleme ve girdi"], f:secLoad},
+  {id:"load", min:5, n:["Loading and input lag","Yükleme ve giriş gecikmesi"], f:secLoad},
   {id:"final", min:6, n:["Final quiz","Son test"], f:secFinal}
 ];
 
@@ -777,10 +807,10 @@ var SECS = [
 function fmt(ms){ var s = Math.max(0, Math.floor(ms / 1000)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
 function navFoot(i){
   return '<div class="foot">' + (i > 0 ? '<button class="btn ghost" data-act="goto" data-i="' + (i-1) + '">' + t("Back","Geri") + '</button>' : '<span></span>') +
-    (i < SECS.length - 1 ? '<button class="btn" data-act="goto" data-i="' + (i+1) + '">' + t("Next level","Sonraki bölüm") + '</button>' : '') + '</div>';
+    (i < SECS.length - 1 ? '<button class="btn" data-act="goto" data-i="' + (i+1) + '">' + t("Next part","Sonraki bölüm") + '</button>' : '') + '</div>';
 }
 function renderTabs(){
-  $("tabs").innerHTML = SECS.map(function(s, i){ return '<button class="lvl' + (i === S.tab ? ' on' : '') + (S.done[s.id] ? ' done' : '') + '" data-act="goto" data-i="' + i + '"' + (i === S.tab ? ' aria-current="page"' : '') + '><small>0' + (i+1) + ' · ' + s.min + ' ' + t("MIN","DK") + '</small><b>' + esc(L(s.n)) + '</b></button>'; }).join("");
+  $("tabs").innerHTML = SECS.map(function(s, i){ return '<button class="lvl' + (i === S.tab ? ' on' : '') + (S.done[s.id] ? ' done' : '') + '" data-act="goto" data-i="' + i + '"' + (i === S.tab ? ' aria-current="page"' : '') + '><small>' + t("Part","Bölüm") + ' ' + (i+1) + ' · ' + s.min + ' ' + t("min","dk") + '</small><b>' + esc(L(s.n)) + '</b></button>'; }).join("");
   $("xp").innerHTML = SECS.map(function(s){ return '<i class="' + (S.done[s.id] ? 'f' : '') + '"></i>'; }).join("");
 }
 function renderHeader(){
@@ -790,9 +820,24 @@ function renderHeader(){
   $("startBtn").textContent = S.start ? t("Restart","Baştan") : t("Start lesson","Derse başla");
   [].forEach.call(document.querySelectorAll("[data-lang]"), function(b){ b.setAttribute("aria-pressed", String(b.dataset.lang === S.lang)); });
   var n = SECS.filter(function(s){ return S.done[s.id]; }).length;
-  $("menuT").textContent = t("Levels","Bölümler");
-  $("prog").textContent = n + " / " + SECS.length + " " + t("levels complete","bölüm tamam");
-  tick();
+  $("menuT").textContent = t("Parts","Bölümler");
+  $("prog").textContent = n + " / " + SECS.length + " " + t("parts complete","bölüm tamam");
+  tick(); hudH();
+}
+function hudH(){ var h = document.querySelector(".hud"); if (h) document.documentElement.style.setProperty("--hudh", h.offsetHeight + "px"); }
+window.addEventListener("resize", hudH);
+function reveal(){
+  var root = "#sec-" + S.tab + " ", el;
+  if (FOCUS) { el = document.querySelector(root + FOCUS); if (el) { el.scrollIntoView({block:"center"}); try { el.focus({preventScroll:true}); } catch (e) {} } }
+  else if (SHOW) { el = document.querySelector(root + SHOW.s); if (el) el.scrollIntoView({block:SHOW.b || "nearest"}); }
+  FOCUS = null; SHOW = null;
+}
+function gotoTab(n){
+  if (n === S.tab) return;
+  if (PR.run) endRace(false);
+  G.on = false; GFB = null;
+  $("sec-" + S.tab).classList.remove("on"); S.tab = n; $("sec-" + n).classList.add("on");
+  save(); renderSection(n); renderTabs(); window.scrollTo(0, 0); kickAnim();
 }
 function renderSection(i){
   var el = $("sec-" + i);
@@ -803,12 +848,12 @@ function renderSection(i){
 function renderFooter(){
   var flow = [
     ["0–5","Frames. Show 15 fps and 60 fps on the projector. Ask: which one do you want to play? Students do the 3 mystery rounds.","Kareler. Projeksiyonda 15 ve 60 fps'yi gösterin. Sorun: hangisinde oynamak istersin? Öğrenciler 3 gizemli turu yapar."],
-    ["5–12","Pixels and the GPU. Students guess the 4K answer first. Then everybody races 4 painters and 60 painters. Ask: who can beat 16?","Pikseller ve GPU. Öğrenciler önce 4K cevabını tahmin eder. Sonra herkes 4 ve 60 ressamla yarışır. Sorun: 16'yı kim geçebilir?"],
+    ["5–12","Pixels and the GPU. Students guess the 4K answer first. Then everybody races 4 painters and 60 painters. Ask: who can beat 16?","Pikseller ve ekran kartı. Öğrenciler önce 4K cevabını tahmin eder. Sonra herkes 4 ve 60 ressamla yarışır. Sorun: 16'yı kim geçebilir?"],
     ["12–17","Textures and VRAM. Three missions. Ask: why does Ultra fit only at 1080p on the 8 GB card?","Dokular ve VRAM. Üç görev. Sorun: 8 GB kartta Ultra neden yalnız 1080p'de sığıyor?"],
     ["17–23","RAM. Three missions. Talk about paging: why is the SSD not a second RAM?","RAM. Üç görev. Sayfalamayı konuşun: SSD neden ikinci bir RAM değildir?"],
-    ["23–29","CPU and bottleneck. THE KEY MOMENT. Take a hands-up vote on the prediction (40, 60 or 80 fps) before anyone moves a slider. Then mission 1: the faster GPU changes nothing. Let pairs explain why.","İşlemci ve darboğaz. KİLİT AN. Kimse sürgüye dokunmadan tahmin için el kaldırarak oylama yapın (40, 60 ya da 80 fps). Sonra 1. görev: hızlı GPU hiçbir şeyi değiştirmez. İkililer nedenini birbirine anlatsın."],
+    ["23–29","CPU and bottleneck. THE KEY MOMENT. Take a hands-up vote on the prediction (40, 60 or 80 fps) before anyone moves a slider. Then mission 1: the faster GPU changes nothing. Let pairs explain why.","İşlemci ve darboğaz. KİLİT AN. Kimse sürgüye dokunmadan tahmin için el kaldırarak oylama yapın (40, 60 ya da 80 fps). Sonra 1. görev: hızlı ekran kartı hiçbir şeyi değiştirmez. İkililer nedenini birbirine anlatsın."],
     ["29–34","Loading race and the path of a click.","Yükleme yarışı ve bir tıklamanın yolu."],
-    ["34–40","Final quiz. Two short warm-ups (help desk, words), then the 8-question quiz with name and class. Students show or copy the result card.","Son test. İki kısa ısınma (yardım masası, kelimeler), sonra ad ve sınıfla 8 soruluk test. Öğrenciler sonuç kartını gösterir ya da kopyalar."]
+    ["34–40","Final quiz. Two short warm-ups (help desk, words), then the 8-question quiz. The name comes first; answers can be changed until Finish the quiz. Students show or copy the result card.","Son test. İki kısa ısınma (yardım masası, kelimeler), sonra 8 soruluk test. Önce ad yazılır; cevaplar Testi bitir'e kadar değiştirilebilir. Öğrenciler sonuç kartını gösterir ya da kopyalar."]
   ].map(function(r){ return '<tr><td>' + r[0] + '</td><td>' + esc(t(r[1], r[2])) + '</td></tr>'; }).join("");
   var key = QUIZ.map(function(x, j){ return (j+1) + "-" + "ABCD"[x.a]; }).join(" · ");
   $("foot").innerHTML =
@@ -816,13 +861,13 @@ function renderFooter(){
     '<details><summary>' + t("Teacher: answer key","Öğretmen: cevap anahtarı") + '</summary>' +
     '<p>' + t("Quiz","Test") + ': ' + key + '</p>' +
     '<p>' + t("Mystery rounds: 15 fps, 60 fps, 30 fps. Guess: 4 times.","Gizemli turlar: 15 fps, 60 fps, 30 fps. Tahmin: 4 kat.") + '</p>' +
-    '<p>' + t("Painter race: the GPU needs 24 s with 4 painters, 6 s with 16 and 1.6 s with 60. A student can beat 4 painters by dragging. Nobody beats 60.","Ressam yarışı: GPU 4 ressamla 24 sn'de, 16 ressamla 6 sn'de, 60 ressamla 1,6 sn'de bitirir. Bir öğrenci sürükleyerek 4 ressamı geçebilir. 60'ı kimse geçemez.") + '</p>' +
+    '<p>' + t("Painter race: the GPU needs 24 s with 4 painters, 6 s with 16 and 1.6 s with 60. The race ends when the GPU finishes. A student can beat 4 painters by dragging. Nobody beats 60.","Ressam yarışı: ekran kartı 4 ressamla 24 sn'de, 16 ressamla 6 sn'de, 60 ressamla 1,6 sn'de bitirir. Ekran kartı bitirince yarış biter. Bir öğrenci sürükleyerek 4 ressamı geçebilir. 60'ı kimse geçemez.") + '</p>' +
     '<p>' + t("VRAM missions: 1 = Medium (3.8 GB), 2 = High (7.2 GB), 3 = 1080p (7.8 GB).","VRAM görevleri: 1 = Orta (3,8 GB), 2 = Yüksek (7,2 GB), 3 = 1080p (7,8 GB).") + '</p>' +
     '<p>' + t("RAM missions: 1 = system + game + voice chat + browser = 9 GB, more than 8 GB. 2 = game and voice chat open, total 8 GB or less. 3 = 16 GB, everything open (11 GB).","RAM görevleri: 1 = sistem + oyun + sesli sohbet + tarayıcı = 9 GB, 8 GB'tan fazla. 2 = oyun ve sesli sohbet açık, toplam 8 GB ya da az. 3 = 16 GB, her şey açık (11 GB).") + '</p>' +
-    '<p>' + t("Bottleneck prediction: 40 fps (no change). Missions: 1 = CPU stays at 25 ms, GPU at 4 ms or less. 2 = both sliders at 16 ms or less. 3 = GPU slider higher than CPU slider, and 33 ms or less.","Darboğaz tahmini: 40 fps (değişmez). Görevler: 1 = işlemci 25 ms'de kalır, GPU 4 ms ya da az. 2 = iki sürgü de 16 ms ya da az. 3 = GPU sürgüsü işlemci sürgüsünden yüksek ve 33 ms ya da az.") + '</p>' +
-    '<p>' + t("Click path: mouse button, signal to the computer, CPU, GPU, monitor.","Tıklamanın yolu: fare düğmesi, bilgisayara sinyal, işlemci, GPU, monitör.") + '</p>' +
-    '<p>' + t("Help desk: 4K = GPU. Long loading of a huge map = SSD + RAM. 200 enemies = CPU. Ultra textures = VRAM. 20 tabs = RAM.","Yardım masası: 4K = GPU. Kocaman haritanın uzun yüklenmesi = SSD + RAM. 200 düşman = işlemci. Ultra doku = VRAM. 20 sekme = RAM.") + '</p></details>' +
-    '<details><summary>' + t("About this page","Bu sayfa hakkında") + '</summary><p>' + t("Works offline in any modern browser. All drawings were made for this page. Progress, the name and the class are saved only in this browser on this device. Nothing is sent anywhere. The VRAM and RAM sizes, the input lag times and the drive speeds are example or typical values. They are not measurements of a real game. The stutter in the small game is simulated to show the idea. Pixel counts, frame times and texture sizes are calculated. Units are SI (1 GB = 1,000 MB). The animation stops when you leave its level. If your device asks for reduced motion, the game starts paused.","İnternetsiz, her güncel tarayıcıda çalışır. Tüm çizimler bu sayfa için yapıldı. İlerleme, ad ve sınıf yalnız bu cihazdaki bu tarayıcıda saklanır. Hiçbir yere gönderilmez. VRAM ve RAM boyutları, giriş gecikmesi süreleri ve sürücü hızları örnek ya da tipik değerlerdir. Gerçek bir oyunun ölçümü değildir. Küçük oyundaki takılma, fikri göstermek için benzetilmiştir. Piksel sayıları, kare süreleri ve doku boyutları hesaplanır. Birimler SI'dır (1 GB = 1.000 MB). Animasyon, bölümünden çıkınca durur. Cihazın azaltılmış hareket istiyorsa oyun duraklatılmış başlar.") + '</p></details>';
+    '<p>' + t("Bottleneck prediction: 40 fps (no change). Missions: 1 = CPU stays at 25 ms, GPU at 4 ms or less. 2 = both sliders at 16 ms or less. 3 = GPU slider higher than CPU slider, and 33 ms or less.","Darboğaz tahmini: 40 fps (değişmez). Görevler: 1 = işlemci 25 ms'de kalır, ekran kartı 4 ms ya da az. 2 = iki sürgü de 16 ms ya da az. 3 = ekran kartı sürgüsü işlemci sürgüsünden yüksek ve 33 ms ya da az.") + '</p>' +
+    '<p>' + t("Click path: mouse button, signal to the computer, CPU, GPU, monitor.","Tıklamanın yolu: fare düğmesi, bilgisayara sinyal, işlemci, ekran kartı, monitör.") + '</p>' +
+    '<p>' + t("Help desk: 4K = GPU. Long loading of a huge map = SSD (loading). 200 enemies = CPU. Ultra textures at the same resolution = VRAM. 20 tabs = RAM.","Yardım masası: 4K = ekran kartı. Kocaman haritanın uzun yüklenmesi = SSD (yükleme). 200 düşman = işlemci. Aynı çözünürlükte Ultra doku = VRAM. 20 sekme = RAM.") + '</p></details>' +
+    '<details><summary>' + t("About this page","Bu sayfa hakkında") + '</summary><p>' + t("Works offline in any modern browser. All drawings were made for this page. Progress, the name and the class are saved only in this browser on this device. Nothing is sent anywhere. The VRAM and RAM sizes, the input lag times and the drive speeds are example or typical values. They are not measurements of a real game. The stutter in the small game is simulated to show the idea. Pixel counts, frame times and texture sizes are calculated. Units are SI (1 GB = 1,000 MB). The animation stops when you leave its part. If your device asks for reduced motion, the game starts paused.","İnternetsiz, her güncel tarayıcıda çalışır. Tüm çizimler bu sayfa için yapıldı. İlerleme, ad ve sınıf yalnız bu cihazdaki bu tarayıcıda saklanır. Hiçbir yere gönderilmez. VRAM ve RAM boyutları, giriş gecikmesi süreleri ve sürücü hızları örnek ya da tipik değerlerdir. Gerçek bir oyunun ölçümü değildir. Küçük oyundaki takılma, fikri göstermek için benzetilmiştir. Piksel sayıları, kare süreleri ve doku boyutları hesaplanır. Birimler SI'dır (1 GB = 1.000 MB). Animasyon, bölümünden çıkınca durur. Cihazın azaltılmış hareket istiyorsa oyun duraklatılmış başlar.") + '</p></details>';
 }
 function renderAll(){
   renderHeader(); renderTabs(); renderFooter();
@@ -839,9 +884,9 @@ function checkDone(){
   if (misDone("r")) S.done.ram = true;
   if (misDone("b")) S.done.cpu = true;
   if (S.race && S.order.length === STEPS.length) S.done.load = true;
-  if (qCount() === QUIZ.length && S.vocab.length === VOCAB.length && S.pm >= PM.length) S.done.final = true;
+  if (S.qdone && S.vocab.length === VOCAB.length && S.pm >= PM.length) S.done.final = true;
 }
-function after(){ checkDone(); save(); renderSection(S.tab); renderTabs(); renderHeader(); kickAnim(); }
+function after(){ checkDone(); save(); renderSection(S.tab); renderTabs(); renderHeader(); kickAnim(); reveal(); }
 function first(k, ok){ if (!(k in S.first)) S.first[k] = ok; }
 
 document.addEventListener("click", function(ev){
@@ -849,19 +894,20 @@ document.addEventListener("click", function(ev){
   if (!el || el.disabled) return;
   if (el.dataset.lang) { S.lang = el.dataset.lang; save(); renderAll(); return; }
   if (el.id === "startBtn") {
-    if (!S.start) { S.start = Date.now(); save(); renderHeader(); return; }
+    if (!S.start) {
+      /* starts the timer, goes to the first task of Part 1 and says so */
+      S.start = Date.now(); STARTMSG = true; save(); renderHeader();
+      if (S.tab !== 0) gotoTab(0); else renderSection(0);
+      var sm = $("startMsg"); if (sm) sm.scrollIntoView({block:"start"});
+      return;
+    }
     if (confirm(t("Delete all answers and start again?","Tüm cevaplar silinsin ve baştan başlansın mı?"))) { localStorage.setItem(KEY, JSON.stringify({lang:S.lang})); location.reload(); }
     return;
   }
   var a = el.dataset.act, id, j, v;
-  if (!S.start && a !== "goto") S.start = Date.now();
   switch (a) {
     case "goto":
-      var n = +el.dataset.i; if (n === S.tab) return;
-      if (PR.run) endRace(false);
-      G.on = false; GFB = null;
-      $("sec-" + S.tab).classList.remove("on"); S.tab = n; $("sec-" + n).classList.add("on");
-      save(); renderSection(n); renderTabs(); window.scrollTo(0, 0); kickAnim(); return;
+      STARTMSG = false; gotoTab(+el.dataset.i); return;
     case "set":
       var p = el.dataset.p.split("."); v = +el.dataset.v;
       if (p.length === 1) S[p[0]] = v; else S[p[0]][p[1]] = v;
@@ -871,20 +917,20 @@ document.addEventListener("click", function(ev){
       break;
     case "pause": SC.paused = !SC.paused; break;
     case "stepf": var cfg = scCfg(); if (cfg && !cfg.off) { SC.clock = Math.max(SC.clock, SC.next); scAdvance(0, cfg); drawSc(); } return;
-    case "gstart": if (S.guess >= 3) return; G.on = true; GFB = null; break;
+    case "gstart": if (S.guess >= 3) return; G.on = true; GFB = null; SHOW = {s:".play", b:"start"}; break;
     case "guess":
-      if (!G.on) return; v = +el.dataset.v;
+      if (!G.on) return; v = +el.dataset.v; SHOW = {s:"#gfb"};
       if (v === GSEQ[S.guess]) { first("g" + S.guess, true); GFB = {c:"ok", m:"<b>" + t("Correct.","Doğru.") + "</b> " + v + " fps = " + num(1000 / v, 1) + " ms " + t("for one frame.","bir kare için.")}; S.guess++; G.on = false; S.fps = v; if (S.fseen.indexOf(v) < 0) S.fseen.push(v); }
       else { first("g" + S.guess, false); GFB = {c:"bad", m:"<b>" + t("Not " + v + " fps.","" + v + " fps değil.") + "</b> " + t("Let's look again. Tip: we press Pause, then Next frame. How far does the ground jump?","Yeniden bakalım. İpucu: Duraklat'a, sonra Sonraki kare'ye basıyoruz. Zemin ne kadar atlıyor?")}; shakeSel = '[data-act="guess"][data-v="' + v + '"]'; }
       break;
     case "pred":
-      v = +el.dataset.v; if (S.pred) return;
+      v = +el.dataset.v; if (S.pred) return; SHOW = {s:"#pfb"};
       if (v === 4) { first("pred", true); S.pred = true; PFB = null; } else { first("pred", false); PFB = {c:"bad", m:"<b>" + t("Not " + v + " times.","" + v + " kat değil.") + "</b> " + t("Let's choose 1080p, then 4K. We compare the two big numbers.","Önce 1080p'yi, sonra 4K'yı seçelim. İki büyük sayıyı karşılaştıralım.")}; shakeSel = '[data-act="pred"][data-v="' + v + '"]'; }
       break;
-    case "bpred": if (S.bpred != null) return; S.bpred = +el.dataset.v; first("bpred", S.bpred === 40); break;
+    case "bpred": if (S.bpred != null) return; S.bpred = +el.dataset.v; first("bpred", S.bpred === 40); SHOW = {s:"#bpfb"}; break;
     case "paint":
       if (PR.run) return; PR = {run:true, el:0, you:0, cells:[], gpuDone:false}; delete S.pr.res[S.pr.n];
-      RFB = {c:"", m:t("Go! We drag over the left picture. Or we tap the button.","Başladık! Sol resmin üzerinde sürüklüyoruz. Ya da düğmeye dokunuyoruz.")}; break;
+      RFB = {c:"", m:t("Go! We drag over the left picture. Or we tap the button.","Başladık! Sol resmin üzerinde sürüklüyoruz. Ya da düğmeye dokunuyoruz.")}; SHOW = {s:"#raceCtl", b:"start"}; break;
     case "pone": j = 0; while (PR.cells[j]) j++; paintCell(j); return;
     case "pstop": endRace(false); return;
     case "tog":
@@ -893,12 +939,13 @@ document.addEventListener("click", function(ev){
     case "mis":
       var k = el.dataset.k, list = MIS[k], cur = 0; while (cur < list.length && S.mis[k][cur]) cur++;
       if (cur >= list.length) return;
+      SHOW = {s:"#mfb-" + k};
       var err = list[cur].chk();
       if (err) { MFB[k] = {c:"bad", m:"<b>" + t("Not yet.","Henüz değil.") + "</b> " + esc(L(err))}; shakeSel = '[data-act="mis"]'; }
       else { var okm = list[cur].ok; S.mis[k][cur] = true; MFB[k] = {c:"ok", m:"<b>" + t("Mission complete.","Görev tamam.") + "</b> " + esc(typeof okm === "function" ? okm() : L(okm))}; if (list[cur].next) list[cur].next(); }
       break;
     case "ord":
-      j = +el.dataset.i; if (S.order.indexOf(j) >= 0) return;
+      j = +el.dataset.i; if (S.order.indexOf(j) >= 0) return; SHOW = {s:"#ofb"};
       if (j === S.order.length) { first("o" + j, true); S.order.push(j); OFB = {c:"ok", m:t("Yes. What is next?","Evet. Sırada ne var?")}; }
       else { first("o" + S.order.length, false); OFB = {c:"bad", m:t("Not yet. What happens before that?","Henüz değil. Ondan önce ne olur?")}; shakeSel = '[data-act="ord"][data-i="' + j + '"]'; }
       break;
@@ -913,14 +960,20 @@ document.addEventListener("click", function(ev){
       setTimeout(function(){ S.race = true; checkDone(); save(); renderTabs(); renderHeader(); }, maxMs + 100);
       return;
     case "tk":
-      if (S.pm >= PM.length) return; v = +el.dataset.v;
+      if (S.pm >= PM.length) return; v = +el.dataset.v; SHOW = {s:"#tfb"};
       if (v === PM[S.pm].a) { first("p" + S.pm, true); TFB = {c:"ok", m:"<b>" + esc(L(PARTS5[v])) + ".</b> " + esc(L(PM[S.pm].w))}; S.pm++; }
-      else { first("p" + S.pm, false); TFB = {c:"bad", m:"<b>" + esc(t("Not the " + PARTS5[v][0] + ".", PARTS5[v][1] + " değil.")) + "</b> " + t("Which part does this work?","Bu işi hangi parça yapıyor?")}; shakeSel = '[data-act="tk"][data-v="' + v + '"]'; }
+      else { first("p" + S.pm, false); TFB = {c:"bad", m:"<b>" + esc(t("Not the " + PARTS5[v][0] + ".", PARTS5[v][1] + " değil.")) + "</b> " + esc(L(PJOB[v])) + " " + t("This problem is about a different job.","Bu sorun başka bir işle ilgili.")}; shakeSel = '[data-act="tk"][data-v="' + v + '"]'; }
       break;
     case "bq":
-      var q = +el.dataset.q; if (S.quiz[q] != null || !S.name.trim()) return; S.quiz[q] = +el.dataset.o; QSHOW = q;
-      if (qCount() === QUIZ.length && !S.qtime) S.qtime = Date.now(); break;
-    case "bnext": QSHOW = null; break;
+      var q = +el.dataset.q; if (S.qdone) return;
+      if (!S.name.trim()) { FOCUS = "#qname"; shakeSel = "#qlock"; break; }
+      S.quiz[q] = +el.dataset.o; QFB = null; break;
+    case "qfin":
+      if (S.qdone) return;
+      if (!S.name.trim()) { QFB = {c:"bad", m:"<b>" + t("Name missing.","Ad eksik.") + "</b> " + t("Let's write our name at the top of the quiz first.","Önce testin başına adımızı yazalım.")}; FOCUS = "#qname"; shakeSel = "#qlock"; break; }
+      for (j = 0; j < QUIZ.length && S.quiz[j] != null; j++) {}
+      if (j < QUIZ.length) { v = QUIZ.length - qCount(); QFB = {c:"bad", m:"<b>" + t(v + " not answered.", v + " soru boş.") + "</b> " + t("Let's answer every question. We start with question " + (j + 1) + ".", "Bütün soruları cevaplayalım. " + (j + 1) + ". sorudan başlıyoruz.")}; SHOW = {s:"#q" + j, b:"center"}; break; }
+      S.qdone = true; S.qtime = Date.now(); QFB = null; SHOW = {s:"#resPan", b:"center"}; break;
     case "vm":
       var side = el.dataset.side, vid = +el.dataset.id; if (S.vocab.indexOf(vid) >= 0) return;
       VSEL[side] = VSEL[side] === vid ? null : vid;
@@ -943,14 +996,14 @@ document.addEventListener("input", function(e){
   var f = e.target.dataset && e.target.dataset.f;
   if (f) {
     S[f] = e.target.value.slice(0, 40); save();
-    var named = !!S.name.trim(), lock = $("qlock"), open = S.quiz[QSHOW != null ? QSHOW : qCount()] == null;
-    [].forEach.call(document.querySelectorAll("#quizPan .opt"), function(b){ b.disabled = !named; });
-    if (lock) lock.style.display = named || !open ? "none" : "";
-    $("resBox").innerHTML = resultCard(); return;
+    var named = !!S.name.trim(), lock = $("qlock");
+    [].forEach.call(document.querySelectorAll("#quizPan .opt"), function(b){ b.classList.toggle("lock", !named); });
+    if (lock) lock.style.display = named ? "none" : "";
+    return;
   }
   var k = e.target.dataset && e.target.dataset.sl; if (!k) return;
   S.b[k] = Math.max(2, Math.min(40, +e.target.value || 2)); MFB.b = null;
-  $("sv-" + k).textContent = S.b[k] + " ms"; $("bnOut").innerHTML = bnOut(); save(); if (SC.paused) drawSc();
+  $("sv-" + k).textContent = S.b[k] + " ms"; $("bnOut").innerHTML = bnOut(); var bm = $("bnMini"); if (bm) bm.innerHTML = bnMini(); save(); if (SC.paused) drawSc();
 });
 function paintAt(e){
   if (!PR.run || !e.target || e.target.id !== "cvP") return;

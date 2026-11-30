@@ -211,6 +211,21 @@ th{color:var(--mute);font:700 13px var(--mono)}
 @media (max-width:420px){.bins.hs{grid-template-columns:1fr}.pbtn{width:84px;height:84px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
+/* Düzeltme turu 30 Kas: görünür geri bildirim, yerinde Çıkar düğmesi, kilitli test */
+.fb.stick{position:sticky;top:calc(var(--th,60px) + 6px);z-index:6;box-shadow:0 3px 10px #0004;margin:10px 0 0}
+.bhead{position:sticky;top:var(--th,60px);z-index:7;background:var(--pcb);padding:4px 0 8px}
+.bhead .btray{margin-bottom:0}
+.bhead .fb{margin-top:8px}
+.bld{position:relative}
+.pop{position:absolute;z-index:5;transform:translateX(-50%);background:#fff;color:var(--ink);border:2px solid var(--gold);border-radius:6px;padding:6px 6px 6px 10px;display:flex;gap:8px;align-items:center;box-shadow:0 8px 24px #0008;font-weight:700;font-size:14px;width:max-content;max-width:214px}
+.pop .btn{padding:8px 12px}
+.opt.lock{opacity:.5}
+.task .tl{display:block;margin-top:6px}
+.fb[hidden]{display:none}
+.tbtn{min-height:44px;min-width:44px}
+summary{padding:12px 0;min-height:44px}
+@media (max-width:420px){main{padding-left:10px;padding-right:10px}.bench{padding:6px}.bld{padding:2px}}
+
 /* Koyu atölye teması: kurucu seçimi 30 Kas (seçenek 1). Kareli arka plan ve büyük harfli daktilo etiketleri kaldırıldı. */
 :root{--mat:#22282c}
 body{background:#1d2226;background-image:radial-gradient(ellipse 120% 60% at 50% 0,#2c343a 0,#1b1f22 70%);background-size:auto;background-attachment:fixed;font-family:"Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif}
@@ -291,14 +306,14 @@ var SORT = {
     items: [
       {id:"kb", e:"kb", t:["Keyboard","Klavye"], b:["h"], w:["You can touch it. It is hardware.","Dokunabilirsin. Donanımdır."]},
       {id:"win", e:"win", t:["Windows","Windows"], b:["s"], w:["Windows is an operating system (işletim sistemi). It is a program.","Windows bir işletim sistemidir. Bir programdır."]},
-      {id:"cpu", e:"cpu", t:["CPU","İşlemci (CPU)"], b:["h"], w:["The CPU (işlemci) is a chip. You can hold it.","İşlemci bir yongadır. Elinde tutabilirsin."]},
+      {id:"cpu", e:"cpu", t:["CPU","İşlemci (CPU)"], b:["h"], w:["The CPU (işlemci) is a chip. You can hold it.","İşlemci bir çiptir (yonga). Elinde tutabilirsin."]},
       {id:"web", e:"web", t:["Web browser","Web tarayıcısı"], b:["s"], w:["Chrome and Safari are programs.","Chrome ve Safari birer programdır."]},
-      {id:"ram", e:"ram", t:["RAM","RAM"], b:["h"], w:["RAM is a small board with chips. You can hold it.","RAM, üstünde yongalar olan küçük bir karttır. Elinde tutabilirsin."]},
+      {id:"ram", e:"ram", t:["RAM","RAM"], b:["h"], w:["RAM is a small board with chips. You can hold it.","RAM (geçici bellek), üstünde çipler olan küçük bir karttır. Elinde tutabilirsin."]},
       {id:"mc", e:"mc", t:["Minecraft","Minecraft"], b:["s"], w:["A game is software: code and data.","Oyun bir yazılımdır: kod ve veri."]},
       {id:"pr", e:"pr", t:["Printer","Yazıcı"], b:["h"], w:["A printer is a machine. It is hardware.","Yazıcı bir makinedir. Donanımdır."]},
       {id:"py", e:"py", t:["Python","Python"], b:["s"], w:["Python is a programming language. We write software with it.","Python bir programlama dilidir. Onunla yazılım yazarız."]},
       {id:"ssd", e:"ssd", t:["SSD","SSD"], b:["h"], w:["An SSD is a storage device (depolama aygıtı). It is hardware.","SSD bir depolama aygıtıdır. Donanımdır."]},
-      {id:"bios", e:"bios", t:["BIOS / UEFI","BIOS / UEFI"], b:["s"], w:["This was the trap. BIOS is firmware (bellenim): software saved on a chip. The chip is hardware. The BIOS is software.","Tuzak buydu. BIOS bir bellenimdir (firmware): bir yongaya kaydedilmiş yazılım. Yonga donanımdır. BIOS ise yazılımdır."]}
+      {id:"bios", e:"bios", t:["BIOS / UEFI","BIOS / UEFI"], b:["s"], w:["This was the trap. BIOS is firmware (bellenim): software saved on a chip. The chip is hardware. The BIOS is software.","Tuzak buydu. BIOS bir bellenimdir (firmware): bir çipe kaydedilmiş yazılım. Çip donanımdır. BIOS ise yazılımdır."]}
     ]
   },
   io: {
@@ -313,7 +328,7 @@ var SORT = {
       {id:"ms", e:"ms", t:["Mouse","Fare"], b:["in"], w:["Your clicks go in.","Tıklamaların içeri girer."]},
       {id:"mic", e:"mic", t:["Microphone","Mikrofon"], b:["in"], w:["Sound goes in.","Ses içeri girer."]},
       {id:"cam", e:"cam", t:["Webcam","Web kamerası"], b:["in"], w:["Pictures go in.","Görüntü içeri girer."]},
-      {id:"sc", e:"sc", t:["Scanner","Tarayıcı"], b:["in"], w:["It turns paper into a digital picture. That is input.","Kâğıdı dijital görüntüye çevirir. Bu bir giriştir."]},
+      {id:"sc", e:"sc", t:["Scanner","Tarayıcı (scanner)"], b:["in"], w:["It turns paper into a digital picture. That is input.","Kâğıdı dijital görüntüye çevirir. Bu bir giriştir."]},
       {id:"mon", e:"mon", t:["Monitor","Monitör"], b:["out"], w:["It shows the result.","Sonucu gösterir."]},
       {id:"pr", e:"pr", t:["Printer","Yazıcı"], b:["out"], w:["It puts the result on paper.","Sonucu kâğıda basar."]},
       {id:"spk", e:"spk", t:["Speakers","Hoparlör"], b:["out"], w:["Sound comes out.","Ses dışarı çıkar."]},
@@ -344,11 +359,11 @@ var PARTS = [
   {id:"mb", n:["Motherboard","Anakart"],
    what:["The main board. Every part connects to it. Thin copper lines carry data between the parts.","Ana kart. Bütün parçalar ona bağlanır. İnce bakır yollar parçalar arasında veri taşır."],
    ana:["In a phone, almost all parts are fixed to one small board. In a desktop PC you can change the parts.","Telefonda parçaların neredeyse hepsi tek küçük karta lehimlidir. Masaüstü PC'de parçaları değiştirebilirsin."],
-   more:["The chipset manages the data traffic between the CPU, storage and USB ports.","Yonga seti; işlemci, depolama ve USB arasındaki veri trafiğini yönetir."]},
+   more:["The chipset manages the data traffic between the CPU, storage and USB ports.","Çip seti (chipset); işlemci, depolama ve USB arasındaki veri trafiğini yönetir."]},
   {id:"ssd", n:["M.2 SSD (storage)","M.2 SSD (depolama)"],
    what:["The SSD keeps your files, apps and the operating system. It keeps them when the power is off.","SSD dosyalarını, uygulamalarını ve işletim sistemini saklar. Elektrik yokken de saklar."],
    ana:["Your phone uses the same technology: flash memory.","Telefonun da aynı teknolojiyi kullanır: flaş bellek."],
-   more:["It has no moving parts. So it is fast and silent.","Hareketli parçası yoktur. Bu yüzden hızlı ve sessizdir."]},
+   more:["It has no moving parts. So it is fast and silent. M.2 is the name of the shape of this small card.","Hareketli parçası yoktur. Bu yüzden hızlı ve sessizdir. M.2, bu küçük kartın biçiminin adıdır."]},
   {id:"hdd", n:["Hard disk (HDD)","Sabit disk (HDD)"],
    what:["The hard disk stores data on spinning metal disks. A small arm moves over them to read and write.","Sabit disk, veriyi dönen metal plakalarda saklar. Küçük bir kol okumak ve yazmak için plakaların üzerinde hareket eder."],
    ana:["Data centres use many hard disks. They are cheap for a lot of data.","Veri merkezleri çok sayıda sabit disk kullanır. Çok veri için ucuzdur."],
@@ -357,10 +372,10 @@ var PARTS = [
    what:["The graphics card makes the picture. It calculates the colour of every pixel on the screen.","Ekran kartı görüntüyü oluşturur. Ekrandaki her pikselin rengini hesaplar."],
    ana:["Games need a strong graphics card. A 3D game often draws 60 new pictures every second.","Oyunlar güçlü bir ekran kartı ister. 3B bir oyun çoğu zaman saniyede 60 yeni görüntü çizer."],
    more:["Many laptops have no separate card. Their graphics are inside the CPU.","Birçok dizüstüde ayrı kart yoktur. Grafik birimi işlemcinin içindedir."]},
-  {id:"rom", n:["ROM chip (BIOS / UEFI)","ROM yongası (BIOS / UEFI)"],
-   what:["This small chip holds the firmware. Firmware is the first program that runs when you press Power.","Bu küçük yonga bellenimi (firmware) saklar. Bellenim, güç düğmesine basınca çalışan ilk programdır."],
+  {id:"rom", n:["ROM chip (BIOS / UEFI)","ROM çipi (BIOS / UEFI)"],
+   what:["This small chip holds the firmware. Firmware is the first program that runs when you press Power.","Bu küçük çip bellenimi (firmware) saklar. Bellenim, güç düğmesine basınca çalışan ilk programdır."],
    ana:["On many PCs you can open the firmware settings with a key like F2 or Delete at start-up.","Birçok PC'de açılışta F2 ya da Delete gibi bir tuşla bellenim ayarları açılır."],
-   more:["The firmware stays on the chip when the power is off. The round battery keeps the clock running.","Elektrik kesilse de bellenim yongada kalır. Yuvarlak pil saatin çalışmasını sağlar."]},
+   more:["The firmware stays on the chip when the power is off. The round battery keeps the clock running.","Elektrik kesilse de bellenim çipte kalır. Yuvarlak pil saatin çalışmasını sağlar."]},
   {id:"psu", n:["Power supply (PSU)","Güç kaynağı (PSU)"],
    what:["The power supply takes electricity from the wall. It changes it to the low voltages the parts need.","Güç kaynağı elektriği prizden alır. Onu parçaların ihtiyaç duyduğu düşük gerilimlere çevirir."],
    ana:["A laptop charger does the same job outside the computer.","Dizüstü şarj aleti aynı işi bilgisayarın dışında yapar."],
@@ -398,7 +413,7 @@ var TIX = [
   {k:"noram", s:["\"It beeps three times. The screen stays black.\"","\"Üç kez bip sesi geliyor. Ekran siyah kalıyor.\""], c:["No RAM","RAM yok"]},
   {k:"nogpu", s:["\"It runs and passes its self-test. But the monitor says: No signal.\"","\"Çalışıyor ve kendini sınamayı geçiyor. Ama monitörde 'Sinyal yok' yazıyor.\""], c:["No graphics card","Ekran kartı yok"]},
   {k:"nocooler", s:["\"It starts. A few seconds later it switches itself off.\"","\"Açılıyor. Birkaç saniye sonra kendi kendine kapanıyor.\""], c:["No CPU cooler","İşlemci soğutucusu yok"]},
-  {k:"nostorage", s:["\"The screen says: No bootable device found.\"","\"Ekranda şu yazıyor: No bootable device found.\""], c:["No SSD and no hard disk","SSD de sabit disk de yok"]},
+  {k:"nostorage", s:["\"The screen says: No bootable device found.\"","\"Ekranda şu yazıyor: No bootable device found (açılış yapılacak aygıt bulunamadı).\""], c:["No SSD and no hard disk","SSD de sabit disk de yok"]},
   {k:"hdd", s:["\"It works, but starting takes a long time.\"","\"Çalışıyor ama açılması çok uzun sürüyor.\""], c:["Only a hard disk, no SSD","Yalnız sabit disk var, SSD yok"]},
   {k:"nocpu", s:["\"The fans spin. No beeps, no picture, nothing else.\"","\"Fanlar dönüyor. Bip yok, görüntü yok, başka hiçbir şey yok.\""], c:["No CPU","İşlemci yok"]},
   {k:"nopsu", s:["\"I press the button. Nothing happens at all.\"","\"Düğmeye basıyorum. Hiçbir şey olmuyor.\""], c:["No power supply","Güç kaynağı yok"]}
@@ -406,8 +421,8 @@ var TIX = [
 
 var PRED_O = [["It starts normally.","Normal açılır."],["It beeps. The screen stays black.","Bip sesi çıkarır. Ekran siyah kalır."],["It runs, but the monitor shows no picture.","Çalışır ama monitörde görüntü olmaz."],["It starts. Then it switches itself off.","Açılır. Sonra kendi kendine kapanır."]];
 var PRED = {
-  noram:{p:"ram", a:1, q:["Let's take the RAM out. What will happen when we press Power?","RAM'i çıkaralım. Güç düğmesine basınca ne olacak?"], aha:["A PC cannot start without RAM. The CPU can only work with programs that are in RAM. The beeps are a message from the firmware.","Bir bilgisayar RAM olmadan açılamaz. İşlemci yalnız RAM'deki programlarla çalışabilir. Bip sesleri bellenimin mesajıdır."]},
-  nogpu:{p:"gpu", a:2, q:["Let's take the graphics card out. What will happen when we press Power?","Ekran kartını çıkaralım. Güç düğmesine basınca ne olacak?"], aha:["The PC works, but you cannot see it. One part must make the picture: the graphics card.","Bilgisayar çalışıyor ama sen göremiyorsun. Görüntüyü bir parçanın oluşturması gerekir: ekran kartı."]},
+  noram:{p:"ram", a:1, q:["Let's take the RAM out. What will happen when we press Power?","RAM'i çıkaralım. Güç düğmesine basınca ne olacak?"], aha:["A PC cannot start without RAM. The operating system and the programs cannot run before they are loaded into RAM. The beeps are a message from the firmware.","Bir bilgisayar RAM olmadan açılamaz. İşletim sistemi ve programlar RAM'e yüklenmeden çalışamaz. Bip sesleri bellenimin mesajıdır."]},
+  nogpu:{p:"gpu", a:2, q:["Let's take the graphics card out. What will happen when we press Power?","Ekran kartını çıkaralım. Güç düğmesine basınca ne olacak?"], aha:["The PC works, but we cannot see it. One part must make the picture: the graphics card.","Bilgisayar çalışıyor ama biz göremiyoruz. Görüntüyü bir parçanın oluşturması gerekir: ekran kartı."]},
   nocooler:{p:"cooler", a:3, q:["Let's take the CPU cooler off. What will happen when we press Power?","İşlemci soğutucusunu çıkaralım. Güç düğmesine basınca ne olacak?"], aha:["The CPU makes a lot of heat. Without a cooler it gets too hot in seconds. It switches off to protect itself.","İşlemci çok ısı üretir. Soğutucu olmadan saniyeler içinde aşırı ısınır. Kendini korumak için kapanır."]}
 };
 function predKey(){ if (S.pred) return S.pred.k; if (!S.tried.boot) return null; var c = ["noram","nogpu","nocooler"].filter(function(k){ return !S.tried[k]; }); return c[0] || null; }
@@ -416,15 +431,24 @@ function predHTML(){
   var Q = PRED[k], h = '<div class="pred" id="pred"><h3>' + t("Let's predict first","Önce tahmin edelim") + '</h3><div class="q2">' + esc(L(Q.q)) + '</div>';
   if (!S.pred) h += '<div class="opts">' + PRED_O.map(function(o, j){ return '<button class="opt" data-act="pred" data-o="' + j + '"><b>' + "ABCD"[j] + '</b><span>' + esc(L(o)) + '</span></button>'; }).join("") + '</div>';
   else { h += '<p>' + t("Your prediction: ","Tahminin: ") + '<b>' + esc(L(PRED_O[S.pred.o])) + '</b></p>';
-    if (!S.pred.done) h += '<p><b>' + t("Now let's test it. We take the part out and press Power.","Şimdi deneyelim. Parçayı çıkarıp Güç'e basıyoruz.") + '</b></p>';
+    if (!S.pred.done) h += '<p><b>' + t("Now let's test it. We tap the part in the case, press Remove, then press Power.","Şimdi deneyelim. Kasadaki parçaya dokunup Çıkar'a basıyoruz, sonra Güç'e basıyoruz.") + '</b></p>';
     else h += '<p class="why">' + (S.pred.o === Q.a ? '<span class="r">' + t("You were right.","Doğru bildin.") + '</span>' : '<span class="w">' + t("Surprise! It was: ","Sürpriz! Olan şuydu: ") + '</span>' + esc(L(PRED_O[Q.a]))) + '</p><div class="aha"><b>AHA!</b>' + esc(L(Q.aha)) + '</div>'; }
+  if (S.pred && S.pred.done) { var nx = ["noram","nogpu","nocooler"].filter(function(x){ return !S.tried[x]; }).length;
+    h += '<p class="why">' + (nx ? t("When we change the PC again, the next question comes here.","Bilgisayarı yeniden değiştirince sıradaki soru buraya gelir.") : t("That was the last prediction.","Son tahmin buydu.")) + '</p>'; }
   return h + '</div>';
+}
+function predNext(){ if (S.pred && S.pred.done) S.pred = null; }
+var POPAT = {ram:[52,47,0], m2:[33,53,0], pcie:[32,74,0], cpu:[35,35,0], psu:[30,0,21], bay:[70,0,48]};
+function popHTML(){
+  var id = BPOP ? topOf(BPOP) : null; if (!id) return "";
+  var p = POPAT[BPOP];
+  return '<div class="pop" id="pop" style="left:' + p[0] + '%;' + (p[2] ? 'bottom:' + p[2] + '%' : 'top:' + p[1] + '%') + '"><span>' + esc(L(SN[id])) + '</span><button class="btn" data-act="bremove" data-id="' + id + '">' + t("Remove","Çıkar") + '</button></div>';
 }
 
 var STEPS = [
   {l:["We press Power. The power supply sends electricity to the motherboard.","Güç düğmesine basarız. Güç kaynağı anakarta elektrik verir."], s:["Power supply sends electricity","Güç kaynağı elektrik verir"]},
-  {l:["The firmware starts. It is stored on the ROM chip.","Bellenim çalışmaya başlar. ROM yongasında saklıdır."], s:["Firmware starts from the ROM chip","Bellenim ROM yongasından başlar"]},
-  {l:["The firmware tests the hardware: CPU, RAM, graphics. This test is called POST.","Bellenim donanımı sınar: işlemci, RAM, ekran kartı. Bu sınamaya POST denir."], s:["Firmware tests the hardware (POST)","Bellenim donanımı sınar (POST)"]},
+  {l:["The firmware starts. It is stored on the ROM chip.","Bellenim çalışmaya başlar. ROM çipinde saklıdır."], s:["Firmware starts from the ROM chip","Bellenim ROM çipinden başlar"]},
+  {l:["The firmware tests the hardware: CPU, RAM, graphics. This test is called POST (power-on self-test).","Bellenim donanımı sınar: işlemci, RAM, ekran kartı. Bu sınamaya POST (açılışta kendini sınama) denir."], s:["Firmware tests the hardware (POST)","Bellenim donanımı sınar (POST)"]},
   {l:["The firmware looks for a disk with an operating system: SSD or hard disk.","Bellenim, içinde işletim sistemi olan diski arar: SSD ya da sabit disk."], s:["Firmware finds the SSD or hard disk","Bellenim SSD'yi ya da sabit diski bulur"]},
   {l:["The operating system is copied from the disk into RAM.","İşletim sistemi diskten RAM'e kopyalanır."], s:["Operating system is copied into RAM","İşletim sistemi RAM'e kopyalanır"]},
   {l:["The operating system starts. We see the login screen.","İşletim sistemi çalışır. Giriş ekranını görürüz."], s:["Login screen appears","Giriş ekranı gelir"]}
@@ -457,7 +481,7 @@ var GREEN = [
 var QUIZ = [
   {q:["Which part runs the programs?","Programları hangi parça çalıştırır?"], o:[["RAM","RAM"],["CPU","İşlemci (CPU)"],["Power supply","Güç kaynağı"],["Monitor","Monitör"]], a:1, w:["The CPU runs every program.","İşlemci her programı çalıştırır."]},
   {q:["The power goes off. What happens to the data in RAM?","Elektrik kesildi. RAM'deki verilere ne olur?"], o:[["It is saved","Kaydedilir"],["It moves to the graphics card","Ekran kartına geçer"],["It is lost","Silinir"],["It is printed","Yazdırılır"]], a:2, w:["RAM forgets everything without power. Save your work.","RAM elektriksiz her şeyi unutur. Çalışmanı kaydet."]},
-  {q:["Where is the firmware (BIOS / UEFI) stored?","Bellenim (BIOS / UEFI) nerede saklanır?"], o:[["On a ROM chip on the motherboard","Anakarttaki ROM yongasında"],["In RAM","RAM'de"],["Inside the monitor","Monitörün içinde"],["On the internet","İnternette"]], a:0, w:["It must stay when the power is off. So it is on a chip.","Elektrik kesilince de kalmalıdır. Bu yüzden bir yongadadır."]},
+  {q:["Where is the firmware (BIOS / UEFI) stored?","Bellenim (BIOS / UEFI) nerede saklanır?"], o:[["On a ROM chip on the motherboard","Anakarttaki ROM çipinde"],["In RAM","RAM'de"],["Inside the monitor","Monitörün içinde"],["On the internet","İnternette"]], a:0, w:["It must stay when the power is off. So it is on a chip.","Elektrik kesilince de kalmalıdır. Bu yüzden bir çiptedir."]},
   {q:["You switch the computer on. What does the firmware do first?","Bilgisayarı açtın. Bellenim ilk olarak ne yapar?"], o:[["It opens the web browser","Web tarayıcısını açar"],["It tests the hardware (POST)","Donanımı sınar (POST)"],["It prints a test page","Deneme sayfası yazdırır"],["It deletes old files","Eski dosyaları siler"]], a:1, w:["POST tests the CPU, RAM and graphics first.","POST önce işlemciyi, RAM'i ve ekran kartını sınar."]},
   {q:["Why is an SSD faster than a hard disk?","SSD neden sabit diskten hızlıdır?"], o:[["It is bigger","Daha büyüktür"],["It has no moving parts","Hareketli parçası yoktur"],["It has a fan","Fanı vardır"],["It uses the internet","İnterneti kullanır"]], a:1, w:["A hard disk must spin and move an arm. An SSD does not.","Sabit disk dönmek ve kolunu hareket ettirmek zorundadır. SSD değildir."]},
   {q:["A PC beeps three times and the screen stays black. Which part is probably missing?","Bir PC üç kez bip sesi çıkarıyor ve ekran siyah kalıyor. Büyük olasılıkla hangi parça eksik?"], o:[["Hard disk","Sabit disk"],["CPU cooler","İşlemci soğutucusu"],["RAM","RAM"],["Power supply","Güç kaynağı"]], a:2, w:["You saw this at the workbench: no RAM, so the self-test fails.","Bunu tezgâhta gördün: RAM yoksa kendini sınama başarısız olur."]},
@@ -470,7 +494,7 @@ var VSHUF = [4, 0, 6, 2, 7, 1, 5, 3];
 
 /* ---------- UI STATE (not saved) ---------- */
 var SEL = {hs:null, io:null}, FB = {hs:null, io:null}, OFB = null, QFB = "", VSEL = {en:null, tr:null}, playing = false, shakeSel = null;
-var BSEL = null, BFB = null, BC = null, PWR = null, busy = false, DR = null, dragJust = 0, JK = null, JRUN = false, snapZone = null, AC = null;
+var BSEL = null, BFB = null, BC = null, PWR = null, busy = false, DR = null, dragJust = 0, JK = null, JRUN = false, snapZone = null, AC = null, BPOP = null, NEWT = null, STARTMSG = false, focusSel = null, scrollSel = null, seeSel = null;
 
 /* ---------- SOUND (only when the Sound button is on) ---------- */
 function mkAC(){ try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch (e) { AC = null; } }
@@ -581,11 +605,11 @@ function caseSVG(){
     '<text x="485" y="397" font-size="10" fill="#cfd6e0" text-anchor="middle" font-family="ui-monospace,Menlo,monospace">BIOS</text>' +
     '<circle cx="538" cy="393" r="16" fill="#d7dbe2" stroke="#8d99ab" stroke-width="2"/><path d="M533 393h10M538 388v10" stroke="#8d99ab" stroke-width="1.5"/>' +
   '</g>' +
-  zone("ram", ram, [350, 40, 104, 240], [354, 42, 96, 214]) +
-  zone("m2", m2, [166, 212, 178, 102], [170, 246, 174, 46]) +
+  zone("ram", ram, [346, 36, 114, 248], [354, 42, 96, 214]) +
+  zone("m2", m2, [166, 208, 178, 110], [170, 246, 174, 46]) +
   zone("pcie", pcie, [40, 318, 404, 112], [42, 322, 400, 86]) +
   zone("cpu", cpu, [204, 50, 142, 160], [206, 52, 138, 138]) +
-  zone("psu", psu, [30, 446, 262, 100], [32, 448, 258, 96]) +
+  zone("psu", psu, [30, 438, 262, 114], [32, 448, 258, 96]) +
   zone("bay", bay, [590, 292, 178, 166], [594, 296, 172, 132]) +
   '</svg>';
 }
@@ -594,7 +618,7 @@ function monSVG(st, o){
   o = o || {};
   var M = 'font-family="ui-monospace,Menlo,monospace"', c = "", i;
   function fw(n, last){
-    var rows = [["CPU", "OK"], [t("Memory","Bellek") + " (RAM)", "OK"], [t("Graphics","Grafik"), "OK"]], s = '<text x="26" y="32" font-size="11" font-weight="700" fill="#fff" ' + M + '>UEFI · POST</text><path d="M26 38H214" stroke="#3b4d6b"/>';
+    var rows = [["CPU", "OK"], ["RAM", "OK"], [t("Graphics card","Ekran kartı"), "OK"]], s = '<text x="26" y="32" font-size="11" font-weight="700" fill="#fff" ' + M + '>UEFI · POST</text><path d="M26 38H214" stroke="#3b4d6b"/>';
     for (i = 0; i < Math.min(n, 3); i++) s += '<text x="26" y="' + (54 + i * 15) + '" font-size="10" fill="#cfd6e0" ' + M + '>' + rows[i][0] + '</text><text x="214" y="' + (54 + i * 15) + '" font-size="10" fill="#7dffa8" text-anchor="end" ' + M + '>' + rows[i][1] + '</text>';
     if (last) s += '<text x="26" y="101" font-size="10" fill="#cfd6e0" ' + M + '>' + t("Boot disk","Açılış diski") + '</text><text x="214" y="101" font-size="10" fill="' + (last === "?" ? "#ffd84d" : "#7dffa8") + '" text-anchor="end" ' + M + '>' + (last === "?" ? "…" : last) + '</text>';
     return s;
@@ -602,7 +626,7 @@ function monSVG(st, o){
   if (st === "nosig") c = '<text x="120" y="76" font-size="12" fill="#7d8ca8" text-anchor="middle" ' + M + '>' + t("No signal","Sinyal yok") + '</text>';
   else if (st === "fw") c = fw(o.n || 3, o.last);
   else if (st === "hot") c = fw(3) + '<rect x="24" y="92" width="192" height="30" fill="#c0392b"/><text x="120" y="111" font-size="10" font-weight="700" fill="#fff" text-anchor="middle" ' + M + '>' + t("CPU TOO HOT!","İŞLEMCİ ÇOK SICAK!") + '</text>';
-  else if (st === "nodev") c = '<text x="26" y="32" font-size="11" font-weight="700" fill="#fff" ' + M + '>UEFI</text><path d="M26 38H214" stroke="#3b4d6b"/><text x="26" y="62" font-size="11" fill="#fff" ' + M + '>No bootable device found.</text><text x="26" y="80" font-size="9" fill="#9aa5b5" ' + M + '>Insert a boot disk. Press any key.</text><rect x="26" y="90" width="7" height="11" fill="#fff"/>';
+  else if (st === "nodev") c = '<text x="26" y="32" font-size="11" font-weight="700" fill="#fff" ' + M + '>UEFI</text><path d="M26 38H214" stroke="#3b4d6b"/><text x="26" y="62" font-size="11" fill="#fff" ' + M + '>No bootable device found.</text><text x="26" y="80" font-size="9" fill="#9aa5b5" ' + M + '>' + t("Insert a boot disk. Press any key.","(Açılış yapılacak aygıt bulunamadı.)") + '</text><rect x="26" y="90" width="7" height="11" fill="#fff"/>';
   else if (st === "load") c = '<text x="120" y="60" font-size="12" fill="#fff" text-anchor="middle">' + t("Starting the operating system","İşletim sistemi başlatılıyor") + '</text><text x="120" y="76" font-size="9" fill="#9aa5b5" text-anchor="middle" ' + M + '>' + t("reading from ","okunuyor: ") + (o.dev || "") + '</text><rect x="50" y="88" width="140" height="8" fill="#22324f"/><rect id="mbar" x="50" y="88" width="140" height="8" fill="#7aa2ff" style="transform-box:fill-box;transform-origin:left center;transform:scaleX(0)"/>';
   else if (st === "login") c = '<circle cx="120" cy="50" r="17" fill="#ffffff44"/><circle cx="120" cy="45" r="6" fill="#fff"/><path d="M108 60a12 9 0 0 1 24 0z" fill="#fff"/><text x="120" y="88" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">' + t("Welcome","Hoş geldin") + '</text><rect x="74" y="98" width="92" height="17" rx="3" fill="#ffffff33"/><g fill="#fff"><circle cx="86" cy="106.5" r="2.5"/><circle cx="95" cy="106.5" r="2.5"/><circle cx="104" cy="106.5" r="2.5"/><circle cx="113" cy="106.5" r="2.5"/></g>';
   return '<svg viewBox="0 0 240 168" width="100%" role="img" aria-label="' + t("Monitor","Monitör") + '">' +
@@ -642,8 +666,10 @@ function journeySVG(){
 }
 
 /* ---------- SECTIONS ---------- */
-function kick(i){ return '<div class="kicker">' + t("Station","İstasyon") + ' 0' + (i+1) + ' · ' + SECS[i].min + ' ' + t("min","dk") + '</div>'; }
-function task(en, tr){ return '<div class="task"><b>' + t("Our task","Görevimiz") + '</b> &nbsp;' + t(en, tr) + '</div>'; }
+function kick(i){ return '<div class="kicker">' + t("Section","Bölüm") + ' ' + (i+1) + ' · ' + SECS[i].min + ' ' + t("min","dk") + '</div>'; }
+function tlab(n){ return '<b>' + (n ? t("Task","Görev") + ' ' + n : t("Our task","Görevimiz")) + '</b> &nbsp;'; }
+function task(en, tr, n){ return '<div class="task">' + tlab(n) + t(en, tr) + '</div>'; }
+function task2(a, b){ return '<div class="task">' + tlab(1) + t(a[0], a[1]) + '<span class="tl">' + tlab(2) + t(b[0], b[1]) + '</span></div>'; }
 
 function sortUI(k){
   var D = SORT[k], placed = S[k];
@@ -655,13 +681,14 @@ function sortUI(k){
     return '<button class="bin b-' + b.id + '" data-act="bin" data-k="' + k + '" data-bin="' + b.id + '"><h4>' + esc(L(b.t)) + gl(b.g) + '</h4><div class="sub">' + esc(L(b.s)) + '</div><div class="in">' + inside + '</div></button>';
   }).join("");
   var f = FB[k] || {c:"", m:t("We tap an item. Then we tap its box.","Bir öğeye dokunuyoruz. Sonra kutusuna dokunuyoruz.")};
-  return '<div class="tray">' + tray + '</div><div class="bins ' + k + '">' + bins + '</div><div class="fb ' + f.c + '" aria-live="polite">' + f.m + '</div>';
+  return '<div class="tray">' + tray + '</div><div class="fb stick ' + f.c + '" aria-live="polite">' + f.m + '</div><div class="bins ' + k + '">' + bins + '</div>';
 }
 
 function secHS(i){
   return kick(i) +
     '<h1>' + t("Which of these 10 things are hardware, and which are software?","Bu 10 şeyden hangisi donanım, hangisi yazılım?") + '</h1>' +
     '<p class="lead">' + t("Hardware (donanım) is every part we can touch. Software (yazılım) is the programs. The programs tell the hardware what to do.","Donanım, dokunabildiğimiz her parçadır. Yazılım ise programlardır. Programlar donanıma ne yapacağını söyler.") + '</p>' +
+    (STARTMSG ? '<div class="fb ok" id="smsg" style="margin:0 0 12px;max-width:52em">' + t("Timer started. Let's begin with the first task.","Süre başladı. İlk görevle başlıyoruz.") + '</div>' : '') +
     task("Let's put the 10 items in the right box. One of them is a trap.","10 öğeyi doğru kutuya koyuyoruz. Birinde tuzak var.") +
     '<div class="panel">' + sortUI("hs") + '</div>';
 }
@@ -673,24 +700,25 @@ function secIO(i){
   return kick(i) +
     '<h1>' + t("Input, output or storage: what does each device do?","Giriş, çıkış ya da depolama: her aygıt ne iş yapar?") + '</h1>' +
     '<p class="lead">' + t("Data goes in. The computer works on it. The result comes out. First let's follow one key press.","Veri girer. Bilgisayar onu işler. Sonuç dışarı çıkar. Önce tek bir tuşa basışı izleyelim.") + '</p>' +
+    task("Let's press a key and follow its 8 bits to the screen.","Bir tuşa basıyoruz ve 8 bitin ekrana kadar yolunu izliyoruz.", 1) +
     '<div class="board"><h2>' + t("One key press, 8 bits","Bir tuş, 8 bit") + '</h2>' +
     '<div class="keys">' + KEYS.map(function(x){ return '<button class="kbtn' + (JK === x[0] ? ' sel' : '') + '" data-act="jkey" data-k="' + esc(x[0]) + '" aria-label="' + t("Key","Tuş") + ' ' + esc(x[0]) + '">' + esc(x[0]) + '</button>'; }).join("") + '</div>' +
     '<div class="jline" aria-live="polite">' + line + '</div>' + journeySVG() + (k ? scopeSVG(bin8(k[1])) : '') +
     '<p class="jnote"><b>' + t("1 = voltage on. 0 = voltage off.","1 = gerilim var. 0 = gerilim yok.") + '</b> ' + t("A bit is an electrical signal on the wire. The yellow blocks are the pulses.","Bit, kablodaki bir elektrik sinyalidir. Sarı bloklar bu darbelerdir.") + '</p>' +
     '<p class="jnote">' + t("Every key press becomes a number. The number is stored as 8 bits (1 byte). This is digital information (dijital bilgi).","Her tuşa basış bir sayıya dönüşür. Sayı 8 bit (1 bayt) olarak saklanır. Dijital bilgi budur.") +
     '<br><small>' + t("Simplified. The keyboard sends a key number. The operating system changes it into this code (ASCII).","Sadeleştirilmiştir. Klavye bir tuş numarası gönderir. İşletim sistemi onu bu koda (ASCII) çevirir.") + '</small></p></div>' +
-    task("Let's put the 13 devices in the right box. Two of them do two jobs.","13 aygıtı doğru kutuya koyuyoruz. İkisi iki iş birden yapar.") +
+    task("Let's put the 13 devices in the right box. Two of them do two jobs.","13 aygıtı doğru kutuya koyuyoruz. İkisi iki iş birden yapar.", 2) +
     '<div class="panel">' + sortUI("io") + '</div>';
 }
 
 function partCard(p){
-  return '<h2>' + esc(L(p.n)) + '</h2><div class="tr">' + esc(S.lang === "tr" ? p.n[0] : p.n[1]) + '</div>' +
+  return '<h2>' + esc(L(p.n)) + '</h2><div class="tr" lang="' + (S.lang === "tr" ? "en" : "tr") + '">' + esc(S.lang === "tr" ? p.n[0] : p.n[1]) + '</div>' +
     '<p>' + esc(L(p.what)) + '</p><div class="ana"><b>' + t("In real life","Gerçek hayatta") + '</b>' + esc(L(p.ana)) + '</div><p class="why">' + esc(L(p.more)) + '</p>';
 }
 
 function secBuild(i){
   var b = S.build, left = ORDER7.filter(function(id){ return !b[id]; });
-  var tray = left.map(function(id){ return '<button class="pchip' + (BSEL === id ? ' sel' : '') + '" data-act="pick" data-id="' + id + '">' + pic(id) + '<span>' + esc(L(SN[id])) + (S.lang === "en" && SN[id][0] !== SN[id][1] ? '<small>' + esc(SN[id][1]) + '</small>' : '') + '</span></button>'; }).join("");
+  var tray = left.map(function(id){ return '<button class="pchip' + (BSEL === id ? ' sel' : '') + '" data-act="pick" data-id="' + id + '">' + pic(id) + '<span>' + esc(L(SN[id])) + (S.lang === "en" && SN[id][0] !== SN[id][1] ? '<small lang="tr">' + esc(SN[id][1]) + '</small>' : '') + '</span></button>'; }).join("");
   if (!left.length) tray = '<span class="ok-text">' + t("All 7 parts are in. Let's press Power.","7 parçanın hepsi takıldı. Güç düğmesine basalım.") + '</span>';
   var f = BFB || {c:"", m:t("We drag a part to its place. Or we tap a part, then a place.","Bir parçayı yerine sürüklüyoruz. Ya da parçaya, sonra yerine dokunuyoruz.")};
   var card;
@@ -703,13 +731,16 @@ function secBuild(i){
   return kick(i) +
     '<h1>' + t("Let's build a desktop PC part by part. Then we test it.","Masaüstü bilgisayarı parça parça topluyoruz, sonra deniyoruz.") + '</h1>' +
     '<p class="lead">' + t("The case has a motherboard (anakart), but the other parts are on the table. Each part has one place.","Kasada anakart var ama öbür parçalar masada duruyor. Her parçanın tek bir yeri var.") + '</p>' +
-    task("Let's install the 7 parts and press Power. Then we solve the fault tickets below: we take parts out until our PC shows the same fault.","7 parçayı takıyoruz ve Güç düğmesine basıyoruz. Sonra aşağıdaki arıza kayıtlarını çözüyoruz: bilgisayarımız aynı arızayı gösterene kadar parça çıkarıyoruz.") +
-    '<div class="grid2"><div class="board bench"><h2>' + t("Parts on the table","Masadaki parçalar") + '</h2><div class="btray">' + tray + '</div>' +
-    '<div class="bld">' + caseSVG() + '</div><div class="fb ' + f.c + '" aria-live="polite">' + f.m + '</div></div>' +
+    task2(["Let's install the 7 parts and press Power.","7 parçayı takıyoruz ve Güç düğmesine basıyoruz."],
+      ["We solve the fault tickets below: we take parts out until our PC shows the same fault. To take a part out, we tap it in the case. Then we press the Remove button that appears next to it.","Aşağıdaki arıza kayıtlarını çözüyoruz: bilgisayarımız aynı arızayı gösterene kadar parça çıkarıyoruz. Parça çıkarmak için kasadaki parçaya dokunuyoruz, sonra yanında beliren Çıkar düğmesine basıyoruz."]) +
+    '<div class="grid2"><div class="board bench"><h2>' + t("Parts on the table","Masadaki parçalar") + '</h2><div class="bhead"><div class="btray">' + tray + '</div>' +
+    '<div class="fb ' + f.c + '" id="bfb" aria-live="polite">' + f.m + '</div></div>' +
+    '<div class="bld">' + caseSVG() + popHTML() + '</div></div>' +
     '<div><div class="inst"><div class="pside"><div class="mon" id="mon">' + monSVG(PWR ? MON_END[PWR] : "off") + '</div>' +
     '<button class="pbtn' + (PWR ? ' on' : '') + '" data-act="power" aria-pressed="' + (PWR ? 'true' : 'false') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9M6.3 6.8a8 8 0 1 0 11.4 0"/></svg><span>' + (PWR ? t("Off","Kapat") : t("Power","Güç")) + '</span></button></div>' +
     '<div class="pstat" id="pstat" aria-live="polite">' + (PWR ? '' : t("> Let's press Power to test our PC.","> Bilgisayarımızı denemek için Güç'e basalım.")) + '</div>' +
     (PWR ? '<div class="fb ' + (PWR === "ok" || PWR === "hdd" ? 'ok' : 'bad') + '" id="pex">' + esc(L(EX[PWR])) + '</div>' : '') +
+    (PWR && NEWT && NEWT.length ? '<div class="fb ok" id="tixfb">' + NEWT.map(function(k){ var n = TIX.map(function(x){ return x.k; }).indexOf(k); return t("Fault ticket #0","Arıza kaydı #0") + (n + 1) + t(" is solved."," çözüldü."); }).join(" ") + ' ' + solved + ' / ' + TIX.length + '</div>' : '') +
     '<p class="why">' + t("In real life we always switch off and unplug before we touch the parts.","Gerçek hayatta: parçalara dokunmadan önce bilgisayarı kapatıp fişini çekiyoruz.") + '</p>' +
     '<button class="btn ghost" data-act="bclear">' + t("Take all parts out","Bütün parçaları çıkar") + '</button></div>' + predHTML() +
     '<div class="panel info" id="info">' + card + '</div></div></div>' +
@@ -717,23 +748,27 @@ function secBuild(i){
 }
 
 function secBoot(i){
+  var done = S.order.length === STEPS.length, going = !done && (S.ordering || S.order.length > 0);
   var f = OFB || {c:"", m:t("Let's tap the first step.","İlk adıma dokunalım.")};
   if (S.order.length === STEPS.length) f = {c:"ok", m:t("Correct order. Every computer starts like this.","Sıra doğru. Her bilgisayar böyle açılır.")};
   var ord = SHUF.map(function(j){ var k = S.order.indexOf(j); return '<button class="obtn' + (k >= 0 ? ' ok' : '') + '" data-act="ord" data-i="' + j + '"><span class="n">' + (k >= 0 ? (k+1) + '.' : '') + '</span> ' + esc(L(STEPS[j].s)) + '</button>'; }).join("");
   return kick(i) +
     '<h1>' + t("Six things happen between the power button and the login screen","Güç düğmesi ile giriş ekranı arasında altı şey olur") + '</h1>' +
     '<p class="lead">' + t("Starting a computer is called booting (önyükleme). We saw it at the workbench. Now let's look at the steps one by one.","Bilgisayarın açılmasına önyükleme (boot) denir. Tezgâhta gördük. Şimdi adımlara tek tek bakalım.") + '</p>' +
-    '<div class="inst"><div class="row" style="justify-content:space-between"><h2>' + t("Boot log","Açılış kaydı") + '</h2><button class="btn" data-act="play">' + t("Play","Oynat") + '</button></div>' +
-    '<ol class="steps">' + STEPS.map(function(s, j){ return '<li class="step"><b class="n">[' + (j+1) + ']</b><span>' + esc(L(s.l)) + '</span></li>'; }).join("") + '</ol></div>' +
-    task("Let's put the six steps in order. We do not look at the log.","Altı adımı sıraya koyuyoruz. Kayda bakmıyoruz.") +
-    '<div class="panel"><div class="order">' + ord + '</div><div class="fb ' + f.c + '" aria-live="polite">' + f.m + '</div></div>';
+    task("Let's play the boot log and watch the six steps.","Açılış kaydını oynatıyoruz ve altı adımı izliyoruz.", 1) +
+    (going ? '<div class="inst" id="bootlog"><h2>' + t("Boot log","Açılış kaydı") + '</h2><p class="why">' + t("The log is closed while we put the steps in order. It opens again when we finish.","Sıralama sürerken kayıt kapalı. Bitirince yeniden açılır.") + '</p><button class="btn ghost" data-act="ordback">' + t("Back to the log (the order starts again)","Kayda dön (sıralama baştan başlar)") + '</button></div>'
+    : '<div class="inst" id="bootlog"><div class="row" style="justify-content:space-between"><h2>' + t("Boot log","Açılış kaydı") + '</h2><button class="btn" data-act="play">' + t("Play","Oynat") + '</button></div>' +
+    '<ol class="steps">' + STEPS.map(function(s, j){ return '<li class="step"><b class="n">[' + (j+1) + ']</b><span>' + esc(L(s.l)) + '</span></li>'; }).join("") + '</ol></div>') +
+    task("Let's put the six steps in order without looking at the log. The log closes when we start.","Altı adımı kayda bakmadan sıraya koyuyoruz. Başlayınca kayıt kapanır.", 2) +
+    '<div class="panel" id="ordp">' + (going || done ? '<div class="order">' + ord + '</div><div class="fb ' + f.c + '" id="ofb" aria-live="polite">' + f.m + '</div>'
+    : '<button class="btn" data-act="ordstart">' + t("Start ordering","Sıralamaya başla") + '</button>') + '</div>';
 }
 
 function secSpeed(i){
   var lanes = LANES.map(function(l){ var sec = GAME_MB / l.mbs;
     return '<div class="lane"><b>' + esc(L(l.t)) + '</b><div class="track"><div class="bar" data-s="' + sec + '" style="background:' + l.c + ';' + (S.race ? 'width:100%' : '') + '"></div></div><span class="t" style="visibility:' + (S.race ? 'visible' : 'hidden') + '">' + (sec < 1 ? sec.toFixed(2) : sec.toFixed(1)).replace(".", S.lang === "tr" ? "," : ".") + ' ' + t("s","sn") + '</span></div>'; }).join("");
   var rows = [
-    [["How it stores data","Veriyi nasıl saklar"],["Spinning magnetic disks","Dönen manyetik plakalar"],["Flash memory chips","Flaş bellek yongaları"]],
+    [["How it stores data","Veriyi nasıl saklar"],["Spinning magnetic disks","Dönen manyetik plakalar"],["Flash memory chips","Flaş bellek çipleri"]],
     [["Moving parts","Hareketli parça"],["Yes","Var"],["No","Yok"]],
     [["Speed","Hız"],["Slower","Daha yavaş"],["Much faster","Çok daha hızlı"]],
     [["Noise","Ses"],["You can hear it","Duyulur"],["Silent","Sessiz"]],
@@ -745,7 +780,7 @@ function secSpeed(i){
     '<p class="lead">' + t("A game level is 4 GB. Let's copy it from four kinds of memory and compare the times.","Bir oyun bölümü 4 GB. Onu dört bellek türünden kopyalayıp süreleri karşılaştıralım.") + '</p>' +
     '<div class="inst"><div class="row" style="justify-content:space-between"><h2>' + t("Read test: 4 GB","Okuma testi: 4 GB") + '</h2><button class="btn" data-act="race">' + t("Copy 4 GB","4 GB kopyala") + '</button></div>' +
     '<div class="race">' + lanes + '</div>' +
-    '<p class="why">' + t("Typical read speeds: HDD about 150 MB/s, SATA SSD about 550 MB/s, NVMe SSD about 3,500 MB/s, RAM about 25,000 MB/s. Real devices are different. The animation is 4 times faster than real time. Here 1 GB = 1000 MB.","Tipik okuma hızları: HDD yaklaşık 150 MB/sn, SATA SSD yaklaşık 550 MB/sn, NVMe SSD yaklaşık 3.500 MB/sn, RAM yaklaşık 25.000 MB/sn. Gerçek cihazlar farklıdır. Animasyon gerçek zamandan 4 kat hızlıdır. Burada 1 GB = 1000 MB.") + '</p></div>' +
+    '<p class="why">' + t("Typical read speeds: HDD about 150 MB/s, SATA SSD about 550 MB/s, NVMe SSD about 3,500 MB/s, RAM about 25,000 MB/s. Real devices are different. The animation is 4 times faster than real time. Here 1 GB = 1000 MB. SATA and NVMe are two ways to connect an SSD to the computer. NVMe is newer and faster.","Tipik okuma hızları: HDD yaklaşık 150 MB/sn, SATA SSD yaklaşık 550 MB/sn, NVMe SSD yaklaşık 3.500 MB/sn, RAM yaklaşık 25.000 MB/sn. Gerçek cihazlar farklıdır. Animasyon gerçek zamandan 4 kat hızlıdır. Burada 1 GB = 1000 MB. SATA ve NVMe, SSD'nin bilgisayara bağlanma biçimleridir. NVMe daha yenidir ve daha hızlıdır.") + '</p></div>' +
     '<div class="task"><b>' + t("Let's think","Düşünelim") + '</b> &nbsp;' + t("RAM wins easily. So why does a computer still need an SSD or a hard disk?","RAM açık ara kazanıyor. O zaman bilgisayarın neden hâlâ SSD'ye ya da sabit diske ihtiyacı var?") + '</div>' +
     '<div class="panel"><h2>HDD / SSD</h2><table><tr><th></th><th>HDD</th><th>SSD</th></tr>' + rows + '</table>' +
     '<p class="why" style="margin-top:12px">' + t("Answer: RAM forgets everything when the power goes off. Storage is slower, but it remembers. A computer needs both.","Cevap: RAM elektrik kesilince her şeyi unutur. Depolama daha yavaştır ama hatırlar. Bilgisayarın ikisine de ihtiyacı vardır.") + '</p></div>';
@@ -754,13 +789,15 @@ function secSpeed(i){
 function mcq(set, list){
   var ans = set === "green" ? S.green : S.quiz;
   function reveal(i){ return set === "green" ? ans[i] != null : S.quizSent; }
+  var lock = set === "quiz" && !S.quizSent && !String(S.name).trim();
   return list.map(function(x, i){
     var opts = x.o.map(function(o, j){ var c = "";
       if (reveal(i)) { if (j === x.a) c = " ok"; else if (ans[i] == j) c = " bad"; }
       else if (ans[i] == j) c = " pick";
+      if (lock) c += " lock";
       return '<button class="opt' + c + '" data-act="mcq" data-set="' + set + '" data-q="' + i + '" data-o="' + j + '"><b>' + "ABCD"[j] + '</b><span>' + esc(L(o)) + '</span></button>'; }).join("");
     var why = reveal(i) ? '<div class="why">' + (ans[i] == x.a ? '<span class="r">' + t("Correct.","Doğru.") + '</span> ' : '<span class="w">' + t("Not correct.","Doğru değil.") + '</span> ') + esc(L(x.w)) + '</div>' : "";
-    return '<div class="q"><h4>' + (i+1) + '. ' + esc(L(x.q)) + '</h4><div class="opts">' + opts + '</div>' + why + '</div>';
+    return '<div class="q" data-qi="' + set + i + '"><h4>' + (i+1) + '. ' + esc(L(x.q)) + '</h4><div class="opts">' + opts + '</div>' + why + '</div>';
   }).join("");
 }
 
@@ -783,21 +820,23 @@ function secFinal(i){
   var when = S.sentAt ? new Date(S.sentAt).toLocaleString(S.lang === "tr" ? "tr-TR" : "en-GB", {day:"2-digit", month:"2-digit", year:"numeric", hour:"2-digit", minute:"2-digit"}) : "-";
   var en = VOCAB.map(function(v, j){ var ok = S.vocab.indexOf(j) >= 0; return '<button class="mbtn' + (ok ? ' ok' : '') + (VSEL.en === j ? ' sel' : '') + '" data-act="vm" data-side="en" data-id="' + j + '">' + esc(v[0]) + '</button>'; }).join("");
   var tr = VSHUF.map(function(j){ var ok = S.vocab.indexOf(j) >= 0; return '<button class="mbtn' + (ok ? ' ok' : '') + (VSEL.tr === j ? ' sel' : '') + '" data-act="vm" data-side="tr" data-id="' + j + '">' + esc(VOCAB[j][1]) + '</button>'; }).join("");
-  var result = "Computer Hardware L01 | " + t("name","ad") + ": " + (S.name || "-") + " | " + t("class","sınıf") + ": " + (S.cls || "-") + " | " + t("quiz","test") + ": " + (S.quizSent ? score + "/" + QUIZ.length : "-") + " | " + t("stations","istasyon") + ": " + doneN + "/" + SECS.length + " | " + t("tickets","kayıt") + ": " + tixN + "/" + TIX.length + " | " + t("first-try sorting","ilk denemede ayırma") + ": " + acc + " | " + t("date","tarih") + ": " + when + " | " + t("time spent","süre") + ": " + el;
+  var result = "Computer Hardware L01 | " + t("name","ad") + ": " + (S.name || "-") + " | " + t("class","sınıf") + ": " + (S.cls || "-") + " | " + t("quiz","test") + ": " + (S.quizSent ? score + "/" + QUIZ.length : "-") + " | " + t("sections","bölüm") + ": " + doneN + "/" + SECS.length + " | " + t("tickets","kayıt") + ": " + tixN + "/" + TIX.length + " | " + t("first-try sorting","ilk denemede ayırma") + ": " + acc + " | " + t("date","tarih") + ": " + when + " | " + t("time spent","süre") + ": " + el;
   var ro = S.quizSent ? ' readonly' : '';
   return kick(i) +
     '<h1>' + t("Quiz: 8 questions about today's lesson","Test: bugünkü dersle ilgili 8 soru") + '</h1>' +
-    '<div class="panel"><h2>' + t("Who are you?","Sen kimsin?") + '</h2><div class="who"><label>' + t("Name (needed)","Ad soyad (gerekli)") + '<input data-f="name" id="qname" autocomplete="off" maxlength="40" value="' + esc(S.name) + '"' + ro + '></label><label>' + t("Class","Sınıf") + '<input data-f="cls" id="qcls" autocomplete="off" maxlength="40" placeholder="Prep A" value="' + esc(S.cls) + '"' + ro + '></label></div>' +
+    '<div class="panel"><h2>' + t("Our name","Adımız") + '</h2><div class="who"><label>' + t("Name (needed)","Ad soyad (gerekli)") + '<input data-f="name" id="qname" autocomplete="off" maxlength="40" value="' + esc(S.name) + '"' + ro + '></label><label>' + t("Class","Sınıf") + '<input data-f="cls" id="qcls" autocomplete="off" maxlength="40" placeholder="Prep A" value="' + esc(S.cls) + '"' + ro + '></label></div>' +
     '<p class="why">' + t("Your name stays in this browser. It is not sent anywhere.","Adın bu tarayıcıda kalır. Hiçbir yere gönderilmez.") + '</p></div>' +
-    '<div class="panel"><h2>' + t("Quiz","Test") + ' · ' + answered + ' / ' + QUIZ.length + '</h2>' + mcq("quiz", QUIZ) +
-    '<div class="row" style="margin-top:8px"><button class="btn" data-act="send"' + (S.quizSent ? ' disabled' : '') + '>' + (S.quizSent ? t("Score","Puan") + ' · ' + score + ' / ' + QUIZ.length : t("Check my answers","Cevaplarımı kontrol et")) + '</button><span class="why" id="qfb" aria-live="polite">' + QFB + '</span></div></div>' +
-    '<div class="panel"><h2>' + t("Words","Kelimeler") + ' · ' + S.vocab.length + ' / ' + VOCAB.length + '</h2><p class="lead">' + t("We tap an English word. Then we tap the Turkish word.","Bir İngilizce kelimeye dokunuyoruz. Sonra Türkçesine dokunuyoruz.") + '</p><div class="match"><div class="col">' + en + '</div><div class="col">' + tr + '</div></div></div>' +
-    '<div class="panel"><h2>' + t("Your result","Sonucun") + '</h2>' +
-    (S.quizSent ? '<div class="slip" id="slip"><dl><dt>' + t("Name","Ad soyad") + '</dt><dd>' + esc(S.name) + '</dd><dt>' + t("Class","Sınıf") + '</dt><dd>' + esc(S.cls || "-") + '</dd><dt>' + t("Quiz score","Test puanı") + '</dt><dd>' + score + ' / ' + QUIZ.length + '</dd><dt>' + t("Date and time","Tarih ve saat") + '</dt><dd>' + esc(when) + '</dd><dt>' + t("Time spent","Geçen süre") + '</dt><dd>' + el + '</dd><dt>' + t("Stations","İstasyonlar") + '</dt><dd>' + doneN + ' / ' + SECS.length + '</dd><dt>' + t("Fault tickets","Arıza kayıtları") + '</dt><dd>' + tixN + ' / ' + TIX.length + '</dd></dl></div>' +
-      '<p class="why">' + t("Take a screenshot, or copy the line for your teacher.","Ekran görüntüsü al ya da satırı öğretmenin için kopyala.") + '</p>'
-      : '<p class="lead">' + t("Write your name and check your answers. Your result appears here.","Adını yaz ve cevaplarını kontrol et. Sonucun burada görünür.") + '</p>') +
+    '<div class="panel"><h2>' + t("Quiz","Test") + ' · ' + answered + ' / ' + QUIZ.length + '</h2>' +
+    '<div class="fb bad" id="qlock" style="margin:0 0 10px"' + (S.quizSent || String(S.name).trim() ? ' hidden' : '') + '>' + t("The questions are locked. Let's write our name first.","Sorular kilitli. Önce adımızı yazalım.") + '</div>' +
+    '<p class="why" id="qhow"' + (S.quizSent ? ' hidden' : '') + '>' + t("We can change our answers until we press \"Finish the quiz\".","\"Testi bitir\" düğmesine basana kadar cevaplarımızı değiştirebiliriz.") + '</p>' + mcq("quiz", QUIZ) +
+    '<div class="row" style="margin-top:8px"><button class="btn" data-act="send"' + (S.quizSent ? ' disabled' : '') + '>' + (S.quizSent ? t("Score","Puan") + ' · ' + score + ' / ' + QUIZ.length : t("Finish the quiz","Testi bitir")) + '</button><span class="why" id="qfb" aria-live="polite">' + QFB + '</span></div></div>' +
+    '<div class="panel" id="resp"><h2>' + t("Our result","Sonucumuz") + '</h2>' +
+    (S.quizSent ? '<div class="slip" id="slip"><dl><dt>' + t("Name","Ad soyad") + '</dt><dd>' + esc(S.name) + '</dd><dt>' + t("Class","Sınıf") + '</dt><dd>' + esc(S.cls || "-") + '</dd><dt>' + t("Quiz score","Test puanı") + '</dt><dd>' + score + ' / ' + QUIZ.length + '</dd><dt>' + t("Date and time","Tarih ve saat") + '</dt><dd>' + esc(when) + '</dd><dt>' + t("Time spent","Geçen süre") + '</dt><dd>' + el + '</dd><dt>' + t("Sections","Bölümler") + '</dt><dd>' + doneN + ' / ' + SECS.length + '</dd><dt>' + t("Fault tickets","Arıza kayıtları") + '</dt><dd>' + tixN + ' / ' + TIX.length + '</dd></dl></div>' +
+      '<p class="why">' + t("Let's take a screenshot, or copy the line for our teacher.","Ekran görüntüsü alalım ya da satırı öğretmenimiz için kopyalayalım.") + '</p>'
+      : '<p class="lead">' + t("We write our name and finish the quiz. Our result appears here.","Adımızı yazıp testi bitiriyoruz. Sonucumuz burada görünür.") + '</p>') +
     '<textarea id="result" rows="3" readonly>' + esc(result) + '</textarea>' +
-    '<div class="row" style="margin-top:8px"><button class="btn" data-act="copy">' + t("Copy result","Sonucu kopyala") + '</button><span class="why" id="copied"></span></div></div>';
+    '<div class="row" style="margin-top:8px"><button class="btn" data-act="copy">' + t("Copy result","Sonucu kopyala") + '</button><span class="why" id="copied"></span></div></div>' +
+    '<div class="panel"><h2>' + t("Words","Kelimeler") + ' · ' + S.vocab.length + ' / ' + VOCAB.length + '</h2><p class="lead">' + t("We tap an English word. Then we tap the Turkish word.","Bir İngilizce kelimeye dokunuyoruz. Sonra Türkçesine dokunuyoruz.") + '</p><div class="match"><div class="col">' + en + '</div><div class="col">' + tr + '</div></div></div>';
 }
 
 var SECS = [
@@ -814,7 +853,7 @@ var SECS = [
 function fmt(ms){ var s = Math.max(0, Math.floor(ms / 1000)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
 function navFoot(i){
   return '<div class="foot">' + (i > 0 ? '<button class="btn ghost" data-act="goto" data-i="' + (i-1) + '">' + t("← Back","← Geri") + '</button>' : '<span></span>') +
-    (i < SECS.length - 1 ? '<button class="btn" data-act="goto" data-i="' + (i+1) + '">' + t("Next station →","Sonraki istasyon →") + '</button>' : '') + '</div>';
+    (i < SECS.length - 1 ? '<button class="btn" data-act="goto" data-i="' + (i+1) + '">' + t("Next section →","Sonraki bölüm →") + '</button>' : '') + '</div>';
 }
 function renderTabs(){
   $("tabs").innerHTML = SECS.map(function(s, i){ return '<button class="st' + (i === S.tab ? ' on' : '') + (S.done[s.id] ? ' done' : '') + '" data-act="goto" data-i="' + i + '"' + (i === S.tab ? ' aria-current="step"' : '') + '><span class="pad">' + (S.done[s.id] ? '✓' : (i+1)) + '</span>' + esc(L(s.n)) + '<small>' + s.min + ' ' + t("MIN","DK") + '</small></button>'; }).join("");
@@ -828,21 +867,30 @@ function renderHeader(){
   $("sndBtn").setAttribute("aria-pressed", String(!!S.snd));
   [].forEach.call(document.querySelectorAll("[data-lang]"), function(b){ b.setAttribute("aria-pressed", String(b.dataset.lang === S.lang)); });
   var n = SECS.filter(function(s){ return S.done[s.id]; }).length;
-  $("prog").textContent = n + " / " + SECS.length + " " + t("stations done","istasyon tamam");
-  tick();
+  $("prog").textContent = n + " / " + SECS.length + " " + t("sections done","bölüm tamam");
+  tick(); setTop();
+}
+function setTop(){ var h = document.querySelector(".top"); document.documentElement.style.setProperty("--th", (getComputedStyle(h).position === "sticky" ? h.offsetHeight : 0) + "px"); }
+function quizLock(){
+  var named = !!String(S.name).trim(), q = $("qlock"); if (q) q.hidden = named || S.quizSent;
+  [].forEach.call(document.querySelectorAll('[data-set="quiz"]'), function(x){ x.classList.toggle("lock", !named && !S.quizSent); });
 }
 function renderSection(i){
   var el = $("sec-" + i), x;
   el.innerHTML = SECS[i].f(i) + navFoot(i);
   if (shakeSel) { x = el.querySelector(shakeSel); if (x) x.classList.add("shake"); shakeSel = null; }
   if (snapZone) { x = el.querySelector('[data-zone="' + snapZone + '"] .art'); if (x) x.classList.add("snap"); snapZone = null; }
+  if (i !== S.tab) return;
+  if (focusSel) { x = el.querySelector(focusSel); if (x) { x.scrollIntoView({block:"center"}); try { x.focus({preventScroll:true}); } catch (e) { x.focus(); } } focusSel = null; }
+  if (scrollSel) { x = el.querySelector(scrollSel); if (x) x.scrollIntoView({block:"center"}); scrollSel = null; }
+  if (seeSel) { x = el.querySelector(seeSel); if (x) x.scrollIntoView({block:"nearest"}); seeSel = null; }
 }
 function renderFooter(){
   var flow = [
-    ["0–5","Hardware or software? Talk about the BIOS trap: firmware is software saved on a chip.","Donanım mı, yazılım mı? BIOS tuzağını konuşun: bellenim, yongaya kaydedilmiş yazılımdır."],
+    ["0–5","Hardware or software? Talk about the BIOS trap: firmware is software saved on a chip.","Donanım mı, yazılım mı? BIOS tuzağını konuşun: bellenim, çipe kaydedilmiş yazılımdır."],
     ["5–12","One key press (A = 65 = 01000001), then the 13 devices. Ask: why is a touchscreen both?","Bir tuşa basış (A = 65 = 01000001), sonra 13 aygıt. Sorun: dokunmatik ekran neden ikisi birden?"],
-    ["12–24","We build the computer. First a PC that starts, then the fault tickets. Pairs explain: why no picture without a graphics card?","Bilgisayarı topluyoruz. Önce açılan bir PC, sonra arıza kayıtları. İkililer anlatır: ekran kartı olmadan neden görüntü yok?"],
-    ["24–30","Boot steps. Play the log once together. Students order the steps alone.","Açılış adımları. Kaydı birlikte bir kez oynatın. Öğrenciler adımları tek başına sıralar."],
+    ["12–24","We build the computer. First a PC that starts, then the fault tickets (to take a part out: tap it in the case, then press Remove). Pairs explain: why no picture without a graphics card?","Bilgisayarı topluyoruz. Önce açılan bir PC, sonra arıza kayıtları (parça çıkarmak için: kasadaki parçaya dokun, sonra Çıkar). İkililer anlatır: ekran kartı olmadan neden görüntü yok?"],
+    ["24–30","Boot steps. Play the log once together. Students order the steps alone. The log closes when the ordering starts.","Açılış adımları. Kaydı birlikte bir kez oynatın. Öğrenciler adımları tek başına sıralar. Sıralama başlayınca kayıt kapanır."],
     ["30–33","HDD or SSD? Discuss the Think question before you show the answer.","HDD mi, SSD mi? Düşün sorusunu cevabı göstermeden önce tartışın."],
     ["33–36","Less waste: four situations.","Daha az israf: dört durum."],
     ["36–40","Quiz: name, 8 questions, 8 words. Students show or copy their result.","Test: ad, 8 soru, 8 kelime. Öğrenciler sonucunu gösterir ya da kopyalar."]
@@ -852,13 +900,13 @@ function renderFooter(){
   $("foot").innerHTML =
     '<details><summary>' + t("Teacher: 40-minute flow","Öğretmen: 40 dakikalık akış") + '</summary><table><tr><th>' + t("min","dk") + '</th><th></th></tr>' + flow + '</table></details>' +
     '<details><summary>' + t("Teacher: answer key","Öğretmen: cevap anahtarı") + '</summary>' +
-    '<p>' + t("Station 1. Software: Windows, web browser, Minecraft, Python, BIOS/UEFI. The rest is hardware.","İstasyon 1. Yazılım: Windows, web tarayıcısı, Minecraft, Python, BIOS/UEFI. Kalanı donanım.") + '</p>' +
-    '<p>' + t("Station 2. Input: keyboard, mouse, microphone, webcam, scanner. Output: monitor, printer, speakers, projector. Storage: USB flash drive, external hard drive. Both: touchscreen, headset with mic. Keys: A 65, B 66, Z 90, 7 55, ? 63.","İstasyon 2. Giriş: klavye, fare, mikrofon, web kamerası, tarayıcı. Çıkış: monitör, yazıcı, hoparlör, projeksiyon. Depolama: USB bellek, harici disk. İkisi de: dokunmatik ekran, mikrofonlu kulaklık. Tuşlar: A 65, B 66, Z 90, 7 55, ? 63.") + '</p>' +
-    '<p>' + t("Station 3, places. CPU: square socket. Cooler: on top of the CPU (CPU first). RAM: long thin slots right of the CPU. Graphics card: long slot below the CPU. M.2 SSD: small slot with a screw, between CPU and graphics card. Hard disk: drive bay on the right. Power supply: bay at the bottom.","İstasyon 3, yerler. İşlemci: kare yuva. Soğutucu: işlemcinin üstü (önce işlemci). RAM: işlemcinin sağındaki uzun ince yuvalar. Ekran kartı: işlemcinin altındaki uzun yuva. M.2 SSD: işlemci ile ekran kartı arasındaki küçük vidalı yuva. Sabit disk: sağdaki sürücü bölmesi. Güç kaynağı: alttaki bölme.") + '</p>' +
-    '<p>' + t("Station 3, tickets. ","İstasyon 3, kayıtlar. ") + esc(tk) + '</p>' +
-    '<p>' + t("Station 4. Order: power supply, firmware starts, POST, boot disk found, operating system into RAM, login screen.","İstasyon 4. Sıra: güç kaynağı, bellenim başlar, POST, açılış diski bulunur, işletim sistemi RAM'e, giriş ekranı.") + '</p>' +
-    '<p>' + t("Station 6: all B. Station 7: ","İstasyon 6: hepsi B. İstasyon 7: ") + key + '</p></details>' +
-    '<details><summary>' + t("About this page","Bu sayfa hakkında") + '</summary><p>' + t("Works offline in a modern browser. All drawings were made for this page. Progress, the student name and the class are saved only in this browser (localStorage). Nothing is sent anywhere. The power-on results in station 3 are simplified: real motherboards differ (beeps, warning lights, or no reaction). The temperatures there are examples. Speeds in station 5 are typical values. Sound plays only when the Sound button is on.","Güncel bir tarayıcıda internetsiz çalışır. Tüm çizimler bu sayfa için yapıldı. İlerleme, öğrenci adı ve sınıf yalnız bu tarayıcıda saklanır (localStorage). Hiçbir yere veri gönderilmez. 3. istasyondaki açılış sonuçları sadeleştirilmiştir: gerçek anakartlar farklı davranabilir (bip, uyarı ışığı ya da tepkisizlik). Oradaki sıcaklıklar örnektir. 5. istasyondaki hızlar tipik değerlerdir. Ses yalnız Ses düğmesi açıkken çalar.") + '</p></details>';
+    '<p>' + t("Section 1. Software: Windows, web browser, Minecraft, Python, BIOS/UEFI. The rest is hardware.","Bölüm 1. Yazılım: Windows, web tarayıcısı, Minecraft, Python, BIOS/UEFI. Kalanı donanım.") + '</p>' +
+    '<p>' + t("Section 2. Input: keyboard, mouse, microphone, webcam, scanner. Output: monitor, printer, speakers, projector. Storage: USB flash drive, external hard drive. Both: touchscreen, headset with mic. Keys: A 65, B 66, Z 90, 7 55, ? 63.","Bölüm 2. Giriş: klavye, fare, mikrofon, web kamerası, tarayıcı (scanner). Çıkış: monitör, yazıcı, hoparlör, projeksiyon. Depolama: USB bellek, harici disk. İkisi de: dokunmatik ekran, mikrofonlu kulaklık. Tuşlar: A 65, B 66, Z 90, 7 55, ? 63.") + '</p>' +
+    '<p>' + t("Section 3, places. CPU: square socket. Cooler: on top of the CPU (CPU first). RAM: long thin slots right of the CPU. Graphics card: long slot below the CPU. M.2 SSD: small slot with a screw, between CPU and graphics card. Hard disk: drive bay on the right. Power supply: bay at the bottom.","Bölüm 3, yerler. İşlemci: kare yuva. Soğutucu: işlemcinin üstü (önce işlemci). RAM: işlemcinin sağındaki uzun ince yuvalar. Ekran kartı: işlemcinin altındaki uzun yuva. M.2 SSD: işlemci ile ekran kartı arasındaki küçük vidalı yuva. Sabit disk: sağdaki sürücü bölmesi. Güç kaynağı: alttaki bölme.") + '</p>' +
+    '<p>' + t("Section 3, tickets. ","Bölüm 3, kayıtlar. ") + esc(tk) + '</p>' +
+    '<p>' + t("Section 4. Order: power supply, firmware starts, POST, boot disk found, operating system into RAM, login screen.","Bölüm 4. Sıra: güç kaynağı, bellenim başlar, POST, açılış diski bulunur, işletim sistemi RAM'e, giriş ekranı.") + '</p>' +
+    '<p>' + t("Section 6: all B. Section 7: ","Bölüm 6: hepsi B. Bölüm 7: ") + key + '</p></details>' +
+    '<details><summary>' + t("About this page","Bu sayfa hakkında") + '</summary><p>' + t("Works offline in a modern browser. All drawings were made for this page. Progress, the student name and the class are saved only in this browser (localStorage). Nothing is sent anywhere. The power-on results in section 3 are simplified: real motherboards differ (beeps, warning lights, or no reaction). The temperatures there are examples. Speeds in section 5 are typical values. Sound plays only when the Sound button is on.","Güncel bir tarayıcıda internetsiz çalışır. Tüm çizimler bu sayfa için yapıldı. İlerleme, öğrenci adı ve sınıf yalnız bu tarayıcıda saklanır (localStorage). Hiçbir yere veri gönderilmez. 3. bölümdeki açılış sonuçları sadeleştirilmiştir: gerçek anakartlar farklı davranabilir (bip, uyarı ışığı ya da tepkisizlik). Oradaki sıcaklıklar örnektir. 5. bölümdeki hızlar tipik değerlerdir. Ses yalnız Ses düğmesi açıkken çalar.") + '</p></details>';
 }
 function renderAll(){
   renderHeader(); renderTabs(); renderFooter();
@@ -871,7 +919,7 @@ function wrong(id, key){ BFB = {c:"bad", m:"<b>" + esc(L(SN[id])) + ":</b> " + e
 function tryPlace(id, zone){
   if (zone !== ZONE_OF[id]) return wrong(id, id + ">" + zone);
   if (id === "cooler" && !S.build.cpu) return wrong(id, "cooler>cpu");
-  S.build[id] = true; BSEL = null; BC = id; PWR = null; snapZone = zone; sClick();
+  S.build[id] = true; BSEL = null; BC = id; PWR = null; snapZone = zone; sClick(); predNext();
   BFB = {c:"ok", m:"<b>" + t("Click! In place: ","Tık! Yerine oturdu: ") + esc(L(SN[id])) + ".</b> " + esc(L(part(id).what))};
 }
 function dropAt(id, x, y){
@@ -889,16 +937,16 @@ function runPower(){
   function stat(en, tr){ var e = $("pstat"); if (e) e.textContent = "> " + t(en, tr); }
   function mon(s, o){ var e = $("mon"); if (e) e.innerHTML = monSVG(s, o); }
   function at(ms, fn){ T += ms; setTimeout(fn, T); }
-  function end(out, ms){ at(ms || 1300, function(){ busy = false; sec.classList.remove("busy"); PWR = out; S.tried[out] = true; if (S.pred && !S.pred.done && S.pred.k === out) S.pred.done = true; if (out === "ok" || out === "hdd") { S.tried.boot = true; S.done.build = true; sOk(); } after(); }); }
-  busy = true; sec.classList.add("busy"); BFB = null; BSEL = null;
+  function end(out, ms){ at(ms || 1300, function(){ busy = false; sec.classList.remove("busy"); PWR = out; NEWT = []; if (!S.tried[out]) NEWT.push(out); S.tried[out] = true; if (S.pred && !S.pred.done && S.pred.k === out) S.pred.done = true; if (out === "ok" || out === "hdd") { if (!S.tried.boot) NEWT.unshift("boot"); S.tried.boot = true; S.done.build = true; sOk(); } after(); }); }
+  busy = true; sec.classList.add("busy"); BFB = null; BSEL = null; predNext();
   [].forEach.call(sec.querySelectorAll(".pchip.sel"), function(x){ x.classList.remove("sel"); });
   var px = $("pex"); if (px) px.remove();
   mon("nosig"); stat("We press the power button…","Güç düğmesine basıyoruz…");
   if (!b.psu) { at(900, function(){ z("psu", "fail"); stat("Nothing. No electricity.","Hiçbir şey yok. Elektrik yok."); }); return end("nopsu"); }
   at(700, function(){ z("psu"); svg.classList.add("pw"); stat("Power supply: electricity on. Fans spin.","Güç kaynağı: elektrik var. Fanlar dönüyor."); });
   if (!b.cpu) { at(900, function(){ z("cpu", "fail"); stat("No CPU. Nothing can run the firmware.","İşlemci yok. Bellenimi çalıştıracak parça yok."); }); return end("nocpu"); }
-  at(700, function(){ z("cpu"); var r = sec.querySelector('[data-id="rom"]'); if (r) r.classList.add("lit"); stat("CPU: running the firmware from the ROM chip.","İşlemci: ROM yongasındaki bellenimi çalıştırıyor."); });
-  if (!b.ram) { at(900, function(){ z("ram", "fail"); sBeeps(); stat("BEEP · BEEP · BEEP. Memory error: no RAM.","BİP · BİP · BİP. Bellek hatası: RAM yok."); }); return end("noram", 1700); }
+  at(700, function(){ z("cpu"); var r = sec.querySelector('[data-id="rom"]'); if (r) r.classList.add("lit"); stat("CPU: running the firmware from the ROM chip.","İşlemci: ROM çipindeki bellenimi çalıştırıyor."); });
+  if (!b.ram) { at(900, function(){ z("ram", "fail"); sBeeps(); stat("BEEP · BEEP · BEEP. No RAM found.","BİP · BİP · BİP. RAM bulunamadı."); }); return end("noram", 1700); }
   at(700, function(){ z("ram"); stat("Self-test (POST): RAM found.","Kendini sınama (POST): RAM bulundu."); });
   if (!b.gpu) { at(900, function(){ z("pcie", "fail"); if (b.ssd) z("m2"); else if (b.hdd) z("bay"); stat("No graphics card. The PC runs, but nothing makes a picture.","Ekran kartı yok. Bilgisayar çalışıyor ama görüntüyü oluşturan parça yok."); }); return end("nogpu"); }
   at(700, function(){ z("pcie"); mon("fw", {n:3}); stat("Graphics card: first picture. This is the firmware screen.","Ekran kartı: ilk görüntü. Bu, bellenim ekranı."); });
@@ -952,14 +1000,15 @@ document.addEventListener("click", function(ev){
   if (el.dataset.lang) { S.lang = el.dataset.lang; save(); renderAll(); return; }
   if (el.id === "sndBtn") { S.snd = !S.snd; if (S.snd) { mkAC(); sClick(); } save(); renderHeader(); return; }
   if (el.id === "startBtn") {
-    if (!S.start) { S.start = Date.now(); save(); renderHeader(); return; }
+    if (!S.start) { S.start = Date.now(); S.tab = 0; STARTMSG = true; save(); renderAll(); var sm = $("smsg"); if (sm) sm.scrollIntoView({block:"start"}); return; }
     if (confirm(t("Clear all answers and start over?","Tüm cevaplar silinsin ve baştan başlansın mı?"))) { localStorage.setItem(KEY, JSON.stringify({lang:S.lang})); location.reload(); }
     return;
   }
-  var a = el.dataset.act, k, id;
+  var a = el.dataset.act, k, id, pop0 = BPOP;
+  BPOP = null; NEWT = null;
   switch (a) {
     case "goto":
-      var n = +el.dataset.i; if (n === S.tab) return;
+      var n = +el.dataset.i; if (n === S.tab) return; STARTMSG = false;
       $("sec-" + S.tab).classList.remove("on"); S.tab = n; $("sec-" + n).classList.add("on");
       save(); renderSection(n); renderTabs(); window.scrollTo(0, 0);
       var cur = document.querySelector(".st.on"); if (cur && cur.scrollIntoView) cur.scrollIntoView({block:"nearest", inline:"center"});
@@ -988,7 +1037,7 @@ document.addEventListener("click", function(ev){
     case "zone":
       var zn = el.dataset.zone, top = topOf(zn);
       if (BSEL) tryPlace(BSEL, zn);
-      else if (top) { BC = top; BFB = null; }
+      else if (top) { BC = top; BPOP = pop0 === zn ? null : zn; BFB = BPOP ? {c:"", m:"<b>" + esc(L(SN[top])) + ".</b> " + t("To take it out, we press Remove next to it.","Çıkarmak için yanındaki Çıkar düğmesine basıyoruz.")} : null; }
       else BFB = {c:"", m:t("This place is empty. Let's choose a part first.","Bu yer boş. Önce bir parça seçelim.")};
       break;
     case "binfo":
@@ -997,15 +1046,15 @@ document.addEventListener("click", function(ev){
     case "bremove":
       id = el.dataset.id;
       if (id === "cpu" && S.build.cooler) return;
-      delete S.build[id]; BC = null; PWR = null; sClick();
-      BFB = {c:"", m:t("Removed: ","Çıkarıldı: ") + esc(L(SN[id])) + "."};
+      delete S.build[id]; BC = null; PWR = null; sClick(); predNext();
+      BFB = {c:"", m:"<b>" + t("Removed: ","Çıkarıldı: ") + esc(L(SN[id])) + ".</b> " + t("Now let's press Power and see what happens.","Şimdi Güç'e basıp ne olduğuna bakalım.")};
       break;
     case "bclear":
-      S.build = {}; BC = null; BSEL = null; PWR = null; BFB = null; break;
+      S.build = {}; BC = null; BSEL = null; PWR = null; BFB = null; predNext(); break;
     case "power":
       if (PWR) { PWR = null; break; }
       var pk = predKey();
-      if (pk && !S.pred && !S.build[PRED[pk].p]) { BFB = {c:"bad", m:t("Wait! First we answer the yellow question: what will happen?","Bir dakika! Önce sarı soruyu cevaplayalım: ne olacak?")}; shakeSel = "#pred"; break; }
+      if (pk && !S.pred && !S.build[PRED[pk].p]) { BFB = {c:"bad", m:t("Wait! First we answer the yellow question: what will happen?","Bir dakika! Önce sarı soruyu cevaplayalım: ne olacak?")}; shakeSel = "#pred"; scrollSel = "#pred"; break; }
       runPower(); return;
     case "pred":
       if (S.pred) return; S.pred = {k:predKey(), o:+el.dataset.o, done:false}; break;
@@ -1015,10 +1064,15 @@ document.addEventListener("click", function(ev){
       st.forEach(function(s){ s.classList.remove("lit", "seen"); });
       st.forEach(function(s, j){ setTimeout(function(){ st.forEach(function(x){ if (x.classList.contains("lit")) { x.classList.remove("lit"); x.classList.add("seen"); } }); s.classList.add("lit"); if (j === st.length - 1) setTimeout(function(){ playing = false; }, 1500); }, j * 1500); });
       return;
+    case "ordstart":
+      S.ordering = true; OFB = null; scrollSel = "#bootlog"; break;
+    case "ordback":
+      S.ordering = false; S.order = []; OFB = null; scrollSel = "#bootlog"; break;
     case "ord":
       var j = +el.dataset.i; if (S.order.indexOf(j) >= 0) return;
       if (j === S.order.length) { S.order.push(j); OFB = {c:"ok", m:t("Yes. What comes next?","Evet. Sırada ne var?")}; if (S.order.length === STEPS.length) S.done.boot = true; }
       else { OFB = {c:"bad", m:t("Not yet. What must happen before that?","Henüz değil. Ondan önce ne olmalı?")}; shakeSel = '[data-act="ord"][data-i="' + j + '"]'; }
+      seeSel = "#ofb";
       break;
     case "race":
       var bars = [].slice.call(document.querySelectorAll("#sec-" + S.tab + " .bar")), labels = document.querySelectorAll("#sec-" + S.tab + " .lane .t"), maxMs = 0;
@@ -1033,12 +1087,14 @@ document.addEventListener("click", function(ev){
     case "mcq":
       var set = el.dataset.set, q = +el.dataset.q, o = +el.dataset.o;
       if (set === "green") { if (S.green[q] != null) return; S.green[q] = o; if (GREEN.every(function(_, z){ return S.green[z] != null; })) S.done.green = true; }
-      else { if (S.quizSent) return; S.quiz[q] = o; QFB = ""; }
+      else { if (S.quizSent) return; if (!String(S.name).trim()) { focusSel = "#qname"; shakeSel = "#qlock"; break; } S.quiz[q] = o; QFB = ""; }
       break;
     case "send":
-      if (!String(S.name).trim()) { QFB = t("Write your name at the top first.","Önce en üste adını yaz."); shakeSel = "#qname"; break; }
-      if (QUIZ.some(function(_, z){ return S.quiz[z] == null; })) { QFB = t("Answer all 8 questions first.","Önce 8 sorunun hepsini cevapla."); break; }
-      S.name = String(S.name).trim(); S.quizSent = true; S.sentAt = Date.now(); S.spent = S.start ? S.sentAt - S.start : null; QFB = ""; checkFinal(); break;
+      if (!String(S.name).trim()) { QFB = t("Let's write our name first.","Önce adımızı yazalım."); focusSel = "#qname"; break; }
+      var un = -1; QUIZ.forEach(function(_, z){ if (un < 0 && S.quiz[z] == null) un = z; });
+      if (un >= 0) { QFB = t("Let's answer all 8 questions first. Question " + (un + 1) + " is empty.","Önce 8 sorunun hepsini cevaplayalım. " + (un + 1) + ". soru boş."); scrollSel = '[data-qi="quiz' + un + '"]'; break; }
+      S.name = String(S.name).trim(); S.quizSent = true; S.sentAt = Date.now(); S.spent = S.start ? S.sentAt - S.start : null;
+      QFB = t("The explanations are under the questions. The result card is just below.","Açıklamalar soruların altında. Sonuç kartı hemen aşağıda."); seeSel = "#qfb"; checkFinal(); break;
     case "vm":
       var side = el.dataset.side, vid = +el.dataset.id; if (S.vocab.indexOf(vid) >= 0) return;
       VSEL[side] = VSEL[side] === vid ? null : vid;
@@ -1071,6 +1127,7 @@ document.addEventListener("pointermove", function(e){
     if (Math.abs(e.clientX - DR.x) + Math.abs(e.clientY - DR.y) < 9) return;
     DR.g = document.createElement("div"); DR.g.className = "dghost"; DR.g.innerHTML = DR.el.innerHTML; document.body.appendChild(DR.g);
     BSEL = null; DR.el.classList.remove("sel"); DR.el.style.opacity = ".35";
+    BPOP = null; var pp = $("pop"); if (pp) pp.remove();
   }
   DR.g.style.left = e.clientX + "px"; DR.g.style.top = e.clientY + "px";
   var u = document.elementFromPoint(e.clientX, e.clientY), zz = u && u.closest ? u.closest("[data-zone]") : null;
@@ -1087,7 +1144,8 @@ document.addEventListener("keydown", function(e){
   var g = e.target.closest && e.target.closest("g.zone,g.fixd");
   if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); g.dispatchEvent(new MouseEvent("click", {bubbles:true})); }
 });
-document.addEventListener("input", function(e){ var f = e.target.dataset && e.target.dataset.f; if (f === "name" || f === "cls") { S[f] = e.target.value.slice(0, 40); save(); } });
+document.addEventListener("input", function(e){ var f = e.target.dataset && e.target.dataset.f; if (f === "name" || f === "cls") { S[f] = e.target.value.slice(0, 40); save(); quizLock(); } });
+window.addEventListener("resize", setTop);
 
 /* ---------- INIT ---------- */
 $("sections").innerHTML = SECS.map(function(_, i){ return '<section id="sec-' + i + '"></section>'; }).join("");

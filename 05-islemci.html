@@ -209,12 +209,32 @@ table.cb{border-collapse:collapse;width:100%;font-size:15px;background:var(--p)}
  .wm{grid-template-columns:1fr}
  .exp{padding-left:0}
 }
+.cb .arg{font-style:normal;font-weight:400;color:var(--cy)}
+.cb small{display:block;font:400 13px system-ui,sans-serif;color:var(--mu)}
+.ed .k small{font:400 12px system-ui,sans-serif;color:var(--mu)}
+.ed .k[aria-pressed=true] small{color:#3a3d5c}
+.job .k{margin:4px 4px 0 0;padding:6px 12px}
+.job .spd{display:inline-flex;vertical-align:middle}
+.cmini{display:none}
+.opt.lockd{opacity:.5}
+#smsg{scroll-margin-top:60px}
+.chip{scroll-margin-top:64px}
+.qq{scroll-margin-top:60px}
+details.why.xj{margin-top:12px}
+details.why.xj .jc{border:0;padding:0 0 6px;background:none}
+@media (max-width:760px){
+ .cbar{flex-wrap:wrap}
+ .cw{flex:1 1 0;min-width:0}
+ .cmini{display:grid;grid-template-columns:auto auto auto;gap:0 10px;flex:1 0 100%;font:600 12px var(--mono);color:var(--mu)}
+ .cmini span{display:grid}
+ .cmini b{font-size:15px;color:var(--tx);white-space:nowrap}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.wave path.go{stroke-dashoffset:0}}
 </style>
 <style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script></head>
 <body>
 <div class="top" id="top"></div>
-<nav class="rail" id="rail" aria-label="Zones"></nav>
+<nav class="rail" id="rail" aria-label="Bölümler"></nav>
 <main>
 <div id="intro"></div>
 <section id="z1"></section>
@@ -237,10 +257,11 @@ var S = {lang:"tr", prog:DEF.slice(), d1:0, d1w:[], ed:null, run3:false, runStop
   pred:null, rate:0, taps:0, lamp:null, lamp3:false, score:50, ch:0, dsel:0, codeW:[], rows:[0,0,0,0,0,0,0,0], col:0, pl:-1, pd:-1, pp:"", sent:false, cabW:[], cabOk:false, scan:0, far:false,
   wm:{}, wsel:null, ww:0, name:"", cls:"", qa:[], t0:0, tEnd:0, qDate:""};
 try { var sv = JSON.parse(localStorage.getItem(KEY) || "{}"); for (var kk in sv) S[kk] = sv[kk]; } catch (e) {}
+if (S.qSent == null) S.qSent = !!S.qDate;
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function t(en, tr){ return S.lang === "tr" ? tr : en; }
 function L(a){ return a[S.lang === "tr" ? 1 : 0]; }
-function tw(en, tr){ return S.lang === "tr" ? tr + ' <span class="gl">(' + en + ')</span>' : en + ' <span class="gl">(' + tr + ')</span>'; }
+function tw(en, tr){ return S.lang === "tr" ? tr + ' <span class="gl" lang="en">(' + en + ')</span>' : en + ' <span class="gl" lang="tr">(' + tr + ')</span>'; }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
 function $(id){ return document.getElementById(id); }
 function b(n, len){ var s = n.toString(2); while (s.length < (len || 8)) s = "0" + s; return s; }
@@ -252,17 +273,25 @@ function ib(v){ return b(v >> 5, 3) + " " + b(v & 31, 5); }
 var NAMES = ["STOP","LOAD","ADD","STORE","SHOW","JUMP"];
 function iname(v){ var op = v >> 5; if (op === 0) return "STOP"; if (op > 5) return "???"; return NAMES[op] + " " + (v & 31); }
 var BOOK = [
- ["STOP", "stop the program", "programı durdur"],
- ["LOAD n", "copy box n into the work box of the CPU", "n. kutuyu işlemcinin çalışma kutusuna kopyala"],
- ["ADD n", "add the number n to the work box", "çalışma kutusuna n sayısını ekle"],
- ["STORE n", "copy the work box into box n", "çalışma kutusunu n. kutuya yaz"],
- ["SHOW n", "send box n to the screen", "n. kutuyu ekrana gönder"],
- ["JUMP n", "go to box n next", "sıradaki kutu n olsun"]
+ ["STOP", "", "dur", "stop the program", "programı durdur"],
+ ["LOAD", "b", "getir", "copy that box into the work box of the CPU", "o kutuyu işlemcinin çalışma kutusuna kopyala"],
+ ["ADD", "n", "ekle", "add that number to the work box", "o sayıyı çalışma kutusuna ekle"],
+ ["STORE", "b", "yaz", "copy the work box into that box", "çalışma kutusunu o kutuya yaz"],
+ ["SHOW", "b", "göster", "send that box to the screen", "o kutuyu ekrana gönder"],
+ ["JUMP", "b", "atla", "go to that box next", "sıradaki kutu o olsun"]
 ];
+function und(op, n){ return ["",
+  t("copy box " + n + " into the work box", n + ". kutuyu çalışma kutusuna kopyala"),
+  t("add the number " + n + " to the work box", "çalışma kutusuna " + n + " sayısını ekle"),
+  t("copy the work box into box " + n, "çalışma kutusunu " + n + ". kutuya yaz"),
+  t("send box " + n + " to the screen", n + ". kutuyu ekrana gönder"),
+  t("go to box " + n + " next", "sıradaki kutu " + n + ". kutu olsun")][op]; }
 function book(){
   var h = '<table class="cb"><tr><th>' + t("First 3 bits","İlk 3 bit") + '</th><th>' + t("Name","Ad") + '</th><th>' + t("What the CPU does","İşlemci ne yapar") + '</th></tr>';
-  BOOK.forEach(function(r, i){ h += '<tr><td>' + bh(b(i, 3)) + '</td><td>' + r[0] + '</td><td>' + t(r[1], r[2]) + '</td></tr>'; });
-  return h + '</table><p class="small">' + t("The last 5 bits are the number n. This instruction set is made up for this lesson. A real CPU has hundreds of instructions. The idea is the same.","Son 5 bit n sayısıdır. Bu komut kümesi bu ders için uyduruldu. Gerçek bir işlemcide yüzlerce komut vardır. Fikir aynıdır.") + '</p>';
+  BOOK.forEach(function(r, i){ h += '<tr><td>' + bh(b(i, 3)) + '</td><td>' + r[0] + (r[1] ? ' <i class="arg">' + (r[1] === "b" ? t("box","kutu") : t("number","sayı")) + '</i>' : '') + '<small lang="tr">' + r[2] + '</small></td><td>' + t(r[3], r[4]) + '</td></tr>'; });
+  return h + '</table><p class="small">' + t("The last 5 bits: for LOAD, STORE, SHOW and JUMP they are a box number. For ADD they are the number to add.","Son 5 bit: LOAD, STORE, SHOW ve JUMP için bir kutu numarasıdır. ADD için eklenecek sayıdır.") + '</p>' +
+   '<p class="small"><b>' + t("Reading help:","Okuma yardımı:") + '</b> ' + t("from left to right the last 5 bits are worth 16, 8, 4, 2, 1. We add the values where the bit is 1. Example: 00110 = 4 + 2 = 6.","son 5 bitin değerleri soldan sağa 16, 8, 4, 2, 1'dir. Biti 1 olan değerleri topluyoruz. Örnek: 00110 = 4 + 2 = 6.") + '</p>' +
+   '<p class="small">' + t("This instruction set is made up for this lesson. A real CPU has hundreds of instructions. The idea is the same.","Bu komut kümesi bu ders için uyduruldu. Gerçek bir işlemcide yüzlerce komut vardır. Fikir aynıdır.") + '</p>';
 }
 /* 8x8 digit font, drawn for this page */
 var FONT = [[0x3C,0x66,0x6E,0x76,0x66,0x66,0x3C,0],[0x18,0x38,0x18,0x18,0x18,0x18,0x7E,0],[0x3C,0x66,0x06,0x0C,0x18,0x30,0x7E,0],[0x3C,0x66,0x06,0x1C,0x06,0x66,0x3C,0],[0x0C,0x1C,0x3C,0x6C,0x7E,0x0C,0x0C,0],[0x7E,0x60,0x7C,0x06,0x06,0x66,0x3C,0],[0x1C,0x30,0x60,0x7C,0x66,0x66,0x3C,0],[0x7E,0x06,0x0C,0x18,0x30,0x30,0x30,0],[0x3C,0x66,0x66,0x3C,0x66,0x66,0x3C,0],[0x3C,0x66,0x66,0x3E,0x06,0x0C,0x38,0]];
@@ -279,6 +308,8 @@ var IC = {
 
 /* ---------- clock of the lesson ---------- */
 function startClock(){ if (!S.t0){ S.t0 = Date.now(); save(); renderTop(); } }
+var startMsg = false;
+function spent(){ return S.t0 && S.tEnd ? Math.max(1, Math.round((S.tEnd - S.t0) / 60000)) + " " + t("min","dk") : "-"; }
 function elapsed(){ if (!S.t0) return 0; return Math.max(0, Math.floor(((S.tEnd || Date.now()) - S.t0) / 1000)); }
 function mmss(s){ var m = Math.floor(s / 60), r = s % 60; return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r; }
 function zdone(i){
@@ -294,31 +325,31 @@ function renderTop(){
     '<div class="timer" id="tm">' + mmss(elapsed()) + ' / 40:00</div>' +
     (S.t0 ? '' : '<button class="k go" data-a="start">' + t("Start lesson","Derse başla") + '</button>') +
     '<button class="k" data-a="lang" data-v="tr" aria-pressed="' + (S.lang === "tr") + '">TR</button><button class="k" data-a="lang" data-v="en" aria-pressed="' + (S.lang === "en") + '">EN</button>';
-  var names = [t("Memory","Bellek"), t("Tick","Vuruş"), t("Change","Değiştir"), t("Speed","Hız"), t("Screen","Ekran"), t("Quiz","Test")];
-  var h = ""; for (var i = 1; i <= 6; i++) h += '<button data-a="go" data-v="' + i + '" aria-label="' + t("Zone","Bölge") + ' ' + i + ': ' + names[i - 1] + '"><span class="pin' + (zdone(i) ? " on" : "") + '"></span>' + i + '<span class="rl">' + names[i - 1] + '</span></button>';
+  var names = ["RAM", t("Tick","Vuruş"), t("Change","Değiştir"), t("Speed","Hız"), t("Screen","Ekran"), t("Quiz","Test")];
+  var h = ""; for (var i = 1; i <= 6; i++) h += '<button data-a="go" data-v="' + i + '" aria-label="' + t("Section","Bölüm") + ' ' + i + ': ' + names[i - 1] + '"><span class="pin' + (zdone(i) ? " on" : "") + '"></span>' + i + '<span class="rl">' + names[i - 1] + '</span></button>';
   $("rail").innerHTML = h;
   document.documentElement.lang = S.lang;
   document.title = t("How the CPU runs software · Lesson 05","İşlemci yazılımı nasıl çalıştırır? · Ders 05");
   var pg = $("prog"); if (pg) pg.textContent = progText();
 }
-function progText(){ var n = 0; for (var i = 1; i <= 6; i++) if (zdone(i)) n++; return t(n + " of 6 zones finished", "6 bölgeden " + n + " tanesi bitti"); }
+function progText(){ var n = 0; for (var i = 1; i <= 6; i++) if (zdone(i)) n++; return t(n + " of 6 sections finished", "6 bölümden " + n + " tanesi bitti"); }
 setInterval(function(){ var e = $("tm"); if (e) e.textContent = mmss(elapsed()) + " / 40:00"; }, 1000);
 
 function head(n, min, title, done){
-  return '<div class="zh"><div class="zn" aria-hidden="true">' + n + '</div><div><div class="kick"><span class="pin' + (done ? " on" : "") + '"></span>' + t("Zone","Bölge") + ' ' + n + ' · ' + min + ' ' + t("min","dk") + (done ? ' · ' + t("done","bitti") : '') + '</div><h2>' + title + '</h2></div></div>';
+  return '<div class="zh"><div class="zn" aria-hidden="true">' + n + '</div><div><div class="kick"><span class="pin' + (done ? " on" : "") + '"></span>' + t("Section","Bölüm") + ' ' + n + ' · ' + min + ' ' + t("min","dk") + (done ? ' · ' + t("done","bitti") : '') + '</div><h2>' + title + '</h2></div></div>';
 }
 function opt(act, i, text, cls, dis){ return '<button class="opt ' + (cls || "") + '" data-a="' + act + '" data-i="' + i + '"' + (dis ? " disabled" : "") + '><span class="lt">' + "ABCD".charAt(i) + '</span><span>' + text + '</span></button>'; }
 
 /* ---------- intro ---------- */
 function renderIntro(){
   $("intro").innerHTML = '<span class="slow">' + t("Lesson 05 · slow motion","Ders 05 · ağır çekim") + '</span>' +
-   '<h1>' + t("What does the CPU do when you collect a coin?","Bir altın topladığında işlemci ne yapar?") + '</h1>' +
-   '<p class="lead">' + t("We are inside the chip. Time is very slow here. The clock does not tick by itself. We tick it with our fingers.","Çipin içindeyiz. Burada zaman çok yavaş. Saat kendi kendine vurmuyor. Saati parmağımızla biz vuruyoruz.") + '</p>' +
-   '<p><b>' + t("After this lesson we can:","Bu dersten sonra şunları yapabiliyoruz:") + '</b></p><ul class="goals">' +
-   '<li>' + t("say where a program is kept and what it looks like (bits),","bir programın nerede durduğunu ve neye benzediğini söylemek (bitler),") + '</li>' +
-   '<li>' + t("show the three steps of the CPU: read, understand, do,","işlemcinin üç adımını göstermek: oku, anla, yap,") + '</li>' +
-   '<li>' + t("change a small program and find a bug,","küçük bir programı değiştirmek ve bir hata bulmak,") + '</li>' +
-   '<li>' + t("tell how a number becomes light on the screen.","bir sayının ekranda nasıl ışığa dönüştüğünü anlatmak.") + '</li></ul>' +
+   '<h1>' + t("What does the CPU do when we collect a coin?","Bir altın topladığımızda işlemci ne yapar?") + '</h1>' +
+   '<p class="lead">' + t("We are inside a chip. Time is very slow here. The clock does not tick by itself. We tick it with our fingers.","Bir çipin (yonga) içindeyiz. Burada zaman çok yavaş. Saat kendi kendine vurmuyor. Saati parmağımızla biz vuruyoruz.") + '</p>' +
+   '<p><b>' + t("In this lesson we will discover together:","Bu derste birlikte keşfedeceğiz:") + '</b></p><ul class="goals">' +
+   '<li>' + t("where a program is kept and what it looks like (bits),","bir programın nerede durduğunu ve neye benzediğini (bitler),") + '</li>' +
+   '<li>' + t("the three steps of the CPU: read, understand, do,","işlemcinin üç adımını: oku, anla, yap,") + '</li>' +
+   '<li>' + t("how we change a small program and find a bug,","küçük bir programı nasıl değiştirdiğimizi ve bir hatayı nasıl bulduğumuzu,") + '</li>' +
+   '<li>' + t("how a number becomes light on the screen.","bir sayının ekranda nasıl ışığa dönüştüğünü.") + '</li></ul>' +
    '<p class="small" id="prog">' + progText() + '</p>';
 }
 
@@ -330,7 +361,7 @@ var DQ = [
  {box:6, o:[["The score: 40. It is data.","Puan: 40. Bu bir veri."],["The instruction ADD 40","ADD 40 komutu"],["An empty box","Boş bir kutu"]], c:0}
 ];
 function memStatic(){
-  var h = '<div class="mem"><div class="mh"><span>' + tw("Memory","bellek") + '</span><span>' + t("8 boxes, 8 bits each","8 kutu, her biri 8 bit") + '</span></div>';
+  var h = '<div class="mem"><div class="mh"><span>RAM <span class="gl" lang="tr">(geçici bellek)</span></span><span>' + t("8 boxes, 8 bits each","8 kutu, her biri 8 bit") + '</span></div>';
   for (var i = 0; i < 8; i++){
     var v = i < 6 ? DEF[i] : DATA[i - 6], data = i >= 6, known, mean;
     if (data){ known = i === 7 || S.d1 >= 4; mean = known ? (i === 6 ? t("score","puan") : t("lives","can")) + " = " + v : "?"; }
@@ -341,19 +372,20 @@ function memStatic(){
   return h + '</div>';
 }
 function renderZ1(){
-  var h = head(1, 6, t("The program is already in memory. Let's read it.","Program zaten bellekte. Birlikte okuyalım."), zdone(1));
-  h += '<p class="lead">' + t("A program is a list of instructions (komut). The computer keeps it in memory (bellek). Memory is a row of numbered boxes. Each box holds 8 bits. Each bit is a high or low voltage (Lesson 02).","Program bir komut (instruction) listesidir. Bilgisayar onu bellekte (memory) tutar. Bellek, numaralı kutulardan oluşan bir sıradır. Her kutuda 8 bit vardır. Her bit yüksek ya da düşük bir gerilimdir (Ders 02).") + '</p>';
+  var h = head(1, 6, t("The program is already in RAM. Let's read it.","Program zaten RAM'de. Birlikte okuyalım."), zdone(1));
+  h += '<p class="lead">' + t("A program is a list of instructions (komut). The computer keeps it in RAM (geçici bellek). RAM is a row of numbered boxes. Each box holds 8 bits. Each bit is a high or low voltage (Lesson 02).","Program bir komut (instruction) listesidir. Bilgisayar onu RAM'de (geçici bellek) tutar. RAM, numaralı kutulardan oluşan bir sıradır. Her kutuda 8 bit vardır. Her bit yüksek ya da düşük bir gerilimdir (Ders 02).") + '</p>';
+  if (startMsg) h += '<div class="found" id="smsg">' + t("Timer started. Let's begin with the first task.","Süre başladı. İlk görevle başlıyoruz.") + '</div>';
   h += '<div class="task"><b>' + t("Our task","Görevimiz") + '</b>' + t("These boxes show only bits. We use the code book and find what each box says.","Bu kutularda yalnız bitler var. Kod defterini kullanıyoruz ve her kutunun ne dediğini buluyoruz.") + '</div>';
   h += '<div class="duo"><div>' + memStatic() + '</div><div>';
   if (S.d1 < 4){
     var q = DQ[S.d1], v = q.box < 6 ? DEF[q.box] : DATA[q.box - 6];
     h += '<p class="qq">' + t("Box","Kutu") + ' ' + q.box + ': ' + bh(q.box < 6 ? ib(v) : b(v)) + '</p><p>' + (S.d1 < 3 ? t("Which instruction is it?","Bu hangi komut?") : t("The program never sends the CPU to this box. What is in it?","Program işlemciyi bu kutuya hiç göndermiyor. İçinde ne var?")) + '</p><div class="opts">';
     q.o.forEach(function(o, i){ var w = S.d1w.indexOf(i) >= 0; h += opt("dec", i, typeof o === "string" ? o : L(o), w ? "no" : "", w); });
-    h += '</div><p class="hint" id="d1h">' + (S.d1w.length ? (S.d1 < 3 ? t("Not this one. Look at the first 3 bits, then read the last 5 bits as a number.","Bu değil. Önce ilk 3 bite bak, sonra son 5 biti sayı olarak oku.") : t("Not this one. Read all 8 bits as one number: 32 + 8.","Bu değil. 8 bitin hepsini tek sayı olarak oku: 32 + 8.")) : "") + '</p>';
+    h += '</div><p class="hint" id="d1h">' + (S.d1w.length ? (S.d1 < 3 ? t("Not this one. Let's look at the first 3 bits, then read the last 5 bits as a number (they are worth 16, 8, 4, 2, 1).","Bu değil. Önce ilk 3 bite bakalım, sonra son 5 biti sayı olarak okuyalım (değerleri 16, 8, 4, 2, 1).") : t("Not this one. Let's read all 8 bits as one number: 32 + 8.","Bu değil. 8 bitin hepsini tek sayı olarak okuyalım: 32 + 8.")) : "") + '</p>';
     h += '<p class="small">' + t("Question","Soru") + ' ' + (S.d1 + 1) + ' / 4</p>';
   } else {
-    h += '<div class="found"><b>' + t("What we found:","Bulduğumuz şey:") + '</b> ' + t("Boxes 0 to 4 are the program. Box 6 is the score. But look at box 6 again: 001 01000. As an instruction it would mean LOAD 8. The bits do not say what they are. Instructions and data look the same.","0–4. kutular program. 6. kutu puan. Ama 6. kutuya yeniden bak: 001 01000. Komut olarak okunsa LOAD 8 demek olurdu. Bitler ne olduklarını söylemez. Komut ile veri aynı görünür.") + '</div>';
-    h += '<div class="side"><b>' + t("From Lesson 04","Ders 04'ten") + '</b>' + t("You wrote an algorithm in steps. A programmer writes those steps in a programming language. A tool called a compiler (derleyici) turns them into bits like these. Instructions written as bits are called machine code (makine kodu).","Bir algoritmayı adım adım yazdın. Programcı bu adımları bir programlama dilinde yazar. Derleyici (compiler) denen araç onları böyle bitlere çevirir. Bit olarak yazılmış komutlara makine kodu (machine code) denir.") + '</div>';
+    h += '<div class="found"><b>' + t("What we found:","Bulduğumuz şey:") + '</b> ' + t("Boxes 0 to 4 are the program. Box 6 is the score. But let's look at box 6 again: 001 01000. As an instruction it would mean LOAD 8. The bits do not say what they are. Instructions and data look the same.","0–4. kutular program. 6. kutu puan. Ama 6. kutuya yeniden bakalım: 001 01000. Komut olarak okunsa LOAD 8 demek olurdu. Bitler ne olduklarını söylemez. Komut ile veri aynı görünür.") + '</div>';
+    h += '<div class="side"><b>' + t("From Lesson 04","Ders 04'ten") + '</b>' + t("We wrote an algorithm in steps. A programmer writes those steps in a programming language. A tool called a compiler (derleyici) turns them into bits like these. Instructions written as bits are called machine code (makine kodu).","Bir algoritmayı adım adım yazmıştık. Programcı bu adımları bir programlama dilinde yazar. Derleyici (compiler) denen araç onları böyle bitlere çevirir. Bit olarak yazılmış komutlara makine kodu (machine code) denir.") + '</div>';
   }
   h += '<h3>' + t("Code book","Kod defteri") + '</h3>' + book() + '</div></div>';
   $("z1").innerHTML = h;
@@ -367,7 +399,7 @@ function tick(){
   if (sim.end) return;
   sim.n++; sim.fly = null; sim.hit = -1;
   if (sim.ph === 0){
-    if (sim.pc > 7){ crash(function(){ return t("CRASH. The pointer left the memory. There is no box 8.","ÇÖKTÜ. İşaretçi bellekten çıktı. 8. kutu yok."); }); return; }
+    if (sim.pc > 7){ crash(function(){ return t("CRASH. The pointer left RAM. There is no box 8.","ÇÖKTÜ. İşaretçi RAM'den çıktı. 8. kutu yok."); }); return; }
     sim.ir = sim.mem[sim.pc]; sim.dec = false; sim.fly = ["box" + sim.pc, "ir", b(sim.ir)];
     var pc = sim.pc; if (pc >= 6) S.jData = true;
     sim.msg = function(){ return "<b>" + t("READ.","OKU.") + "</b> " + t("The pointer shows box " + pc + ". The CPU copies its 8 bits.", "İşaretçi " + pc + ". kutuyu gösteriyor. İşlemci 8 biti kopyalıyor.") + (pc >= 6 ? " " + t("Careful: this box is data. The CPU cannot know that.","Dikkat: bu kutu veri. İşlemci bunu bilemez.") : ""); };
@@ -375,12 +407,12 @@ function tick(){
   } else if (sim.ph === 1){
     sim.dec = true; var ir = sim.ir, op = ir >> 5, n = ir & 31;
     if (op > 5){ crash(function(){ return t("CRASH. The CPU does not know the code " + b(op, 3) + ".", "ÇÖKTÜ. İşlemci " + b(op, 3) + " kodunu tanımıyor."); }); return; }
-    sim.msg = function(){ return "<b>" + t("UNDERSTAND.","ANLA.") + "</b> " + b(op, 3) + " = " + NAMES[op] + (op ? ". " + b(n, 5) + " = " + n + ". " + t("So: ","Yani: ") + L(BOOK[op].slice(1)).replace(/\bn\b/, n).replace("n.", n + ".") : ".") ; };
+    sim.msg = function(){ return "<b>" + t("UNDERSTAND.","ANLA.") + "</b> " + b(op, 3) + " = " + NAMES[op] + ' (<span lang="tr">' + BOOK[op][2] + '</span>)' + (op ? ". " + b(n, 5) + " = " + n + ". " + t("So: ","Yani: ") + und(op, n) + "." : "."); };
     sim.ph = 2;
   } else {
     var o = sim.ir >> 5, a = sim.ir & 31, jump = false, old, v;
-    if (o !== 0 && o !== 2 && a > 7){ crash(function(){ return t("CRASH. There is no box " + a + ". The memory has only boxes 0 to 7.", "ÇÖKTÜ. " + a + ". kutu yok. Bellekte yalnız 0–7. kutular var."); }); return; }
-    if (o === 0){ sim.end = "stop"; var nn = sim.n; sim.msg = function(){ return "<b>" + t("DO.","YAP.") + "</b> " + t("STOP. The program ended after " + nn + " ticks.", "STOP. Program " + nn + " vuruşta bitti."); }; }
+    if (o !== 0 && o !== 2 && a > 7){ crash(function(){ return t("CRASH. There is no box " + a + ". RAM has only boxes 0 to 7.", "ÇÖKTÜ. " + a + ". kutu yok. RAM'de yalnız 0–7. kutular var."); }); return; }
+    if (o === 0){ sim.end = "stop"; var nn = sim.n; sim.msg = function(){ return "<b>" + t("DO.","YAP.") + "</b> " + t("STOP. The program ended after " + nn + " ticks. To run it again, we press Back to start.", "STOP. Program " + nn + " vuruşta bitti. Yeniden çalıştırmak için Başa dön'e basıyoruz."); }; }
     else if (o === 1){ v = sim.acc = sim.mem[a]; sim.hit = a; sim.fly = ["box" + a, "acc", String(v)]; sim.msg = function(){ return "<b>" + t("DO.","YAP.") + "</b> " + t("Copy box " + a + " into the work box. It now holds " + v + ".", a + ". kutuyu çalışma kutusuna kopyala. Artık içinde " + v + " var."); }; }
     else if (o === 2){ old = sim.acc; var sum = old + a; v = sim.acc = sum & 255;
       if (sum > 255){ S.jWrap = true; sim.bad = true; sim.msg = function(){ return "<b>" + t("DO.","YAP.") + "</b> " + old + " + " + a + " = " + sum + ". " + t("Too big for 8 bits. The work box keeps only " + v + ".", "8 bite sığmaz. Çalışma kutusunda yalnız " + v + " kalır."); }; }
@@ -415,7 +447,9 @@ function afterTick(){
 }
 function doFly(){
   if (!sim.fly || RM || autoRate > 1) return;
-  var f = $(sim.fly[0]), g = $(sim.fly[1]); if (!f || !g) return;
+  function vis(e){ var r = e.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < window.innerHeight; }
+  function pick(id){ var e = $(id), m = $(id + "m"); return m && vis(m) && !(e && vis(e)) ? m : e; }
+  var f = pick(sim.fly[0]), g = pick(sim.fly[1]); if (!f || !g) return;
   var a = f.getBoundingClientRect(), z = g.getBoundingClientRect(), e = document.createElement("div");
   e.className = "fly"; e.textContent = sim.fly[2]; e.style.left = (a.left + a.width / 2 - 20) + "px"; e.style.top = (a.top + a.height / 2 - 12) + "px";
   document.body.appendChild(e); e.getBoundingClientRect();
@@ -436,24 +470,31 @@ function gameSVG(){
    '</svg>';
 }
 function curJob(){
-  if (!S.runStop) return t("Job 1: we tap TICK until the program stops.","İş 1: program durana kadar VUR'a dokunuyoruz.");
-  if (!S.j25) return t("Job 2: one coin is worth 25. We tap box 1.","İş 2: bir altın 25 puan etsin. 1. kutuya dokunuyoruz.");
-  if (!S.jFix) return t("Job 3: we load the broken program (below), run it and fix it.","İş 3: bozuk programı yüklüyoruz (aşağıda), çalıştırıyoruz, düzeltiyoruz.");
-  if (!S.jLoop || !S.jWrap) return t("Job 4: we put JUMP 0 in box 4 and use the auto clock.","İş 4: 4. kutuya JUMP 0 koyuyoruz, otomatik saati kullanıyoruz.");
-  return t("All jobs done. Now let's try our own program.","Bütün işler bitti. Şimdi kendi programımızı deneyelim.");
+  function G(n){ return '<b>' + t("Task ","Görev ") + n + '.</b> '; }
+  if (!S.runStop) return G(1) + t("We tap TICK until the program stops.","Program durana kadar VUR'a dokunuyoruz.");
+  if (!S.j25) return G(2) + t("One coin must be worth 25. We tap box 1 in RAM and change the number to 25. Then we press Back to start and run the program. The screen must show 65.","Bir altın 25 puan etsin. RAM'de 1. kutuya dokunup sayıyı 25 yapıyoruz. Sonra Başa dön'e basıp programı çalıştırıyoruz. Ekranda 65 yazmalı.");
+  if (!S.jFix){
+    var gs = S.g3 == null ? "" : " " + (S.g3 === 40 ? t("Our guess was right.","Tahminimiz doğruydu.") : t("Our guess was " + S.g3 + ".","Tahminimiz " + S.g3 + " idi."));
+    if (!S.bug) return G(3) + t("Somebody wrote the same four instructions in a different order.","Biri aynı dört komutu başka bir sırayla yazmış.") + ' <button class="k" data-a="broken">' + t("Load the broken program","Bozuk programı yükle") + '</button>';
+    if (S.jSaw) return G(3) + t("The screen shows 40. The coin gave nothing.","Ekranda 40 yazıyor. Altın hiçbir şey kazandırmadı.") + gs + " " + t("We change the boxes so the screen shows 50.","Kutuları değiştiriyoruz, ekranda 50 yazsın.");
+    if (S.g3 == null) return G(3) + t("Before we run it, let's guess: what will the screen show at the end?","Çalıştırmadan önce tahmin edelim: sonunda ekranda ne yazacak?") + ' <span class="spd">' + [40, 50, 60].map(function(v){ return '<button class="k" data-a="g3" data-i="' + v + '">' + v + '</button>'; }).join("") + '</span>';
+    return G(3) + t("Our guess: " + S.g3 + ". Now we run it with TICK and look.","Tahminimiz: " + S.g3 + ". Şimdi VUR ile çalıştırıp bakıyoruz.");
+  }
+  if (!S.jLoop || !S.jWrap) return G(4) + t("We put JUMP 0 in box 4. Now the program never stops. We start the auto clock at 30 or 600 and watch the score. What happens after 255?","4. kutuya JUMP 0 koyuyoruz. Artık program hiç durmuyor. Otomatik saati 30 ya da 600'de başlatıp puanı izliyoruz. Bakalım 255'ten sonra ne oluyor?");
+  return t("All tasks done. Now let's try our own program.","Bütün görevler bitti. Şimdi kendi programımızı deneyelim.");
 }
 function editor(){
-  var i = S.ed, v = S.prog[i], op = v >> 5, n = v & 31, h = '<div class="ed" id="ed"><b>' + t("Box","Kutu") + ' ' + i + ':</b> ' + bh(ib(v)) + ' = ' + iname(v) + '<div class="small">' + t("1. Pick the instruction","1. Komutu seç") + '</div><div class="row">';
-  NAMES.forEach(function(nm, k){ h += '<button class="k" data-a="eop" data-i="' + k + '" aria-pressed="' + (op === k) + '">' + nm + '</button>'; });
+  var i = S.ed, v = S.prog[i], op = v >> 5, n = v & 31, h = '<div class="ed" id="ed"><b>' + t("Box","Kutu") + ' ' + i + ':</b> ' + bh(ib(v)) + ' = ' + iname(v) + '<div class="small">' + t("1. Let's pick the instruction","1. Komutu seçelim") + '</div><div class="row">';
+  NAMES.forEach(function(nm, k){ h += '<button class="k" data-a="eop" data-i="' + k + '" aria-pressed="' + (op === k) + '">' + nm + '<small lang="tr">' + BOOK[k][2] + '</small></button>'; });
   h += '</div>';
-  if (op === 2){ h += '<div class="small">' + t("2. Pick the number (0 to 31)","2. Sayıyı seç (0–31)") + '</div><div class="row"><button class="k" data-a="en" data-i="' + Math.max(0, n - 1) + '" aria-label="-1">−1</button>';
+  if (op === 2){ h += '<div class="small">' + t("2. Let's pick the number to add (0 to 31)","2. Eklenecek sayıyı seçelim (0–31)") + '</div><div class="row"><button class="k" data-a="en" data-i="' + Math.max(0, n - 1) + '" aria-label="-1">−1</button>';
     [1,5,10,25,31].forEach(function(x){ h += '<button class="k" data-a="en" data-i="' + x + '" aria-pressed="' + (n === x) + '">' + x + '</button>'; });
     h += '<button class="k" data-a="en" data-i="' + Math.min(31, n + 1) + '" aria-label="+1">+1</button></div>'; }
-  else if (op){ h += '<div class="small">' + t("2. Pick the box (0 to 7)","2. Kutuyu seç (0–7)") + '</div><div class="row">'; for (var x = 0; x < 8; x++) h += '<button class="k" data-a="en" data-i="' + x + '" aria-pressed="' + (n === x) + '">' + x + '</button>'; h += '</div>'; }
+  else if (op){ h += '<div class="small">' + t("2. Let's pick the box (0 to 7)","2. Kutuyu seçelim (0–7)") + '</div><div class="row">'; for (var x = 0; x < 8; x++) h += '<button class="k" data-a="en" data-i="' + x + '" aria-pressed="' + (n === x) + '">' + x + '</button>'; h += '</div>'; }
   return h + '<button class="k go" data-a="edx">' + t("Close","Kapat") + '</button></div>';
 }
 function renderSim(){
-  var h = '<div class="job" id="job">' + curJob() + '</div><div class="cg"><div><div class="mem"><div class="mh"><span>' + tw("Memory","bellek") + '</span><span>' + t("tap a box 0–5 to change it","değiştirmek için 0–5. kutuya dokun") + '</span></div>';
+  var h = '<div class="job" id="job">' + curJob() + '</div><div class="cg"><div><div class="mem"><div class="mh"><span>RAM <span class="gl" lang="tr">(geçici bellek)</span></span><span>' + t("we tap a box 0–5 to change it","0–5. kutuya dokunup değiştiriyoruz") + '</span></div>';
   for (var i = 0; i < 8; i++){
     var v = sim.mem[i], cls = "box" + (i >= 6 ? " data" : "") + (sim.pc === i && !sim.end ? " cur" : "") + (sim.hit === i ? " hit" : "") + (S.ed === i ? " sel" : "");
     var mean = i === 6 ? t("score","puan") + " = " + v : i === 7 ? t("lives","can") + " = " + v : iname(v);
@@ -466,18 +507,19 @@ function renderSim(){
   h += '</div><dl class="reg"><dt>' + tw("Pointer","işaretçi") + '</dt><dd id="pc">' + (sim.pc > 7 ? "?" : t("box ","kutu ") + sim.pc) + '</dd>' +
    '<dt>' + t("Instruction now","Şimdiki komut") + '</dt><dd id="ir">' + (sim.ir == null ? "–" : bh(ib(sim.ir)) + (sim.dec ? '<span>= ' + iname(sim.ir) + '</span>' : '')) + '</dd>' +
    '<dt>' + tw("Work box","çalışma kutusu") + '</dt><dd id="acc">' + sim.acc + ' ' + bh(b(sim.acc)) + '</dd></dl>' +
-   '<div class="msg' + (sim.bad ? " bad" : "") + '" id="msg" aria-live="polite">' + (sim.msg ? sim.msg() : t("The player touches the coin. The game starts this small program. Tap TICK.","Oyuncu altına değdi. Oyun bu küçük programı başlatıyor. VUR'a dokun.")) + '</div></div></div></div>';
+   '<div class="msg' + (sim.bad ? " bad" : "") + '" id="msg" aria-live="polite">' + (sim.msg ? sim.msg() : t("The player touches the coin. The game starts this small program. Let's tap TICK.","Oyuncu altına değdi. Oyun bu küçük programı başlatıyor. VUR'a dokunalım.")) + '</div></div></div></div>';
   $("chipBody").innerHTML = h;
   var bs = autoRate + "|" + sim.end + "|" + S.lang; if (bs !== barState){ barState = bs; renderBar(); }
+  var cm = $("cmini"); if (cm) cm.innerHTML = '<span>' + t("Pointer","İşaretçi") + '<b id="pcm">' + (sim.pc > 7 ? "?" : t("box ","kutu ") + sim.pc) + '</b></span><span>' + t("Instruction","Komut") + '<b id="irm">' + (sim.ir == null ? "–" : sim.dec ? iname(sim.ir) : b(sim.ir)) + '</b></span><span>' + t("Work box","Çalışma kutusu") + '<b id="accm">' + sim.acc + '</b></span>';
 }
 var barState = "";
 function renderBar(){
   var slow = autoRate ? nf(GHZ / autoRate) : "";
-  var h = '<button class="tick" id="tick" data-a="tick"' + (sim.end ? " disabled" : "") + ' aria-label="' + t("Tick the clock once","Saati bir kez vur") + '">' + IC.wave + '<span>' + t("TICK","VUR") + '</span></button>' +
-   '<div><div class="small cl">' + tw("Auto clock","otomatik saat") + ', ' + t("ticks per second","saniyede vuruş") + '</div><div class="spd">';
+  var h = '<div class="cmini" id="cmini"></div><button class="tick" id="tick" data-a="tick"' + (sim.end ? " disabled" : "") + ' aria-label="' + t("Tick the clock once","Saati bir kez vur") + '">' + IC.wave + '<span>' + t("TICK","VUR") + '</span></button>' +
+   '<div class="cw"><div class="small cl">' + tw("Auto clock","otomatik saat") + ', ' + t("ticks per second","saniyede vuruş") + '</div><div class="spd">';
   [1, 5, 30, 600].forEach(function(r){ h += '<button class="k" data-a="auto" data-i="' + r + '" aria-pressed="' + (autoRate === r) + '"' + (sim.end ? " disabled" : "") + '>' + r + '</button>'; });
-  h += '<button class="k" data-a="auto" data-i="0"' + (autoRate ? "" : " disabled") + '>' + t("stop","dur") + '</button><button class="k' + (sim.end ? " go" : "") + '" data-a="reset">' + IC.back + t("Tick 0","Vuruş 0") + '</button></div></div>' +
-   '<div class="cinfo">' + (autoRate ? t("A real 3 GHz chip is <b>" + slow + "</b> times faster than this.", "Gerçek 3 GHz'lik bir çip bundan <b>" + slow + "</b> kat hızlı.") : t("You are the clock. One tap is one tick.","Saat sensin. Bir dokunuş bir vuruş.")) + '</div>';
+  h += '<button class="k" data-a="auto" data-i="0"' + (autoRate ? "" : " disabled") + '>' + t("stop","dur") + '</button><button class="k' + (sim.end ? " go" : "") + '" data-a="reset">' + IC.back + t("Back to start","Başa dön") + '<span class="cl">&nbsp;(' + t("tick 0","vuruş 0") + ')</span></button></div></div>' +
+   '<div class="cinfo">' + (autoRate ? t("A real 3 GHz chip is <b>" + slow + "</b> times faster than this.", "Gerçek 3 GHz'lik bir çip bundan <b>" + slow + "</b> kat hızlı.") : t("We are the clock. One tap is one tick.","Saat biziz. Bir dokunuş bir vuruş.")) + '</div>';
   $("cbar").innerHTML = h;
 }
 function renderZ2(){
@@ -496,21 +538,22 @@ function renderZ2b(){
 function jc(n, on, title, body){ return '<div class="jc' + (on ? " on" : "") + '"><h3><span class="pin' + (on ? " on" : "") + '"></span>' + n + ' · ' + title + '</h3>' + body + '</div>'; }
 function renderJobs(){
   var e = $("jobs"); if (!e) return;
-  var h = jc(t("Job 2","İş 2"), S.j25, t("A coin worth 25","25 puanlık altın"), '<p>' + t("We tap box 1 in the memory and change the number. We go back to tick 0 and run. The screen must show 65.","Bellekte 1. kutuya dokunuyoruz ve sayıyı değiştiriyoruz. Vuruş 0'a dönüp çalıştırıyoruz. Ekranda 65 yazmalı.") + '</p>');
-  h += jc(t("Job 3","İş 3"), S.jFix, t("Find the bug","Hatayı bul"), '<p>' + t("Somebody wrote the same four instructions in a different order. First we guess the final score. Then we run it.","Biri aynı dört komutu başka bir sırayla yazmış. Önce son puanı tahmin ediyoruz. Sonra çalıştırıyoruz.") + '</p><button class="k" data-a="broken">' + t("Load the broken program","Bozuk programı yükle") + '</button>' +
+  var xo = $("xjob"), xopen = !!(xo && xo.open);
+  var h = jc(t("Task 2","Görev 2"), S.j25, t("A coin worth 25","25 puanlık altın"), '<p>' + t("We tap box 1 in RAM and change the number. We press Back to start (tick 0) and run. The screen must show 65.","RAM'de 1. kutuya dokunuyoruz ve sayıyı değiştiriyoruz. Başa dön'e (vuruş 0) basıp çalıştırıyoruz. Ekranda 65 yazmalı.") + '</p>');
+  h += jc(t("Task 3","Görev 3"), S.jFix, t("Find the bug","Hatayı bul"), '<p>' + t("Somebody wrote the same four instructions in a different order. First we guess the final score on the strip above the chip. Then we run it.","Biri aynı dört komutu başka bir sırayla yazmış. Önce son puanı çipin üstündeki şeritte tahmin ediyoruz. Sonra çalıştırıyoruz.") + '</p><button class="k" data-a="broken">' + t("Load the broken program","Bozuk programı yükle") + '</button>' +
     (S.jSaw ? '<p>' + (S.jFix ? t("Fixed. STORE came before ADD, so the old 40 was written back. The order of instructions matters.","Düzeldi. STORE, ADD'den önce geliyordu; kutuya eski 40 yazıldı. Komutların sırası önemlidir.") : t("The screen shows 40. The coin gave nothing. Let's change the boxes so the screen shows 50.","Ekranda 40 yazıyor. Altın hiçbir şey kazandırmadı. Kutuları değiştirelim, ekranda 50 yazsın.")) + '</p>' : ''));
-  h += jc(t("Job 4","İş 4"), S.jLoop && S.jWrap, t("The coin glitch","Altın hatası"), '<p>' + t("We put JUMP 0 in box 4. Now the program never stops. We start the auto clock at 30 or 600 and watch the score. What happens after 255?","4. kutuya JUMP 0 koyuyoruz. Artık program hiç durmuyor. Otomatik saati 30 ya da 600'de başlatıp puanı izliyoruz. Bakalım 255'ten sonra ne oluyor?") + '</p>' +
+  h += jc(t("Task 4","Görev 4"), S.jLoop && S.jWrap, t("The coin glitch","Altın hatası"), '<p>' + t("We put JUMP 0 in box 4. Now the program never stops. We start the auto clock at 30 or 600 and watch the score. What happens after 255?","4. kutuya JUMP 0 koyuyoruz. Artık program hiç durmuyor. Otomatik saati 30 ya da 600'de başlatıp puanı izliyoruz. Bakalım 255'ten sonra ne oluyor?") + '</p>' +
     (S.jLoop ? '<p>' + t("The program repeats. This is called a loop (döngü).","Program tekrar ediyor. Buna döngü (loop) denir.") + (S.jWrap ? ' ' + t("And the score fell back to a small number. A box has 8 bits, so 255 is its biggest number (Lesson 02).","Ve puan küçük bir sayıya geri düştü. Bir kutuda 8 bit var, en büyük sayı 255 (Ders 02).") : '') + '</p>' : ''));
-  h += jc(t("Extra","Ek iş"), S.jData, t("No STOP at all","Hiç STOP yok"), '<p>' + t("We change box 4 and box 5 to SHOW 6 and run. The pointer walks into box 6.","4. ve 5. kutuyu SHOW 6 yapıp çalıştırıyoruz. İşaretçi 6. kutuya giriyor.") + '</p>' +
-    (S.jData ? '<p>' + t("The CPU read the score as an instruction. Real programs crash like this too.","İşlemci puanı komut olarak okudu. Gerçek programlar da böyle çöker.") + '</p>' : ''));
   e.innerHTML = h;
+  var x = $("xwrap"); if (x) x.innerHTML = '<details class="why xj" id="xjob"' + (xopen ? ' open' : '') + '><summary>' + t("Extra task: if there is time left","Ek görev: zaman kalırsa") + '</summary>' + jc(t("Extra task","Ek görev"), S.jData, t("No STOP at all","Hiç STOP yok"), '<p>' + t("We change box 4 and box 5 to SHOW 6 and run. The pointer walks into box 6.","4. ve 5. kutuyu SHOW 6 yapıp çalıştırıyoruz. İşaretçi 6. kutuya giriyor.") + '</p>' +
+    (S.jData ? '<p>' + t("The CPU read the score as an instruction. Real programs crash like this too.","İşlemci puanı komut olarak okudu. Gerçek programlar da böyle çöker.") + '</p>' : '')) + '</details>';
   var jb = $("job"); if (jb) jb.innerHTML = curJob();
   renderZ2b();
 }
 function renderZ3(){
   var h = head(3, 8, t("We change box 1 and run the program again","1. kutuyu değiştiriyoruz, programı yeniden çalıştırıyoruz"), zdone(3));
-  h += '<p class="lead">' + t("The chip does not change. Only the bits in memory change. New bits, new behaviour. That is software (yazılım).","Çip değişmez. Yalnız bellekteki bitler değişir. Yeni bitler, yeni davranış. Yazılım (software) budur.") + '</p>';
-  h += '<div class="task"><b>' + t("Our task","Görevimiz") + '</b>' + t("We do the jobs with the chip above. A job lights up when the chip really does it.","İşleri yukarıdaki çiple yapıyoruz. Çip işi gerçekten yapınca kutu yanıyor.") + '</div><div class="jobs" id="jobs"></div>' +
+  h += '<p class="lead">' + t("The chip does not change. Only the bits in RAM change. New bits, new behaviour. That is software (yazılım).","Çip değişmez. Yalnız RAM'deki bitler değişir. Yeni bitler, yeni davranış. Yazılım (software) budur.") + '</p>';
+  h += '<div class="task"><b>' + t("Our task","Görevimiz") + '</b>' + t("We do tasks 2, 3 and 4 with the chip above. The strip above the chip shows the task we are on. A task lights up when the chip really does it.","Görev 2, 3 ve 4'ü yukarıdaki çiple yapıyoruz. Çipin üstündeki şerit sıradaki görevi gösterir. Çip görevi gerçekten yapınca kutu yanıyor.") + '</div><div class="jobs" id="jobs"></div><div id="xwrap"></div>' +
    '<p style="margin-top:12px"><button class="k" data-a="orig">' + IC.back + t("Original program","İlk program") + '</button></p>';
   $("z3").innerHTML = h; renderJobs();
 }
@@ -522,30 +565,29 @@ var LR = [1, 10, 100, GHZ], lampT = null, lampT0 = 0;
 function renderZ4(){
   var h = head(4, 5, t("How fast is the real clock? Let's measure ourselves","Gerçek saat ne kadar hızlı? Kendimizi ölçelim"), zdone(4));
   h += '<p class="lead">' + t("In a real chip the clock is a small part that ticks by itself. Its speed is written in GHz. 1 GHz is 1 billion ticks per second. A typical computer CPU today: about 3 GHz.","Gerçek çipte saat, kendi kendine vuran küçük bir parçadır. Hızı GHz ile yazılır. 1 GHz, saniyede 1 milyar vuruştur. Bugün tipik bir bilgisayar işlemcisi: yaklaşık 3 GHz.") + '</p>';
-  h += '<div class="duo"><div><p class="qq">' + t("What do you think?","Ne olacak sence?") + '</p><p>' + t("A 3 GHz CPU makes 3,000,000,000 ticks in one second. You tap as fast as you can, day and night. How long do you need for the same number of ticks?","3 GHz'lik işlemci bir saniyede 3.000.000.000 vuruş yapar. Sen gece gündüz, olabildiğince hızlı dokunuyorsun. Aynı sayıda vuruş için ne kadar zaman gerekir?") + '</p><div class="opts">';
+  h += '<div class="duo"><div><p class="qq">' + t("What do you think?","Ne olacak sence?") + '</p><p>' + t("A 3 GHz CPU makes 3,000,000,000 ticks in one second. We tap as fast as we can, day and night. How long do we need for the same number of ticks?","3 GHz'lik işlemci bir saniyede 3.000.000.000 vuruş yapar. Biz gece gündüz, olabildiğince hızlı dokunuyoruz. Aynı sayıda vuruş için ne kadar zaman gerekir?") + '</p><div class="opts">';
   PRED.forEach(function(p, i){ var cls = S.pred === i ? (S.rate ? (i === 3 ? "ok" : "no") : "pick") : (S.rate && i === 3 ? "ok" : ""); h += opt("pred", i, L(p), cls, S.rate > 0); });
-  h += '</div>' + (S.pred == null ? '<p class="small">' + t("Choose first. Then test it.","Önce seç. Sonra dene.") + '</p>' : '') + '</div><div>';
+  h += '</div>' + (S.pred == null ? '<p class="small">' + t("Let's choose first. Then we test it.","Önce seçelim. Sonra deneyelim.") + '</p>' : '') + '</div><div>';
   h += '<p class="qq">' + t("Test: 5 seconds","Deneme: 5 saniye") + '</p><button class="pad" id="pad" data-a="tap"' + (S.pred == null ? " disabled" : "") + '>' + IC.wave + '<span id="padt">' + (S.rate ? t("Tap to try again","Yeniden denemek için dokun") : t("Tap here, as fast as you can","Buraya dokun, olabildiğince hızlı")) + '</span></button><p class="hint" id="taph">' + esc(tap.msg) + '</p></div></div>';
   if (S.rate){
     var secs = GHZ / S.rate, yrs = secs / 31557600;
-    h += '<div class="found"><p>' + t("You:","Sen:") + ' ' + S.taps + ' ' + t("ticks in 5 seconds","vuruş, 5 saniyede") + ' = <b>' + nf(S.rate, 1) + '</b> ' + t("per second.","saniyede.") + '</p><p class="calc">3.000.000.000 ÷ '.replace(/\./g, S.lang === "tr" ? "." : ",") + nf(S.rate, 1) + ' = ' + nf(secs) + ' ' + t("seconds","saniye") + '</p>' +
-     '<p class="big" id="yrs">' + nf(yrs, 1) + ' ' + t("years","yıl") + '</p><p>' + t("That is how long you must tap, with no sleep, to do what the chip does in <b>one second</b>.","Çipin <b>bir saniyede</b> yaptığını yapmak için, hiç uyumadan, bu kadar süre dokunman gerekir.") + ' ' +
-     (S.pred === 3 ? t("Your guess was right.","Tahminin doğruydu.") : t("Your guess was: ","Senin tahminin: ") + L(PRED[S.pred]).toLowerCase() + ".") + '</p><p class="small">' + t("Calculated from your own taps. 1 year = 365.25 days. 3 GHz is a typical value.","Kendi dokunuşlarından hesaplandı. 1 yıl = 365,25 gün. 3 GHz tipik bir değerdir.") + '</p></div>';
+    h += '<div class="found"><p id="aha">' + t("Our speed: " + S.taps + " ticks in 5 seconds = <b>" + nf(S.rate, 1) + "</b> ticks per second.", "Bizim hızımız: 5 saniyede " + S.taps + " vuruş = saniyede <b>" + nf(S.rate, 1) + "</b> vuruş.") + '</p><p class="calc">' + t("3,000,000,000 ticks ÷ " + nf(S.rate, 1) + " ticks per second = " + nf(secs) + " seconds", "3.000.000.000 vuruş ÷ saniyede " + nf(S.rate, 1) + " vuruş = " + nf(secs) + " saniye") + '</p>' +
+     '<p class="big" id="yrs">' + nf(yrs, 1) + ' ' + t("years","yıl") + '</p><p>' + t("That is how long we must tap, with no sleep, to do what the chip does in <b>one second</b>.","Çipin <b>bir saniyede</b> yaptığını yapmak için, hiç uyumadan, bu kadar süre dokunmamız gerekir.") + ' ' +
+     (S.pred === 3 ? t("Our guess was right.","Tahminimiz doğruydu.") : t("Our guess was: ","Tahminimiz: ") + L(PRED[S.pred]).toLowerCase() + ".") + '</p><p class="small">' + t("Calculated from our own taps. 1 year = 365.25 days. 3 GHz is a typical value.","Kendi dokunuşlarımızdan hesaplandı. 1 yıl = 365,25 gün. 3 GHz tipik bir değerdir.") + '</p></div>';
     h += '<h3>' + t("Let's turn the clock up","Saati hızlandıralım") + '</h3><p>' + t("The three lamps are the three steps. Let's try each speed.","Üç lamba üç adımdır. Her hızı deneyelim.") + '</p><div class="spd">';
     LR.forEach(function(r, i){ h += '<button class="k" data-a="lamp" data-i="' + i + '" aria-pressed="' + (S.lamp === i) + '">' + (i < 3 ? r + t(" per second"," / saniye") : t("3 billion per second","3 milyar / saniye")) + '</button>'; });
-    h += '</div><div class="lamps"><div class="lamp" id="l0">1 ' + t("READ","OKU") + '</div><div class="lamp" id="l1">2 ' + t("UNDERSTAND","ANLA") + '</div><div class="lamp" id="l2">3 ' + t("DO","YAP") + '</div></div><p class="calc">' + t("ticks since you pressed: ","bastığından beri vuruş: ") + '<b id="lc">0</b></p>';
-    if (S.lamp3) h += '<div class="side"><b>' + t("In a game","Oyunda") + '</b>' + t("At 100 per second the lamps already look always on. This screen shows only 60 pictures per second, and your eyes are slow too. A game draws about 60 pictures per second (Lesson 03). Between two pictures a 3 GHz CPU has 50 million ticks. That is enough for the score, the enemies and the sound.","Saniyede 100 vuruşta lambalar zaten hep yanıyor gibi görünür. Bu ekran saniyede yalnız 60 görüntü gösterir, gözün de yavaştır. Bir oyun saniyede yaklaşık 60 görüntü çizer (Ders 03). İki görüntü arasında 3 GHz'lik işlemcinin 50 milyon vuruşu olur. Puan, düşmanlar ve ses için bu yeter.") + '</div>';
+    h += '</div><div class="lamps"><div class="lamp" id="l0">1 ' + t("READ","OKU") + '</div><div class="lamp" id="l1">2 ' + t("UNDERSTAND","ANLA") + '</div><div class="lamp" id="l2">3 ' + t("DO","YAP") + '</div></div><p class="calc">' + t("ticks since we pressed: ","bastığımızdan beri vuruş: ") + '<b id="lc">0</b></p>';
+    if (S.lamp3) h += '<div class="side"><b>' + t("In a game","Oyunda") + '</b>' + t("At 100 per second the lamps already look always on. This screen shows only 60 pictures per second, and our eyes are slow too. A game draws about 60 pictures per second (Lesson 03). Between two pictures a 3 GHz CPU has 50 million ticks. That is enough for the score, the enemies and the sound.","Saniyede 100 vuruşta lambalar zaten hep yanıyor gibi görünür. Bu ekran saniyede yalnız 60 görüntü gösterir, gözümüz de yavaştır. Bir oyun saniyede yaklaşık 60 görüntü çizer (Ders 03). İki görüntü arasında 3 GHz'lik işlemcinin 50 milyon vuruşu olur. Puan, düşmanlar ve ses için bu yeter.") + '</div>';
     h += '<details class="why"><summary>' + t("Why GHz?","Neden GHz?") + '</summary><p>' + t("Hz (hertz) means “times per second”. G (giga) means billion. So 3 GHz = 3,000,000,000 ticks per second. Typical CPUs today run at about 2 to 5 GHz. More GHz is not everything: the number of cores also matters (Lesson 03).","Hz (hertz) “saniyede kaç kez” demektir. G (giga) milyar demektir. Yani 3 GHz = saniyede 3.000.000.000 vuruş. Bugün tipik işlemciler yaklaşık 2–5 GHz hızında çalışır. GHz her şey değildir: çekirdek sayısı da önemlidir (Ders 03).") + '</p></details>';
   }
   $("z4").innerHTML = h;
   if (S.rate && S.lamp != null && lampT) lampDraw();
 }
 function tapDown(){
-  startClock();
   if (!tap.on){ tap.on = true; tap.n = 1; tap.t0 = performance.now(); tap.msg = "";
     tap.iv = setInterval(function(){ var left = 5 - (performance.now() - tap.t0) / 1000; var e = $("padt");
       if (left <= 0){ clearInterval(tap.iv); tap.on = false;
-        if (tap.n < 5){ tap.msg = t("Too few taps. Try again and do not stop.","Çok az dokunuş. Yeniden dene ve durma."); }
+        if (tap.n < 5){ tap.msg = t("Too few taps. Let's try again and not stop.","Çok az dokunuş. Yeniden deneyelim ve durmayalım."); }
         else { S.rate = tap.n / 5; S.taps = tap.n; }
         save(); renderZ4(); renderTop(); }
       else if (e) e.textContent = tap.n + " · " + left.toFixed(1) + " s"; }, 100);
@@ -586,18 +628,18 @@ function waveSVG(name, v, col, go){
 function probed(g){ var lit = S.pp === "l", li = litList(g, lit), idx = lit ? S.pl : S.pd; if (idx < 0) return null; var q = li[idx % li.length]; return {r:q[0], c:q[1], p:lit ? COL[S.col] : BG}; }
 function step(n, title, body){
   var open = S.ch >= n - 1, done = S.ch >= n;
-  return '<div class="st' + (done ? " done" : open ? " open" : " lock") + '" data-n="' + n + '" id="st' + n + '"><h3>' + title + '</h3>' + (open ? body : '<p class="small">' + t("Finish step " + (n - 1) + " first.", "Önce " + (n - 1) + ". adımı bitir.") + '</p>') + '</div>' + (n < 6 ? '<div class="link"></div>' : '');
+  return '<div class="st' + (done ? " done" : open ? " open" : " lock") + '" data-n="' + n + '" id="st' + n + '"><h3>' + title + '</h3>' + (open ? body : '<p class="small">' + t("Let's finish step " + (n - 1) + " first.", "Önce " + (n - 1) + ". adımı bitirelim.") + '</p>') + '</div>' + (n < 6 ? '<div class="link"></div>' : '');
 }
 function renderZ5(){
   var sc = S.score, ds = digs(), d = dig(), g = FONT[d], code = 48 + d, h = head(5, 9, t("From the number " + sc + " to light on the screen", sc + " sayısından ekrandaki ışığa"), zdone(5));
-  h += '<p class="lead">' + t("The CPU has the result: " + sc + ". But it is only 8 bits in a box. Your eyes need light. Let's follow the number, step by step.", "İşlemci sonucu buldu: " + sc + ". Ama bu yalnız bir kutudaki 8 bit. Gözünün ışığa ihtiyacı var. Sayıyı adım adım izleyelim.") + '</p>';
+  h += '<p class="lead">' + t("The CPU has the result: " + sc + ". But it is only 8 bits in a box. Our eyes need light. Let's follow the number, step by step.", "İşlemci sonucu buldu: " + sc + ". Ama bu yalnız bir kutudaki 8 bit. Gözümüzün ışığa ihtiyacı var. Sayıyı adım adım izleyelim.") + '</p>';
   h += '<div class="task"><b>' + t("Our task","Görevimiz") + '</b>' + t("We open the six steps one by one. Each step has something to tap.","Altı adımı sırayla açıyoruz. Her adımda dokunacak bir şey var.") + '</div><div class="chain">';
   /* 1 */
-  h += step(1, t("The number in memory","Bellekteki sayı"), '<p>' + t("Box 6:","6. kutu:") + ' ' + bh(b(sc)) + ' = <b>' + sc + '</b></p>' + (S.ch >= 1 ? '<p>' + t("The screen cannot draw a number. It draws one shape for each digit (basamak). A small program cuts " + sc + " into: ", "Ekran bir sayıyı çizemez. Her basamak (digit) için bir şekil çizer. Küçük bir program " + sc + " sayısını şöyle böler: ") + '<b>' + ds.split("").join(" · ") + '</b></p>' : '<button class="k go" data-a="split">' + t("Cut it into digits","Basamaklara böl") + '</button>'));
+  h += step(1, t("The number in RAM","RAM'deki sayı"), '<p>' + t("Box 6:","6. kutu:") + ' ' + bh(b(sc)) + ' = <b>' + sc + '</b></p>' + (S.ch >= 1 ? '<p>' + t("The screen cannot draw a number. It draws one shape for each digit (basamak). A small program cuts " + sc + " into: ", "Ekran bir sayıyı çizemez. Her basamak (digit) için bir şekil çizer. Küçük bir program " + sc + " sayısını şöyle böler: ") + '<b>' + ds.split("").join(" · ") + '</b></p>' : '<button class="k go" data-a="split">' + t("Cut it into digits","Basamaklara böl") + '</button>'));
   /* 2 */
   var b2 = '<p>' + t("Each character has a code (karakter kodu). The character 0 has code 48. The character 1 has code 49. The character 2 has code 50.","Her karakterin bir kodu vardır (character code). 0 karakterinin kodu 48. 1 karakterinin kodu 49. 2 karakterinin kodu 50.") + '</p><p class="qq">' + t("What is the code of the character " + d + "?", d + " karakterinin kodu kaç?") + '</p><div class="opts">';
   codeOpts(d).forEach(function(v, i){ var ok = S.ch >= 2 && i === 2, w = S.codeW.indexOf(i) >= 0; b2 += opt("code", i, String(v), ok ? "ok" : w ? "no" : "", S.ch >= 2 || w); });
-  b2 += '</div>' + (S.ch >= 2 ? '<p>' + t("Code " + code + " = ", "Kod " + code + " = ") + bh(b(code)) + '. ' + t("The number " + d + " and the character " + d + " are different bits. This code table is called ASCII (Lesson 02).", d + " sayısı ile " + d + " karakteri farklı bitlerdir. Bu kod tablosunun adı ASCII'dir (Ders 02).") + '</p>' + (ds.length > 1 ? '<div class="spd"><span class="small">' + t("Follow the digit:","İzlenecek basamak:") + '</span>' + ds.split("").map(function(c, i){ return '<button class="k" data-a="dsel" data-i="' + i + '" aria-pressed="' + (S.dsel === i) + '">' + c + '</button>'; }).join("") + '</div>' : '') : '<p class="hint">' + (S.codeW.length ? t("Not this one. Count on from 48.","Bu değil. 48'den başlayarak say.") : "") + '</p>');
+  b2 += '</div>' + (S.ch >= 2 ? '<p>' + t("Code " + code + " = ", "Kod " + code + " = ") + bh(b(code)) + '. ' + t("The number " + d + " and the character " + d + " are different bits. This code table is called ASCII (Lesson 02).", d + " sayısı ile " + d + " karakteri farklı bitlerdir. Bu kod tablosunun adı ASCII'dir (Ders 02).") + '</p>' + (ds.length > 1 ? '<div class="spd"><span class="small">' + t("Follow the digit:","İzlenecek basamak:") + '</span>' + ds.split("").map(function(c, i){ return '<button class="k" data-a="dsel" data-i="' + i + '" aria-pressed="' + (S.dsel === i) + '">' + c + '</button>'; }).join("") + '</div>' : '') : '<p class="hint">' + (S.codeW.length ? t("Not this one. Let's count on from 48.","Bu değil. 48'den başlayarak sayalım.") : "") + '</p>');
   h += step(2, t("A code for each digit","Her basamak için bir kod"), b2);
   /* 3 */
   var b3 = '<p>' + t("A font (yazı tipi) is a table of small pictures. For code " + code + " it holds 8 numbers. Each number is one row of 8 bits. 1 means paint. 0 means leave dark. Let's tap every row.", "Yazı tipi (font) küçük resimlerden oluşan bir tablodur. " + code + " kodu için 8 sayı tutar. Her sayı 8 bitlik bir satırdır. 1 boya demek. 0 karanlık bırak demek. Her satıra dokunalım.") + '</p><div class="g2"><div class="rows">';
@@ -605,26 +647,26 @@ function renderZ5(){
   b3 += '</div><div class="px" id="g3">' + gridSVG(g, "rows") + '</div></div>' + (S.ch >= 3 ? '<p>' + t("8 numbers made a picture of the digit. Old computers and game consoles kept letters exactly like this. Today most fonts are kept as curves, and a program turns them into pixels. The end is the same: a grid of pixels.","8 sayı basamağın resmini oluşturdu. Eski bilgisayarlar ve oyun konsolları harfleri tam böyle tutardı. Bugün çoğu yazı tipi eğri olarak tutulur ve bir program onları piksele çevirir. Sonuç aynıdır: bir piksel ızgarası.") + '</p>' : '');
   h += step(3, t("The font: 8 numbers for one shape","Yazı tipi: bir şekil için 8 sayı"), b3);
   /* 4 */
-  var pr = probed(g), b4 = '<p>' + t("Now the pattern goes into the memory of the graphics card (ekran kartı). There each pixel is 3 bytes: red, green, blue (Lesson 02). We pick the colour of the score. Then we look inside one lit pixel and one dark pixel.","Şimdi desen ekran kartının (graphics card) belleğine gider. Orada her piksel 3 bayttır: kırmızı, yeşil, mavi (Ders 02). Puanın rengini seçiyoruz. Sonra yanan bir pikselin ve karanlık bir pikselin içine bakıyoruz.") + '</p><div class="g2"><div><div class="spd">';
+  var pr = probed(g), b4 = '<p>' + t("Now the pattern goes into the memory of the graphics card (ekran kartı, GPU). There each pixel is 3 bytes: red, green, blue (Lesson 02). We pick the colour of the score. Then we look inside one lit pixel and one dark pixel.","Şimdi desen ekran kartının (GPU) belleğine gider. Orada her piksel 3 bayttır: kırmızı, yeşil, mavi (Ders 02). Puanın rengini seçiyoruz. Sonra yanan bir pikselin ve karanlık bir pikselin içine bakıyoruz.") + '</p><div class="g2"><div><div class="spd">';
   COL.forEach(function(c, i){ b4 += '<button class="sw" data-a="col" data-i="' + i + '" aria-pressed="' + (S.col === i) + '" aria-label="' + [t("gold","altın sarısı"), t("white","beyaz"), t("green","yeşil")][i] + '" style="background:' + rgb(c) + '"></button>'; });
   b4 += '</div><div class="spd" style="margin-top:10px"><button class="k" data-a="probe" data-i="l">' + t("A lit pixel","Yanan bir piksel") + '</button><button class="k" data-a="probe" data-i="d">' + t("A dark pixel","Karanlık bir piksel") + '</button></div>';
   if (pr) b4 += '<div class="bytes" id="bytes"><div>' + t("row","satır") + ' ' + (pr.r + 1) + ', ' + t("column","sütun") + ' ' + (pr.c + 1) + '</div>' + [t("red","kırmızı"), t("green","yeşil"), t("blue","mavi")].map(function(nm, k){ return '<div><span style="min-width:5.5em">' + nm + '</span><b style="min-width:2.2em">' + pr.p[k] + '</b>' + bh(b(pr.p[k])) + '</div>'; }).join("") + '</div>';
   b4 += '</div><div class="px">' + gridSVG(g, "col") + '</div></div>' + (S.ch >= 4 ? '<p>' + t("64 pixels, 3 bytes each: 192 bytes for one small digit. This memory is the video memory (VRAM) from Lesson 03.","64 piksel, her biri 3 bayt: küçük bir basamak için 192 bayt. Bu bellek, Ders 03'teki ekran belleğidir (VRAM).") + '</p>' : '');
   h += step(4, t("Pixels become colour bytes","Pikseller renk baytlarına dönüşür"), b4);
   /* 5 */
-  var lp = COL[S.col], b5 = '<p>' + t("The graphics card sends the bytes down the cable (kablo) to the monitor. On the wire there are no numbers. There is only voltage: high for 1, low for 0, one bit at each tick.","Ekran kartı baytları kablodan (cable) monitöre gönderir. Telde sayı yoktur. Yalnız gerilim vardır: 1 için yüksek, 0 için düşük, her vuruşta bir bit.") + '</p><button class="k go" data-a="send">' + IC.wave + t("Send one lit pixel","Yanan bir pikseli gönder") + '</button>';
+  var lp = COL[S.col], b5 = '<p>' + t("The graphics card sends the bytes down the cable (kablo) to the monitor. On the wire there are no numbers. There is only voltage: high for 1, low for 0, one bit at each tick.","Ekran kartı baytları kablodan (cable) monitöre gönderir. Kabloda sayı yoktur. Yalnız gerilim vardır: 1 için yüksek, 0 için düşük, her vuruşta bir bit.") + '</p><button class="k go" data-a="send">' + IC.wave + t("Send one lit pixel","Yanan bir pikseli gönder") + '</button>';
   if (S.sent){ b5 += '<div id="waves">' + waveSVG(t("red","kırmızı"), lp[0], "#ff7096", sendNow) + waveSVG(t("green","yeşil"), lp[1], "#b9f26b", sendNow) + waveSVG(t("blue","mavi"), lp[2], "#7fb0ff", sendNow) + '</div>' +
-    '<p class="qq">' + t("A dark byte is 0 = 00000000. What does the wire do during these 8 ticks?","Karanlık bir bayt 0 = 00000000. Bu 8 vuruş boyunca tel ne yapar?") + '</p><div class="opts">';
+    '<p class="qq">' + t("A dark byte is 0 = 00000000. What does the wire do during these 8 ticks?","Karanlık bir bayt 0 = 00000000. Bu 8 vuruş boyunca kablo ne yapar?") + '</p><div class="opts">';
     [t("It stays high.","Yüksekte kalır."), t("It stays low.","Düşükte kalır."), t("It goes up and down at every tick.","Her vuruşta bir çıkar bir iner.")].forEach(function(o, i){ var w = S.cabW.indexOf(i) >= 0; b5 += opt("cab", i, o, S.cabOk && i === 1 ? "ok" : w ? "no" : "", S.cabOk || w); });
-    b5 += '</div>' + (S.cabOk ? '<p>' + t("A full HD picture has 1920 × 1080 pixels. That is 6,220,800 bytes for one picture, about 60 times each second (calculated). A real HDMI cable uses several wire pairs and adds extra bits, but it is still only high and low.","Full HD bir görüntüde 1920 × 1080 piksel vardır. Bu, tek görüntü için 6.220.800 bayt eder; saniyede yaklaşık 60 kez (hesaplandı). Gerçek HDMI kablosu birkaç tel çifti kullanır ve fazladan bit ekler, ama yine yalnız yüksek ve düşük vardır.") + '</p>' : '<p class="hint">' + (S.cabW.length ? t("Not this one. 0 is low. All eight bits are 0.","Bu değil. 0 düşük demek. Sekiz bitin hepsi 0.") : "") + '</p>'); }
+    b5 += '</div>' + (S.cabOk ? '<p>' + t("A full HD picture has 1920 × 1080 pixels. That is 6,220,800 bytes for one picture, about 60 times each second (calculated). A real HDMI cable uses several wire pairs and adds extra bits, but it is still only high and low.","Full HD bir görüntüde 1920 × 1080 piksel vardır. Bu, tek görüntü için 6.220.800 bayt eder; saniyede yaklaşık 60 kez (hesaplandı). Gerçek HDMI kablosunun içinde birkaç ince kablo çifti vardır ve fazladan bit ekler, ama yine yalnız yüksek ve düşük vardır.") + '</p>' : '<p class="hint">' + (S.cabW.length ? t("Not this one. 0 is low. All eight bits are 0.","Bu değil. 0 düşük demek. Sekiz bitin hepsi 0.") : "") + '</p>'); }
   h += step(5, t("Down the cable as high and low","Kablodan yüksek ve düşük olarak"), b5);
   /* 6 */
   var b6 = '<p>' + t("The monitor has no yellow lamp and no white lamp. Each pixel is three very small lamps: red, green, blue. They are called sub-pixels (alt piksel). The monitor fills the screen row by row, from the top.","Monitörde sarı lamba ya da beyaz lamba yoktur. Her piksel üç çok küçük lambadır: kırmızı, yeşil, mavi. Bunlara alt piksel (sub-pixel) denir. Monitör ekranı yukarıdan başlayarak satır satır doldurur.") + '</p><div class="g2"><div><div class="spd"><button class="k go" data-a="scan"' + (S.scan >= 8 ? " disabled" : "") + '>' + t("Light the next row","Sıradaki satırı yak") + ' (' + S.scan + '/8)</button>' + (S.scan >= 8 ? '<button class="k' + (S.far ? "" : " go") + '" data-a="far">' + t("Step back from the screen","Ekrandan uzaklaş") + '</button>' : '') + '</div>';
-  if (S.far) b6 += '<p style="margin-top:12px"><span class="far" id="far"><svg width="' + (ds.length * 32) + '" height="32" viewBox="0 0 ' + (ds.length * 32) + ' 32">' + glyphRects(ds, 0, 0, 4, rgb(lp)) + '</svg></span></p><p>' + t("From far away the three small lamps mix into one colour. You do not see bits. You see " + sc + ".", "Uzaktan bakınca üç küçük lamba tek renge karışır. Bitleri görmezsin. " + sc + " görürsün.") + '</p>';
+  if (S.far) b6 += '<p style="margin-top:12px"><span class="far" id="far"><svg width="' + (ds.length * 32) + '" height="32" viewBox="0 0 ' + (ds.length * 32) + ' 32">' + glyphRects(ds, 0, 0, 4, rgb(lp)) + '</svg></span></p><p>' + t("From far away the three small lamps mix into one colour. We do not see bits. We see " + sc + ".", "Uzaktan bakınca üç küçük lamba tek renge karışır. Bitleri görmeyiz. " + sc + " görürüz.") + '</p>';
   b6 += '</div><div class="px" id="g6">' + gridSVG(g, "sub") + '</div></div>';
   h += step(6, t("The monitor lights red, green and blue","Monitör kırmızı, yeşil ve maviyi yakar"), b6);
   h += '</div>';
-  if (S.ch >= 6) h += '<div class="found"><b>' + t("The whole way:","Bütün yol:") + '</b> ' + t("number in memory → character code → font pattern → colour bytes → high and low on the cable → red, green, blue light. Every arrow is only bits.","bellekteki sayı → karakter kodu → yazı tipi deseni → renk baytları → kabloda yüksek ve düşük → kırmızı, yeşil, mavi ışık. Her ok yalnız bitlerdir.") + '</div>';
+  if (S.ch >= 6) h += '<div class="found"><b>' + t("The whole way:","Bütün yol:") + '</b> ' + t("number in RAM → character code → font pattern → colour bytes → high and low on the cable → red, green, blue light. Every arrow is only bits.","RAM'deki sayı → karakter kodu → yazı tipi deseni → renk baytları → kabloda yüksek ve düşük → kırmızı, yeşil, mavi ışık. Her ok yalnız bitlerdir.") + '</div>';
   $("z5").innerHTML = h; sendNow = false;
 }
 var sendNow = false;
@@ -632,7 +674,7 @@ var sendNow = false;
 /* ---------- zone 6: words + quiz ---------- */
 var W = [
  ["instruction","komut","one small job for the CPU","işlemci için tek bir küçük iş"],
- ["memory","bellek","numbered boxes that hold bits","bit tutan numaralı kutular"],
+ ["RAM","geçici bellek","numbered boxes that hold bits","bit tutan numaralı kutular"],
  ["clock","saat","the part that gives the ticks","vuruşları veren parça"],
  ["machine code","makine kodu","instructions written as bits","bit olarak yazılmış komutlar"],
  ["GHz","GHz","one billion ticks per second","saniyede bir milyar vuruş"],
@@ -641,18 +683,19 @@ var W = [
 var WORD = [3, 0, 5, 1, 4, 2];
 function wordsDone(){ for (var i = 0; i < W.length; i++) if (!S.wm[i]) return false; return true; }
 var Q = [
- {q:["Where is a program while it runs?","Program çalışırken nerededir?"], o:[["In the cable","Kabloda"],["In memory, as bits","Bellekte, bit olarak"],["In the monitor","Monitörde"]], c:1, e:["Instructions are numbers in memory boxes, next to the data.","Komutlar, bellek kutularında verinin yanında duran sayılardır."]},
+ {q:["Where is a program while it runs?","Program çalışırken nerededir?"], o:[["In the cable","Kabloda"],["In RAM, as bits","RAM'de, bit olarak"],["In the monitor","Monitörde"]], c:1, e:["Instructions are numbers in the boxes of RAM, next to the data.","Komutlar, RAM kutularında verinin yanında duran sayılardır."]},
  {q:["Which order is right for one instruction?","Bir komut için doğru sıra hangisi?"], o:[["read, understand, do","oku, anla, yap"],["do, read, understand","yap, oku, anla"],["understand, do, read","anla, yap, oku"]], c:0, e:["The CPU first reads the box, then understands the bits, then does the job.","İşlemci önce kutuyu okur, sonra bitleri anlar, sonra işi yapar."]},
  {q:["The program is LOAD 6, ADD 10, SHOW 6. There is no STORE. Box 6 holds 40. What does the screen show?","Program LOAD 6, ADD 10, SHOW 6. STORE yok. 6. kutuda 40 var. Ekranda ne yazar?"], o:[["50","50"],["10","10"],["40","40"]], c:2, e:["The 50 stays in the work box. Box 6 still holds 40.","50 çalışma kutusunda kalır. 6. kutuda hâlâ 40 vardır."]},
  {q:["The last instruction is JUMP 0. What happens?","Son komut JUMP 0. Ne olur?"], o:[["The program stops.","Program durur."],["The score becomes 0.","Puan 0 olur."],["The program starts again from box 0, again and again.","Program 0. kutudan yeniden başlar, durmadan."]], c:2, e:["JUMP moves the pointer. This makes a loop.","JUMP işaretçiyi taşır. Böylece döngü oluşur."]},
- {q:["What does 3 GHz mean?","3 GHz ne demek?"], o:[["About 3 billion ticks per second","Saniyede yaklaşık 3 milyar vuruş"],["3 billion bytes of memory","3 milyar bayt bellek"],["3 pictures per second","Saniyede 3 görüntü"]], c:0, e:["Hz counts ticks per second. Giga means billion.","Hz saniyedeki vuruşu sayar. Giga milyar demektir."]},
+ {q:["What does 3 GHz mean?","3 GHz ne demek?"], o:[["About 3 billion ticks per second","Saniyede yaklaşık 3 milyar vuruş"],["3 billion bytes of RAM","3 milyar bayt RAM"],["3 pictures per second","Saniyede 3 görüntü"]], c:0, e:["Hz counts ticks per second. Giga means billion.","Hz saniyedeki vuruşu sayar. Giga milyar demektir."]},
  {q:["The result is the number 5. Which code does the screen need for the character 5?","Sonuç 5 sayısı. Ekran, 5 karakteri için hangi kodu ister?"], o:[["5","5"],["53","53"],["35","35"]], c:1, e:["The character 0 is 48, so the character 5 is 48 + 5 = 53.","0 karakteri 48'dir; 5 karakteri 48 + 5 = 53 olur."]},
  {q:["How does a bit travel on the cable?","Bit kabloda nasıl yol alır?"], o:[["As a small written number","Küçük yazılmış bir sayı olarak"],["As a sound","Ses olarak"],["As high or low voltage","Yüksek ya da düşük gerilim olarak"]], c:2, e:["High is 1 and low is 0, one bit at each tick.","Yüksek 1, düşük 0'dır; her vuruşta bir bit."]},
  {q:["What is one pixel on a monitor made of?","Monitörde bir piksel neyden oluşur?"], o:[["Three small lamps: red, green, blue","Üç küçük lamba: kırmızı, yeşil, mavi"],["One lamp that changes its paint","Boyası değişen tek lamba"],["Eight lamps, one for each bit","Sekiz lamba, her bit için bir tane"]], c:0, e:["Three sub-pixels mix into one colour when you look from far away.","Üç alt piksel uzaktan bakınca tek renge karışır."]}
 ];
-function quizDone(){ for (var i = 0; i < Q.length; i++) if (S.qa[i] == null) return false; return true; }
+function quizDone(){ return !!S.qSent; }
 function qScore(){ var n = 0; Q.forEach(function(q, i){ if (S.qa[i] === q.c) n++; }); return n; }
-function resLine(){ var m = Math.max(1, Math.round((S.tEnd - S.t0) / 60000)); return t("Lesson 05 CPU","Ders 05 İşlemci") + " | " + S.name + " | " + (S.cls || "-") + " | " + qScore() + "/" + Q.length + " | " + S.qDate + " | " + m + " " + t("min","dk"); }
+function resLine(){ return t("Lesson 05 CPU","Ders 05 İşlemci") + " | " + S.name + " | " + (S.cls || "-") + " | " + qScore() + "/" + Q.length + " | " + S.qDate + " | " + spent(); }
+function renderZ6head(){ var k = document.querySelector("#z6 .zh"); if (k) k.outerHTML = head(6, 5, t("Six words, then the quiz","Altı kelimeyi eşleştiriyoruz, sonra test"), zdone(6)); }
 function renderZ6(){
   var h = head(6, 5, t("Six words, then the quiz","Altı kelimeyi eşleştiriyoruz, sonra test"), zdone(6));
   h += '<div class="task"><b>' + t("Our task","Görevimiz") + '</b>' + t("We tap a word. Then we tap its meaning.","Bir kelimeye dokunuyoruz. Sonra anlamına dokunuyoruz.") + '</div><div class="wm"><div class="wcol">';
@@ -661,50 +704,52 @@ function renderZ6(){
   WORD.forEach(function(i){ h += '<button class="wb' + (S.wm[i] ? " ok" : "") + '" data-a="wd" data-i="' + i + '" id="wd' + i + '"' + (S.wm[i] ? " disabled" : "") + '>' + t(W[i][2], W[i][3]) + '</button>'; });
   h += '</div></div><p class="hint" id="wh"></p>';
   var has = S.name.trim().length > 0;
-  h += '<div class="quiz" id="quiz"><h3>' + t("QUIZ · 8 questions","TEST · 8 soru") + '</h3><div class="fld"><label>' + t("Name (needed)","Ad (zorunlu)") + '<input id="nm" autocomplete="off" maxlength="40" value="' + esc(S.name) + '"></label><label>' + t("Class (if you want)","Sınıf (istersen)") + '<input id="cl" autocomplete="off" maxlength="12" value="' + esc(S.cls) + '"></label></div><div id="qb">' + quizBody(has) + '</div></div>';
+  h += '<div class="quiz" id="quiz"><h3>' + t("QUIZ · 8 questions","TEST · 8 soru") + '</h3><div class="fld"><label>' + t("Name (needed)","Ad (zorunlu)") + '<input id="nm" autocomplete="off" maxlength="40" value="' + esc(S.name) + '"></label><label>' + t("Class (optional)","Sınıf (isteğe bağlı)") + '<input id="cl" autocomplete="off" maxlength="12" value="' + esc(S.cls) + '"></label></div><div id="qb">' + quizBody(has) + '</div></div>';
   $("z6").innerHTML = h;
 }
 function quizBody(has){
-  if (!has) return '<p class="hint" id="qlock">' + t("Write your name to open the questions.","Soruları açmak için adını yaz.") + '</p>';
-  var h = '<p class="small">' + t("One answer for each question. Your first answer counts.","Her soru için tek cevap. İlk cevabın sayılır.") + '</p>';
+  var sent = quizDone(), h = "";
+  if (!sent) h += (has ? '' : '<p class="hint" id="qlock">' + t("The questions are locked. Let's write our name first.","Sorular kilitli. Önce adımızı yazalım.") + '</p>') +
+    '<p class="small">' + t("We can change our answers until we press \"Finish the quiz\".","\"Testi bitir\" düğmesine basana kadar cevaplarımızı değiştirebiliriz.") + '</p>';
   Q.forEach(function(q, i){
     var a = S.qa[i];
-    h += '<p class="qq">' + (i + 1) + '. ' + L(q.q) + '</p><div class="opts">';
-    q.o.forEach(function(o, k){ h += '<button class="opt ' + (a != null ? (k === q.c ? "ok" : k === a ? "no" : "") : "") + '" data-a="qa" data-i="' + i + '" data-k="' + k + '"' + (a != null ? " disabled" : "") + '><span class="lt">' + "ABC".charAt(k) + '</span><span>' + L(o) + '</span></button>'; });
-    h += '</div>' + (a != null ? '<p class="exp">' + (a === q.c ? t("Right. ","Doğru. ") : t("Not right. ","Yanlış. ")) + L(q.e) + '</p>' : '');
+    h += '<p class="qq" id="qq' + i + '">' + (i + 1) + '. ' + L(q.q) + '</p><div class="opts">';
+    q.o.forEach(function(o, k){ h += '<button class="opt ' + (sent ? (k === q.c ? "ok" : k === a ? "no" : "") : (k === a ? "pick" : "") + (has ? "" : " lockd")) + '" data-a="qa" data-i="' + i + '" data-k="' + k + '"' + (sent ? " disabled" : "") + '><span class="lt">' + "ABC".charAt(k) + '</span><span>' + L(o) + '</span></button>'; });
+    h += '</div>' + (sent ? '<p class="exp">' + (a === q.c ? t("Right. ","Doğru. ") : t("Not right. ","Yanlış. ")) + L(q.e) + '</p>' : '');
   });
-  if (quizDone()){
-    var m = Math.max(1, Math.round((S.tEnd - S.t0) / 60000));
-    h += '<div class="res" id="res"><div class="kick">' + t("Result card","Sonuç kartı") + '</div><p class="big">' + qScore() + ' / ' + Q.length + '</p><dl><dt>' + t("Name","Ad") + '</dt><dd>' + esc(S.name) + '</dd><dt>' + t("Class","Sınıf") + '</dt><dd>' + esc(S.cls || "-") + '</dd><dt>' + t("Date and time","Tarih ve saat") + '</dt><dd>' + S.qDate + '</dd><dt>' + t("Time spent","Geçen süre") + '</dt><dd>' + m + ' ' + t("min","dk") + '</dd></dl>' +
-     '<div class="line" id="line">' + esc(resLine()) + '</div><p style="margin:10px 0 0"><button class="k go" data-a="copy">' + t("Copy the line","Satırı kopyala") + '</button> <button class="k" data-a="retake">' + t("Take the quiz again","Testi yeniden çöz") + '</button> <span class="small" id="cpm"></span></p><p class="small">' + t("Your name stays in this browser. Nothing is sent.","Adın bu tarayıcıda kalır. Hiçbir şey gönderilmez.") + '</p></div>';
+  if (!sent) h += '<p style="margin-top:16px"><button class="k go" data-a="finish">' + t("Finish the quiz","Testi bitir") + '</button></p><p class="hint" id="qmsg" aria-live="polite"></p>';
+  else {
+    h += '<div class="res" id="res"><div class="kick">' + t("Result card","Sonuç kartı") + '</div><p class="big">' + qScore() + ' / ' + Q.length + '</p><dl><dt>' + t("Name","Ad") + '</dt><dd>' + esc(S.name) + '</dd><dt>' + t("Class","Sınıf") + '</dt><dd>' + esc(S.cls || "-") + '</dd><dt>' + t("Date and time","Tarih ve saat") + '</dt><dd>' + S.qDate + '</dd><dt>' + t("Time spent","Geçen süre") + '</dt><dd>' + spent() + '</dd></dl>' +
+     '<div class="line" id="line">' + esc(resLine()) + '</div><p style="margin:10px 0 0"><button class="k go" data-a="copy">' + t("Copy the line","Satırı kopyala") + '</button> <button class="k" data-a="retake">' + t("Take the quiz again","Testi yeniden çöz") + '</button> <span class="small" id="cpm"></span></p><p class="small">' + t("Our name stays in this browser. Nothing is sent.","Adımız bu tarayıcıda kalır. Hiçbir şey gönderilmez.") + '</p></div>';
   }
   return h;
 }
+function nameFocus(){ var n = $("nm"); if (!n) return; n.scrollIntoView({block:"center"}); try { n.focus({preventScroll:true}); } catch (x) { n.focus(); } }
 
 /* ---------- teacher notes ---------- */
 function renderNotes(){
   var h = '<h2>' + t("Teacher notes","Öğretmen notları") + '</h2>';
   h += '<details><summary>' + t("40-minute flow","40 dakikalık akış") + '</summary><table><tr><th>' + t("Min","Dk") + '</th><th>' + t("What happens","Ne yapılır") + '</th></tr>' +
    [["0–2", "Project the page. Ask the title question. Students press “Start lesson”.", "Sayfayı yansıtın. Başlıktaki soruyu sorun. Öğrenciler “Derse başla”ya basar."],
-    ["2–8", "Zone 1. Students decode three boxes with the code book. Stress: instructions and data are the same kind of bits.", "Bölge 1. Öğrenciler kod defteriyle üç kutuyu çözer. Vurgu: komut ile veri aynı tür bitlerdir."],
-    ["8–15", "Zone 2. Everybody ticks by hand to STOP (15 ticks). Ask one student to say each step aloud.", "Bölge 2. Herkes elle STOP'a kadar vurur (15 vuruş). Bir öğrenci her adımı yüksek sesle söylesin."],
-    ["15–23", "Zone 3. Jobs 2 to 4 in pairs. Before job 3 collect guesses for the final score.", "Bölge 3. İş 2–4 ikili çalışılır. İş 3'ten önce son puan için tahmin toplayın."],
-    ["23–28", "Zone 4. First the guess, then the 5-second test. Compare the “years” in class. This is the planned surprise.", "Bölge 4. Önce tahmin, sonra 5 saniyelik deneme. Sınıfta “yıl” sonuçlarını karşılaştırın. Planlanan şaşırma anı budur."],
-    ["28–37", "Zone 5. Six steps, each with a tap. Ask: where is the last place the score is still a number?", "Bölge 5. Altı adım, her birinde dokunuş. Sorun: puan en son nerede hâlâ bir sayıydı?"],
-    ["37–40", "Zone 6. Words, then the quiz. Students show or copy the result line.", "Bölge 6. Kelimeler, sonra test. Öğrenciler sonuç satırını gösterir ya da kopyalar."]
+    ["2–8", "Section 1. Students decode three boxes with the code book. Stress: instructions and data are the same kind of bits.", "Bölüm 1. Öğrenciler kod defteriyle üç kutuyu çözer. Vurgu: komut ile veri aynı tür bitlerdir."],
+    ["8–15", "Section 2. Everybody ticks by hand to STOP (15 ticks). Ask one student to say each step aloud.", "Bölüm 2. Herkes elle STOP'a kadar vurur (15 vuruş). Bir öğrenci her adımı yüksek sesle söylesin."],
+    ["15–23", "Section 3. Tasks 2 to 4 in pairs. In task 3 students guess the final score on the strip above the chip. The extra task (no STOP) is only for when there is time left.", "Bölüm 3. Görev 2–4 ikili çalışılır. Görev 3'te öğrenciler son puanı çipin üstündeki şeritte tahmin eder. Ek görev (STOP yok) yalnız zaman kalırsa yapılır."],
+    ["23–28", "Section 4. First the guess, then the 5-second test. Compare the “years” in class. This is the planned surprise.", "Bölüm 4. Önce tahmin, sonra 5 saniyelik deneme. Sınıfta “yıl” sonuçlarını karşılaştırın. Planlanan şaşırma anı budur."],
+    ["28–37", "Section 5. Six steps, each with a tap. Ask: where is the last place the score is still a number?", "Bölüm 5. Altı adım, her birinde dokunuş. Sorun: puan en son nerede hâlâ bir sayıydı?"],
+    ["37–40", "Section 6. Words, then the quiz. Students show or copy the result line.", "Bölüm 6. Kelimeler, sonra test. Öğrenciler sonuç satırını gösterir ya da kopyalar."]
    ].map(function(r){ return '<tr><td>' + r[0] + '</td><td>' + t(r[1], r[2]) + '</td></tr>'; }).join("") + '</table></details>';
   h += '<details><summary>' + t("Answer key","Cevap anahtarı") + '</summary><ul>' +
-   '<li>' + t("Zone 1: box 0 = LOAD 6, box 1 = ADD 10, box 2 = STORE 6, box 6 = the score 40 (data).","Bölge 1: 0. kutu = LOAD 6, 1. kutu = ADD 10, 2. kutu = STORE 6, 6. kutu = 40 puan (veri).") + '</li>' +
-   '<li>' + t("Job 2: box 1 becomes ADD 25. Screen: 65.","İş 2: 1. kutu ADD 25 olur. Ekran: 65.") + '</li>' +
-   '<li>' + t("Job 3: the broken order is LOAD 6, STORE 6, ADD 10, SHOW 6. Screen: 40. Fix: box 1 = ADD 10, box 2 = STORE 6.","İş 3: bozuk sıra LOAD 6, STORE 6, ADD 10, SHOW 6. Ekran: 40. Çözüm: 1. kutu = ADD 10, 2. kutu = STORE 6.") + '</li>' +
-   '<li>' + t("Job 4: box 4 = JUMP 0. With ADD 10 the score goes 50, 60 … 250, then 250 + 10 = 260, and the 8-bit box keeps 4.","İş 4: 4. kutu = JUMP 0. ADD 10 ile puan 50, 60 … 250 olur; sonra 250 + 10 = 260 eder ve 8 bitlik kutuda 4 kalır.") + '</li>' +
-   '<li>' + t("Extra: with boxes 4 and 5 = SHOW 6 the pointer reaches box 6. The score 50 is 001 10010, read as LOAD 18: crash.","Ek iş: 4. ve 5. kutu SHOW 6 olunca işaretçi 6. kutuya varır. 50 puan 001 10010'dur, LOAD 18 diye okunur: çöker.") + '</li>' +
-   '<li>' + t("Zone 4: many years. At 1 tick per second: about 95 years.","Bölge 4: yıllarca. Saniyede 1 vuruşla: yaklaşık 95 yıl.") + '</li>' +
-   '<li>' + t("Zone 5: code = 48 + digit. The wire stays low for a 0 byte.","Bölge 5: kod = 48 + basamak. 0 baytında tel düşükte kalır.") + '</li>' +
+   '<li>' + t("Section 1: box 0 = LOAD 6, box 1 = ADD 10, box 2 = STORE 6, box 6 = the score 40 (data).","Bölüm 1: 0. kutu = LOAD 6, 1. kutu = ADD 10, 2. kutu = STORE 6, 6. kutu = 40 puan (veri).") + '</li>' +
+   '<li>' + t("Task 2: box 1 becomes ADD 25. Screen: 65.","Görev 2: 1. kutu ADD 25 olur. Ekran: 65.") + '</li>' +
+   '<li>' + t("Task 3: the broken order is LOAD 6, STORE 6, ADD 10, SHOW 6. Screen: 40. Fix: box 1 = ADD 10, box 2 = STORE 6.","Görev 3: bozuk sıra LOAD 6, STORE 6, ADD 10, SHOW 6. Ekran: 40. Çözüm: 1. kutu = ADD 10, 2. kutu = STORE 6.") + '</li>' +
+   '<li>' + t("Task 4: box 4 = JUMP 0. With ADD 10 the score goes 50, 60 … 250, then 250 + 10 = 260, and the 8-bit box keeps 4.","Görev 4: 4. kutu = JUMP 0. ADD 10 ile puan 50, 60 … 250 olur; sonra 250 + 10 = 260 eder ve 8 bitlik kutuda 4 kalır.") + '</li>' +
+   '<li>' + t("Extra task: with boxes 4 and 5 = SHOW 6 the pointer reaches box 6. The score 50 is 001 10010, read as LOAD 18: crash.","Ek görev: 4. ve 5. kutu SHOW 6 olunca işaretçi 6. kutuya varır. 50 puan 001 10010'dur, LOAD 18 diye okunur: çöker.") + '</li>' +
+   '<li>' + t("Section 4: many years. At 1 tick per second: about 95 years.","Bölüm 4: yıllarca. Saniyede 1 vuruşla: yaklaşık 95 yıl.") + '</li>' +
+   '<li>' + t("Section 5: code = 48 + digit. The wire stays low for a 0 byte.","Bölüm 5: kod = 48 + basamak. 0 baytında kablo düşükte kalır.") + '</li>' +
    '<li>' + t("Quiz: ","Test: ") + Q.map(function(q, i){ return (i + 1) + "ABC".charAt(q.c); }).join(" · ") + '</li></ul></details>';
   h += '<details><summary>' + t("About this page","Bu sayfa hakkında") + '</summary><p>' + t("One file. It works offline. All drawings were made for this page. Progress, name and class are kept only in this browser (localStorage). Nothing is sent anywhere.","Tek dosya. İnternetsiz çalışır. Tüm çizimler bu sayfa için yapıldı. İlerleme, ad ve sınıf yalnız bu tarayıcıda saklanır (localStorage). Hiçbir yere gönderilmez.") + '</p><p>' +
    t("Simplified on purpose: (1) The instruction set (3 bits for the name, 5 bits for the number) is made up. (2) One step per tick is a model; real CPUs overlap the steps, can finish several instructions in one tick and have several cores. There are no logic gates in this lesson. (3) 3 GHz and 60 pictures per second are typical values; the years are calculated from the student's taps. (4) The 8 × 8 font is the old bitmap way; today's fonts are outlines turned into pixels. (5) The cable step shows the bits of one pixel one after another; real HDMI uses several wire pairs, a clock pair and extra bits. (6) The full HD byte count is calculated without compression.",
-     "Bilerek sadeleştirilenler: (1) Komut kümesi (ad için 3 bit, sayı için 5 bit) uydurmadır. (2) Her vuruşta bir adım bir modeldir; gerçek işlemciler adımları üst üste bindirir, bir vuruşta birkaç komut bitirebilir ve birkaç çekirdeği vardır. Bu derste mantık kapısı yoktur. (3) 3 GHz ve saniyede 60 görüntü tipik değerlerdir; yıl sonucu öğrencinin dokunuşlarından hesaplanır. (4) 8 × 8 yazı tipi eski bit eşlem yöntemidir; bugünkü yazı tipleri piksele çevrilen eğrilerdir. (5) Kablo adımı tek pikselin bitlerini art arda gösterir; gerçek HDMI birkaç tel çifti, bir saat çifti ve ek bitler kullanır. (6) Full HD bayt sayısı sıkıştırmasız hesaplanmıştır.") + '</p>' +
+     "Bilerek sadeleştirilenler: (1) Komut kümesi (ad için 3 bit, sayı için 5 bit) uydurmadır. (2) Her vuruşta bir adım bir modeldir; gerçek işlemciler adımları üst üste bindirir, bir vuruşta birkaç komut bitirebilir ve birkaç çekirdeği vardır. Bu derste mantık kapısı yoktur. (3) 3 GHz ve saniyede 60 görüntü tipik değerlerdir; yıl sonucu öğrencinin dokunuşlarından hesaplanır. (4) 8 × 8 yazı tipi eski bit eşlem yöntemidir; bugünkü yazı tipleri piksele çevrilen eğrilerdir. (5) Kablo adımı tek pikselin bitlerini art arda gösterir; gerçek HDMI birkaç kablo çifti, bir saat çifti ve ek bitler kullanır. (6) Full HD bayt sayısı sıkıştırmasız hesaplanmıştır.") + '</p>' +
    '<p><button class="k" data-a="wipe">' + t("Clear everything and start again","Her şeyi sil ve baştan başla") + '</button></p></details>';
   $("notes").innerHTML = h;
 }
@@ -714,22 +759,22 @@ function all(){ renderTop(); renderIntro(); renderZ1(); renderZ2(); renderZ3(); 
 function editProg(i, v){ S.prog[i] = v; stopAuto(); autoRate = 0; resetSim(); save(); renderSim(); }
 var A = {
  lang:function(e){ S.lang = e.getAttribute("data-v"); save(); all(); },
- start:function(){ startClock(); },
+ start:function(){ startClock(); startMsg = true; renderZ1(); var m = $("smsg"); if (m) m.scrollIntoView({behavior:RM ? "auto" : "smooth", block:"start"}); },
  go:function(e){ var s = $("z" + e.getAttribute("data-v")); if (s) s.scrollIntoView({behavior:RM ? "auto" : "smooth"}); },
- dec:function(e, i){ startClock(); if (i === DQ[S.d1].c){ S.d1++; S.d1w = []; } else if (S.d1w.indexOf(i) < 0) S.d1w.push(i); save(); renderZ1(); renderTop(); },
- tick:function(){ startClock(); if (autoRate){ stopAuto(); autoRate = 0; } tick(); afterTick(); },
- auto:function(e, i){ startClock(); setAuto(i); renderSim(); },
+ dec:function(e, i){ if (i === DQ[S.d1].c){ S.d1++; S.d1w = []; } else if (S.d1w.indexOf(i) < 0) S.d1w.push(i); save(); renderZ1(); renderTop(); },
+ tick:function(){ if (autoRate){ stopAuto(); autoRate = 0; } tick(); afterTick(); },
+ auto:function(e, i){ setAuto(i); renderSim(); },
  reset:function(){ stopAuto(); autoRate = 0; resetSim(); renderSim(); },
- edit:function(e, i){ startClock(); if (autoT){ stopAuto(); autoRate = 0; } S.ed = S.ed === i ? null : i; save(); renderSim(); },
+ edit:function(e, i){ if (autoT){ stopAuto(); autoRate = 0; } S.ed = S.ed === i ? null : i; save(); renderSim(); },
  edx:function(){ S.ed = null; save(); renderSim(); },
  eop:function(e, i){ var n = S.prog[S.ed] & 31; if (i !== 2 && n > 7) n = i === 0 ? 0 : 6; if (i === 0) n = 0; editProg(S.ed, (i << 5) | n); },
  en:function(e, i){ editProg(S.ed, (S.prog[S.ed] & 224) | i); },
- broken:function(){ startClock(); S.prog = BROKEN.slice(); S.bug = true; S.ed = null; stopAuto(); autoRate = 0; resetSim(); save(); renderSim(); var c = $("chip"); if (c) c.scrollIntoView({behavior:RM ? "auto" : "smooth"}); },
+ broken:function(){ S.prog = BROKEN.slice(); S.bug = true; S.ed = null; stopAuto(); autoRate = 0; resetSim(); save(); renderSim(); var c = $("chip"); if (c) c.scrollIntoView({behavior:RM ? "auto" : "smooth"}); },
  orig:function(){ S.prog = DEF.slice(); S.bug = false; S.ed = null; stopAuto(); autoRate = 0; resetSim(); save(); renderSim(); },
- pred:function(e, i){ startClock(); S.pred = i; save(); renderZ4(); renderTop(); },
+ pred:function(e, i){ S.pred = i; save(); renderZ4(); renderTop(); },
  tap:function(){ tapDown(); },
  lamp:function(e, i){ lampStart(i); },
- split:function(){ startClock(); S.ch = Math.max(S.ch, 1); save(); renderZ5(); },
+ split:function(){ S.ch = Math.max(S.ch, 1); save(); renderZ5(); },
  code:function(e, i){ if (i === 2) S.ch = Math.max(S.ch, 2); else if (S.codeW.indexOf(i) < 0) S.codeW.push(i); save(); renderZ5(); },
  dsel:function(e, i){ S.dsel = i; save(); renderZ5(); },
  row:function(e, i){ S.rows[i] = 1; if (S.rows.every(function(x){ return x; })) S.ch = Math.max(S.ch, 3); save(); renderZ5(); },
@@ -739,15 +784,20 @@ var A = {
  cab:function(e, i){ if (i === 1){ S.cabOk = true; S.ch = Math.max(S.ch, 5); } else if (S.cabW.indexOf(i) < 0) S.cabW.push(i); save(); renderZ5(); },
  scan:function(){ if (S.scan < 8) S.scan++; save(); renderZ5(); },
  far:function(){ S.far = true; S.ch = Math.max(S.ch, 6); save(); renderZ5(); renderTop(); },
- wt:function(e, i){ startClock(); S.wsel = i; renderZ6(); },
- wd:function(e, i){ if (S.wsel == null){ $("wh").textContent = t("First tap a word on the left.","Önce soldan bir kelimeye dokun."); return; }
+ wt:function(e, i){ S.wsel = i; renderZ6(); },
+ wd:function(e, i){ if (S.wsel == null){ $("wh").textContent = t("First let's tap a word on the left.","Önce soldan bir kelimeye dokunalım."); return; }
    if (S.wsel === i){ S.wm[i] = 1; S.wsel = null; save(); renderZ6(); renderTop(); }
-   else { S.ww++; save(); e.className += " bad"; $("wh").textContent = t("Not a match. Try another meaning.","Eşleşmedi. Başka bir anlam dene."); setTimeout(function(){ var x = $("wd" + i); if (x) x.className = x.className.replace(" bad", ""); }, 700); } },
- qa:function(e, i){ if (S.qa[i] != null || !S.name.trim()) return; startClock(); S.qa[i] = +e.getAttribute("data-k");
-   if (quizDone()){ S.tEnd = Date.now(); var d = new Date(), p = function(n){ return (n < 10 ? "0" : "") + n; }; S.qDate = d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes()); }
-   save(); $("qb").innerHTML = quizBody(true); renderTop(); },
- retake:function(){ S.qa = []; S.tEnd = 0; S.qDate = ""; save(); $("qb").innerHTML = quizBody(true); renderTop(); },
- copy:function(){ var s = resLine(), m = $("cpm"), ok = function(){ m.textContent = t("Copied.","Kopyalandı."); }, no = function(){ m.textContent = t("Select the line and copy it by hand.","Satırı seçip elle kopyala."); };
+   else { S.ww++; save(); e.className += " bad"; $("wh").textContent = t("Not a match. Let's try another meaning.","Eşleşmedi. Başka bir anlam deneyelim."); setTimeout(function(){ var x = $("wd" + i); if (x) x.className = x.className.replace(" bad", ""); }, 700); } },
+ qa:function(e, i){ if (quizDone()) return; if (!S.name.trim()){ nameFocus(); return; } S.qa[i] = +e.getAttribute("data-k"); save(); $("qb").innerHTML = quizBody(true); },
+ finish:function(){
+   if (!S.name.trim()){ $("qmsg").textContent = t("Let's write our name first.","Önce adımızı yazalım."); nameFocus(); return; }
+   var un = -1; Q.forEach(function(q, k){ if (un < 0 && S.qa[k] == null) un = k; });
+   if (un >= 0){ $("qmsg").textContent = t("Let's answer all 8 questions first. Question " + (un + 1) + " is empty.", "Önce 8 sorunun hepsini cevaplayalım. " + (un + 1) + ". soru boş."); var qe = $("qq" + un); if (qe) qe.scrollIntoView({block:"start"}); return; }
+   S.qSent = true; S.tEnd = Date.now(); var d = new Date(), p = function(n){ return (n < 10 ? "0" : "") + n; }; S.qDate = d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+   save(); $("qb").innerHTML = quizBody(true); renderTop(); renderZ6head(); var r = $("res"); if (r) r.scrollIntoView({block:"nearest"}); },
+ retake:function(){ S.qa = []; S.qSent = false; S.tEnd = 0; S.qDate = ""; save(); $("qb").innerHTML = quizBody(true); renderTop(); },
+ g3:function(e, i){ S.g3 = i; save(); renderSim(); },
+ copy:function(){ var s = resLine(), m = $("cpm"), ok = function(){ m.textContent = t("Copied.","Kopyalandı."); }, no = function(){ m.textContent = t("Let's select the line and copy it by hand.","Satırı seçip elle kopyalayalım."); };
    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(ok, no); else no(); } catch (x) { no(); } },
  wipe:function(){ if (confirm(t("Clear all answers and start again?","Tüm cevaplar silinsin ve baştan başlansın mı?"))){ try { localStorage.setItem(KEY, JSON.stringify({lang:S.lang})); } catch (x) {} location.reload(); } }
 };

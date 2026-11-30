@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rover Workshop: Algorithms &amp; Software · Lesson 04</title>
+<title>Keşif Aracı Atölyesi: Algoritmalar ve yazılım · Ders 04</title>
 <style>
-:root{--paper:#eef0e4;--line:#d8ddcc;--ink:#14213d;--mute:#4d586b;--navy:#12233f;--navy2:#1c3358;--grid:#2c4a78;--or:#f26b1d;--ye:#f7c948;--te:#12908f;--gr:#1f8a52;--re:#c8322b;--wh:#fffef8;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+:root{--paper:#eef0e4;--line:#d8ddcc;--ink:#14213d;--mute:#4d586b;--navy:#12233f;--navy2:#1c3358;--grid:#2c4a78;--or:#f26b1d;--ye:#f7c948;--te:#12908f;--gr:#1f8a52;--re:#c8322b;--wh:#fffef8;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:"Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background-color:var(--paper);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px}
+body{margin:0;color:var(--ink);font:17px/1.5 var(--sans);background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='540'%3E%3Cg fill='none' stroke='%23d6dcc6' stroke-width='1.3'%3E%3Cpath d='M130 60c60-30 150-10 170 50s-30 120-100 130-140-30-150-90 30-70 80-90z'/%3E%3Cpath d='M140 90c45-22 110-8 125 38s-22 88-74 96-104-22-111-66 23-52 60-68z'/%3E%3Cpath d='M155 120c30-14 72-5 82 25s-15 58-49 63-68-14-73-43 15-34 40-45z'/%3E%3Cpath d='M175 145c14-7 34-2 39 12s-7 27-23 30-32-7-34-20 7-16 18-22z'/%3E%3Cpath d='M350 300c50-20 120 0 130 55s-40 110-100 110-110-40-110-90 40-60 80-75z'/%3E%3Cpath d='M360 330c36-14 84 0 91 39s-28 77-70 77-77-28-77-63 28-42 56-53z'/%3E%3Cpath d='M375 360c20-8 46 0 50 21s-15 42-38 42-42-15-42-34 15-23 30-29z'/%3E%3C/g%3E%3C/svg%3E");background-size:560px 540px}
 button{font:inherit;color:inherit;cursor:pointer}
 svg{display:block}
 .top{background:var(--navy);color:var(--wh);display:flex;align-items:center;gap:10px;padding:8px 14px;flex-wrap:wrap}
-.brand{font:700 14px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.brand{font:800 16px var(--sans)}
 .brand i{font-style:normal;color:var(--ye)}
 .sp{flex:1}
 .timer{font:600 15px var(--mono)}
 .timer.late{color:var(--ye)}
-.btn{background:var(--wh);color:var(--ink);border:2px solid var(--ink);border-radius:3px;box-shadow:3px 3px 0 var(--ink);min-height:44px;min-width:44px;padding:8px 14px;font:700 14px var(--mono);letter-spacing:.03em;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.btn{background:var(--wh);color:var(--ink);border:2px solid var(--ink);border-radius:3px;box-shadow:3px 3px 0 var(--ink);min-height:44px;min-width:44px;padding:8px 14px;font:700 15px var(--sans);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
 .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .btn.go{background:var(--or);color:#fff}
 .btn.ye{background:var(--ye)}
@@ -28,7 +28,7 @@ svg{display:block}
 .top .btn[aria-pressed=true]{background:var(--ye);color:var(--ink);border-color:var(--ye)}
 .lang{display:flex;gap:4px}
 .route{position:sticky;top:0;z-index:20;background:var(--navy);border-top:1px solid var(--grid);border-bottom:3px solid var(--or);display:flex;justify-content:center;padding:0 4px}
-.wp{background:none;border:0;min-width:44px;min-height:46px;flex:0 1 96px;display:flex;align-items:center;justify-content:center;position:relative;color:#b9c6dc;font:700 14px var(--mono)}
+.wp{background:none;border:0;min-width:44px;min-height:46px;flex:0 1 96px;display:flex;align-items:center;justify-content:center;position:relative;color:#b9c6dc;font:800 15px var(--sans)}
 .wp+.wp::before{content:"";position:absolute;right:calc(50% + 15px);width:calc(100% - 30px);top:50%;border-top:2px dashed #55709c}
 .wp b{width:28px;height:28px;border:2px solid #7c8cab;display:grid;place-items:center;background:var(--navy);transform:rotate(45deg)}
 .wp b>*{transform:rotate(-45deg)}
@@ -44,22 +44,22 @@ p{margin:.3em 0 .75em}
 .intro{display:grid;grid-template-columns:1.3fr .7fr;gap:10px 28px;align-items:center;border-bottom:3px solid var(--ink);padding-bottom:12px}
 .intro ol{margin:.2em 0;padding-left:1.3em}
 .intro li{margin:.15em 0}
-.tag{font:700 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.prog{font:14px var(--mono);color:var(--mute);margin:8px 0 0}
+.tag{font:800 15px var(--sans);color:var(--mute)}
+.prog{font:600 15px var(--sans);color:var(--mute);margin:8px 0 0}
 section{padding:30px 0 4px;scroll-margin-top:58px}
 .mh{display:flex;gap:14px;align-items:flex-end;margin-bottom:10px}
-.mno{font:800 64px/0.8 var(--mono);color:transparent;-webkit-text-stroke:2px var(--or);letter-spacing:-.04em}
-.kick{font:700 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.mno{font:800 64px/0.8 var(--sans);color:transparent;-webkit-text-stroke:2px var(--or)}
+.kick{font:800 15px var(--sans);color:var(--mute);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .kick .dn{color:var(--gr);display:inline-flex;gap:4px;align-items:center}
 .job{display:flex;gap:10px;align-items:flex-start;margin:12px 0 16px;background:var(--ye);border:2px solid var(--ink);padding:10px 12px;transform:rotate(-.35deg);max-width:50em}
-.job>b{background:var(--ink);color:var(--ye);font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;white-space:nowrap;margin-top:2px}
+.job>b{background:var(--ink);color:var(--ye);font:800 14px var(--sans);padding:3px 8px;white-space:nowrap;margin-top:2px}
 .duo{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
 .site{scroll-margin-top:58px;background:var(--navy);border:2px solid var(--ink);padding:10px;position:relative;color:#e9eef7}
 .site::before,.site::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--or)}
 .site::before{left:-7px;top:-7px;border-right:0;border-bottom:0}
 .site::after{right:-7px;bottom:-7px;border-left:0;border-top:0}
 .map{width:100%;height:auto}
-.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font:13px var(--mono);color:#c7d3e6;padding-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font:600 14px var(--sans);color:#c7d3e6;padding-top:8px}
 .legend i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
 #rov{transition:transform .38s ease}
 #rovb.sunk{animation:sink .7s forwards}
@@ -73,31 +73,38 @@ section{padding:30px 0 4px;scroll-margin-top:58px}
 .lvs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .lvs .btn{padding:6px 10px}
 .goal{font-weight:600;margin:.2em 0 .6em}
-.lab{font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:12px 0 5px}
+.lab{font:800 15px var(--sans);color:var(--mute);margin:12px 0 5px}
 .pal,.strip{display:flex;flex-wrap:wrap;gap:8px}
 .strip{border:2px dashed var(--ink);background:rgba(255,254,248,.75);padding:8px;min-height:80px;align-items:flex-start}
 .strip.over,.over{outline:3px solid var(--or);outline-offset:2px}
-.blk{position:relative;width:72px;min-height:60px;border:2px solid var(--ink);background:var(--te);color:#fff;font:700 11px/1.15 var(--mono);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 2px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 62%,7px 50%,0 38%);touch-action:none;user-select:none;-webkit-user-select:none}
+.blk{position:relative;width:72px;min-height:60px;border:2px solid var(--ink);background:var(--te);color:#fff;font:700 11px/1.15 var(--sans);letter-spacing:-.01em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 2px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 62%,7px 50%,0 38%);touch-action:none;user-select:none;-webkit-user-select:none}
 .blk.bL,.blk.bR{background:var(--ye);color:var(--ink)}
 .blk.bN{background:var(--or)}
 .blk.sel{outline:3px solid var(--ink);outline-offset:1px;clip-path:none}
 .blk.hot{background:var(--wh);color:var(--ink);clip-path:none;outline:3px solid var(--or)}
 .blk[disabled]{opacity:.55}
-.blk em{position:absolute;left:9px;top:2px;font:700 10px var(--mono);font-style:normal;opacity:.8}
+.blk em{position:absolute;left:9px;top:2px;font:700 10.5px var(--sans);font-style:normal;opacity:.85}
 .slot{width:72px;height:60px;border:2px dotted #8d96a8}
 .ghost{position:fixed;z-index:99;pointer-events:none;opacity:.9;margin:0;transform:rotate(3deg);box-shadow:5px 5px 0 rgba(20,33,61,.35)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
-.fb{font-weight:600;margin:8px 0;min-height:1.5em}
+.fb{font-weight:600;margin:8px 0;min-height:1.5em;scroll-margin:64px 0 16px}
+#fb1{min-height:3em;margin:0 0 8px}
+.runbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 8px;font-weight:700}
+.site .small,.bench .small{color:#c7d3e6}
+.hintb{border-left:6px solid var(--or);background:var(--wh);padding:8px 10px;margin:8px 0;font-weight:600}
+.lockl{border:2px solid var(--re);background:#fbe1dc;padding:8px 10px;margin:10px 0;font-weight:700;scroll-margin:64px 0 16px}
+.opt.lock{opacity:.5}
+#startMsg{scroll-margin-top:64px}
 .fb.ok{color:var(--gr)}.fb.no{color:var(--re)}
 .small{font-size:15px;color:var(--mute)}
 .aha{border:3px solid var(--ink);background:var(--wh);padding:12px 14px;margin:12px 0;box-shadow:6px 6px 0 var(--or)}
-.aha>b:first-child{display:block;font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--or);margin-bottom:2px}
+.aha>b:first-child{display:block;font:800 16px var(--sans);color:var(--or);margin-bottom:2px}
 .pred{border:2px solid var(--ink);background:var(--wh);padding:10px 12px;margin:10px 0}
-.pred .btn{display:flex;width:100%;justify-content:flex-start;text-align:left;margin-top:8px;font:600 15px system-ui,sans-serif;letter-spacing:0}
+.pred .btn{display:flex;width:100%;justify-content:flex-start;text-align:left;margin-top:8px;font:600 16px var(--sans)}
 .erows{list-style:none;margin:0;padding:0;counter-reset:e}
 .erow{display:flex;align-items:center;gap:8px;background:var(--wh);border:2px solid var(--ink);margin:0 0 6px;padding:2px 4px 2px 2px;min-height:52px}
 .erow .tx{flex:1;font-size:16px;line-height:1.3;padding:4px 0}
-.erow .n{font:700 13px var(--mono);width:26px;text-align:center;color:var(--mute)}
+.erow .n{font:800 15px var(--sans);width:44px;text-align:center;color:var(--mute)}
 .erow.right{border-left:8px solid var(--gr)}
 .erow.wrong{border-left:8px solid var(--or)}
 .erow.hot{background:var(--ye)}
@@ -106,12 +113,12 @@ section{padding:30px 0 4px;scroll-margin-top:58px}
 .grip{touch-action:none;cursor:grab}
 .bench{background:var(--navy);color:#e9eef7;border:2px solid var(--ink);padding:12px}
 .bench .lab{color:#b9c6dc;margin-top:0}
-.tin{border:2px solid var(--ink);background:var(--wh);color:var(--ink);font:16px var(--mono);padding:8px 10px;min-height:44px;width:100%;border-radius:0}
+.tin{border:2px solid var(--ink);background:var(--wh);color:var(--ink);font:16px var(--sans);padding:8px 10px;min-height:44px;width:100%;border-radius:0}
 .varbox{display:flex;align-items:stretch;border:2px solid var(--ye);margin:10px 0;font:15px var(--mono)}
 .varbox span{background:var(--ye);color:var(--ink);padding:8px 10px;font-weight:700}
 .varbox b{padding:8px 10px;word-break:break-all;flex:1}
 .elog{font:15px var(--mono);min-height:3em;color:#fff}
-.ticks{display:flex;gap:6px 16px;flex-wrap:wrap;font:14px var(--mono);margin-top:8px}
+.ticks{display:flex;gap:6px 16px;flex-wrap:wrap;font:600 15px var(--sans);margin-top:8px}
 .ticks span{display:inline-flex;gap:6px;align-items:center}
 .ticks i{width:16px;height:16px;border:2px solid currentColor;display:inline-grid;place-items:center}
 .ticks .y{color:var(--ye)}
@@ -121,7 +128,7 @@ section{padding:30px 0 4px;scroll-margin-top:58px}
 .sym[aria-pressed=true]{background:var(--ink);color:var(--wh)}
 .sym[aria-pressed=true] .gl{color:#cdd6e6}
 .flow{width:100%;max-width:420px;height:auto;margin:0 auto}
-.flow text{font:600 13px system-ui,sans-serif;pointer-events:none}
+.flow text{font:600 13px var(--sans);pointer-events:none}
 .fs{cursor:pointer}
 .fs.hot .shp{stroke:var(--ye);stroke-width:5}
 #tok{transition:transform .45s linear}
@@ -129,7 +136,7 @@ section{padding:30px 0 4px;scroll-margin-top:58px}
 .num output{font:700 26px var(--mono);min-width:56px;text-align:center;background:var(--wh);border:2px solid var(--ink);padding:3px 6px}
 .readout{font:15px var(--mono);background:var(--wh);border:2px solid var(--ink);padding:8px 10px;min-height:5.2em;margin:8px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px;min-height:48px}
-.chip{background:var(--wh);border:2px solid var(--ink);min-height:44px;min-width:48px;padding:6px 12px;font:700 15px var(--mono);box-shadow:3px 3px 0 var(--ink);touch-action:none;user-select:none;-webkit-user-select:none}
+.chip{background:var(--wh);border:2px solid var(--ink);min-height:44px;min-width:48px;padding:6px 12px;font:700 16px var(--sans);box-shadow:3px 3px 0 var(--ink);touch-action:none;user-select:none;-webkit-user-select:none}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--wh)}
 .chip.fix{box-shadow:none;background:transparent;cursor:default;touch-action:auto}
 .bins{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -137,7 +144,7 @@ section{padding:30px 0 4px;scroll-margin-top:58px}
 .bin .bh{display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--wh);margin:0 -10px 8px;padding:8px 10px;font-weight:700}
 .bin .bd{font-size:15px;margin-bottom:8px}
 .bin .in{display:flex;flex-wrap:wrap;gap:6px}
-.bin .in span{font:700 14px var(--mono);border:2px solid var(--ink);padding:4px 8px;background:var(--ye)}
+.bin .in span{font:700 15px var(--sans);border:2px solid var(--ink);padding:4px 8px;background:var(--ye)}
 .stack{display:flex;flex-direction:column;gap:6px}
 .ly{display:grid;grid-template-columns:38px 1fr;align-items:center;gap:8px;border:2px solid #7c8cab;padding:8px 10px;min-height:58px;background:var(--navy2);color:#e9eef7}
 .ly b{display:block}
@@ -145,27 +152,27 @@ section{padding:30px 0 4px;scroll-margin-top:58px}
 .ly .pk{width:30px;height:30px;display:grid;place-items:center;color:transparent}
 .ly.here{border-color:var(--ye);background:#27467a}
 .ly.here .pk{color:var(--ye)}
-.ly.empty{border-style:dashed;background:transparent;color:#8fa2c2;font:14px var(--mono)}
+.ly.empty{border-style:dashed;background:transparent;color:#b9c6dc;font:600 15px var(--sans)}
 .cap{font-size:16px;min-height:4.6em;color:#fff;margin:10px 0 0}
 .scr{width:100%;max-width:300px;height:auto;margin:0 auto 10px}
 .uses{list-style:none;padding:0;margin:0}
 .use{display:flex;align-items:center;gap:10px;border:2px solid var(--ink);background:rgba(255,254,248,.8);min-height:52px;padding:4px 10px;margin-bottom:6px;width:100%;text-align:left;font:inherit;color:inherit}
-.use .ho{flex:0 0 108px;min-height:38px;border:2px dashed #8d96a8;display:grid;place-items:center;font:700 14px var(--mono)}
+.use .ho{flex:0 0 108px;min-height:38px;border:2px dashed #8d96a8;display:grid;place-items:center;font:700 15px var(--sans)}
 .use.ok .ho{border:2px solid var(--ink);background:var(--ye)}
-.trend{font:14px var(--mono);color:var(--mute)}
+.trend{font-size:15px;color:var(--mute)}
 .vdef{border:3px solid var(--ink);background:var(--wh);padding:14px;font-size:19px;font-weight:600;min-height:4.4em;box-shadow:6px 6px 0 var(--te)}
 .vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
 .vgrid .btn{flex-direction:column;gap:0;font-size:13px;padding:6px 4px}
-.vgrid .btn small{font:italic 12px system-ui,sans-serif;font-weight:400;opacity:.8}
+.vgrid .btn small{font:italic 13px var(--sans);font-weight:400;opacity:.8}
 .vgrid .btn[disabled]{text-decoration:line-through;opacity:.4}
 .quiz{border:3px solid var(--ink);background:var(--wh);padding:0 16px 14px;margin:22px 0 8px}
-.quiz-h{background:var(--ink);color:var(--wh);margin:0 -16px 12px;padding:10px 16px;font:700 16px var(--mono);letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.quiz-h{background:var(--ink);color:var(--wh);margin:0 -16px 12px;padding:10px 16px;font:800 18px var(--sans);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .quiz-h span{color:var(--ye)}
 .who{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
-.who label{font:700 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.q{border-top:2px solid var(--line);padding:10px 0 6px}
+.who label{font:700 15px var(--sans);color:var(--mute)}
+.q{border-top:2px solid var(--line);padding:10px 0 6px;scroll-margin:64px 0 16px}
 .q h4{margin:0 0 8px;font-size:17px}
-.q h4 span{font-family:var(--mono);color:var(--or);margin-right:6px}
+.q h4 span{font-weight:800;color:var(--or);margin-right:6px}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .opt{display:flex;align-items:center;gap:8px;text-align:left;background:var(--paper);border:2px solid var(--ink);min-height:48px;padding:6px 10px;font-size:16px}
 .opt[aria-pressed=true]{background:var(--ink);color:var(--wh)}
@@ -176,18 +183,18 @@ section{padding:30px 0 4px;scroll-margin-top:58px}
 .pass{border:3px solid var(--ink);background:var(--wh);margin:18px 0;display:grid;grid-template-columns:1fr auto;position:relative}
 .pass .pm{padding:14px 16px;border-right:3px dashed var(--ink)}
 .pass .pn{font-size:26px;font-weight:800;line-height:1.1;word-break:break-word}
-.pass dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:10px 0 0;font:15px var(--mono)}
+.pass dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:10px 0 0;font:16px var(--sans)}
 .pass dt{color:var(--mute)}.pass dd{margin:0;font-weight:700}
 .pass .ps{padding:14px 18px;display:grid;place-items:center;background:var(--ye);min-width:120px;text-align:center}
-.pass .ps b{font:800 40px/1 var(--mono);display:block}
-.pass .ps span{font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.pass .ps b{font:800 42px/1 var(--sans);display:block}
+.pass .ps span{font:800 14px var(--sans)}
 .linebox{font:13px var(--mono);width:100%;min-height:74px;border:2px solid var(--ink);padding:8px;background:var(--paper);color:var(--ink);resize:vertical}
 footer{border-top:3px solid var(--ink);margin-top:34px;padding:14px 0 40px}
 details{border:2px solid var(--ink);background:rgba(255,254,248,.85);margin:8px 0;padding:0 12px}
-summary{cursor:pointer;font:700 15px var(--mono);min-height:46px;display:flex;align-items:center}
+summary{cursor:pointer;font:800 17px var(--sans);min-height:46px;display:flex;align-items:center}
 details ul,details ol{padding-left:1.2em;margin:.2em 0 .9em}
 details li{margin:.3em 0;font-size:16px}
-details li b{font-family:var(--mono);font-size:14px}
+details li b{font-weight:800}
 @media (max-width:760px){
 .intro,.duo,.bins,.who{grid-template-columns:1fr}
 .opts{grid-template-columns:1fr}
@@ -203,7 +210,7 @@ details li b{font-family:var(--mono);font-size:14px}
 <style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script></head>
 <body>
 <header class="top">
-  <div class="brand">Rover Workshop <i>· L04</i></div>
+  <div class="brand" id="brand"></div>
   <span class="sp"></span>
   <span class="timer" id="tm" aria-label="timer">00:00 / 40:00</span>
   <button class="btn go" id="startb" data-act="start"></button>
@@ -212,7 +219,7 @@ details li b{font-family:var(--mono);font-size:14px}
     <button class="btn" data-act="lang" data-l="tr" id="ltr">TR</button>
   </div>
 </header>
-<nav class="route" id="route" aria-label="Missions"></nav>
+<nav class="route" id="route" aria-label="Bölümler"></nav>
 <main>
   <div id="intro"></div>
   <section id="m1"></section>
@@ -236,7 +243,7 @@ function ms(n){ return Math.max(8, n * SP); }
 
 var S = {lang:"tr", start:null,
   rv:{lv:0, prog:[[],["F","F","F","F","F","F"],[],[]], ok:[0,0,0,0], pred:null, aha:false},
-  em:{order:[5,2,7,0,6,3,1,4], ok:false, v:false, inv:false, tries:0},
+  em:{order:[0,5,3,6,1,4,2,7], ok:false, v:false, inv:false, tries:0},
   fl:{slot:{}, even:false, odd:false, miss:0, n:7},
   sw:{at:{}, miss:0},
   ly:{seen:false, stack:[]},
@@ -244,16 +251,20 @@ var S = {lang:"tr", start:null,
   vc:{i:0, miss:0},
   quiz:{}, quizSent:false, sentAt:null, name:"", cls:""};
 try { var saved = JSON.parse(localStorage.getItem(KEY) || "{}"); for (var k in saved) if (k in S) S[k] = saved[k]; } catch (e) {}
+/* Start and End are fixed in place in the ordering task: older saved orders are brought to that shape */
+(function(){ var o = S.em && S.em.order; if (!o || o.length !== 8) { S.em.order = [0,5,3,6,1,4,2,7]; return; } if (o[0] !== 0 || o[7] !== 7) { o = o.filter(function(x){ return x !== 0 && x !== 7; }); S.em.order = [0].concat(o, [7]); } })();
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
-var T = {sel:null, pick:null, fb:{}, shake:null, rv:null, emMark:null, emVal:"", emLog:"", flRead:"", lyCap:"", lyAt:-1, lyDir:0, lyPic:false, qfb:"", copied:false};
-var busy = false;
+var T = {sel:null, pick:null, fb:{}, shake:null, rv:null, emMark:null, emVal:"", emLog:"", flRead:"", lyCap:"", lyAt:-1, lyDir:0, lyPic:false, qfb:"", copied:false, near:null, startMsg:false, predWarn:false, emHint:"", focus:null};
+/* busy = number of the part whose animation is running (0 = none). RUN changes when a run is stopped. */
+var busy = 0, RUN = 0;
 
 function $(id){ return document.getElementById(id); }
 function t(en, tr){ return S.lang === "tr" ? tr : en; }
 function L(x){ return x[S.lang === "tr" ? 1 : 0]; }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
-function term(en, tr){ return S.lang === "tr" ? '<b class="term">' + tr + '</b> <span class="gl">(' + en + ')</span>' : '<b class="term">' + en + '</b> <span class="gl">(' + tr + ')</span>'; }
+/* trShown: the Turkish word as it stands in the sentence (with its suffix); nothing is attached after the bracket */
+function term(en, tr, trShown){ return S.lang === "tr" ? '<b class="term">' + (trShown || tr) + '</b> <span class="gl" lang="en">(' + en + ')</span>' : '<b class="term">' + en + '</b> <span class="gl" lang="tr">(' + tr + ')</span>'; }
 function Term(en, tr){ return S.lang === "tr" ? term(en, tr.charAt(0).toLocaleUpperCase("tr") + tr.slice(1)) : term(en.charAt(0).toUpperCase() + en.slice(1), tr); }
 function pad(n){ return (n < 10 ? "0" : "") + n; }
 function mmss(s){ s = Math.max(0, Math.floor(s)); return pad(Math.floor(s / 60)) + ":" + pad(s % 60); }
@@ -292,24 +303,41 @@ function isDone(n){
 }
 function doneCount(){ var c = 0; for (var i = 1; i <= 7; i++) if (isDone(i)) c++; return c; }
 function head(n, min, title){
-  return '<div class="mh"><span class="mno" aria-hidden="true">0' + n + '</span><div><div class="kick">' + t("Mission", "Görev") + ' ' + n + ' · ' + min + ' ' + t("min", "dk") + (isDone(n) ? ' · <span class="dn">' + ico("ok", 14) + t("done", "tamam") + '</span>' : '') + '</div><h2>' + title + '</h2></div></div>';
+  return '<div class="mh"><span class="mno" aria-hidden="true">0' + n + '</span><div><div class="kick">' + t("Part", "Bölüm") + ' ' + n + ' · ' + min + ' ' + t("min", "dk") + (isDone(n) ? ' · <span class="dn">' + ico("ok", 14) + t("done", "tamam") + '</span>' : '') + '</div><h2>' + title + '</h2></div></div>';
 }
 function job(h){ return '<div class="job"><b>' + t("Our job", "Görevimiz") + '</b><span>' + h + '</span></div>'; }
 function fb(m){ var f = T.fb[m]; return '<p class="fb ' + (f ? f.k : "") + '" id="fb' + m + '" aria-live="polite">' + (f ? f.h : "") + '</p>'; }
 function setFb(m, k, h){ T.fb[m] = {k:k, h:h}; }
 function showEl(id){ var el = $(id); if (!el) return; var r = el.getBoundingClientRect(); if (r.top < 52 || r.bottom > window.innerHeight) window.scrollBy(0, r.top - 58); }
-function afterRender(){ if (T.shake) { var el = document.querySelector(T.shake); if (el) el.classList.add("shake"); T.shake = null; } }
+function secOf(el){ var s = el && el.closest ? el.closest("section") : null; return s ? +s.id.slice(1) : 0; }
+function stopBtn(lbl){ return '<button class="btn ye stopb" data-act="stop">' + ico("x", 16) + (lbl || t("Stop", "Durdur")) + '</button>'; }
+/* m = part that was just drawn. A message that answers a tap in this part is brought into view. */
+function afterRender(m){
+  if (T.shake) { var el = document.querySelector(T.shake); if (el) el.classList.add("shake"); T.shake = null; }
+  if (m && T.near === m) { var f = $(m === 1 ? "fb1b" : "fb" + m); if (f && f.textContent) f.scrollIntoView({block:"nearest"}); }
+  if (T.focus) { var fe = $(T.focus); T.focus = null; if (fe) { fe.scrollIntoView({block:"center"}); try { fe.focus({preventScroll:true}); } catch (e) {} } }
+}
+function stopRun(){
+  var n = busy; if (!n) return; RUN++; busy = 0;
+  if (n === 1) { rvReset(); T.fb[1] = {k:"", h:t("Stopped. The rover is back at the start.", "Durduruldu. Araç başlangıç karesine döndü.")}; r1(); }
+  else if (n === 2) { T.emLog = t("Stopped.", "Durduruldu."); r2(); }
+  else if (n === 3) { T.flRead = ""; r3(); }
+  else if (n === 5) { S.ly.seen = true; T.lyPic = true; T.lyAt = 0; T.lyDir = -1; T.lyCap = L(LYS[7][2]); save(); r5(); rTop(); }
+}
 
 /* ---------- top, route, intro ---------- */
 function rTop(){
   document.documentElement.lang = S.lang;
   $("len").setAttribute("aria-pressed", S.lang === "en"); $("ltr").setAttribute("aria-pressed", S.lang === "tr");
+  $("brand").innerHTML = t("Rover Workshop <i>· Lesson 04</i>", "Keşif Aracı Atölyesi <i>· Ders 04</i>");
+  document.title = t("Rover Workshop: Algorithms and software · Lesson 04", "Keşif Aracı Atölyesi: Algoritmalar ve yazılım · Ders 04");
+  $("route").setAttribute("aria-label", t("Parts", "Bölümler"));
   var sb = $("startb"); sb.textContent = S.start ? t("Lesson running", "Ders sürüyor") : t("Start lesson", "Derse başla"); sb.disabled = !!S.start;
   tick();
   var h = "", names = [t("Rover","Araç"), t("Email","E-posta"), t("Flowchart","Akış şeması"), t("Software","Yazılım"), t("Layers","Katmanlar"), t("Languages","Diller"), t("Quiz","Test")];
-  for (var i = 1; i <= 7; i++) h += '<button class="wp' + (isDone(i) ? " dn" : "") + '" data-act="go" data-n="' + i + '" aria-label="' + t("Mission", "Görev") + ' ' + i + ': ' + names[i - 1] + (isDone(i) ? ", " + t("done", "tamam") : "") + '"><b><span>' + (isDone(i) ? ico("ok", 14) : i) + '</span></b></button>';
+  for (var i = 1; i <= 7; i++) h += '<button class="wp' + (isDone(i) ? " dn" : "") + '" data-act="go" data-n="' + i + '" aria-label="' + t("Part", "Bölüm") + ' ' + i + ': ' + names[i - 1] + (isDone(i) ? ", " + t("done", "tamam") : "") + '"><b><span>' + (isDone(i) ? ico("ok", 14) : i) + '</span></b></button>';
   $("route").innerHTML = h;
-  var pg = $("pg"); if (pg) pg.textContent = t("Missions done: ", "Biten görev: ") + doneCount() + " / 7";
+  var pg = $("pg"); if (pg) pg.textContent = t("Parts done: ", "Biten bölüm: ") + doneCount() + " / 7";
 }
 function tick(){ var e = elapsed(), el = $("tm"); el.textContent = mmss(e) + " / 40:00"; el.className = "timer" + (e > 2400 ? " late" : ""); }
 function roverArt(){ return '<g><rect x="-21" y="-15" width="7" height="12" rx="2" fill="#0b1526"/><rect x="14" y="-15" width="7" height="12" rx="2" fill="#0b1526"/><rect x="-21" y="5" width="7" height="12" rx="2" fill="#0b1526"/><rect x="14" y="5" width="7" height="12" rx="2" fill="#0b1526"/><rect x="-15" y="-18" width="30" height="38" rx="6" fill="#f26b1d" stroke="#fffef8" stroke-width="2"/><path d="M-8 -18L0 -28L8 -18z" fill="#f7c948" stroke="#fffef8" stroke-width="2" stroke-linejoin="round"/><rect x="-9" y="-6" width="18" height="18" fill="#12233f"/><path d="M-9 0h18M-9 6h18M-3 -6v18M3 -6v18" stroke="#5c8fd6" stroke-width="1"/></g>'; }
@@ -317,13 +345,13 @@ function beaconArt(x, y){ return '<g transform="translate(' + x + ',' + y + ')">
 function rIntro(){
   $("intro").innerHTML = '<div class="intro"><div><div class="tag">' + t("Lesson 04 · 40 minutes", "Ders 04 · 40 dakika") + '</div><h1>' + t("Algorithms and software", "Algoritmalar ve yazılım") + '</h1><p class="lead">' +
     t("Today we write exact steps for a rover, for an email checker and for a flowchart. Then we look at the software inside a computer.", "Bugün bir keşif aracı, bir e-posta denetleyici ve bir akış şeması için kesin adımlar yazıyoruz. Sonra bilgisayarın içindeki yazılıma bakıyoruz.") + '</p>' +
-    '<b>' + t("At the end we can:", "Dersin sonunda şunları yapabiliyoruz:") + '</b><ol><li>' +
-    t("say what an algorithm is,", "algoritmanın ne olduğunu söylüyoruz,") + '</li><li>' +
-    t("find and fix a bug in a list of steps,", "bir adım listesindeki hatayı bulup düzeltiyoruz,") + '</li><li>' +
-    t("read the four flowchart symbols,", "dört akış şeması sembolünü okuyoruz,") + '</li><li>' +
-    t("tell an operating system, a programming language and an application apart,", "işletim sistemi, programlama dili ve uygulamayı ayırt ediyoruz,") + '</li><li>' +
-    t("put the layers of a computer system in order.", "bilgisayar sisteminin katmanlarını sıraya koyuyoruz.") + '</li></ol><p class="prog" id="pg"></p></div>' +
-    '<svg viewBox="0 0 260 200" role="img" aria-label="' + t("A rover on a grid map, a dashed route and a beacon", "Kareli haritada bir keşif aracı, kesikli bir rota ve bir verici") + '" style="width:100%;max-width:300px;margin:0 auto"><rect width="260" height="200" fill="#12233f" stroke="#14213d" stroke-width="3"/><path d="M0 50h260M0 100h260M0 150h260M65 0v200M130 0v200M195 0v200" stroke="#2c4a78"/><path d="M32 175H162V75H228" fill="none" stroke="#f7c948" stroke-width="3" stroke-dasharray="7 7"/><g transform="translate(32,175) rotate(90)">' + roverArt() + '</g>' + beaconArt(228, 62) + '<path d="M90 30l12 -8 14 6 4 14 -14 8 -14 -6z" fill="#7d8aa3" stroke="#fffef8" stroke-width="2" stroke-linejoin="round"/></svg></div>';
+    '<b>' + t("In this lesson we discover together:", "Bu derste birlikte keşfedeceğiz:") + '</b><ol><li>' +
+    t("what an algorithm is,", "algoritmanın ne olduğunu,") + '</li><li>' +
+    t("how we find and fix a bug in a list of steps,", "bir adım listesindeki hatayı nasıl bulup düzelttiğimizi,") + '</li><li>' +
+    t("what the four flowchart symbols mean,", "dört akış şeması sembolünün ne anlama geldiğini,") + '</li><li>' +
+    t("the difference between an operating system, a programming language and an application,", "işletim sistemi, programlama dili ve uygulamanın farkını,") + '</li><li>' +
+    t("the order of the layers in a computer system.", "bilgisayar sisteminin katmanlarının sırasını.") + '</li></ol><p class="prog" id="pg"></p></div>' +
+    '<svg viewBox="0 0 260 200" role="img" aria-label="' + t("A rover on a site map, a dashed route and a beacon", "Saha haritasında bir keşif aracı, kesikli bir rota ve bir verici") + '" style="width:100%;max-width:300px;margin:0 auto"><rect width="260" height="200" fill="#12233f" stroke="#14213d" stroke-width="3"/><path d="M0 50h260M0 100h260M0 150h260M65 0v200M130 0v200M195 0v200" stroke="#2c4a78"/><path d="M32 175H162V75H228" fill="none" stroke="#f7c948" stroke-width="3" stroke-dasharray="7 7"/><g transform="translate(32,175) rotate(90)">' + roverArt() + '</g>' + beaconArt(228, 62) + '<path d="M90 30l12 -8 14 6 4 14 -14 8 -14 -6z" fill="#7d8aa3" stroke="#fffef8" stroke-width="2" stroke-linejoin="round"/></svg></div>';
 }
 
 /* ---------- Mission 1: rover ---------- */
@@ -335,9 +363,9 @@ var LV = [
 ];
 var LVG = [
   ["We bring the rover to the beacon. One Forward moves it one square.", "Aracı vericiye götürüyoruz. Bir İleri, aracı bir kare ilerletir."],
-  ["Let's hunt a bug. This list should bring the rover to the beacon. One step is missing.", "Hata avlıyoruz. Bu liste aracı vericiye götürmeliydi. Bir adım eksik."],
-  ["The way is long and we have only 5 slots. Repeat ×4 does the next step 4 times.", "Yol uzun ve yalnız 5 yerimiz var. Tekrarla ×4, sonraki adımı 4 kez yapar."],
-  ["Bonus. Rocks and a pond. We plan the whole way first, then we press Run.", "Ek görev. Kayalar ve bir gölet var. Önce bütün yolu planlıyoruz, sonra Çalıştır'a basıyoruz."]
+  ["Let's hunt a bug. This list should bring the rover to the beacon. One step is missing. To put a block in the middle: first we tap a block in the list. The new block goes in front of it.", "Hata avlıyoruz. Bu liste aracı vericiye götürmeliydi. Bir adım eksik. Araya blok eklemek için önce listede bir bloğa dokunuyoruz: yeni blok onun önüne girer."],
+  ["The way is long and we have only 5 slots. Repeat ×4 does the next step 4 times.", "Yol uzun ve listede yalnız 5 yerimiz var. Tekrarla ×4, sonraki adımı 4 kez yapar."],
+  ["Extra task, if there is time. Rocks and a pond. We plan the whole way first, then we press Run.", "Ek görev: zaman kalırsa. Kayalar ve bir gölet var. Önce bütün yolu planlıyoruz, sonra Çalıştır'a basıyoruz."]
 ];
 var CMD = {F:["Forward","İleri","fwd"], L:["Turn left","Sola dön","left"], R:["Turn right","Sağa dön","right"], "2":["Repeat ×2","Tekrarla ×2","rep"], "3":["Repeat ×3","Tekrarla ×3","rep"], "4":["Repeat ×4","Tekrarla ×4","rep"]};
 var DX = [0,1,0,-1], DY = [-1,0,1,0];
@@ -361,38 +389,40 @@ function r1(){
   if (!T.rv) rvReset();
   var v = S.rv, lv = v.lv, Lv = LV[lv], prog = curProg(), locked = lv === 1 && !v.aha, i, h = head(1, 10, t("Let's drive the rover to the beacon", "Keşif aracını vericiye götürüyoruz"));
   h += '<p class="lead">' + (S.lang === "tr" ? Term("algorithm", "algoritma") : "An " + term("algorithm", "algoritma")) + t(" is a list of exact steps for a task. Here the task is: reach the beacon. We write the steps. The rover follows them.", ", bir iş için yazılmış kesin adımların listesidir. Buradaki iş: vericiye ulaşmak. Adımları biz yazıyoruz. Araç onları izliyor.") + '</p>';
-  h += job(t("We finish levels 1, 2 and 3. Level 4 is a bonus.", "1, 2 ve 3. bölümü bitiriyoruz. 4. bölüm ek görev."));
-  h += '<div class="duo"><div><div class="site" id="rsite">' + mapSVG() + '<div class="legend"><span><i style="background:#f26b1d"></i>' + t("rover (keşif aracı)", "keşif aracı (rover)") + '</span><span><i style="background:#f7c948"></i>' + t("beacon (verici)", "verici (beacon)") + '</span><span><i style="background:#7d8aa3"></i>' + t("rock (kaya)", "kaya (rock)") + '</span>' + (Lv.pond.length ? '<span><i style="background:#2a6fb0"></i>' + t("pond (gölet)", "gölet (pond)") + '</span>' : '') + '</div></div>' + fb(1) + '</div><div class="ctl">';
-  h += '<div class="lvs" role="group" aria-label="' + t("Levels", "Bölümler") + '">';
-  for (i = 0; i < 4; i++) h += '<button class="btn" data-act="lv" data-i="' + i + '" aria-pressed="' + (i === lv) + '"' + (i > 0 && !v.ok[i - 1] ? " disabled" : "") + '>' + (v.ok[i] ? ico("ok", 14) : "") + (i === 3 ? t("Bonus", "Ek") : t("Level ", "Bölüm ") + (i + 1)) + '</button>';
+  if (T.startMsg) h += '<p class="fb ok" id="startMsg" role="status">' + t("Timer started. Let's begin with the first task.", "Süre başladı. İlk görevle başlıyoruz.") + '</p>';
+  h += job(t("We finish levels 1, 2 and 3. The fourth one is an extra task, if there is time.", "Seviye 1, 2 ve 3'ü bitiriyoruz. Dördüncüsü ek görev: zaman kalırsa."));
+  h += '<div class="duo"><div id="rwrap">' + (busy === 1 ? '<div class="runbar"><span>' + t("The rover is running the list.", "Araç listeyi çalıştırıyor.") + '</span>' + stopBtn() + '</div>' : '') + fb(1) + '<div class="site" id="rsite">' + mapSVG() + '<div class="legend"><span><i style="background:#f26b1d"></i>' + t("rover (keşif aracı)", "keşif aracı (rover)") + '</span><span><i style="background:#f7c948"></i>' + t("beacon (verici)", "verici (beacon)") + '</span><span><i style="background:#7d8aa3"></i>' + t("rock (kaya)", "kaya (rock)") + '</span>' + (Lv.pond.length ? '<span><i style="background:#2a6fb0"></i>' + t("pond (gölet)", "gölet (pond)") + '</span>' : '') + '</div></div></div><div class="ctl">';
+  h += '<div class="lvs" role="group" aria-label="' + t("Levels", "Seviyeler") + '">';
+  for (i = 0; i < 4; i++) h += '<button class="btn" data-act="lv" data-i="' + i + '" aria-pressed="' + (i === lv) + '"' + (i > 0 && !v.ok[i - 1] ? " disabled" : "") + '>' + (v.ok[i] ? ico("ok", 14) : "") + (i === 3 ? t("Extra", "Ek") : t("Level ", "Seviye ") + (i + 1)) + '</button>';
   h += '</div><p class="goal">' + L(LVG[lv]) + '</p>';
   if (lv === 1 && !v.aha) {
     var PO = [["It sees the beacon and turns by itself.", "Vericiyi görür ve kendi kendine döner."], ["It stops in front of the pond and waits.", "Göletin önünde durur ve bekler."], ["It keeps going forward, into the pond.", "İleri gitmeye devam eder, gölete girer."]];
-    h += '<div class="pred"><b>' + t("What do you think will happen?", "Sence ne olacak?") + '</b><br>' + t("“Turn left” is missing from the list below. The beacon is up, not ahead. What does the rover do?", "Aşağıdaki listede “Sola dön” eksik. Verici ileride değil, yukarıda. Araç ne yapar?");
+    h += '<div class="pred" id="pred1">' + (T.predWarn ? '<p class="fb no" style="margin-top:0">' + t("Let's choose our guess first: A, B or C. Then Run works.", "Önce tahminimizi seçelim: A, B ya da C. Sonra Çalıştır çalışır.") + '</p>' : '') + '<b>' + t("What do you think will happen?", "Sence ne olacak?") + '</b><br>' + t("“Turn left” is missing from the list below. The beacon is up, not ahead. What does the rover do?", "Aşağıdaki listede “Sola dön” eksik. Verici ileride değil, yukarıda. Araç ne yapar?");
     for (i = 0; i < 3; i++) h += '<button class="btn" data-act="pred" data-i="' + i + '" aria-pressed="' + (v.pred === i) + '">' + "ABC"[i] + '. ' + L(PO[i]) + '</button>';
     h += '</div>';
   }
   if (lv === 1 && v.aha) {
-    h += '<div class="aha"><b>' + t("So that is how a computer works", "Demek bilgisayar böyle çalışıyor") + '</b>' + (v.pred === 2 ? t("You guessed it. ", "Doğru tahmin. ") : t("Not what you expected? ", "Beklediğin bu değil miydi? ")) + t("The rover did not think. It did not look. It did exactly what the list said, step by step. A computer follows what you wrote, not what you wanted. A mistake in the steps is a ", "Araç düşünmedi. Etrafına bakmadı. Listede ne yazıyorsa adım adım onu yaptı. Bilgisayar senin istediğini değil, yazdığını yapar. Adımlardaki yanlışa ") + term("bug", "hata") + t(". Finding and fixing it is ", " denir. Onu bulup düzeltmek ise ") + term("debugging", "hata ayıklama") + t(".", ".") + (v.ok[1] ? "" : '<br><b>' + t("Now let's fix the list: Turn left goes in the right place.", "Şimdi listeyi düzeltelim: Sola dön doğru yere girecek.") + '</b>') + '</div>';
+    h += '<div class="aha"><b>' + t("So that is how a computer works", "Demek bilgisayar böyle çalışıyor") + '</b>' + (v.pred === 2 ? t("The guess was right. ", "Doğru tahmin. ") : t("Not what we expected? ", "Beklediğimiz bu değil miydi? ")) + t("The rover did not think. It did not look. It did exactly what the list said, step by step. A computer follows what we wrote, not what we wanted. A mistake in the steps is a ", "Araç düşünmedi. Etrafına bakmadı. Listede ne yazıyorsa adım adım onu yaptı. Bilgisayar bizim istediğimizi değil, yazdığımızı yapar. Adımlardaki yanlışa ") + term("bug", "hata") + t(". Finding and fixing it is ", " denir. Onu bulup düzeltmeye ise ") + term("debugging", "hata ayıklama") + t(".", " denir.") + (v.ok[1] ? "" : '<br><b>' + t("Now let's fix the list. First we tap a block in the list. Then we tap Turn left: it goes in front of that block. We can also drag Turn left between two blocks.", "Şimdi listeyi düzeltelim. Önce listede bir bloğa dokunuyoruz. Sonra Sola dön'e dokunuyoruz: seçtiğimiz bloğun önüne girer. Sola dön'ü iki bloğun arasına sürükleyebiliriz de.") + '</b>') + '</div>';
   }
   h += '<div class="lab">' + t("Step blocks", "Adım blokları") + '</div><div class="pal">';
   ["F","L","R","2","3","4"].forEach(function(c){ h += blk(c, (locked ? "disabled " : 'data-drag="pal:' + c + '" ') + 'data-act="padd" data-c="' + c + '"'); });
-  h += '</div><div class="lab">' + t("Your list", "Senin listen") + ' · ' + prog.length + ' / ' + Lv.max + '</div><div class="strip" id="strip" data-drop="prog">';
+  h += '</div><div class="lab">' + t("Our list", "Listemiz") + ' · ' + prog.length + ' / ' + Lv.max + '</div><div class="strip" id="strip" data-drop="prog">';
   for (i = 0; i < prog.length; i++) h += blk(prog[i], (locked ? "" : 'data-drag="prog:' + i + '" ') + 'data-act="psel" data-i="' + i + '" id="pb' + i + '" aria-pressed="' + (T.sel === i) + '"', T.sel === i ? " sel" : "", i + 1);
   for (i = prog.length; i < Lv.max; i++) h += '<span class="slot"></span>';
   h += '</div>';
   if (T.sel != null && prog[T.sel]) h += '<div class="row"><button class="btn" data-act="pmv" data-d="-1" aria-label="' + t("Move earlier", "Öne al") + '">' + ico("prev", 18) + '</button><button class="btn" data-act="pmv" data-d="1" aria-label="' + t("Move later", "Sona doğru al") + '">' + ico("next", 18) + '</button><button class="btn" data-act="pdel">' + ico("x", 16) + t("Remove", "Çıkar") + '</button><span class="small">' + t("A new block now goes in front of this one.", "Yeni blok artık bunun önüne girer.") + '</span></div>';
-  h += '<div class="row"><button class="btn go" data-act="run" id="runb">' + ico("play", 16) + t("Run", "Çalıştır") + '</button><button class="btn" data-act="pclr"' + (locked ? " disabled" : "") + '>' + t("Clear list", "Listeyi sil") + '</button>' + (v.ok[lv] && lv < 3 ? '<button class="btn ye" data-act="lv" data-i="' + (lv + 1) + '">' + t("Next level", "Sonraki bölüm") + ico("next", 16) + '</button>' : '') + '</div>';
-  h += '<p class="small">' + t("Tap a block to add it. Tap a block in your list to move or remove it. You can also drag blocks.", "Eklemek için bloğa dokun. Listendeki bloğa dokunursan taşıyabilir ya da çıkarabilirsin. Blokları sürükleyebilirsin de.") + '</p></div></div>';
-  $("m1").innerHTML = h; afterRender();
+  h += '<p class="fb ' + (T.fb["1b"] ? T.fb["1b"].k : "") + '" id="fb1b" aria-live="polite" style="min-height:0">' + (T.fb["1b"] ? T.fb["1b"].h : "") + '</p>';
+  h += '<div class="row">' + (busy === 1 ? stopBtn() + '<span class="small">' + t("Running. We wait, or we press Stop.", "Çalışıyor. Bekliyoruz ya da Durdur'a basıyoruz.") + '</span>' : '<button class="btn go" data-act="run" id="runb">' + ico("play", 16) + t("Run", "Çalıştır") + '</button>') + '<button class="btn" data-act="pclr"' + (locked ? " disabled" : "") + '>' + t("Clear list", "Listeyi sil") + '</button>' + (v.ok[lv] && lv < 3 ? '<button class="btn ye" data-act="lv" data-i="' + (lv + 1) + '">' + t("Next level", "Sonraki seviye") + ico("next", 16) + '</button>' : '') + '</div>';
+  h += '<p class="small">' + t("We tap a block to add it at the end. To put it in the middle, we first tap a block in our list: the new block goes in front of it. We can move or remove the block we tapped. We can also drag blocks.", "Sona eklemek için bir bloğa dokunuyoruz. Araya eklemek için önce listemizdeki bir bloğa dokunuyoruz: yeni blok onun önüne girer. Dokunduğumuz bloğu taşıyabilir ya da çıkarabiliriz. Blokları sürükleyebiliriz de.") + '</p></div></div>';
+  $("m1").innerHTML = h; afterRender(1);
 }
 function addBlk(c, at){
   var p = curProg(), Lv = LV[S.rv.lv];
   if (S.rv.lv === 1 && !S.rv.aha) return;
-  if (p.length >= Lv.max) { setFb(1, "no", t("The list is full: " + Lv.max + " slots. Remove a block or use Repeat.", "Liste dolu: " + Lv.max + " yer var. Bir blok çıkar ya da Tekrarla kullan.")); T.shake = "#strip"; r1(); return; }
+  if (p.length >= Lv.max) { setFb("1b", "no", t("The list is full: " + Lv.max + " slots. Let's remove a block or use Repeat.", "Liste dolu: " + Lv.max + " yer var. Bir blok çıkaralım ya da Tekrarla kullanalım.")); T.shake = "#strip"; r1(); return; }
   if (at == null) at = T.sel != null ? T.sel : p.length;
   p.splice(at, 0, c); if (T.sel != null && at <= T.sel) T.sel++;
-  T.fb[1] = null; rvReset(); save(); r1();
+  T.fb[1] = null; T.fb["1b"] = null; rvReset(); save(); r1();
 }
 function flat(prog){
   var out = [], mult = 1, reps = [], i, k;
@@ -404,27 +434,28 @@ function flat(prog){
 }
 function runRover(){
   var v = S.rv, lv = v.lv, Lv = LV[lv], prog = curProg();
-  if (lv === 1 && !v.aha && v.pred == null) { setFb(1, "no", t("Choose your guess first: A, B or C.", "Önce tahminini seç: A, B ya da C.")); T.shake = ".pred"; r1(); return; }
-  T.sel = null; rvReset(); T.fb[1] = null; r1();
+  if (lv === 1 && !v.aha && v.pred == null) { T.predWarn = true; T.shake = "#pred1"; r1(); var pe = $("pred1"); if (pe) pe.scrollIntoView({block:"center"}); return; }
+  T.sel = null; rvReset(); T.fb[1] = null; T.fb["1b"] = null;
   var steps = flat(prog), n = 0;
-  if (!steps.length) { setFb(1, "no", prog.length ? t("Repeat needs a step after it. The rover does nothing.", "Tekrarla'dan sonra bir adım gerekir. Araç hiçbir şey yapmıyor.") : t("The list is empty. The rover does nothing.", "Liste boş. Araç hiçbir şey yapmıyor.")); r1(); return; }
-  busy = true; showEl("rsite");
+  if (!steps.length) { setFb("1b", "no", prog.length ? t("Repeat needs a step after it. The rover does nothing.", "Tekrarla'dan sonra bir adım gerekir. Araç hiçbir şey yapmıyor.") : t("The list is empty. The rover does nothing.", "Liste boş. Araç hiçbir şey yapmıyor.")); r1(); return; }
+  busy = 1; var my = ++RUN; r1(); showEl("rwrap");
+  function later(fn, d){ setTimeout(function(){ if (my === RUN) fn(); }, d); }
   function hi(st){ var bs = document.querySelectorAll("#strip .blk"), j; for (j = 0; j < bs.length; j++) bs[j].classList.remove("hot"); if (st) { st.reps.concat([st.i]).forEach(function(j){ if (bs[j]) bs[j].classList.add("hot"); }); } }
   function end(st, msg){
     T.rv.st = st; hi(null);
     var rb = $("rovb"); if (rb) rb.setAttribute("class", st === "win" ? "win" : st === "pond" ? "sunk" : st === "rock" || st === "edge" ? "bump" : "");
-    setTimeout(function(){
-      busy = false;
+    later(function(){
+      busy = 0;
       if (st === "win") { v.ok[lv] = 1; setFb(1, "ok", msg); }
       else setFb(1, "no", msg);
-      if (lv === 1 && !v.aha) { v.aha = true; T.fb[1] = st === "win" ? T.fb[1] : {k:"no", h:msg}; }
+      if (lv === 1 && !v.aha) { v.aha = true; T.predWarn = false; T.fb[1] = st === "win" ? T.fb[1] : {k:"no", h:msg}; }
       save(); r1(); rTop();
     }, ms(700));
   }
   function step(){
     if (n >= steps.length) return end("short", t("The list is finished, but the rover is not at the beacon. It never adds a step by itself.", "Liste bitti ama araç vericide değil. Araç kendi kendine adım eklemez."));
     var st = steps[n++], r = T.rv; hi(st);
-    setFb(1, "", t("Step ", "Adım ") + n + " / " + steps.length + ": " + L(CMD[st.c])); var f = $("fb1"); if (f) { f.className = "fb"; f.textContent = t("Step ", "Adım ") + n + " / " + steps.length + ": " + L(CMD[st.c]); }
+    var f = $("fb1"), line = t("Step ", "Adım ") + n + " / " + steps.length + ": " + L(CMD[st.c]); T.fb[1] = {k:"", h:line}; if (f) { f.className = "fb"; f.textContent = line; }
     if (st.c === "L") { r.d = (r.d + 3) % 4; r.ang -= 90; }
     else if (st.c === "R") { r.d = (r.d + 1) % 4; r.ang += 90; }
     else {
@@ -434,11 +465,11 @@ function runRover(){
       r.x = nx; r.y = ny;
     }
     var g = $("rov"); if (g) g.setAttribute("style", rovT());
-    if (has(Lv.pond, r.x, r.y)) return setTimeout(function(){ end("pond", t("Splash. Step " + n + " drove the rover into the pond. Nobody told it to turn.", "Suya düştü. " + n + ". adım aracı gölete soktu. Ona kimse dön demedi.")); }, ms(380));
-    if (r.x === Lv.g[0] && r.y === Lv.g[1]) return setTimeout(function(){ end("win", t("Beacon reached in " + n + " steps with " + prog.length + " blocks.", "Vericiye " + n + " adımda, " + prog.length + " blokla ulaşıldı.") + (lv === 0 ? t(" That list of steps is an algorithm.", " Bu adım listesi bir algoritmadır.") : lv === 2 ? t(" Repeat made the list short. Programmers call this a loop (döngü).", " Tekrarla listeyi kısalttı. Programcılar buna döngü (loop) der.") : "")); }, ms(380));
-    setTimeout(step, ms(520));
+    if (has(Lv.pond, r.x, r.y)) return later(function(){ end("pond", t("Splash. Step " + n + " drove the rover into the pond. Nobody told it to turn.", "Suya düştü. " + n + ". adım aracı gölete soktu. Ona kimse dön demedi.")); }, ms(380));
+    if (r.x === Lv.g[0] && r.y === Lv.g[1]) return later(function(){ end("win", t("Beacon reached in " + n + " steps with " + prog.length + " blocks.", "Vericiye " + n + " adımda, " + prog.length + " blokla ulaşıldı.") + (lv === 0 ? t(" That list of steps is an algorithm.", " Bu adım listesi bir algoritmadır.") : lv === 2 ? t(" Repeat made the list short. Programmers call this a loop (döngü).", " Tekrarla listeyi kısalttı. Programcılar buna döngü (loop) der.") : "")); }, ms(380));
+    later(step, ms(520));
   }
-  setTimeout(step, ms(250));
+  later(step, ms(250));
 }
 
 /* ---------- Mission 2: email ---------- */
@@ -447,40 +478,41 @@ function validMail(s){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s); }
 function r2(){
   var e = S.em, i, h = head(2, 6, t("We check an email address in 8 steps", "E-posta adresini 8 adımda denetliyoruz"));
   h += '<p class="lead">' + t("A website asks for our email address. A small algorithm checks it. It keeps the address in a ", "Bir site e-posta adresimizi ister. Küçük bir algoritma onu denetler. Adresi bir ") + term("variable", "değişken") + t(": a named box in memory.", " içinde tutar: bellekte adı olan bir kutu.") + '</p>';
-  h += job(e.ok ? t("We test the algorithm two times: once with a valid address and once with an invalid one.", "Algoritmayı iki kez deniyoruz: bir kez geçerli, bir kez geçersiz adresle.") : t("The 8 steps are mixed. We put them in the right order. Then we press Check.", "8 adım karışık. Onları doğru sıraya koyuyoruz. Sonra Kontrol et'e basıyoruz."));
+  h += job(e.ok ? t("We test the algorithm two times: once with a valid address and once with an invalid one.", "Algoritmayı iki kez deniyoruz: bir kez geçerli, bir kez geçersiz adresle.") : t("Start and End are already in place. The 6 steps between them are mixed. We put them in the right order. Then we press Check the order.", "Başla ve Bitir yerinde duruyor. Aradaki 6 adım karışık. Onları doğru sıraya koyuyoruz. Sonra Sırayı kontrol et'e basıyoruz."));
   h += '<div class="duo"><div><ol class="erows">';
   for (i = 0; i < 8; i++) {
-    var id = e.order[i], mk = e.ok ? "" : T.emMark ? (T.emMark[i] ? " right" : " wrong") : "";
-    h += '<li class="erow' + mk + '" id="er' + i + '" data-drop="em:' + i + '" data-gh="1">' +
-      (e.ok ? '<span class="n">' + (i + 1) + '</span>' : '<button class="ib grip" data-drag="em:' + i + '" aria-label="' + t("Drag this step", "Bu adımı sürükle") + '">' + ico("grip", 20) + '</button>') +
+    var id = e.order[i], fixed = i === 0 || i === 7, mk = e.ok ? "" : T.emMark ? (T.emMark[i] ? " right" : " wrong") : "";
+    h += '<li class="erow' + mk + '" id="er' + i + '"' + (e.ok || fixed ? '' : ' data-drop="em:' + i + '" data-gh="1"') + '>' +
+      (e.ok || fixed ? '<span class="n">' + (i + 1) + '</span>' : '<button class="ib grip" data-drag="em:' + i + '" aria-label="' + t("Drag this step", "Bu adımı sürükle") + '">' + ico("grip", 20) + '</button>') +
       '<span class="tx">' + L(EM[id]) + '</span>' +
-      (e.ok ? "" : '<button class="ib" data-act="emv" data-i="' + i + '" data-d="-1" aria-label="' + t("Move up", "Yukarı taşı") + '"' + (i === 0 ? " disabled" : "") + '>' + ico("up", 20) + '</button><button class="ib" data-act="emv" data-i="' + i + '" data-d="1" aria-label="' + t("Move down", "Aşağı taşı") + '"' + (i === 7 ? " disabled" : "") + '>' + ico("down", 20) + '</button>') + '</li>';
+      (e.ok ? "" : fixed ? '<span class="small" style="padding:0 10px">' + t("fixed", "sabit") + '</span>' : '<button class="ib" data-act="emv" data-i="' + i + '" data-d="-1" aria-label="' + t("Move up", "Yukarı taşı") + '"' + (i === 1 ? " disabled" : "") + '>' + ico("up", 20) + '</button><button class="ib" data-act="emv" data-i="' + i + '" data-d="1" aria-label="' + t("Move down", "Aşağı taşı") + '"' + (i === 6 ? " disabled" : "") + '>' + ico("down", 20) + '</button>') + '</li>';
   }
-  h += '</ol>' + (e.ok ? "" : '<div class="row"><button class="btn go" data-act="echk">' + t("Check the order", "Sırayı kontrol et") + '</button></div>') + fb(2) + '</div><div>';
-  if (!e.ok) h += '<p>' + t("Let's think like the rover: it does one step, then the next one. It cannot check an address before it asks for it.", "Araç gibi düşünelim: bir adımı yapar, sonra sıradakini. Adresi istemeden önce onu denetleyemez.") + '</p><p class="small">' + t("This example comes from your teacher's slides.", "Bu örnek öğretmeninin sunumundan.") + '</p>';
+  h += '</ol>' + (e.ok ? "" : '<div class="row"><button class="btn go" data-act="echk">' + t("Check the order", "Sırayı kontrol et") + '</button></div>') + fb(2) + (!e.ok && T.emHint ? '<p class="hintb" id="emhint">' + T.emHint + '</p>' : '') + '</div><div>';
+  if (!e.ok) h += '<p>' + t("Let's think like the rover: it does one step, then the next one. It cannot check an address before it asks for it.", "Araç gibi düşünelim: bir adımı yapar, sonra sıradakini. Adresi istemeden önce onu denetleyemez.") + '</p><p class="small">' + t("This example comes from our teacher's slides.", "Bu örnek öğretmenimizin sunumundan.") + '</p>';
   else {
-    h += '<div class="bench"><div class="lab">' + t("Test bench", "Deneme tezgâhı") + '</div><label for="eml">' + t("Type an address. It does not need to be real.", "Bir adres yaz. Gerçek olması gerekmez.") + '</label><input class="tin" id="eml" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="email" value="' + esc(T.emVal) + '">' +
+    h += '<div class="bench"><div class="lab">' + t("Test bench", "Deneme tezgâhı") + '</div><label for="eml">' + t("Let's type an address. It does not need to be real.", "Bir adres yazalım. Gerçek olması gerekmez.") + '</label><input class="tin" id="eml" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="email" value="' + esc(T.emVal) + '">' +
       '<div class="row"><button class="btn" data-act="esample" data-v="mina@example.com">mina@example.com</button><button class="btn" data-act="esample" data-v="mina.example.com">mina.example.com</button></div>' +
-      '<div class="row"><button class="btn go" data-act="erun">' + ico("play", 16) + t("Run the 8 steps", "8 adımı çalıştır") + '</button></div>' +
+      '<div class="row">' + (busy === 2 ? stopBtn() + '<span class="small">' + t("Running. We wait, or we press Stop.", "Çalışıyor. Bekliyoruz ya da Durdur'a basıyoruz.") + '</span>' : '<button class="btn go" data-act="erun">' + ico("play", 16) + t("Run the 8 steps", "8 adımı çalıştır") + '</button>') + '</div>' +
       '<div class="varbox"><span>email</span><b id="vval">?</b></div><div class="elog" id="elog" aria-live="polite">' + T.emLog + '</div>' +
       '<div class="ticks"><span class="' + (e.v ? "y" : "") + '"><i>' + (e.v ? ico("ok", 12) : "") + '</i>' + t("tested: valid", "denendi: geçerli") + '</span><span class="' + (e.inv ? "y" : "") + '"><i>' + (e.inv ? ico("ok", 12) : "") + '</i>' + t("tested: not valid", "denendi: geçersiz") + '</span></div></div>' +
       '<p class="small">' + t("Our rule is simple: some text, one @, some text, a dot, some text. No spaces. Real websites check more.", "Kuralımız basit: biraz yazı, bir @, biraz yazı, bir nokta, biraz yazı. Boşluk yok. Gerçek siteler daha fazlasını denetler.") + '</p>';
-    if (e.v && e.inv) h += '<div class="aha"><b>' + t("A loop", "Bir döngü") + '</b>' + t("With a wrong address the algorithm goes back and asks again. It can do this forever. Steps that repeat are a ", "Yanlış adreste algoritma geri döner ve yeniden sorar. Bunu sonsuza kadar yapabilir. Tekrar eden adımlara ") + term("loop", "döngü") + t(". You used one with the rover: Repeat.", " denir. Araçta bir tane kullandın: Tekrarla.") + '</div>';
+    if (e.v && e.inv) h += '<div class="aha"><b>' + t("A loop", "Bir döngü") + '</b>' + t("With a wrong address the algorithm goes back and asks again. It can do this forever. Steps that repeat are a ", "Yanlış adreste algoritma geri döner ve yeniden sorar. Bunu sonsuza kadar yapabilir. Tekrar eden adımlara ") + term("loop", "döngü") + t(". We used one with the rover: Repeat.", " denir. Araçta bir tane kullandık: Tekrarla.") + '</div>';
   }
   h += '</div></div>';
-  $("m2").innerHTML = h; afterRender();
+  $("m2").innerHTML = h; afterRender(2);
 }
 function emRun(){
   var inp = $("eml"), val = (inp ? inp.value : "").trim().slice(0, 40);
-  if (!val) { T.emLog = t("Type an address first, or tap an example.", "Önce bir adres yaz ya da bir örneğe dokun."); r2(); return; }
+  if (!val) { T.emLog = t("Let's type an address first, or tap an example.", "Önce bir adres yazalım ya da bir örneğe dokunalım."); r2(); return; }
   T.emVal = val; var ok = validMail(val), q = "“" + esc(val) + "”";
   var seq = [[0, "?", t("Start.", "Başla.")], [1, "?", t("A variable named email now exists.", "Artık email adında bir değişken var.")], [2, t("(empty)", "(boş)"), t("The variable is empty.", "Değişken boş.")], [3, t("(empty)", "(boş)"), t("The program asks: your email address?", "Program soruyor: e-posta adresin?")], [4, q, t("The answer is stored.", "Cevap saklandı.")], [5, q, ok ? t("Check: there is an @ and a dot after it. Valid.", "Kontrol: @ var, ardından nokta var. Geçerli.") : t("Check: this does not fit the rule. Not valid.", "Kontrol: bu kurala uymuyor. Geçerli değil.")]];
   if (ok) seq.push([6, q, t("Valid, so it does not go back.", "Geçerli, bu yüzden geri dönmüyor.")], [7, q, t("End. The address is accepted.", "Bitir. Adres kabul edildi.")]);
   else seq.push([6, q, t("Not valid. Go back.", "Geçerli değil. Geri dön.")], [2, t("(empty)", "(boş)"), t("The variable is empty again.", "Değişken yeniden boş.")], [3, t("(empty)", "(boş)"), t("The program asks again. It waits for a new address. It does not reach End.", "Program yeniden soruyor. Yeni bir adres bekliyor. Bitir adımına ulaşmıyor.")]);
-  busy = true; var n = 0;
+  busy = 2; var my = ++RUN, n = 0; T.emLog = ""; r2();
   function step(){
+    if (my !== RUN) return;
     var rows = document.querySelectorAll("#m2 .erow"), j; for (j = 0; j < rows.length; j++) rows[j].classList.remove("hot");
-    if (n >= seq.length) { busy = false; if (ok) S.em.v = true; else S.em.inv = true; T.emLog = seq[seq.length - 1][2]; save(); r2(); rTop(); var vv = $("vval"); if (vv) vv.innerHTML = seq[seq.length - 1][1]; var last = $("er" + seq[seq.length - 1][0]); if (last) last.classList.add("hot"); return; }
+    if (n >= seq.length) { busy = 0; if (ok) S.em.v = true; else S.em.inv = true; T.emLog = seq[seq.length - 1][2]; save(); r2(); rTop(); var vv = $("vval"); if (vv) vv.innerHTML = seq[seq.length - 1][1]; var last = $("er" + seq[seq.length - 1][0]); if (last) last.classList.add("hot"); return; }
     var s = seq[n++]; var row = $("er" + s[0]); if (row) row.classList.add("hot");
     $("vval").innerHTML = s[1]; $("elog").textContent = t("Step ", "Adım ") + (s[0] + 1) + ": " + s[2];
     setTimeout(step, ms(900));
@@ -518,10 +550,10 @@ function r3(){
   ["term","proc","io","dec"].forEach(function(ty){ h += '<button class="sym" data-act="sym" data-ty="' + ty + '" data-drag="sym:' + ty + '" aria-pressed="' + (T.pick === "sym:" + ty) + '">' + symIcon(ty) + '<span><b>' + L(SY[ty][0]) + '</b><span class="gl">' + SY[ty][0][S.lang === "tr" ? 0 : 1] + '</span><br>' + L(SY[ty][1]) + '</span></button>'; });
   h += '</div>' + fb(3);
   if (full) {
-    h += '<div class="lab">' + t("Input", "Giriş") + ': N</div><div class="num"><button class="btn" data-act="fn" data-d="-1" aria-label="' + t("one less", "bir eksik") + '">−1</button><output id="fnv">' + f.n + '</output><button class="btn" data-act="fn" data-d="1" aria-label="' + t("one more", "bir fazla") + '">+1</button><button class="btn" data-act="fn" data-d="10">+10</button><button class="btn go" data-act="frun">' + ico("play", 16) + t("Run", "Çalıştır") + '</button></div>' +
-      '<div class="readout" id="fread" aria-live="polite">' + (T.flRead || t("Press Run. The white dot is the computer. It visits one shape at a time.", "Çalıştır'a bas. Beyaz nokta bilgisayardır. Her seferinde tek bir şekle uğrar.")) + '</div>' +
+    h += '<div class="lab">' + t("Input", "Giriş") + ': N</div><div class="num"><button class="btn" data-act="fn" data-d="-1" aria-label="' + t("one less", "bir eksik") + '">−1</button><output id="fnv">' + f.n + '</output><button class="btn" data-act="fn" data-d="1" aria-label="' + t("one more", "bir fazla") + '">+1</button><button class="btn" data-act="fn" data-d="10">+10</button>'+ (busy === 3 ? stopBtn() : '<button class="btn go" data-act="frun">' + ico("play", 16) + t("Run", "Çalıştır") + '</button>') + '</div>' +
+      '<div class="readout" id="fread" aria-live="polite">' + (T.flRead || t("Let's press Run. The white dot is the computer. It visits one shape at a time.", "Çalıştır'a basalım. Beyaz nokta bilgisayardır. Her seferinde tek bir şekle uğrar.")) + '</div>' +
       '<div class="ticks" style="color:var(--mute)"><span style="' + (f.even ? "color:var(--gr)" : "") + '"><i>' + (f.even ? ico("ok", 12) : "") + '</i>' + t("ran with an even number", "çift sayıyla çalıştı") + '</span><span style="' + (f.odd ? "color:var(--gr)" : "") + '"><i>' + (f.odd ? ico("ok", 12) : "") + '</i>' + t("ran with an odd number", "tek sayıyla çalıştı") + '</span></div>';
-  } else h += '<p class="small">' + t("Tap a symbol, then tap a step in the chart. Or drag the symbol onto the step.", "Bir sembole dokun, sonra şemada bir adıma dokun. Ya da sembolü adımın üstüne sürükle.") + '</p>';
+  } else h += '<p class="small">' + t("We tap a symbol, then a step in the chart. Or we drag the symbol onto the step.", "Bir sembole, sonra şemada bir adıma dokunuyoruz. Ya da sembolü adımın üstüne sürüklüyoruz.") + '</p>';
   h += '</div><div class="site"><svg class="flow" id="flow" viewBox="0 0 360 506" role="img" aria-label="' + t("Flowchart: is the number even or odd", "Akış şeması: sayı çift mi tek mi") + '"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c7d3e6"/></marker></defs>';
   ["M180 56V84", "M180 130V160", "M180 206V230", "M105 274H86V352", "M255 274H274V352", "M86 398V470H118", "M274 398V470H242"].forEach(function(d){ h += '<path d="' + d + '" fill="none" stroke="#c7d3e6" stroke-width="2" marker-end="url(#ah)"/>'; });
   h += '<text x="92" y="264" text-anchor="middle" fill="#f7c948">' + t("Yes", "Evet") + '</text><text x="270" y="264" text-anchor="middle" fill="#f7c948">' + t("No", "Hayır") + '</text>';
@@ -533,11 +565,11 @@ function r3(){
       '<text x="' + n.x + '" y="' + (n.y + 5) + '" text-anchor="middle" fill="' + (on ? "#14213d" : "#e9eef7") + '">' + esc(L(n.tx)) + '</text></g>';
   }
   h += '<g id="tok" style="transform:translate(180px,36px);display:none"><circle r="10" fill="#fffef8" stroke="#f26b1d" stroke-width="4"/></g></svg></div></div>';
-  $("m3").innerHTML = h; afterRender();
+  $("m3").innerHTML = h; afterRender(3);
 }
 function placeSym(ty, k){
   var n = FN[k]; if (S.fl.slot[k]) return;
-  if (n.t === ty) { S.fl.slot[k] = 1; T.pick = null; setFb(3, "ok", flFull() ? t("All seven shapes are right. Now run it.", "Yedi şeklin hepsi doğru. Şimdi çalıştır.") : t("Right: ", "Doğru: ") + L(SY[ty][0]) + "."); }
+  if (n.t === ty) { S.fl.slot[k] = 1; T.pick = null; setFb(3, "ok", flFull() ? t("All seven shapes are right. Now let's run it.", "Yedi şeklin hepsi doğru. Şimdi çalıştıralım.") : t("Right: ", "Doğru: ") + L(SY[ty][0]) + "."); }
   else { S.fl.miss++; setFb(3, "no", L(FH[n.t])); T.shake = "#fs" + k; }
   save(); r3(); rTop();
 }
@@ -546,12 +578,14 @@ function flRun(){
   var path = [[180,36,0,t("Start.", "Başla.")], [180,108,1,t("Input: N = ", "Giriş: N = ") + N], [180,184,2,(S.lang === "tr" ? "İşlem: K = " + N + " ÷ 2'nin kalanı = " : "Process: R = remainder of " + N + " ÷ 2 = ") + R], [180,274,3,(S.lang === "tr" ? "Karar: K = 0 mı? " : "Decision: is R = 0? ") + (yes ? t("Yes.", "Evet.") : t("No.", "Hayır."))]];
   if (yes) path.push([86,274,-1], [86,376,4,t("Output: EVEN", "Çıkış: ÇİFT")], [86,470,-1], [180,470,6,t("End.", "Bitir.")]);
   else path.push([274,274,-1], [274,376,5,t("Output: ODD", "Çıkış: TEK")], [274,470,-1], [180,470,6,t("End.", "Bitir.")]);
-  busy = true; showEl("flow"); tok.style.display = ""; tok.style.transition = "none"; tok.style.transform = "translate(180px,36px)";
+  busy = 3; var my = ++RUN; T.flRead = ""; r3(); tok = $("tok"); rd = $("fread"); showEl("flow"); tok.style.display = ""; tok.style.transition = "none"; tok.style.transform = "translate(180px,36px)";
   function step(){
+    if (my !== RUN) return;
     var hs = document.querySelectorAll("#flow .fs.hot"), j; for (j = 0; j < hs.length; j++) hs[j].setAttribute("class", "fs");
-    if (n >= path.length) { busy = false; if (yes) S.fl.even = true; else S.fl.odd = true; T.flRead = log.join("<br>"); save(); r3(); rTop(); return; }
+    if (n >= path.length) { busy = 0; if (yes) S.fl.even = true; else S.fl.odd = true; T.flRead = log.join("<br>"); save(); r3(); rTop(); return; }
     var p = path[n++]; tok.style.transition = ""; tok.style.transform = "translate(" + p[0] + "px," + p[1] + "px)";
     setTimeout(function(){
+      if (my !== RUN) return;
       if (p[2] >= 0) { $("fs" + p[2]).setAttribute("class", "fs hot"); log.push(esc(p[3])); rd.innerHTML = log.join("<br>"); setTimeout(step, ms(650)); }
       else step();
     }, ms(470));
@@ -562,15 +596,15 @@ function flRun(){
 /* ---------- Mission 4: software types ---------- */
 var SW = [["Windows","os"],["Python","pl"],["Chrome","app"],["Android","os"],["Minecraft","app"],["Scratch","pl"],["iOS","os"],["Word","app"],["JavaScript","pl"],["Linux","os"],["Spotify","app"],["C","pl"]];
 var BIN = {os:[["Operating system", "İşletim sistemi"], ["It runs the device. It controls the hardware and starts other programs.", "Cihazı çalıştırır. Donanımı yönetir ve diğer programları başlatır."], ["Not there. This one runs the whole device. Other programs need it.", "Orası değil. Bu, cihazın tamamını çalıştırır. Diğer programlar ona muhtaçtır."]],
-  pl:[["Programming language", "Programlama dili"], ["People write new software with it.", "İnsanlar yeni yazılımı bununla yazar."], ["Not there. You write programs with this one.", "Orası değil. Bununla program yazılır."]],
-  app:[["Application", "Uygulama"], ["You use it to do a job: write, play, listen, browse.", "Bir iş için kullanırsın: yazmak, oynamak, dinlemek, internette gezmek."], ["Not there. You open this one to do a job or to play.", "Orası değil. Bunu bir iş yapmak ya da oynamak için açarsın."]]};
+  pl:[["Programming language", "Programlama dili"], ["People write new software with it.", "İnsanlar yeni yazılımı bununla yazar."], ["Not there. People write programs with this one.", "Orası değil. Bununla program yazılır."]],
+  app:[["Application", "Uygulama"], ["We use it to do a job: write, play, listen, browse.", "Bir iş için kullanırız: yazmak, oynamak, dinlemek, internette gezmek."], ["Not there. We open this one to do a job or to play.", "Orası değil. Bunu bir iş yapmak ya da oynamak için açarız."]]};
 function r4(){
   var i, left = 0, h = head(4, 4, t("We sort software into three kinds", "Yazılımı üç türe ayırıyoruz"));
   h += '<p class="lead">' + Term("software", "yazılım") + t(" is every program on a device. We cannot touch it. There are three big groups.", ", bir cihazdaki bütün programlardır. Ona dokunamayız. Üç büyük grup vardır.") + '</p>';
   h += job(t("We put all 12 names in the right group. We tap a name, then a group. Or we drag.", "12 adın hepsini doğru gruba koyuyoruz. Bir ada, sonra bir gruba dokunuyoruz. Ya da sürüklüyoruz."));
   h += '<div class="chips" id="swp">';
   for (i = 0; i < SW.length; i++) if (!S.sw.at[i]) { left++; h += '<button class="chip" id="sw' + i + '" data-act="swp" data-i="' + i + '" data-drag="sw:' + i + '" aria-pressed="' + (T.pick === "sw:" + i) + '">' + SW[i][0] + '</button>'; }
-  if (!left) h += '<span class="fb ok">' + t("All 12 sorted. Your phone has all three: an operating system, apps, and both were written in programming languages.", "12'si de yerinde. Telefonunda üçü de var: bir işletim sistemi, uygulamalar ve ikisi de programlama dilleriyle yazıldı.") + '</span>';
+  if (!left) h += '<span class="fb ok">' + t("All 12 sorted. Our phones have all three: an operating system, apps, and both were written in programming languages.", "12'si de yerinde. Telefonumuzda üçü de var: bir işletim sistemi, uygulamalar ve ikisi de programlama dilleriyle yazıldı.") + '</span>';
   h += '</div>' + fb(4) + '<div class="bins">';
   ["os","pl","app"].forEach(function(b){
     h += '<button class="bin" id="bin' + b + '" data-act="bin" data-b="' + b + '" data-drop="bin:' + b + '"><span class="bh">' + ico(b, 20) + L(BIN[b][0]) + '</span><span class="bd" style="display:block"><span class="gl">' + BIN[b][0][S.lang === "tr" ? 0 : 1] + '.</span> ' + L(BIN[b][1]) + '</span><span class="in">';
@@ -578,7 +612,7 @@ function r4(){
     h += '</span></button>';
   });
   h += '</div>';
-  $("m4").innerHTML = h; afterRender();
+  $("m4").innerHTML = h; afterRender(4);
 }
 function placeSw(i, b){
   i = +i; if (S.sw.at[i]) return;
@@ -588,7 +622,7 @@ function placeSw(i, b){
 }
 
 /* ---------- Mission 5: layers ---------- */
-var LY = [[["Applications", "Uygulamalar"], ["games, browser, Word", "oyunlar, tarayıcı, Word"]], [["Operating system and drivers", "İşletim sistemi ve sürücüler"], ["Windows, Android, the graphics driver", "Windows, Android, ekran kartı sürücüsü"]], [["Machine language", "Makine dili"], ["instructions written as 1s and 0s", "1 ve 0 olarak yazılmış komutlar"]], [["Hardware", "Donanım"], ["processor, memory, graphics card, screen", "işlemci, bellek, ekran kartı, ekran"]]];
+var LY = [[["Applications", "Uygulamalar"], ["games, browser, Word", "oyunlar, tarayıcı, Word"]], [["Operating system and drivers", "İşletim sistemi ve sürücüler"], ["Windows, Android, the graphics driver", "Windows, Android, ekran kartı sürücüsü"]], [["Machine language", "Makine dili"], ["instructions written as 1s and 0s", "1 ve 0 olarak yazılmış komutlar"]], [["Hardware", "Donanım"], ["processor, RAM, graphics card, screen", "işlemci, RAM, ekran kartı, ekran"]]];
 var LYS = [
   [0, 1, ["The game asks: draw my first picture.", "Oyun istiyor: ilk resmimi çiz."]],
   [1, 1, ["The operating system takes the request. A driver (sürücü) knows how to talk to the graphics card.", "İşletim sistemi isteği alır. Sürücü (driver), ekran kartıyla nasıl konuşulacağını bilir."]],
@@ -600,31 +634,33 @@ var LYS = [
   [0, -1, ["The game shows its first picture. All of this happens many times each second.", "Oyun ilk resmini gösterir. Bunların hepsi saniyede pek çok kez olur."]]
 ];
 function r5(){
-  var y = S.ly, i, h = head(5, 4, t("What happens when we open a game?", "Bir oyunu açınca ne oluyor? Bakalım"));
+  var y = S.ly, i, sorting = y.seen && y.stack.length < 4 && busy !== 5, h = head(5, 4, t("What happens when we open a game?", "Bir oyunu açınca ne oluyor? Bakalım"));
   h += '<p class="lead">' + t("A computer system has layers. Each layer talks only to the layer next to it. A game never touches the hardware by itself.", "Bilgisayar sistemi katmanlardan oluşur. Her katman yalnız yanındaki katmanla konuşur. Bir oyun donanıma tek başına dokunamaz.") + '</p>';
-  h += job(y.seen ? t("Now we build the stack again from memory. We start at the bottom.", "Şimdi yığını aklımızdan yeniden kuruyoruz. En alttan başlıyoruz.") : t("We press “Open a game”. We follow the request down to the hardware and the picture back up.", "“Oyunu aç”a basıyoruz. İsteğin donanıma inişini ve resmin yukarı çıkışını izliyoruz."));
+  h += job(y.seen ? t("Now we put the layers in order from memory. The list is hidden. We start at the bottom.", "Şimdi katmanları aklımızdan sıralıyoruz. Liste gizli. En alttan başlıyoruz.") : t("We press “Open a game”. We follow the request down to the hardware and the picture back up.", "“Oyunu aç”a basıyoruz. İsteğin donanıma inişini ve resmin yukarı çıkışını izliyoruz."));
   h += '<div class="duo"><div class="site"><svg class="scr" viewBox="0 0 300 150" role="img" aria-label="' + t("A screen", "Bir ekran") + '"><rect x="4" y="4" width="292" height="142" rx="6" fill="#0b1526" stroke="#7c8cab" stroke-width="3"/>' +
-    (T.lyPic ? '<rect x="14" y="14" width="272" height="122" fill="#1e5a8a"/><path d="M14 104l50 -42 46 30 50 -52 64 50 62 -34v80H14z" fill="#12908f"/><path d="M14 118h272v18H14z" fill="#0d5c5b"/><g transform="translate(92,104) rotate(90) scale(.8)">' + roverArt() + '</g><circle cx="244" cy="38" r="13" fill="#f7c948"/><text x="150" y="40" text-anchor="middle" fill="#fffef8" style="font:800 17px ui-monospace,Menlo,monospace">ROVER RUN</text>' : '<rect x="126" y="46" width="48" height="48" rx="8" fill="#f26b1d" stroke="#fffef8" stroke-width="2"/><path d="M143 58l18 12 -18 12z" fill="#fffef8"/><text x="150" y="116" text-anchor="middle" fill="#c7d3e6" style="font:600 13px system-ui,sans-serif">Rover Run</text>') + '</svg>' +
-    '<div class="row" style="justify-content:center"><button class="btn go" data-act="lrun">' + ico("play", 16) + (y.seen ? t("Watch again", "Yeniden izle") : t("Open a game", "Oyunu aç")) + '</button></div><p class="cap" id="lcap" aria-live="polite">' + T.lyCap + '</p></div><div class="site"><div class="stack" id="lst">';
-  for (i = 0; i < 4; i++) h += '<div class="ly' + (T.lyAt === i ? " here" : "") + '" id="ly' + i + '"><span class="pk">' + ico(T.lyDir < 0 ? "up" : "down", 24) + '</span><span><b>' + L(LY[i][0]) + ' <span class="gl" style="color:#b9c6dc;font-weight:400">(' + LY[i][0][S.lang === "tr" ? 0 : 1] + ')</span></b><small>' + L(LY[i][1]) + '</small></span></div>';
+    (T.lyPic ? '<rect x="14" y="14" width="272" height="122" fill="#1e5a8a"/><path d="M14 104l50 -42 46 30 50 -52 64 50 62 -34v80H14z" fill="#12908f"/><path d="M14 118h272v18H14z" fill="#0d5c5b"/><g transform="translate(92,104) rotate(90) scale(.8)">' + roverArt() + '</g><circle cx="244" cy="38" r="13" fill="#f7c948"/><text x="150" y="40" text-anchor="middle" fill="#fffef8" style="font:800 18px var(--sans)">Rover Run</text>' : '<rect x="126" y="46" width="48" height="48" rx="8" fill="#f26b1d" stroke="#fffef8" stroke-width="2"/><path d="M143 58l18 12 -18 12z" fill="#fffef8"/><text x="150" y="116" text-anchor="middle" fill="#c7d3e6" style="font:600 13px var(--sans)">Rover Run</text>') + '</svg>' +
+    '<div class="row" style="justify-content:center">' + (busy === 5 ? stopBtn(t("Skip", "Atla")) + '<span class="small">' + t("We are watching. It takes about 14 seconds.", "İzliyoruz. Yaklaşık 14 saniye sürer.") + '</span>' : '<button class="btn go" data-act="lrun"' + (sorting ? " disabled" : "") + '>' + ico("play", 16) + (y.seen ? t("Watch again", "Yeniden izle") : t("Open a game", "Oyunu aç")) + '</button>' + (sorting ? '<span class="small">' + t("Opens again when the layers are in order.", "Katmanlar sıralanınca yeniden açılır.") + '</span>' : '')) + '</div><p class="cap" id="lcap" aria-live="polite">' + T.lyCap + '</p></div><div class="site"><div class="stack" id="lst">';
+  if (sorting) h += '<div class="ly empty" id="lyhid" style="grid-template-columns:1fr;min-height:120px"><span>' + t("The layer list is hidden while we put the layers in order. It opens again when we finish.", "Katmanları sıralarken liste gizli. Sıralama bitince yeniden açılır.") + '</span></div>';
+  else for (i = 0; i < 4; i++) h += '<div class="ly' + (T.lyAt === i ? " here" : "") + '" id="ly' + i + '"><span class="pk">' + ico(T.lyDir < 0 ? "up" : "down", 24) + '</span><span><b>' + L(LY[i][0]) + ' <span class="gl" style="color:#b9c6dc;font-weight:400">(' + LY[i][0][S.lang === "tr" ? 0 : 1] + ')</span></b><small>' + L(LY[i][1]) + '</small></span></div>';
   h += '</div></div></div>';
   if (y.seen) {
-    h += '<h3>' + t("We build the stack: bottom first", "Yığını kuruyoruz: önce en alt") + '</h3><div class="duo"><div><div class="chips">';
+    h += '<h3>' + t("We put the layers in order: bottom first", "Katmanları sıralıyoruz: önce en alt") + '</h3><div class="duo"><div><div class="chips">';
     [2, 0, 3, 1].forEach(function(k){ if (y.stack.indexOf(k) < 0) h += '<button class="chip" id="lc' + k + '" data-act="lpick" data-k="' + k + '">' + L(LY[k][0]) + '</button>'; });
     h += '</div>' + fb(5) + '</div><div class="site"><div class="stack">';
     for (i = 0; i < 4; i++) { var got = y.stack.indexOf(i) >= 0; h += '<div class="ly' + (got ? "" : " empty") + '" style="grid-template-columns:1fr"><span>' + (got ? '<b>' + L(LY[i][0]) + '</b>' : (i === 3 ? t("bottom", "en alt") : i === 0 ? t("top", "en üst") : "· · ·")) + '</span></div>'; }
     h += '</div></div></div>';
   }
-  $("m5").innerHTML = h; afterRender();
+  $("m5").innerHTML = h; afterRender(5);
 }
 function lyRun(){
-  var n = 0; busy = true; T.lyPic = false; T.lyCap = ""; T.lyAt = -1; r5();
+  var n = 0, my = ++RUN; busy = 5; T.lyPic = false; T.lyCap = ""; T.lyAt = -1; r5();
   function step(){
-    if (n >= LYS.length) { busy = false; S.ly.seen = true; T.lyPic = true; T.lyAt = 0; T.lyDir = -1; T.lyCap = L(LYS[7][2]); save(); r5(); rTop(); return; }
+    if (my !== RUN) return;
+    if (n >= LYS.length) { busy = 0; S.ly.seen = true; T.lyPic = true; T.lyAt = 0; T.lyDir = -1; T.lyCap = L(LYS[7][2]); save(); r5(); rTop(); return; }
     var s = LYS[n++], j;
     for (j = 0; j < 4; j++) { var el = $("ly" + j); el.className = "ly" + (j === s[0] ? " here" : ""); el.firstChild.innerHTML = ico(s[1] < 0 ? "up" : "down", 24); }
     $("lcap").textContent = (s[1] > 0 ? t("Down: ", "Aşağı: ") : t("Up: ", "Yukarı: ")) + L(s[2]);
-    setTimeout(step, ms(2100));
+    setTimeout(step, ms(1700));
   }
   step();
 }
@@ -637,16 +673,16 @@ function r6(){
   h += job(t("We match the five languages with their most common job. Then we answer the question about HTML.", "Beş dili en yaygın işleriyle eşleştiriyoruz. Sonra HTML sorusunu cevaplıyoruz."));
   h += '<div class="duo"><div><div class="chips">';
   LG.forEach(function(x){ if (!g.m[x[0]]) h += '<button class="chip" id="lg' + x[0] + '" data-act="lgp" data-id="' + x[0] + '" data-drag="lg:' + x[0] + '" aria-pressed="' + (T.pick === "lg:" + x[0]) + '">' + x[1] + '</button>'; });
-  h += '</div>' + fb(6) + '<p class="trend">' + t("Where software is growing now: artificial intelligence, phones and watches, smart devices at home, cloud services, robots.", "Yazılımın şu an büyüdüğü yerler: yapay zekâ, telefonlar ve saatler, evdeki akıllı cihazlar, bulut hizmetleri, robotlar.") + '</p></div><div class="uses">';
+  h += '</div>' + fb(6) + '<p class="small">' + t("A database is a big, ordered store of information, for example all the student records of a school. SQL asks a database questions. Many sources call SQL a query language, not a programming language.", "Veritabanı (database), düzenli saklanan büyük bir bilgi deposudur; örneğin bir okulun bütün öğrenci kayıtları. SQL, veritabanına soru sorar. Birçok kaynak SQL'e programlama dili değil, sorgu dili (query language) der.") + '</p><p class="trend">' + t("Where software is growing now: artificial intelligence, phones and watches, smart devices at home, cloud services, robots.", "Yazılımın şu an büyüdüğü yerler: yapay zekâ, telefonlar ve saatler, evdeki akıllı cihazlar, bulut hizmetleri, robotlar.") + '</p></div><div class="uses">';
   [3, 0, 4, 1, 2].forEach(function(k){ var x = LG[k], ok = g.m[x[0]]; h += '<button class="use' + (ok ? " ok" : "") + '" id="use' + x[0] + '" data-act="use" data-id="' + x[0] + '" data-drop="use:' + x[0] + '"><span class="ho">' + (ok ? x[1] : "?") + '</span><span>' + L(x[2]) + '</span></button>'; });
   h += '</div></div><div class="pred" style="max-width:40em"><b>' + t("One more guess.", "Bir tahmin daha.") + '</b> ' + t("HTML builds web pages. Is HTML a programming language?", "HTML web sayfalarını kurar. HTML bir programlama dili midir?") + '<div class="row"><button class="btn" data-act="html" data-v="1" aria-pressed="' + (g.html === 1) + '">' + t("Yes", "Evet") + '</button><button class="btn" data-act="html" data-v="0" aria-pressed="' + (g.html === 0) + '">' + t("No", "Hayır") + '</button></div>' +
-    (g.html != null ? '<p style="margin:0">' + (g.html === 0 ? t("Right. ", "Doğru. ") : t("Many people think so, but no. ", "Çoğu kişi öyle sanır ama hayır. ")) + t("HTML is a ", "HTML bir ") + term("markup language", "işaretleme dili") + t(". It labels the parts of a page: heading, picture, link. It cannot decide and it cannot repeat. No diamond, no loop. JavaScript does that part.", "dir. Sayfanın parçalarını etiketler: başlık, resim, bağlantı. Karar veremez, tekrar edemez. Eşkenar dörtgen yok, döngü yok. O kısmı JavaScript yapar.") + '</p>' : '') + '</div>';
-  $("m6").innerHTML = h; afterRender();
+    (g.html != null ? '<p style="margin:0">' + (g.html === 0 ? t("Right. ", "Doğru. ") : t("Many people think so, but no. ", "Çoğu kişi öyle sanır ama hayır. ")) + t("HTML is a ", "HTML bir ") + term("markup language", "işaretleme dili", "işaretleme dilidir") + t(". It labels the parts of a page: heading, picture, link. It cannot decide and it cannot repeat. No diamond, no loop. JavaScript does that part.", ". Sayfanın parçalarını etiketler: başlık, resim, bağlantı. Karar veremez, tekrar edemez. Eşkenar dörtgen yok, döngü yok. O kısmı JavaScript yapar.") + '</p>' : '') + '</div>';
+  $("m6").innerHTML = h; afterRender(6);
 }
 function matchLg(id, use){
   if (S.lg.m[id]) return;
   if (id === use) { S.lg.m[id] = 1; setFb(6, "ok", t("Right.", "Doğru.")); }
-  else { S.lg.miss++; setFb(6, "no", t("Not this one. Try another job.", "Bu değil. Başka bir iş dene.")); T.shake = "#lg" + id; }
+  else { S.lg.miss++; setFb(6, "no", t("Not this one. Let's try another job.", "Bu değil. Başka bir iş deneyelim.")); T.shake = "#lg" + id; }
   T.pick = null; save(); r6(); rTop();
 }
 
@@ -675,65 +711,67 @@ var QUIZ = [
 function score(){ return QUIZ.filter(function(x, j){ return S.quiz[j] === x.a; }).length; }
 function resultLine(){
   var nm = S.name.trim() || "–", cl = S.cls.trim() || "–";
-  return "Rover Workshop · Algorithms & Software · L04 | " + t("name", "ad") + ": " + nm + " | " + t("class", "sınıf") + ": " + cl + " | " + t("quiz", "test") + ": " + (S.quizSent ? score() + "/" + QUIZ.length : "–") + " | " + t("date", "tarih") + ": " + (S.sentAt ? when(S.sentAt) : "–") + " | " + t("time spent", "geçen süre") + ": " + mmss(elapsed()) + " | " + t("missions", "görev") + ": " + doneCount() + "/7";
+  return "Rover Workshop · Algorithms & Software · L04 | " + t("name", "ad") + ": " + nm + " | " + t("class", "sınıf") + ": " + cl + " | " + t("quiz", "test") + ": " + (S.quizSent ? score() + "/" + QUIZ.length : "–") + " | " + t("date", "tarih") + ": " + (S.sentAt ? when(S.sentAt) : "–") + " | " + t("time spent", "geçen süre") + ": " + (S.start ? mmss(elapsed()) : "–") + " | " + t("parts", "bölüm") + ": " + doneCount() + "/7";
 }
 function passCard(){
   var nm = S.name.trim() || "–", cl = S.cls.trim() || "–";
-  return '<div class="pm"><div class="tag">' + t("Mission report · Lesson 04", "Görev raporu · Ders 04") + '</div><div class="pn" id="pname">' + esc(nm) + '</div><dl><dt>' + t("Class", "Sınıf") + '</dt><dd id="pcls">' + esc(cl) + '</dd><dt>' + t("Date and time", "Tarih ve saat") + '</dt><dd id="pdate">' + (S.sentAt ? when(S.sentAt) : "–") + '</dd><dt>' + t("Time spent", "Geçen süre") + '</dt><dd id="ptime">' + (S.quizSent ? mmss(elapsed()) : "–") + '</dd><dt>' + t("Missions", "Görevler") + '</dt><dd>' + doneCount() + ' / 7</dd></dl></div><div class="ps"><div><b id="pscore">' + (S.quizSent ? score() + "/" + QUIZ.length : "–") + '</b><span>' + t("quiz score", "test puanı") + '</span></div></div>';
+  return '<div class="pm"><div class="tag">' + t("Lesson report · Lesson 04", "Ders raporu · Ders 04") + '</div><div class="pn" id="pname">' + esc(nm) + '</div><dl><dt>' + t("Class", "Sınıf") + '</dt><dd id="pcls">' + esc(cl) + '</dd><dt>' + t("Date and time", "Tarih ve saat") + '</dt><dd id="pdate">' + (S.sentAt ? when(S.sentAt) : "–") + '</dd><dt>' + t("Time spent", "Geçen süre") + '</dt><dd id="ptime">' + (S.quizSent && S.start ? mmss(elapsed()) : "–") + '</dd><dt>' + t("Parts", "Bölümler") + '</dt><dd>' + doneCount() + ' / 7</dd></dl></div><div class="ps"><div><b id="pscore">' + (S.quizSent ? score() + "/" + QUIZ.length : "–") + '</b><span>' + t("quiz score", "test puanı") + '</span></div></div>';
 }
 function r7(){
   var v = S.vc, i, h = head(7, 5, t("First we check the words, then the quiz", "Önce kelimelere bakıyoruz, sonra test"));
   h += job(t("We read the meaning and tap the right word. Then everyone writes their name and does the quiz.", "Anlamı okuyup doğru kelimeye dokunuyoruz. Sonra herkes adını yazıp testi çözüyor."));
   h += '<div class="lab">' + t("Words", "Kelimeler") + ' · ' + Math.min(v.i, 8) + ' / 8</div>';
-  h += '<div class="vdef" id="vdef">' + (v.i >= VC.length ? t("All 8 words found. You can say them in two languages now.", "8 kelimenin hepsi bulundu. Artık onları iki dilde söyleyebilirsin.") : L(VC[v.i][2])) + '</div><div class="vgrid">';
+  h += '<div class="vdef" id="vdef">' + (v.i >= VC.length ? t("All 8 words found. We can say them in two languages now.", "8 kelimenin hepsi bulundu. Artık onları iki dilde söyleyebiliriz.") : L(VC[v.i][2])) + '</div><div class="vgrid">';
   VB.forEach(function(k){ var used = k < v.i; h += '<button class="btn" id="vb' + k + '" data-act="voc" data-k="' + k + '"' + (used || v.i >= VC.length ? " disabled" : "") + '>' + VC[k][S.lang === "tr" ? 1 : 0] + '<small>' + VC[k][S.lang === "tr" ? 0 : 1] + '</small></button>'; });
   h += '</div>' + fb(7);
   var ans = QUIZ.filter(function(_, j){ return S.quiz[j] != null; }).length;
   h += '<div class="quiz" id="quiz"><div class="quiz-h">' + t("Quiz · 8 questions", "Test · 8 soru") + '<span>' + t("answered", "cevaplanan") + ' ' + ans + ' / 8</span></div>' +
     '<div class="who"><label>' + t("Your name", "Adın soyadın") + '<input class="tin" id="sname" maxlength="40" autocomplete="off" value="' + esc(S.name) + '"' + (S.quizSent ? " disabled" : "") + '></label><label>' + t("Class (optional)", "Sınıf (isteğe bağlı)") + '<input class="tin" id="scls" maxlength="20" autocomplete="off" placeholder="Prep A" value="' + esc(S.cls) + '"' + (S.quizSent ? " disabled" : "") + '></label></div>' +
-    '<p class="small">' + t("Your name stays in this browser. It is not sent anywhere.", "Adın bu tarayıcıda kalır. Hiçbir yere gönderilmez.") + '</p>';
+    '<p class="small">' + t("Our name stays in this browser. It is not sent anywhere. We can change our answers until we press Finish the quiz.", "Adımız bu tarayıcıda kalır. Hiçbir yere gönderilmez. Testi bitir'e basana kadar cevaplarımızı değiştirebiliriz.") + '</p>' +
+    '<p class="lockl" id="qlock"' + (S.name.trim() || S.quizSent ? ' style="display:none"' : '') + '>' + t("Let's write our name first. The questions open when the name is written.", "Önce adımızı yazalım. Sorular ad yazılınca açılır.") + '</p>';
+  var named = !!S.name.trim() || S.quizSent;
   QUIZ.forEach(function(x, j){
-    h += '<div class="q"><h4><span>' + (j + 1) + '.</span>' + L(x.q) + '</h4><div class="opts">';
-    x.o.forEach(function(o, z){ var cls = ""; if (S.quizSent) cls = z === x.a ? " good" : S.quiz[j] === z ? " bad" : ""; h += '<button class="opt' + cls + '" data-act="qa" data-q="' + j + '" data-o="' + z + '" aria-pressed="' + (S.quiz[j] === z) + '"' + (S.quizSent ? " disabled" : "") + '>' + (x.sh ? symIcon(x.sh[z], "#fffef8") : "") + '<span>' + L(o) + '</span></button>'; });
+    h += '<div class="q" id="qq' + j + '"><h4><span>' + (j + 1) + '.</span>' + L(x.q) + '</h4><div class="opts">';
+    x.o.forEach(function(o, z){ var cls = ""; if (S.quizSent) cls = z === x.a ? " good" : S.quiz[j] === z ? " bad" : ""; h += '<button class="opt' + cls + (named ? '' : ' lock') + '" data-act="qa" data-q="' + j + '" data-o="' + z + '" aria-pressed="' + (S.quiz[j] === z) + '"' + (S.quizSent ? " disabled" : "") + '>' + (x.sh ? symIcon(x.sh[z], "#fffef8") : "") + '<span>' + L(o) + '</span></button>'; });
     h += '</div>' + (S.quizSent ? '<p class="why">' + (S.quiz[j] === x.a ? t("Correct. ", "Doğru. ") : t("Not correct. ", "Yanlış. ")) + L(x.w) + '</p>' : '') + '</div>';
   });
-  h += '<div class="row"><button class="btn go" data-act="qsend"' + (S.quizSent ? " disabled" : "") + '>' + (S.quizSent ? t("Checked", "Kontrol edildi") + ' · ' + score() + ' / 8' : t("Finish the quiz", "Testi bitir")) + '</button><span class="fb no" id="qfb" aria-live="polite" style="margin:0">' + T.qfb + '</span></div></div>';
+  h += '<div class="row"><button class="btn go" data-act="qsend"' + (S.quizSent ? " disabled" : "") + '>' + (S.quizSent ? t("Quiz finished", "Test bitti") + ' · ' + score() + ' / 8' : t("Finish the quiz", "Testi bitir")) + '</button><span class="fb no" id="qfb" aria-live="polite" style="margin:0">' + T.qfb + '</span></div></div>';
   h += '<div class="pass" id="pass">' + passCard() + '</div>';
-  if (S.quizSent) h += '<label class="lab" for="rline" style="display:block">' + t("Result line for your teacher", "Öğretmenin için sonuç satırı") + '</label><textarea class="linebox" id="rline" readonly>' + esc(resultLine()) + '</textarea><div class="row"><button class="btn" data-act="copy">' + ico("copy", 16) + (T.copied ? t("Copied", "Kopyalandı") : t("Copy the line", "Satırı kopyala")) + '</button></div>';
-  $("m7").innerHTML = h; afterRender();
+  if (S.quizSent) h += '<label class="lab" for="rline" style="display:block">' + t("Result line for our teacher", "Öğretmenimiz için sonuç satırı") + '</label><textarea class="linebox" id="rline" readonly>' + esc(resultLine()) + '</textarea><div class="row"><button class="btn" data-act="copy">' + ico("copy", 16) + (T.copied ? t("Copied", "Kopyalandı") : t("Copy the line", "Satırı kopyala")) + '</button></div>';
+  $("m7").innerHTML = h; afterRender(7);
 }
 
 /* ---------- teacher notes ---------- */
 function rNotes(){
   var FL = [
-    ["0–2", "Warm-up without screens. One student gives you walking instructions to the door. Follow them word for word, also the wrong ones. Then: “Start lesson”.", "Ekransız ısınma. Bir öğrenci size kapıya kadar yürüme talimatı verir. Yanlış olanlar dahil, kelimesi kelimesine uygulayın. Sonra: “Derse başla”."],
-    ["2–12", "Mission 1. Level 1 alone. Stop the class at Level 2: show the list on the projector, count hands for A, B and C, then press Run together. Give the words bug and debugging here. Level 3 needs Repeat.", "Görev 1. Bölüm 1 tek başına. Bölüm 2'de sınıfı durdurun: listeyi yansıtın, A, B ve C için el sayın, sonra Çalıştır'a birlikte basın. Hata ve hata ayıklama sözcüklerini burada verin. Bölüm 3 Tekrarla gerektirir."],
-    ["12–18", "Mission 2. Pairs order the 8 steps. Everyone tests one valid and one invalid address. Ask: when does this algorithm end?", "Görev 2. İkili gruplar 8 adımı sıralar. Herkes bir geçerli ve bir geçersiz adres dener. Sorun: bu algoritma ne zaman biter?"],
-    ["18–26", "Mission 3. Name the four symbols on the projector. Students place 7 shapes, then run an even and an odd number. Ask them to predict the branch before the dot moves.", "Görev 3. Dört sembolü yansıda adlandırın. Öğrenciler 7 şekli yerleştirir, sonra bir çift ve bir tek sayı çalıştırır. Nokta hareket etmeden önce dalı tahmin ettirin."],
-    ["26–30", "Mission 4. Sort 12 names. Quick talk: which operating system is on your phone?", "Görev 4. 12 adı ayırın. Kısa sohbet: telefonunuzda hangi işletim sistemi var?"],
-    ["30–34", "Mission 5. Watch the request go down and the picture come up, then rebuild the stack.", "Görev 5. İsteğin inişini ve resmin çıkışını izleyin, sonra yığını yeniden kurun."],
-    ["34–37", "Mission 6. Match 5 languages. Vote on the HTML question before anyone taps.", "Görev 6. 5 dili eşleştirin. HTML sorusunda kimse dokunmadan önce oylama yapın."],
-    ["37–40", "Mission 7. Words, then the quiz. Students write their name, finish and show or copy the mission report.", "Görev 7. Kelimeler, sonra test. Öğrenciler adını yazar, bitirir ve görev raporunu gösterir ya da kopyalar."]
+    ["0–2", "Warm-up without screens. One student gives you walking instructions to the door. Follow them word for word, also the wrong ones. Then: “Start lesson” (the timer starts only with this button).", "Ekransız ısınma. Bir öğrenci size kapıya kadar yürüme talimatı verir. Yanlış olanlar dahil, kelimesi kelimesine uygulayın. Sonra: “Derse başla” (süre yalnız bu düğmeyle başlar)."],
+    ["2–12", "Part 1. Level 1 alone. Stop the class at Level 2: show the list on the projector, count hands for A, B and C, then press Run together. Give the words bug and debugging here. Level 3 needs Repeat. The fourth level is an extra task: only if there is time.", "Bölüm 1. Seviye 1 tek başına. Seviye 2'de sınıfı durdurun: listeyi yansıtın, A, B ve C için el sayın, sonra Çalıştır'a birlikte basın. Hata ve hata ayıklama sözcüklerini burada verin. Seviye 3 Tekrarla gerektirir. Dördüncü seviye ek görevdir: yalnız zaman kalırsa."],
+    ["12–18", "Part 2. Start and End are fixed; pairs order the 6 steps between them. Everyone tests one valid and one invalid address. Ask: when does this algorithm end?", "Bölüm 2. Başla ve Bitir sabittir; ikili gruplar aradaki 6 adımı sıralar. Herkes bir geçerli ve bir geçersiz adres dener. Sorun: bu algoritma ne zaman biter?"],
+    ["18–26", "Part 3. Name the four symbols on the projector. Students place 7 shapes, then run an even and an odd number. Ask them to predict the branch before the dot moves.", "Bölüm 3. Dört sembolü yansıda adlandırın. Öğrenciler 7 şekli yerleştirir, sonra bir çift ve bir tek sayı çalıştırır. Nokta hareket etmeden önce dalı tahmin ettirin."],
+    ["26–30", "Part 4. Sort 12 names. Quick talk: which operating system is on your phone?", "Bölüm 4. 12 adı ayırın. Kısa sohbet: telefonunuzda hangi işletim sistemi var?"],
+    ["30–34", "Part 5. Watch the request go down and the picture come up, then put the layers in order again. The list is hidden during the ordering.", "Bölüm 5. İsteğin inişini ve resmin çıkışını izleyin, sonra katmanları yeniden sıralayın. Sıralama sırasında liste gizlidir."],
+    ["34–37", "Part 6. Match 5 languages. Vote on the HTML question before anyone taps.", "Bölüm 6. 5 dili eşleştirin. HTML sorusunda kimse dokunmadan önce oylama yapın."],
+    ["37–40", "Part 7. Words, then the quiz. Students write their name first; answers can be changed until Finish the quiz. Then they show or copy the lesson report.", "Bölüm 7. Kelimeler, sonra test. Öğrenciler önce adını yazar; cevaplar Testi bitir'e kadar değiştirilebilir. Sonra ders raporunu gösterir ya da kopyalar."]
   ];
   var h = '<div class="tag">' + t("For the teacher", "Öğretmen için") + '</div><details><summary>' + t("40-minute flow", "40 dakikalık akış") + '</summary><ul>';
   FL.forEach(function(x){ h += '<li><b>' + x[0] + ' ' + t("min", "dk") + '</b> ' + t(x[1], x[2]) + '</li>'; });
   h += '</ul></details><details><summary>' + t("Answer key", "Cevap anahtarı") + '</summary><ul>' +
-    '<li><b>M1</b> ' + t("Level 1: Forward ×4. Level 2: Forward ×3, Turn left, Forward ×3. Level 3: Repeat ×4, Forward, Turn right, Repeat ×4, Forward. Bonus: Repeat ×2, Forward, Turn left, Repeat ×4, Forward, Turn right, Repeat ×3, Forward. Other correct routes are accepted. Prediction: C.", "Bölüm 1: İleri ×4. Bölüm 2: İleri ×3, Sola dön, İleri ×3. Bölüm 3: Tekrarla ×4, İleri, Sağa dön, Tekrarla ×4, İleri. Ek: Tekrarla ×2, İleri, Sola dön, Tekrarla ×4, İleri, Sağa dön, Tekrarla ×3, İleri. Başka doğru yollar da kabul edilir. Tahmin: C.") + '</li>' +
-    '<li><b>M2</b> ' + t("Start, create variable, clear variable, ask, store, check, not valid → go back, end.", "Başla, değişken oluştur, değişkeni temizle, iste, sakla, kontrol et, geçerli değilse geri dön, bitir.") + '</li>' +
-    '<li><b>M3</b> ' + t("Start and End: rounded. Get N, Show EVEN, Show ODD: input / output. R = remainder: process. R = 0?: decision.", "Başla ve Bitir: yuvarlak. N al, ÇİFT yaz, TEK yaz: giriş / çıkış. K = kalan: işlem. K = 0?: karar.") + '</li>' +
-    '<li><b>M4</b> ' + t("Operating system: Windows, Android, iOS, Linux. Programming language: Python, Scratch, JavaScript, C. Application: Chrome, Minecraft, Word, Spotify.", "İşletim sistemi: Windows, Android, iOS, Linux. Programlama dili: Python, Scratch, JavaScript, C. Uygulama: Chrome, Minecraft, Word, Spotify.") + '</li>' +
-    '<li><b>M5</b> ' + t("Bottom to top: hardware, machine language, operating system and drivers, applications.", "Alttan üste: donanım, makine dili, işletim sistemi ve sürücüler, uygulamalar.") + '</li>' +
-    '<li><b>M6</b> ' + t("Python: data and AI. JavaScript: web pages. Swift: iPhone and iPad apps. SQL: databases. C: fast programs close to the hardware. HTML: no, a markup language.", "Python: veri ve yapay zekâ. JavaScript: web sayfaları. Swift: iPhone ve iPad uygulamaları. SQL: veritabanları. C: donanıma yakın hızlı programlar. HTML: hayır, işaretleme dili.") + '</li>' +
+    '<li><b>' + t("Part 1", "Bölüm 1") + '</b> ' + t("Level 1: Forward ×4. Level 2: Forward ×3, Turn left, Forward ×3. Level 3: Repeat ×4, Forward, Turn right, Repeat ×4, Forward. Extra: Repeat ×2, Forward, Turn left, Repeat ×4, Forward, Turn right, Repeat ×3, Forward. Other correct routes are accepted. Prediction: C.", "Seviye 1: İleri ×4. Seviye 2: İleri ×3, Sola dön, İleri ×3. Seviye 3: Tekrarla ×4, İleri, Sağa dön, Tekrarla ×4, İleri. Ek: Tekrarla ×2, İleri, Sola dön, Tekrarla ×4, İleri, Sağa dön, Tekrarla ×3, İleri. Başka doğru yollar da kabul edilir. Tahmin: C.") + '</li>' +
+    '<li><b>' + t("Part 2", "Bölüm 2") + '</b> ' + t("Start, create variable, clear variable, ask, store, check, not valid → go back, end.", "Başla, değişken oluştur, değişkeni temizle, iste, sakla, kontrol et, geçerli değilse geri dön, bitir.") + '</li>' +
+    '<li><b>' + t("Part 3", "Bölüm 3") + '</b> ' + t("Start and End: rounded. Get N, Show EVEN, Show ODD: input / output. R = remainder: process. R = 0?: decision.", "Başla ve Bitir: yuvarlak. N al, ÇİFT yaz, TEK yaz: giriş / çıkış. K = kalan: işlem. K = 0?: karar.") + '</li>' +
+    '<li><b>' + t("Part 4", "Bölüm 4") + '</b> ' + t("Operating system: Windows, Android, iOS, Linux. Programming language: Python, Scratch, JavaScript, C. Application: Chrome, Minecraft, Word, Spotify.", "İşletim sistemi: Windows, Android, iOS, Linux. Programlama dili: Python, Scratch, JavaScript, C. Uygulama: Chrome, Minecraft, Word, Spotify.") + '</li>' +
+    '<li><b>' + t("Part 5", "Bölüm 5") + '</b> ' + t("Bottom to top: hardware, machine language, operating system and drivers, applications.", "Alttan üste: donanım, makine dili, işletim sistemi ve sürücüler, uygulamalar.") + '</li>' +
+    '<li><b>' + t("Part 6", "Bölüm 6") + '</b> ' + t("Python: data and AI. JavaScript: web pages. Swift: iPhone and iPad apps. SQL: databases (a query language). C: fast programs close to the hardware. HTML: no, a markup language.", "Python: veri ve yapay zekâ. JavaScript: web sayfaları. Swift: iPhone ve iPad uygulamaları. SQL: veritabanları (sorgu dili). C: donanıma yakın hızlı programlar. HTML: hayır, işaretleme dili.") + '</li>' +
     '<li><b>' + t("Quiz", "Test") + '</b> 1 B · 2 B · 3 C · 4 D · 5 B · 6 C · 7 D · 8 B</li></ul></details>' +
     '<details><summary>' + t("Small changes from the old slides", "Eski sunuma göre küçük düzeltmeler") + '</summary><ul>' +
     '<li>' + t("Basic, C and Pascal were labelled “Function Base PL”. The usual name is procedural language (yordamsal dil).", "Basic, C ve Pascal “Function Base PL” diye etiketliydi. Yaygın ad yordamsal dildir (procedural language).") + '</li>' +
     '<li>' + t("Oracle is a database system (and a company), not a language. The language you use with it is SQL.", "Oracle bir dil değil, bir veritabanı sistemidir (ve bir şirkettir). Onunla kullanılan dil SQL'dir.") + '</li>' +
-    '<li>' + t("“JavaScript HTML: web programming”: JavaScript is a programming language. HTML is a markup language. The page teaches this difference in Mission 6.", "“JavaScript HTML: web programming”: JavaScript bir programlama dilidir. HTML bir işaretleme dilidir. Sayfa bu farkı Görev 6'da öğretir.") + '</li>' +
+    '<li>' + t("“JavaScript HTML: web programming”: JavaScript is a programming language. HTML is a markup language. The page teaches this difference in Part 6.", "“JavaScript HTML: web programming”: JavaScript bir programlama dilidir. HTML bir işaretleme dilidir. Sayfa bu farkı Bölüm 6'da öğretir.") + '</li>' +
     '<li>' + t("BPMN stands for Business Process Model and Notation (the slide said “Modeling and Notion”). BPMN and UML are other diagram families; this lesson uses only the classic flowchart.", "BPMN'nin açılımı Business Process Model and Notation'dır (sunumda “Modeling and Notion” yazıyordu). BPMN ve UML başka çizim aileleridir; bu ders yalnız klasik akış şemasını kullanır.") + '</li>' +
     '<li>' + t("Python, C++ and Swift are not tied to one style or one job. The page says “most common job”.", "Python, C++ ve Swift tek bir tarza ya da tek bir işe bağlı değildir. Sayfa “en yaygın iş” der.") + '</li>' +
     '<li>' + t("In English, software and hardware have no plural: “types of software”, not “softwares”.", "İngilizcede software ve hardware çoğul yapılmaz: “softwares” değil, “types of software”.") + '</li>' +
     '<li>' + t("Bits, bytes and the 1,000 / 1,024 question are in Lesson 02.", "Bit, bayt ve 1.000 / 1.024 konusu Ders 02'de.") + '</li></ul></details>' +
-    '<details><summary>' + t("About this page", "Bu sayfa hakkında") + '</summary><p>' + t("One file. It works offline in any modern browser. The rover puzzle, its levels and all drawings were made for this page. Progress, and the name and class written in the quiz, are saved only in this browser on this device (localStorage). Nothing is sent anywhere. The email address typed in Mission 2 is not saved. The email rule is a simple classroom rule, not a full standard. The layer model is simplified: real systems have more layers and many shortcuts. Product names are used only as examples.", "Tek dosya. İnternetsiz, her güncel tarayıcıda çalışır. Araç bulmacası, bölümleri ve tüm çizimler bu sayfa için yapıldı. İlerleme ile testte yazılan ad ve sınıf yalnız bu cihazdaki bu tarayıcıda saklanır (localStorage). Hiçbir yere gönderilmez. Görev 2'de yazılan e-posta adresi kaydedilmez. E-posta kuralı basit bir sınıf kuralıdır, tam standart değildir. Katman modeli sadeleştirilmiştir: gerçek sistemlerde daha çok katman ve pek çok kestirme vardır. Ürün adları yalnız örnek olarak kullanılmıştır.") + '</p><div class="row"><button class="btn" data-act="reset">' + t("Clear everything and start over", "Her şeyi sil ve baştan başla") + '</button></div></details>';
+    '<details><summary>' + t("About this page", "Bu sayfa hakkında") + '</summary><p>' + t("One file. It works offline in any modern browser. The rover puzzle, its levels and all drawings were made for this page. Progress, and the name and class written in the quiz, are saved only in this browser on this device (localStorage). Nothing is sent anywhere. The email address typed in Part 2 is not saved. The email rule is a simple classroom rule, not a full standard. The layer model is simplified: real systems have more layers and many shortcuts. Product names are used only as examples.", "Tek dosya. İnternetsiz, her güncel tarayıcıda çalışır. Araç bulmacası, seviyeleri ve tüm çizimler bu sayfa için yapıldı. İlerleme ile testte yazılan ad ve sınıf yalnız bu cihazdaki bu tarayıcıda saklanır (localStorage). Hiçbir yere gönderilmez. Bölüm 2'de yazılan e-posta adresi kaydedilmez. E-posta kuralı basit bir sınıf kuralıdır, tam standart değildir. Katman modeli sadeleştirilmiştir: gerçek sistemlerde daha çok katman ve pek çok kestirme vardır. Ürün adları yalnız örnek olarak kullanılmıştır.") + '</p><div class="row"><button class="btn" data-act="reset">' + t("Clear everything and start over", "Her şeyi sil ve baştan başla") + '</button></div></details>';
   $("notes").innerHTML = h;
 }
 
@@ -745,54 +783,70 @@ var lastDrag = 0;
 document.addEventListener("click", function(e){
   var a = e.target.closest ? e.target.closest("[data-act]") : null;
   if (!a || a.disabled) return;
+  T.near = secOf(a);
+  try { onClick(a); } finally { T.near = null; }
+});
+function onClick(a){
   if (Date.now() - lastDrag < 350) return;
-  var act = a.getAttribute("data-act"), d = a.dataset || {}, i, p;
+  var act = a.getAttribute("data-act"), d = a.dataset || {}, i, p, mIn = secOf(a);
   if (act === "go") { var sec = $("m" + a.getAttribute("data-n")); if (sec) sec.scrollIntoView(); return; }
-  if (busy) return;
-  if (act === "lang") { S.lang = a.getAttribute("data-l"); T.fb = {}; T.emLog = ""; T.flRead = ""; T.lyCap = ""; T.qfb = ""; save(); renderAll(); return; }
+  if (act === "stop") { stopRun(); return; }
+  /* an animation locks only its own part, and that part shows a Stop button; every other part keeps working */
+  if (busy) {
+    if (act === "lang" || act === "reset") stopRun();
+    else if (mIn === busy) { T.shake = "#m" + busy + " .stopb"; afterRender(0); return; }
+  }
+  if (act === "lang") { S.lang = a.getAttribute("data-l"); T.fb = {}; T.emLog = ""; T.flRead = ""; T.lyCap = ""; T.qfb = ""; T.emHint = ""; save(); renderAll(); return; }
   if (act === "reset") { if (confirm(t("Clear all answers and start over?", "Tüm cevaplar silinsin ve baştan başlansın mı?"))) { try { localStorage.setItem(KEY, JSON.stringify({lang:S.lang})); } catch (er) {} location.reload(); } return; }
-  if (!S.start) { S.start = Date.now(); save(); rTop(); }
-  if (act === "start") return;
+  /* the timer starts only here; it goes to the first task of Part 1 and says so */
+  if (act === "start") {
+    if (S.start) return;
+    S.start = Date.now(); T.startMsg = true; save(); rTop(); if (busy !== 1) r1();
+    var sm = $("startMsg") || $("m1"); window.scrollBy(0, sm.getBoundingClientRect().top - 62);
+    return;
+  }
   /* M1 */
-  if (act === "lv") { S.rv.lv = +d.i; T.sel = null; T.fb[1] = null; rvReset(); save(); r1(); return; }
-  if (act === "pred") { S.rv.pred = +d.i; setFb(1, "", t("Guess saved. Now press Run and watch.", "Tahmin kaydedildi. Şimdi Çalıştır'a bas ve izle.")); save(); r1(); return; }
+  if (act === "lv") { S.rv.lv = +d.i; T.sel = null; T.fb[1] = null; T.fb["1b"] = null; rvReset(); save(); r1(); return; }
+  if (act === "pred") { S.rv.pred = +d.i; T.predWarn = false; setFb("1b", "ok", t("Guess saved. Now let's press Run and watch.", "Tahmin kaydedildi. Şimdi Çalıştır'a basıp izleyelim.")); save(); r1(); return; }
   if (act === "padd") { addBlk(d.c); return; }
   if (act === "psel") { if (S.rv.lv === 1 && !S.rv.aha) return; T.sel = T.sel === +d.i ? null : +d.i; r1(); return; }
   if (act === "pmv") { p = curProg(); i = T.sel; var j = i + (+d.d); if (j < 0 || j >= p.length) return; var c = p[i]; p[i] = p[j]; p[j] = c; T.sel = j; rvReset(); save(); r1(); return; }
   if (act === "pdel") { curProg().splice(T.sel, 1); T.sel = null; rvReset(); save(); r1(); return; }
-  if (act === "pclr") { S.rv.prog[S.rv.lv] = []; T.sel = null; T.fb[1] = null; rvReset(); save(); r1(); return; }
+  if (act === "pclr") { S.rv.prog[S.rv.lv] = []; T.sel = null; T.fb[1] = null; T.fb["1b"] = null; rvReset(); save(); r1(); return; }
   if (act === "run") { runRover(); return; }
   /* M2 */
-  if (act === "emv") { i = +d.i; var k2 = i + (+d.d); if (k2 < 0 || k2 > 7) return; p = S.em.order; var x = p[i]; p[i] = p[k2]; p[k2] = x; T.emMark = null; T.fb[2] = null; save(); r2(); return; }
+  if (act === "emv") { i = +d.i; var k2 = i + (+d.d); if (i < 1 || i > 6 || k2 < 1 || k2 > 6) return; p = S.em.order; var x = p[i]; p[i] = p[k2]; p[k2] = x; T.emMark = null; T.fb[2] = null; T.emHint = ""; save(); r2(); return; }
   if (act === "echk") {
-    var good = 0; T.emMark = S.em.order.map(function(v, z){ if (v === z) good++; return v === z; }); S.em.tries++;
-    if (good === 8) { S.em.ok = true; T.emMark = null; setFb(2, "ok", t("Right order. Now test it on the bench.", "Sıra doğru. Şimdi tezgâhta dene.")); }
-    else setFb(2, "no", good + t(" of 8 steps are in the right place. Green edge: right place.", " / 8 adım doğru yerde. Yeşil kenar: doğru yer."));
+    var good = 0, bad1 = 0; T.emMark = S.em.order.map(function(v, z){ if (v === z && z > 0 && z < 7) good++; if (v !== z && !bad1) bad1 = z; return v === z; }); S.em.tries++; T.emHint = "";
+    var EH = [null, ["The variable comes first. We cannot clear or fill a box that does not exist.", "Önce değişken gelir. Var olmayan bir kutuyu temizleyemeyiz, dolduramayız."], ["Right after we create the variable, we clear it. The box must be empty before we ask.", "Değişkeni oluşturur oluşturmaz temizleriz. Sormadan önce kutu boş olmalı."], ["The box is empty now. We must ask the user before we can store an answer.", "Kutu artık boş. Bir cevabı saklamadan önce kullanıcıya sormamız gerekir."], ["We have an answer now. We store it before we check it.", "Artık bir cevabımız var. Denetlemeden önce onu saklarız."], ["We can check only an answer that is stored.", "Yalnız saklanmış bir cevabı denetleyebiliriz."], ["After the check comes the decision: not valid means go back.", "Kontrolden sonra karar gelir: geçerli değilse geri dönülür."]];
+    if (good === 6) { S.em.ok = true; T.emMark = null; setFb(2, "ok", t("Right order. Now let's test it on the bench.", "Sıra doğru. Şimdi tezgâhta deneyelim.")); }
+    else { setFb(2, "no", good + t(" of 6 steps are in the right place. Green edge: right place.", " / 6 adım doğru yerde. Yeşil kenar: doğru yer.")); T.emHint = "<b>" + t("Hint for row ", "İpucu, ") + (bad1 + 1) + t(":", ". satır:") + "</b> " + L(EH[bad1]); }
     save(); r2(); rTop(); return;
   }
   if (act === "esample") { T.emVal = d.v; T.emLog = ""; r2(); return; }
   if (act === "erun") { emRun(); return; }
   /* M3 */
   if (act === "sym") { T.pick = T.pick === "sym:" + d.ty ? null : "sym:" + d.ty; r3(); return; }
-  if (act === "slot") { i = +a.getAttribute("data-k"); if (S.fl.slot[i]) return; if (!T.pick || T.pick.indexOf("sym:") !== 0) { setFb(3, "no", t("Choose one of the four symbols first.", "Önce dört sembolden birini seç.")); r3(); return; } placeSym(T.pick.slice(4), i); return; }
+  if (act === "slot") { i = +a.getAttribute("data-k"); if (S.fl.slot[i]) return; if (!T.pick || T.pick.indexOf("sym:") !== 0) { setFb(3, "no", t("Let's choose one of the four symbols first.", "Önce dört sembolden birini seçelim.")); r3(); return; } placeSym(T.pick.slice(4), i); return; }
   if (act === "fn") { S.fl.n = Math.max(0, Math.min(99, S.fl.n + (+d.d))); save(); $("fnv").textContent = S.fl.n; return; }
   if (act === "frun") { flRun(); return; }
   /* M4 */
   if (act === "swp") { T.pick = T.pick === "sw:" + d.i ? null : "sw:" + d.i; r4(); return; }
-  if (act === "bin") { if (!T.pick || T.pick.indexOf("sw:") !== 0) { setFb(4, "no", t("Tap a name first.", "Önce bir ada dokun.")); r4(); return; } placeSw(T.pick.slice(3), d.b); return; }
+  if (act === "bin") { if (!T.pick || T.pick.indexOf("sw:") !== 0) { setFb(4, "no", t("Let's tap a name first.", "Önce bir ada dokunalım.")); r4(); return; } placeSw(T.pick.slice(3), d.b); return; }
   /* M5 */
   if (act === "lrun") { lyRun(); return; }
-  if (act === "lpick") { i = +d.k; if (i === 3 - S.ly.stack.length) { S.ly.stack.push(i); setFb(5, "ok", S.ly.stack.length === 4 ? t("The stack is complete. Applications sit on top and hardware is at the bottom.", "Yığın tamam. Uygulamalar en üstte, donanım en altta.") : t("Right. What sits on top of it?", "Doğru. Onun üstünde ne var?")); } else { setFb(5, "no", S.ly.stack.length === 0 ? t("Not yet. The bottom layer is the one you can touch.", "Henüz değil. En alttaki katman, elle dokunabildiğindir.") : t("Not yet. Which layer talks to the one below?", "Henüz değil. Alttakiyle hangi katman konuşur?")); T.shake = "#lc" + i; } save(); r5(); rTop(); return; }
+  if (act === "lpick") { i = +d.k; if (i === 3 - S.ly.stack.length) { S.ly.stack.push(i); setFb(5, "ok", S.ly.stack.length === 4 ? t("The layers are in order. Applications sit on top and hardware is at the bottom.", "Katmanlar tamam. Uygulamalar en üstte, donanım en altta.") : t("Right. What sits on top of it?", "Doğru. Onun üstünde ne var?")); } else { setFb(5, "no", S.ly.stack.length === 0 ? t("Not yet. The bottom layer is the one we can touch.", "Henüz değil. En alttaki katman, elle dokunabildiğimiz katmandır.") : t("Not yet. Which layer talks to the one below?", "Henüz değil. Alttakiyle hangi katman konuşur?")); T.shake = "#lc" + i; } save(); r5(); rTop(); return; }
   /* M6 */
   if (act === "lgp") { T.pick = T.pick === "lg:" + d.id ? null : "lg:" + d.id; r6(); return; }
-  if (act === "use") { if (S.lg.m[d.id]) return; if (!T.pick || T.pick.indexOf("lg:") !== 0) { setFb(6, "no", t("Tap a language first.", "Önce bir dile dokun.")); r6(); return; } matchLg(T.pick.slice(3), d.id); return; }
+  if (act === "use") { if (S.lg.m[d.id]) return; if (!T.pick || T.pick.indexOf("lg:") !== 0) { setFb(6, "no", t("Let's tap a language first.", "Önce bir dile dokunalım.")); r6(); return; } matchLg(T.pick.slice(3), d.id); return; }
   if (act === "html") { if (S.lg.html != null) return; S.lg.html = +d.v; save(); r6(); rTop(); return; }
   /* M7 */
-  if (act === "voc") { i = +d.k; if (i === S.vc.i) { S.vc.i++; setFb(7, "ok", VC[i][0] + " = " + VC[i][1]); } else { S.vc.miss++; setFb(7, "no", t("Not this word. Read the meaning again.", "Bu kelime değil. Anlamı yeniden oku.")); T.shake = "#vb" + i; } save(); r7(); rTop(); return; }
-  if (act === "qa") { if (S.quizSent) return; S.quiz[+d.q] = +d.o; T.qfb = ""; save(); var sy = window.scrollY; r7(); window.scrollTo(0, sy); return; }
+  if (act === "voc") { i = +d.k; if (i === S.vc.i) { S.vc.i++; setFb(7, "ok", VC[i][0] + " = " + VC[i][1]); } else { S.vc.miss++; setFb(7, "no", t("Not this word. Let's read the meaning again.", "Bu kelime değil. Anlamı yeniden okuyalım.")); T.shake = "#vb" + i; } save(); r7(); rTop(); return; }
+  if (act === "qa") { if (S.quizSent) return; if (!S.name.trim()) { T.shake = "#qlock"; T.focus = "sname"; r7(); return; } S.quiz[+d.q] = +d.o; T.qfb = ""; save(); var sy = window.scrollY; r7(); window.scrollTo(0, sy); return; }
   if (act === "qsend") {
-    if (!S.name.trim()) { T.qfb = t("Write your name at the top of the quiz first.", "Önce testin başına adını yaz."); T.shake = "#sname"; r7(); return; }
-    if (QUIZ.some(function(_, z){ return S.quiz[z] == null; })) { T.qfb = t("Answer all 8 questions first.", "Önce 8 sorunun hepsini cevapla."); r7(); return; }
+    if (!S.name.trim()) { T.qfb = t("Let's write our name at the top of the quiz first.", "Önce testin başına adımızı yazalım."); T.shake = "#qlock"; T.focus = "sname"; r7(); return; }
+    for (i = 0; i < QUIZ.length && S.quiz[i] != null; i++) {}
+    if (i < QUIZ.length) { T.qfb = t("Let's answer all 8 questions first. Question " + (i + 1) + " is empty.", "Önce 8 sorunun hepsini cevaplayalım. " + (i + 1) + ". soru boş."); r7(); var qe = $("qq" + i); if (qe) qe.scrollIntoView({block:"center"}); return; }
     S.quizSent = true; S.sentAt = Date.now(); T.qfb = ""; save(); r7(); rTop(); var ps = $("pass"); if (ps) ps.scrollIntoView({block:"center"}); return;
   }
   if (act === "copy") {
@@ -801,11 +855,12 @@ document.addEventListener("click", function(e){
     try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(fin, function(){ ta.select(); try { document.execCommand("copy"); } catch (e2) {} fin(); }); else { ta.select(); document.execCommand("copy"); fin(); } } catch (e1) { fin(); }
     return;
   }
-});
+}
 document.addEventListener("keydown", function(e){ if ((e.key === "Enter" || e.key === " ") && e.target.getAttribute && e.target.getAttribute("role") === "button") { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", {bubbles:true})); } });
 document.addEventListener("input", function(e){
   var el = e.target;
-  if (el.id === "sname" || el.id === "scls") { S.name = $("sname").value.slice(0, 40); S.cls = $("scls").value.slice(0, 20); save(); var ps = $("pass"); if (ps) ps.innerHTML = passCard(); }
+  if (el.id === "sname" || el.id === "scls") { S.name = $("sname").value.slice(0, 40); S.cls = $("scls").value.slice(0, 20); save(); var ps = $("pass"); if (ps) ps.innerHTML = passCard();
+    var nm = !!S.name.trim(), ql = $("qlock"); if (ql) ql.style.display = nm ? "none" : ""; [].forEach.call(document.querySelectorAll("#quiz .opt"), function(b){ b.classList.toggle("lock", !nm); }); }
   if (el.id === "eml") T.emVal = el.value;
 });
 
@@ -815,8 +870,9 @@ function insIndex(x, y){ var bs = document.querySelectorAll("#strip .blk"), i, r
 function dropAt(x, y){ var el = document.elementFromPoint(x, y); return el && el.closest ? el.closest("[data-drop]") : null; }
 function endDrag(){ if (drag && drag.ghost && drag.ghost.parentNode) drag.ghost.parentNode.removeChild(drag.ghost); if (drag && drag.src) drag.src.style.opacity = ""; if (overEl) overEl.classList.remove("over"); overEl = null; drag = null; }
 document.addEventListener("pointerdown", function(e){
-  if (busy || drag) return;
+  if (drag) return;
   var el = e.target.closest ? e.target.closest("[data-drag]") : null; if (!el || el.disabled) return;
+  if (busy && secOf(el) === busy) return;
   drag = {el:el, key:el.getAttribute("data-drag"), x:e.clientX, y:e.clientY, id:e.pointerId, on:false, ghost:null, src:null};
 });
 document.addEventListener("pointermove", function(e){
@@ -838,14 +894,13 @@ document.addEventListener("pointerup", function(e){
   var key = drag.key.split(":"), g = key[0], id = key[1], x = e.clientX, y = e.clientY;
   endDrag(); lastDrag = Date.now();
   var dz = dropAt(x, y), d = dz ? dz.getAttribute("data-drop").split(":") : ["", ""];
-  if (!S.start) { S.start = Date.now(); save(); rTop(); }
   if (g === "pal") { if (d[0] === "prog") addBlk(id, insIndex(x, y)); }
   else if (g === "prog") {
     var pr = curProg(), i = +id, c = pr[i];
     if (d[0] === "prog") { var j = insIndex(x, y); pr.splice(i, 1); if (j > i) j--; pr.splice(j, 0, c); } else pr.splice(i, 1);
     T.sel = null; rvReset(); save(); r1();
   }
-  else if (g === "em") { if (d[0] === "em") { var o = S.em.order, v = o.splice(+id, 1)[0]; o.splice(+d[1], 0, v); T.emMark = null; T.fb[2] = null; save(); r2(); } }
+  else if (g === "em") { if (d[0] === "em" && +id > 0 && +id < 7 && +d[1] > 0 && +d[1] < 7) { var o = S.em.order, v = o.splice(+id, 1)[0]; o.splice(+d[1], 0, v); T.emMark = null; T.fb[2] = null; T.emHint = ""; save(); r2(); } }
   else if (g === "sym") { if (d[0] === "slot") placeSym(id, +d[1]); }
   else if (g === "sw") { if (d[0] === "bin") placeSw(id, d[1]); }
   else if (g === "lg") { if (d[0] === "use") matchLg(id, d[1]); }
