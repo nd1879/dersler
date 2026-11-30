@@ -160,6 +160,9 @@ th{color:#c6d0da;font:700 14px var(--sans)}
 .tele .log{flex:1 1 180px;font:15px var(--mono);min-width:0}
 .tele .log div{display:flex;align-items:center;gap:8px;min-height:30px}
 .tele .log b{min-width:34px;text-align:right;color:var(--amb)}
+.cable{background:#0c1512;border:1px solid #1f3a2c;border-radius:8px;padding:8px 10px 6px;margin:0 0 12px}
+.cable .cl{display:flex;justify-content:space-between;gap:8px;font:600 13px var(--sans);color:#9fc3b0;margin-bottom:2px}
+.cable canvas{display:block;width:100%;height:78px}
 .fader{display:grid;grid-template-columns:22px 1fr 40px auto;gap:8px;align-items:center;font:600 15px var(--mono)}
 .sw2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
 .swatch{height:84px;border:1px solid #000;border-radius:4px}
@@ -308,11 +311,10 @@ var QUIZ = [
   {q:["A wire carries a 1. Noise shakes the voltage a little. What does the receiver read?","Bir kablo 1 taşıyor. Gürültü gerilimi biraz oynatıyor. Alıcı ne okur?"], o:[["A random bit","Rastgele bir bit"],["Still 1, if the voltage stays above the middle line","Gerilim eşiğin üstünde kalırsa yine 1"],["Always 0","Her zaman 0"],["Half a bit","Yarım bit"]], a:1, w:["The receiver only asks: above or below the middle line? Small noise does not matter.","Alıcı yalnız şunu sorar: eşiğin üstü mü, altı mı? Küçük gürültü önemli değildir."]},
   {q:["How many different values can one byte (8 bits) hold?","Bir bayt (8 bit) kaç farklı değer tutabilir?"], o:[["8","8"],["255","255"],["1,024","1.024"],["256","256"]], a:3, w:["2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 256. The values are 0 to 255.","2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 256. Değerler 0'dan 255'e kadardır."]},
   {q:["What is the binary number 00001101 in decimal?","İkili 00001101 sayısı onluk sistemde kaçtır?"], o:[["13","13"],["11","11"],["14","14"],["26","26"]], a:0, w:["8 + 4 + 1 = 13.","8 + 4 + 1 = 13."]},
-  {q:["A game keeps a counter in one byte. The counter is 255. The game adds 1. What does the counter show?","Bir oyun bir sayacı tek baytta tutuyor. Sayaç 255. Oyun 1 ekliyor. Sayaç ne gösterir?"], o:[["256","256"],["255","255"],["0","0"],["1,000","1.000"]], a:2, w:["This is overflow. 256 does not fit in 8 bits, so the byte goes back to 0.","Buna taşma denir. 256 sekiz bite sığmaz, bayt yeniden 0 olur."]},
   {q:["Which number does a computer store for the capital letter A?","Bilgisayar büyük A harfi için hangi sayıyı saklar?"], o:[["1","1"],["10","10"],["65","65"],["97","97"]], a:2, w:["A is 65 (01000001). Small a is 97.","A 65'tir (01000001). Küçük a ise 97'dir."]},
-  {q:["A picture is 8 × 8 pixels. Each pixel uses 1 bit. How big is the picture?","Bir resim 8 × 8 piksel. Her piksel 1 bit kullanıyor. Resim ne kadar yer tutar?"], o:[["8 bits","8 bit"],["8 bytes","8 bayt"],["64 bytes","64 bayt"],["1 byte","1 bayt"]], a:1, w:["64 pixels × 1 bit = 64 bits = 8 bytes.","64 piksel × 1 bit = 64 bit = 8 bayt."]},
+  {q:["A colour picture is 8 × 8 pixels. Each pixel uses 3 bytes (red, green, blue). How big is the picture?","Renkli bir resim 8 × 8 piksel. Her piksel 3 bayt kullanıyor (kırmızı, yeşil, mavi). Resim ne kadar yer tutar?"], o:[["64 bytes","64 bayt"],["192 bytes","192 bayt"],["24 bytes","24 bayt"],["8 bytes","8 bayt"]], a:1, w:["64 pixels × 3 bytes = 192 bytes.","64 piksel × 3 bayt = 192 bayt."]},
   {q:["A pixel has R = 255, G = 255, B = 0. What colour is it?","Bir pikselde R = 255, G = 255, B = 0. Rengi nedir?"], o:[["Yellow","Sarı"],["Black","Siyah"],["White","Beyaz"],["Blue","Mavi"]], a:0, w:["Red light and green light together look yellow.","Kırmızı ve yeşil ışık birlikte sarı görünür."]},
-  {q:["A microphone takes twice as many samples each second. What happens to the sound file?","Bir mikrofon saniyede iki kat örnek alıyor. Ses dosyasına ne olur?"], o:[["It gets about two times bigger","Yaklaşık iki kat büyür"],["It gets smaller","Küçülür"],["It stays the same","Aynı kalır"],["Only the volume changes","Yalnız ses yüksekliği değişir"]], a:0, w:["Two times more samples means two times more numbers to store.","İki kat örnek, saklanacak iki kat sayı demektir."]}
+  {q:["A microphone measures the sound 44,100 times each second. How does the computer keep each measurement?","Bir mikrofon sesi saniyede 44.100 kez ölçüyor. Bilgisayar her ölçümü nasıl saklar?"], o:[["As a sound wave","Ses dalgası olarak"],["As a letter","Bir harf olarak"],["It does not keep it","Saklamaz"],["As a number","Bir sayı olarak"]], a:3, w:["Each measurement is a sample (örnek), and each sample is a number. A sound file is a long list of numbers.","Her ölçüm bir örnektir (sample) ve her örnek bir sayıdır. Ses dosyası uzun bir sayı listesidir."]}
 ];
 
 var VOCAB = [["Binary","İkili sistem"],["Bit","Tek bir 0 ya da 1"],["Byte","Bayt (8 bit)"],["Voltage","Gerilim"],["Overflow","Taşma"],["Pixel","Piksel"],["Frame","Kare (videoda tek görüntü)"],["Sample","Örnek (tek ses ölçümü)"],["Transistor","Transistör"]];
@@ -382,7 +384,7 @@ function xdone(id){ return id === "ser" ? !!S.txOk : (id === "run" ? !!S.best : 
 function xcount(){ return ["ser","run","vid"].filter(xdone).length; }
 /* extra task: folded until there is time; nothing in the core path depends on it */
 function extra(id, title, body){
-  return '<details class="extra" data-w="x-' + id + '"' + (OPEN["x-" + id] ? ' open' : '') + '><summary><b>' + t("Extra: if there is time","Ek görev: zaman kalırsa") + '</b><span>' + title + '</span>' +
+  return '<details class="extra" data-w="x-' + id + '"' + (OPEN["x-" + id] ? ' open' : '') + '><summary><b>' + t("Extra task","Ek görev") + '</b><span>' + title + '</span>' +
     (xdone(id) ? '<span class="xd">' + IC.ok + ' ' + t("done","tamam") + '</span>' : '') + '</summary><div class="xb">' + body + '</div></details>';
 }
 function note(label, body){ return '<div class="note"><b>' + label + '</b>' + body + '</div>'; }
@@ -668,7 +670,7 @@ function st4(i){
     '<p class="mono" style="margin-top:10px">8 × 8 = 64 ' + t("pixels = 64 bits = 8 bytes","piksel = 64 bit = 8 bayt") + '</p></div></div>' +
     '<h3>' + t("Now we send the picture we drew down the wire","Şimdi kendi çizdiğimiz resmi kablodan gönderiyoruz") + '</h3>' +
     '<div class="duo"><div id="sendbox">' + sendHTML() + '</div>' +
-    '<div class="inst"><div class="inst-h"><span>' + t("Receiver screen","Alıcı ekranı") + '</span><span>' + t("numbers that arrived","ulaşan sayılar") + '</span></div><div id="tele">' + teleHTML() + '</div></div></div>' +
+    '<div class="inst"><div class="inst-h"><span>' + t("Receiver screen","Alıcı ekranı") + '</span><span>' + t("numbers that arrived","ulaşan sayılar") + '</span></div>' + cableHTML() + '<div id="tele">' + teleHTML() + '</div></div></div>' +
     '<h3>' + t("Colour: three bytes for each pixel","Renk: her piksel için üç bayt") + '</h3>' +
     '<div class="duo"><div><p>' + t("On a colour screen, each pixel has three small lights: red, green and blue. One byte (0 to 255) sets how bright each light is. Black is 0, 0, 0. White is 255, 255, 255.","Renkli ekranda her pikselde üç küçük ışık vardır: kırmızı, yeşil ve mavi. Her ışığın parlaklığını bir bayt (0–255) belirler. Siyah 0, 0, 0'dır. Beyaz 255, 255, 255'tir.") + '</p>' +
     mission(4, "A pixel has no yellow light. Let's make the yellow on the right with the three sliders.","Pikselde sarı ışık yoktur. Üç sürgüyle sağdaki sarıyı yapalım.") +
@@ -691,12 +693,64 @@ function sendPicture(){
   }
   FB.send = null; TELE = {step:0, rows:[]}; sendBox();
   for (var j = 0; j < 8; j++) TELE.rows.push(S.px.substr(j * 8, 8));
-  $("tele").innerHTML = teleHTML(); see("#tele");
-  var iv = setInterval(function(){
-    TELE.step++;
-    var el = $("tele"); if (el) el.innerHTML = teleHTML();
-    if (TELE.step >= 8) { clearInterval(iv); S.tele = true; NEEDP = false; var p = $("pred"); if (p) p.innerHTML = predHTML(); sendBox(); soft(); renderSection(6); see("#aha"); }
-  }, REDUCED ? 150 : 420);
+  $("tele").innerHTML = teleHTML(); see("#cable");
+  if (REDUCED) {
+    var iv = setInterval(function(){
+      TELE.step++;
+      var el = $("tele"); if (el) el.innerHTML = teleHTML();
+      if (TELE.step >= 8) { clearInterval(iv); teleDone(); }
+    }, 150);
+    return;
+  }
+  CAB.t0 = performance.now();
+  (function frame(now){
+    var c = $("cablec"), L = c && c.clientWidth ? c.clientWidth : 300,
+        s = (now - CAB.t0) / CAB.bt * CAB.bw,
+        st = Math.max(0, Math.min(8, Math.floor((s - L) / (8 * CAB.bw))));
+    if (st !== TELE.step) { TELE.step = st; var el = $("tele"); if (el) el.innerHTML = teleHTML(); }
+    if (TELE.step >= 8) { CAB.t0 = 0; drawCable(); teleDone(); return; }
+    drawCable(now);
+    requestAnimationFrame(frame);
+  })(CAB.t0);
+}
+function teleDone(){ S.tele = true; NEEDP = false; var p = $("pred"); if (p) p.innerHTML = predHTML(); sendBox(); soft(); renderSection(6); see("#aha"); }
+/* the wire between our grid and the receiver: the bits travel as high and low voltage, one byte after another */
+var CAB = {bw:28, bt:70, t0:0};
+function cableHTML(){
+  return '<div class="cable" id="cable"><div class="cl"><span>' + t("From our grid →","Bizim ızgaradan →") + '</span><span>' + t("→ to the receiver","→ alıcıya") + '</span></div>' +
+    '<canvas id="cablec" role="img" aria-label="' + t("The wire: our bits travel as high and low voltage","Kablo: bitlerimiz yüksek ve düşük gerilim olarak akıyor") + '"></canvas></div>';
+}
+function drawCable(now){
+  var c = $("cablec"); if (!c || !c.clientWidth) return;
+  var f = fit(c), g = f.g, W = f.W, H = f.H, yH = 30, yL = H - 14, bw = CAB.bw, k, x0, x1, a, b, y, pts, m, xs;
+  var bits = TELE ? TELE.rows.join("") : "", run = !!(CAB.t0 && now && TELE && TELE.step < 8);
+  var s = run ? (now - CAB.t0) / CAB.bt * bw : -1;
+  g.strokeStyle = "#22352c"; g.lineWidth = 8; g.lineCap = "round"; g.beginPath(); g.moveTo(4, yL); g.lineTo(W - 4, yL); g.stroke();
+  pts = [[0, yL]];
+  if (run) {
+    for (k = 63; k >= 0; k--) {
+      x0 = s - (k + 1) * bw; x1 = s - k * bw;
+      if (x1 <= 0 || x0 >= W) continue;
+      y = bits.charAt(k) === "1" ? yH : yL; a = Math.max(x0, 0); b = Math.min(x1, W);
+      pts.push([a, pts[pts.length - 1][1]], [a, y], [b, y]);
+    }
+    /* byte borders and the digit above each bit */
+    g.font = "700 13px ui-monospace,Menlo,monospace"; g.textAlign = "center";
+    for (k = 0; k < 64; k++) {
+      xs = s - (k + 0.5) * bw; if (xs < 8 || xs > W - 8) continue;
+      g.fillStyle = bits.charAt(k) === "1" ? "#7dffb8" : "#4f8a6c"; g.fillText(bits.charAt(k), xs, 14);
+    }
+    g.textAlign = "left"; g.setLineDash([3, 4]); g.strokeStyle = "#35594a"; g.lineWidth = 1; g.beginPath();
+    for (m = 1; m < 8; m++) { xs = s - m * 8 * bw; if (xs > 0 && xs < W) { g.moveTo(xs + .5, 20); g.lineTo(xs + .5, H - 4); } }
+    g.stroke(); g.setLineDash([]);
+  }
+  b = pts[pts.length - 1]; if (b[0] < W) pts.push([b[0], yL], [W, yL]);
+  g.save(); if (run) { g.shadowColor = "#58f29b"; g.shadowBlur = 12; }
+  g.strokeStyle = run ? "#7dffb8" : "#3f7a5c"; g.lineWidth = run ? 3 : 2; g.lineJoin = "round"; g.beginPath();
+  pts.forEach(function(p, i){ if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); }); g.stroke(); g.restore();
+  g.font = "600 11px ui-monospace,Menlo,monospace";
+  if (run) { tagTxt(g, t("high = 1","yüksek = 1"), 6, yH - 3, "#c9ecd8"); tagTxt(g, t("low = 0","düşük = 0"), 6, yL - 5, "#c9ecd8"); }
+  else tagTxt(g, TELE && TELE.step >= 8 ? t("All 64 bits arrived.","64 bitin hepsi ulaştı.") : t("The wire is empty: low voltage.","Kablo boş: gerilim düşük."), 6, yL - 8, "#9fc3b0");
 }
 /* ---------- PART 5: video and sound ---------- */
 function vidHTML(){
@@ -840,7 +894,7 @@ function st7(i){
     '<h2>' + t("Words first, then the quiz","Önce kelimeler, sonra test") + '</h2>' +
     mission(1, "Let's match each English word with its Turkish meaning. We tap a word on the left. Then we tap its partner on the right.","Her İngilizce kelimeyi Türkçe karşılığıyla eşleştiriyoruz. Soldan bir kelimeye dokunuyoruz. Sonra sağdaki eşine dokunuyoruz.") +
     '<p class="small mono" id="vcount">' + S.vocab.length + ' / ' + VOCAB.length + '</p><div class="match"><div class="col">' + en + '</div><div class="col">' + tr + '</div></div>' +
-    '<div class="quiz' + (quizLocked() ? ' locked' : '') + '" id="quiz"><div class="quiz-h">' + t("Task 2 · Quiz · 8 questions","Görev 2 · Test · 8 soru") + '<span>' + t("answered","cevaplanan") + ' ' + answered + ' / ' + QUIZ.length + '</span></div>' +
+    '<div class="quiz' + (quizLocked() ? ' locked' : '') + '" id="quiz"><div class="quiz-h">' + t("Task 2 · Quiz · " + QUIZ.length + " questions","Görev 2 · Test · " + QUIZ.length + " soru") + '<span>' + t("answered","cevaplanan") + ' ' + answered + ' / ' + QUIZ.length + '</span></div>' +
     '<div class="who"><label>' + t("Name and surname","Ad soyad") + '<input class="tin" id="sname" maxlength="40" autocomplete="off" value="' + esc(S.name) + '"' + (S.quizSent ? ' disabled' : '') + '></label><label>' + t("Class (optional)","Sınıf (isteğe bağlı)") + '<input class="tin" id="scls" maxlength="20" autocomplete="off" placeholder="Prep A" value="' + esc(S.cls) + '"' + (S.quizSent ? ' disabled' : '') + '></label></div>' +
     '<p class="qlock" id="qlock" aria-live="polite">' + lockLine() + '</p>' +
     '<p class="small" style="margin-top:8px">' + t("The name stays in this browser. It is not sent anywhere.","Ad bu tarayıcıda kalır. Hiçbir yere gönderilmez.") + '</p>' +
@@ -858,7 +912,7 @@ var SECS = [
   {id:"wire", min:5, f:st1, post:function(){ drawScope(); drawSer(); }, w:["1 wire = 1 bit. Now we use 8 wires together.","1 kablo = 1 bit. Şimdi 8 kabloyu birlikte kullanıyoruz."]},
   {id:"bin", min:7, f:st2, w:["A byte is a number. A number can mean a letter.","Bayt bir sayıdır. Sayı bir harf anlamına gelebilir."]},
   {id:"text", min:6, f:st3, w:["The same bytes can also turn pixels on and off.","Aynı baytlar pikselleri de açıp kapatabilir."]},
-  {id:"img", min:9, f:st4, w:["One picture is done. Now sound, and video if there is time.","Tek resim tamam. Şimdi ses; zaman kalırsa video."]},
+  {id:"img", min:9, f:st4, post:function(){ drawCable(CAB.t0 ? performance.now() : 0); }, w:["One picture is done. Now sound, and video if there is time.","Tek resim tamam. Şimdi ses; zaman kalırsa video."]},
   {id:"av", min:4, f:st5, post:drawWave, w:["Letters, pixels, samples: all bytes. How many?","Harf, piksel, örnek: hepsi bayt. Peki kaç tane?"]},
   {id:"siz", min:3, f:st6, w:["End of the wire.","Kablonun sonu."]},
   {id:"final", min:6, f:st7}
@@ -916,7 +970,7 @@ function renderFooter(){
     '<details><summary>' + t("Teacher: 40-minute flow","Öğretmen: 40 dakikalık akış") + '</summary>' +
     '<p>' + t("The core path below fits 40 minutes: 5 + 7 + 6 + 9 + 4 + 3 + 6. These times are a plan. They were not measured in a class yet.","Aşağıdaki çekirdek yol 40 dakikaya göre kuruldu: 5 + 7 + 6 + 9 + 4 + 3 + 6. Bu süreler plandır; henüz sınıfta ölçülmedi.") + '</p>' +
     '<table><tr><th>' + t("min","dk") + '</th><th>' + t("Core path","Çekirdek yol") + '</th></tr>' + flow + '</table>' +
-    '<p style="margin-top:14px"><b>' + t("Extra tasks (not in the 40 minutes).","Ek görevler (40 dakikanın dışında).") + '</b> ' + t("They are folded on the page under the label “Extra: if there is time”. Nothing in the core path or in the quiz depends on them. Use them for fast students or for a second lesson.","Sayfada “Ek görev: zaman kalırsa” etiketiyle katlanmış durur. Çekirdek yol ve test bunlara bağlı değildir. Erken bitiren öğrenciye ya da ikinci derse verilebilir.") + '</p>' +
+    '<p style="margin-top:14px"><b>' + t("Extra tasks (not in the 40 minutes).","Ek görevler (40 dakikanın dışında).") + '</b> ' + t("They are folded on the page under the label “Extra task”. Nothing in the core path or in the quiz depends on them. Use them for fast students or for a second lesson.","Sayfada “Ek görev” etiketiyle katlanmış durur. Çekirdek yol ve test bunlara bağlı değildir. Erken bitiren öğrenciye ya da ikinci derse verilebilir.") + '</p>' +
     '<table><tr><th>' + t("Where","Nerede") + '</th><th>' + t("min","dk") + '</th><th>' + t("Extra task","Ek görev") + '</th></tr>' + xtra + '</table></details>' +
     '<details><summary>' + t("Teacher: answer key","Öğretmen: cevap anahtarı") + '</summary>' +
     '<p>' + t("Quiz: ","Test: ") + key + '</p>' +
@@ -1057,7 +1111,7 @@ document.addEventListener("click", function(ev){
       if (S.quizSent) return;
       if (quizLocked()) { QFB = t("Let's write our name first. We are going to the name box.","Önce adımızı yazalım. Ad kutusuna gidiyoruz."); after(6); nameFirst(); return; }
       var miss = -1; QUIZ.forEach(function(_, z){ if (miss < 0 && S.quiz[z] == null) miss = z; });
-      if (miss >= 0) { QFB = t("Let's answer all 8 questions first. We are going to question ","Önce 8 sorunun hepsini cevaplayalım. Şu soruya gidiyoruz: ") + (miss + 1) + "."; after(6); see('[data-qs="quiz' + miss + '"]', "center"); return; }
+      if (miss >= 0) { QFB = t("Let's answer all " + QUIZ.length + " questions first. We are going to question ","Önce " + QUIZ.length + " sorunun hepsini cevaplayalım. Şu soruya gidiyoruz: ") + (miss + 1) + "."; after(6); see('[data-qs="quiz' + miss + '"]', "center"); return; }
       S.quizSent = true; S.sentAt = Date.now(); QFB = t("Score: ","Puan: ") + quizStats().score + " / " + QUIZ.length + ". " + t("The explanations are under each question. The result card is below.","Açıklamalar her sorunun altında. Sonuç kartı aşağıda."); after(6); see("#rcard"); return;
     case "vm":
       var side = el.dataset.side, vid = +el.dataset.id; if (S.vocab.indexOf(vid) >= 0) return;
@@ -1108,7 +1162,7 @@ document.addEventListener("pointermove", function(e){
   if (c) setPx(+c.dataset.i, paintVal);
 });
 ["pointerup","pointercancel"].forEach(function(n){ document.addEventListener(n, function(){ painting = false; }); });
-window.addEventListener("resize", function(){ drawScope(); drawSer(); drawWave(); });
+window.addEventListener("resize", function(){ drawScope(); drawSer(); drawWave(); drawCable(CAB.t0 ? performance.now() : 0); });
 
 /* ---------- INIT ---------- */
 $("sections").innerHTML = SECS.map(function(_, i){ return '<section id="st-' + i + '"></section>'; }).join("");
@@ -1117,6 +1171,7 @@ if (["01","led","volt"].indexOf(S.view) < 0) S.view = "01";
 if (!S.mini || typeof S.mini !== "object") S.mini = {};
 if (!S.mini.vid) S.mini.vid = {};
 if (!S.mini.siz) S.mini.siz = {};
+if (S.qv !== 2) { var oq = S.quiz || {}, nq = {}; Object.keys(oq).forEach(function(k){ k = +k; if (k < 3) nq[k] = oq[k]; else if (k > 3 && k !== 5 && k !== 7) nq[k - 1] = oq[k]; }); S.quiz = nq; S.qv = 2; }
 S.vocab = (Array.isArray(S.vocab) ? S.vocab : []).filter(function(j){ return j >= 0 && j < VOCAB.length; });
 upd();
 renderAll();

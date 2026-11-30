@@ -365,7 +365,7 @@ var LVG = [
   ["We bring the rover to the beacon. One Forward moves it one square.", "Aracı vericiye götürüyoruz. Bir İleri, aracı bir kare ilerletir."],
   ["Let's hunt a bug. This list should bring the rover to the beacon. One step is missing. To put a block in the middle: first we tap a block in the list. The new block goes in front of it.", "Hata avlıyoruz. Bu liste aracı vericiye götürmeliydi. Bir adım eksik. Araya blok eklemek için önce listede bir bloğa dokunuyoruz: yeni blok onun önüne girer."],
   ["The way is long and we have only 5 slots. Repeat ×4 does the next step 4 times.", "Yol uzun ve listede yalnız 5 yerimiz var. Tekrarla ×4, sonraki adımı 4 kez yapar."],
-  ["Extra task, if there is time. Rocks and a pond. We plan the whole way first, then we press Run.", "Ek görev: zaman kalırsa. Kayalar ve bir gölet var. Önce bütün yolu planlıyoruz, sonra Çalıştır'a basıyoruz."]
+  ["Extra task. Rocks and a pond. We plan the whole way first, then we press Run.", "Ek görev. Kayalar ve bir gölet var. Önce bütün yolu planlıyoruz, sonra Çalıştır'a basıyoruz."]
 ];
 var CMD = {F:["Forward","İleri","fwd"], L:["Turn left","Sola dön","left"], R:["Turn right","Sağa dön","right"], "2":["Repeat ×2","Tekrarla ×2","rep"], "3":["Repeat ×3","Tekrarla ×3","rep"], "4":["Repeat ×4","Tekrarla ×4","rep"]};
 var DX = [0,1,0,-1], DY = [-1,0,1,0];
@@ -390,7 +390,7 @@ function r1(){
   var v = S.rv, lv = v.lv, Lv = LV[lv], prog = curProg(), locked = lv === 1 && !v.aha, i, h = head(1, 10, t("Let's drive the rover to the beacon", "Keşif aracını vericiye götürüyoruz"));
   h += '<p class="lead">' + (S.lang === "tr" ? Term("algorithm", "algoritma") : "An " + term("algorithm", "algoritma")) + t(" is a list of exact steps for a task. Here the task is: reach the beacon. We write the steps. The rover follows them.", ", bir iş için yazılmış kesin adımların listesidir. Buradaki iş: vericiye ulaşmak. Adımları biz yazıyoruz. Araç onları izliyor.") + '</p>';
   if (T.startMsg) h += '<p class="fb ok" id="startMsg" role="status">' + t("Timer started. Let's begin with the first task.", "Süre başladı. İlk görevle başlıyoruz.") + '</p>';
-  h += job(t("We finish levels 1, 2 and 3. The fourth one is an extra task, if there is time.", "Seviye 1, 2 ve 3'ü bitiriyoruz. Dördüncüsü ek görev: zaman kalırsa."));
+  h += job(t("We finish levels 1, 2 and 3. The fourth one is an extra task.", "Seviye 1, 2 ve 3'ü bitiriyoruz. Dördüncüsü ek görev."));
   h += '<div class="duo"><div id="rwrap">' + (busy === 1 ? '<div class="runbar"><span>' + t("The rover is running the list.", "Araç listeyi çalıştırıyor.") + '</span>' + stopBtn() + '</div>' : '') + fb(1) + '<div class="site" id="rsite">' + mapSVG() + '<div class="legend"><span><i style="background:#f26b1d"></i>' + t("rover (keşif aracı)", "keşif aracı (rover)") + '</span><span><i style="background:#f7c948"></i>' + t("beacon (verici)", "verici (beacon)") + '</span><span><i style="background:#7d8aa3"></i>' + t("rock (kaya)", "kaya (rock)") + '</span>' + (Lv.pond.length ? '<span><i style="background:#2a6fb0"></i>' + t("pond (gölet)", "gölet (pond)") + '</span>' : '') + '</div></div></div><div class="ctl">';
   h += '<div class="lvs" role="group" aria-label="' + t("Levels", "Seviyeler") + '">';
   for (i = 0; i < 4; i++) h += '<button class="btn" data-act="lv" data-i="' + i + '" aria-pressed="' + (i === lv) + '"' + (i > 0 && !v.ok[i - 1] ? " disabled" : "") + '>' + (v.ok[i] ? ico("ok", 14) : "") + (i === 3 ? t("Extra", "Ek") : t("Level ", "Seviye ") + (i + 1)) + '</button>';
