@@ -608,6 +608,7 @@ function cevapTemiz(c) {
     return { id: String(x.id == null ? "" : x.id).slice(0, 24), secilen: s, dogru: !!x.dogru, sure_ms: Math.max(0, Math.min(3600000, Math.round(Number(x.sure_ms) || 0))) };
   });
 }
+var SONUC_DINLE = [];
 /* bir sonucu kaydeder: cihazdaki deneme sayacı, en iyi sonuç, kuyruk, gönderim */
 function kaydet(o, ders, bolum, r) {
   var y = yer(), k = kAnahtar(o, ders, bolum), e = y.k[k] && typeof y.k[k] === "object" ? y.k[k] : { d: 0 };
@@ -620,6 +621,7 @@ function kaydet(o, ders, bolum, r) {
   var satir = { id: uuid(), ad_soyad: o.ad, sinif: o.sinif, ders: ders, bolum: bolum, deneme: Math.min(999, e.d), puan: Math.max(0, Math.min(100000, Math.round(r.puan))),
     dogru: r.dogru, toplam: r.toplam, sure_ms: Math.max(0, Math.min(36000000, Math.round(r.sure_ms || 0))), cevaplar: cevapTemiz(r.cevaplar), cihaz: String(y.cihaz).slice(0, 40) };
   if (ayar()) { kuyrugaEkle(satir); gonder(); }
+  SONUC_DINLE.forEach(function (fn) { try { fn({ ders: ders, bolum: bolum, puan: satir.puan, dogru: r.dogru, toplam: r.toplam }); } catch (e2) {} });   /* LMS köprüsü kancası */
   return satir;
 }
 
@@ -1173,7 +1175,7 @@ function kapaliCiz() {
 }
 function kapaliBak() {
   var ders = dersNo();
-  if (!ayar() || !ders || !doc.body || kok.classList.contains("ogretmen") || /[?&]ogretmen\b/.test(location.search)) return;
+  if (!ayar() || !ders || !doc.body || window.BT_LMS === true || kok.classList.contains("ogretmen") || /[?&]ogretmen\b/.test(location.search)) return;
   rpc("acik_dersler", {}).then(function (r) {
     if (!r || typeof r !== "object" || !Array.isArray(r.acik)) return;       /* cevap yok: olduğu gibi kalır */
     var kapali = r.ayarli === true && r.acik.indexOf(ders) < 0;
@@ -1256,6 +1258,21 @@ window.BolumTesti = {
     canliDur();
     if (T) kapat(); else kartlar(true);
   },
+  /* LMS köprüsü (SCORM paketi): ad LMS'ten gelir, öğrenci yazmaz; sınıf yine listeden bir kez seçilir.
+     Aynı ad zaten kayıtlıysa sınıf korunur. Başka ad kayıtlıysa kimlik bu adla yeniden yazılır.
+     sinif (isteğe bağlı): LMS'te bu öğrenci için saklanan sınıf; yalnız kayıtlı sınıf yoksa ve listede varsa kullanılır. Dönen: true / false. */
+  kimlikAd: function (ad, sinif) {
+    try {
+      ad = adDuzelt(ad); if (ad.length < 3) return false;
+      var h = hamOgr(), y = yer();
+      if (!y.sinifSoruldu) { y.sinifSoruldu = 1; yaz(K_YER, y); }                 /* açılışta "sınıf listesi yenilendi" penceresi çıkmasın */
+      sinif = sinif != null ? sinifDuzelt(sinif) : "";
+      if (h && adSade(h.ad) === adSade(ad) && (sinifDuzelt(h.sinif) || !sinif)) return true;
+      return yaz(K_OGR, { ad: ad, sinif: sinif });
+    } catch (e) { return false; }
+  },
+  /* her kaydedilen sonuçta çağrılır: fn({ders, bolum, puan, dogru, toplam}); bolum 0 = ders sonu testi */
+  sonucDinle: function (fn) { if (typeof fn === "function") SONUC_DINLE.push(fn); },
   ogrenci: function () { return ogrenci(); },
   bekleyen: function () { return kuyruk().length; },
   askida: function () { var a = yer().askida; return Array.isArray(a) ? a.length : 0; },
