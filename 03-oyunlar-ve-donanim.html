@@ -238,8 +238,856 @@ summary{cursor:pointer;font-size:16px;font-weight:800;color:var(--ink);min-heigh
   .lead{font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.bt-kutu:empty{display:none}
 </style>
-<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}html:not(.ogretmen) .yeni-sinif{display:none!important}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script></head>
+<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}html:not(.ogretmen) .yeni-sinif{display:none!important}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script><style id="bt-stil">/* Bölüm sonu testi: Bit Ustası görünümü. Bütün sınıflar bt- ile başlar; dersin kendi stiliyle çakışmaz. */
+.bt-kutu:empty{display:none}
+.bt-kutu{margin:22px 0 6px}
+.bt-kart,.bt-ortu{--bt-ink:#f6f3ff;--bt-mute:#c4bde6;--bt-dim:#958cc6;--bt-line:#3d3570;--bt-amb:#ffc93c;--bt-mint:#3ff0a8;--bt-coral:#ff6f61;--bt-sky:#5cc8ff;--bt-sans:"Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;--bt-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font:17px/1.5 var(--bt-sans);color:var(--bt-ink);text-align:left;letter-spacing:0;text-transform:none}
+.bt-kart *,.bt-ortu *{box-sizing:border-box}
+.bt-kart{box-sizing:border-box;display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(165deg,#4a3713 0,#2a2148 46%,#1f1940 100%);border:2px solid #a07a1c;border-bottom-width:6px;border-radius:18px;padding:14px 16px;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.bt-kart-l{display:flex;gap:5px;flex:0 0 auto}
+.bt-kart-l i{width:15px;height:15px;border-radius:50%;background:#16112d;border:2px solid #6f64ad}
+.bt-kart-l i.on{background:radial-gradient(circle at 42% 38%,#fffef2 0,#ffe36b 35%,#ffae22 80%);border-color:#fff1b8;box-shadow:0 0 10px rgba(255,201,60,.9)}
+.bt-kart-m{flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:1px}
+.bt-kart-b{font:900 21px/1.2 var(--bt-sans);color:#fff}
+.bt-kart-a{font:700 16px/1.35 var(--bt-sans);color:#efeaff}
+.bt-kart-k{font:700 15px/1.35 var(--bt-sans);color:var(--bt-mute)}
+.bt-kart-k .bt-iyi{color:var(--bt-mint)}
+
+.bt-key{-webkit-appearance:none;appearance:none;margin:0;background:#2d2659;color:var(--bt-ink);border:2px solid #5a4fa0;border-bottom-width:5px;border-radius:10px;min-height:48px;min-width:48px;padding:6px 14px;font:800 16px/1.2 var(--bt-sans);display:inline-flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation;cursor:pointer;text-transform:none;letter-spacing:0;text-decoration:none;box-shadow:none;width:auto}
+.bt-key:active{transform:translateY(3px);border-bottom-width:2px}
+.bt-key.bt-go{background:var(--bt-amb);color:#1f1638;border-color:#b98309}
+.bt-key.bt-big{min-height:58px;font-size:19px;padding:8px 26px}
+.bt-key[aria-pressed=true]{background:var(--bt-ink);color:#1f1638;border-color:#a99fe0}
+.bt-key[disabled]{opacity:.55;cursor:default;transform:none;border-bottom-width:5px}
+.bt-link{-webkit-appearance:none;appearance:none;background:none;border:0;margin:0;padding:0 6px;min-height:44px;min-width:44px;font:800 16px/1.2 var(--bt-sans);color:var(--bt-sky);text-decoration:underline;cursor:pointer;text-transform:none;letter-spacing:0}
+.bt-key:focus-visible,.bt-link:focus-visible,.bt-lamba:focus-visible,.bt-sec:focus-visible,.bt-in:focus-visible{outline:3px solid var(--bt-sky);outline-offset:2px}
+
+html.bt-acik,html.bt-acik body{overflow:hidden!important}
+.bt-ortu{position:fixed;inset:0;z-index:2147483000;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#120e24 radial-gradient(ellipse 110% 620px at 50% -180px,#47398a 0,#241c4a 46%,#120e24 100%) no-repeat}
+.bt-ic{max-width:860px;margin:0 auto;padding:10px 14px 28px;min-height:100%}
+.bt-ust{display:flex;align-items:center;gap:8px;min-height:52px;margin-bottom:8px}
+.bt-marka{font:900 20px/1.15 var(--bt-sans);color:#fff;min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
+.bt-marka span{color:var(--bt-amb)}
+.bt-kim{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font:800 16px/1.3 var(--bt-sans);color:var(--bt-mute);background:#19142f;border:2px solid var(--bt-line);border-radius:12px;padding:2px 12px;margin:0 0 12px;min-height:48px}
+.bt-kim .bt-kimad{color:#fff;overflow-wrap:anywhere}
+.bt-pan{background:linear-gradient(#2c2558,#1a1536);border:2px solid #4b418a;border-radius:20px;padding:18px 16px;box-shadow:0 22px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+.bt-h{font:900 clamp(28px,6vw,44px)/1.05 var(--bt-sans);color:var(--bt-amb);text-shadow:0 0 30px rgba(255,201,60,.35);margin:0 0 4px;letter-spacing:-.02em}
+.bt-h2{font:900 22px/1.2 var(--bt-sans);color:#fff;margin:0 0 8px}
+.bt-p{font:500 17px/1.5 var(--bt-sans);color:#e3def8;margin:0 0 10px}
+.bt-p.bt-kucuk{font-size:15px;color:var(--bt-mute)}
+.bt-satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bt-orta{justify-content:center}
+.bt-form{display:grid;gap:12px;margin:12px 0 14px}
+.bt-lab{display:grid;gap:4px;font:800 15px/1.3 var(--bt-sans);color:var(--bt-mute)}
+.bt-in{-webkit-appearance:none;appearance:none;display:block;margin:0;min-height:50px;width:100%;max-width:420px;border:2px solid #5a4fa0;border-radius:10px;background:#0f0b21;color:#fff;font:700 18px/1.2 var(--bt-sans);padding:8px 12px;text-transform:none;letter-spacing:0;box-shadow:none}
+.bt-in::placeholder{color:#8a81bb;opacity:1}
+.bt-in.bt-kisa{max-width:160px}
+.bt-uyari{font:800 16px/1.4 var(--bt-sans);color:#ffd5cf;min-height:22px;margin:0 0 8px}
+.bt-ayarlar{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 16px}
+
+.bt-hud{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px 16px}
+.bt-hm .bt-hb{display:block;font:900 20px/1.15 var(--bt-sans);color:#fff;overflow-wrap:anywhere}
+.bt-hm .bt-hs{font:700 15px/1.3 var(--bt-sans);color:var(--bt-mute)}
+.bt-alev{display:flex;align-items:center;gap:6px;min-width:84px}
+.bt-alev svg{width:30px;height:38px;overflow:visible;transition:transform .2s}
+.bt-alev .bt-an{font:900 26px/1 var(--bt-sans);color:#fff;font-variant-numeric:tabular-nums;display:block}
+.bt-alev .bt-ak,.bt-skor .bt-ak{display:block;font:700 13px/1.2 var(--bt-sans);color:var(--bt-mute)}
+.bt-alev .bt-fo{fill:none;stroke:#5a4fa0;stroke-width:2}
+.bt-alev .bt-fi{fill:none}
+.bt-alev.s1 .bt-fo{fill:#ff9a3d;stroke:#ffbf7a}
+.bt-alev.s1 .bt-fi{fill:#ffdf5a}
+.bt-alev.s3 svg{transform:scale(1.14)}
+.bt-alev.s3 .bt-fo{fill:#ff5f2b;stroke:#ff9a6b}
+.bt-alev.s3 .bt-fi{fill:#ffe98a}
+.bt-alev.s6 svg{transform:scale(1.3)}
+.bt-alev.s6 .bt-fo{fill:#ff2f6d;stroke:#ff8fb0}
+.bt-alev.s6 .bt-fi{fill:#fff6c4}
+.bt-alev .bt-fl{transform-box:view-box;transform-origin:20px 46px}
+.bt-alev.s1 .bt-fl{animation:bt-flk .55s ease-in-out infinite alternate}
+@keyframes bt-flk{from{transform:scale(1,1)}to{transform:scale(.93,1.07)}}
+.bt-mx{font:900 14px/1.3 var(--bt-sans);background:var(--bt-coral);color:#fff;border-radius:6px;padding:1px 6px}
+.bt-mx:empty{display:none}
+.bt-skor{text-align:right}
+.bt-skor .bt-sn{font:900 30px/1 var(--bt-sans);color:#fff;font-variant-numeric:tabular-nums;display:block}
+.bt-cubuk{position:relative;height:16px;border-radius:8px;background:#0e0a1f;border:2px solid var(--bt-line);overflow:hidden;margin-top:8px}
+.bt-cubuk i{position:absolute;inset:0;background:linear-gradient(90deg,#3ff0a8,#ffc93c);transform-origin:0 50%}
+.bt-cubuk.bt-az i{background:var(--bt-coral)}
+.bt-cubuk.bt-kapali i{background:#2c2558}
+.bt-cizgi{display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 15px/1.3 var(--bt-sans);color:var(--bt-mute);margin:5px 2px 10px;min-height:22px}
+.bt-nokta{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.bt-nokta i{width:13px;height:13px;border-radius:50%;border:2px solid #5a4fa0;background:#16112d}
+.bt-nokta i.ok{background:var(--bt-mint);border-color:#b8ffe0}
+.bt-nokta i.bad{background:var(--bt-coral);border-color:#ffc2bb}
+.bt-nokta i.cur{border-color:var(--bt-amb);box-shadow:0 0 0 2px rgba(255,201,60,.35)}
+
+.bt-sahne{display:grid;gap:12px}
+.bt-soru{background:#19142f;border:2px solid var(--bt-line);border-radius:18px;padding:14px 16px;text-align:center}
+.bt-soru .bt-st{font:800 15px/1.3 var(--bt-sans);color:var(--bt-mute);display:block;margin-bottom:4px}
+.bt-soru .bt-sm{font:800 clamp(20px,3.6vw,26px)/1.3 var(--bt-sans);color:#fff;display:block;overflow-wrap:anywhere}
+.bt-secenek{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bt-secenek.bt-dy{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bt-sec{-webkit-appearance:none;appearance:none;margin:0;min-height:68px;border-radius:16px;border:2px solid #5a4fa0;border-bottom-width:7px;background:#2d2659;color:var(--bt-ink);font:800 19px/1.25 var(--bt-sans);padding:10px 12px;touch-action:manipulation;cursor:pointer;text-align:center;overflow-wrap:anywhere;text-transform:none;letter-spacing:0;width:auto}
+.bt-sec:active{transform:translateY(3px);border-bottom-width:4px}
+.bt-sec.ok{background:var(--bt-mint);color:#082418;border-color:#1c9e68}
+.bt-sec.bad{background:var(--bt-coral);color:#2b0d09;border-color:#b9473c}
+.bt-sec[disabled]{cursor:default;transform:none;border-bottom-width:7px}
+.bt-sec[disabled]:not(.ok):not(.bad){opacity:.6}
+
+.bt-pano{position:relative;background:linear-gradient(#2c2558,#1a1536);border:2px solid #4b418a;border-radius:20px;padding:12px 6px 10px;box-shadow:0 22px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);transition:border-color .2s,box-shadow .2s}
+.bt-pano.win{border-color:var(--bt-mint);box-shadow:0 0 0 3px rgba(63,240,168,.28),0 22px 50px rgba(0,0,0,.45)}
+.bt-pano.miss{border-color:var(--bt-coral)}
+.bt-lambalar{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));max-width:720px;margin:0 auto}
+.bt-lamba{-webkit-appearance:none;appearance:none;background:none;border:0;border-radius:12px;margin:0;padding:2px 0 4px;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;gap:3px;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer;width:auto}
+div.bt-lamba{cursor:default}
+.bt-lamba .bt-pv{font:900 clamp(13px,3.4vw,19px)/1.35 var(--bt-sans);color:var(--bt-dim);font-variant-numeric:tabular-nums}
+.bt-lamba .bt-amp{display:block;width:clamp(26px,8.4vw,58px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 42% 38%,#2a2250 0,#16112d 60%);border:clamp(3px,.9vw,6px) solid #3a3168;outline:2px solid #6f64ad;outline-offset:-2px;transition:box-shadow .18s}
+.bt-lamba.on .bt-amp{background:radial-gradient(circle at 44% 40%,#fffef2 0,#ffe36b 33%,#ffae22 78%,#ee7a00 100%);box-shadow:0 0 18px 4px rgba(255,201,60,.6)}
+.bt-lamba .bt-tel{display:block;width:4px;height:10px;background:#3d3570;border-radius:2px}
+.bt-lamba.on .bt-tel{background:var(--bt-amb);box-shadow:0 0 8px rgba(255,201,60,.85)}
+.bt-lamba .bt-anah{display:block;position:relative;width:clamp(22px,6vw,38px);height:clamp(26px,7vw,44px);border-radius:8px;background:#110d25;border:2px solid #4f4590}
+.bt-lamba .bt-anah i{position:absolute;left:50%;bottom:22%;width:38%;height:38%;margin-left:-19%;border-radius:50%;background:#d2cbf2;transition:bottom .12s}
+.bt-lamba.on .bt-anah i{bottom:50%;background:var(--bt-amb)}
+.bt-lamba .bt-bd{font:800 clamp(18px,4.6vw,26px)/1.25 var(--bt-mono);color:#6f66a3}
+.bt-lamba.on .bt-bd,.bt-lamba.on .bt-pv{color:var(--bt-amb)}
+.bt-lamba.fix{background:rgba(255,111,97,.13);box-shadow:inset 0 0 0 2px rgba(255,111,97,.75)}
+.bt-sars{animation:bt-sh .38s}
+@keyframes bt-sh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.bt-toplam{text-align:center;font:800 18px/1.35 var(--bt-sans);color:var(--bt-mute);font-variant-numeric:tabular-nums;margin-top:8px;min-height:26px;overflow-wrap:anywhere}
+.bt-toplam b{font:900 26px/1 var(--bt-sans);color:#fff}
+.bt-sayi{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.bt-sayi .bt-in{max-width:220px;text-align:center;font:900 28px/1.1 var(--bt-sans);min-height:58px;font-variant-numeric:tabular-nums}
+
+.bt-kod{margin:0;background:#0b0818;border:2px solid var(--bt-line);border-radius:16px;padding:14px 16px;overflow-x:auto;text-align:left;font:700 clamp(15px,3.6vw,20px)/1.7 var(--bt-mono);color:#e9e4ff;white-space:pre;tab-size:4}
+.bt-kod code{font:inherit;color:inherit;background:none;padding:0;border:0}
+.bt-bosluk{display:inline-block;min-width:4.5em;text-align:center;border:2px dashed var(--bt-amb);border-radius:8px;padding:0 8px;margin:0 2px;color:var(--bt-amb);background:rgba(255,201,60,.1);line-height:1.45}
+.bt-bosluk.bos{color:transparent}
+.bt-bosluk.ok{border-style:solid;border-color:var(--bt-mint);color:var(--bt-mint);background:rgba(63,240,168,.12)}
+.bt-bosluk.bad{border-style:solid;border-color:var(--bt-coral);color:var(--bt-coral);background:rgba(255,111,97,.12)}
+.bt-sec.bt-mono{font:800 19px/1.25 var(--bt-mono);min-height:56px}
+.bt-secenek.bt-kodsec{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bt-sec[aria-pressed=true]{background:var(--bt-ink);color:#1f1638;border-color:#a99fe0}
+.bt-esle{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 14px}
+.bt-esk{display:grid;gap:10px;align-content:start}
+.bt-es{-webkit-appearance:none;appearance:none;margin:0;width:100%;min-height:60px;display:flex;align-items:center;gap:8px;text-align:left;border-radius:14px;border:2px solid #5a4fa0;border-bottom-width:6px;background:#2d2659;color:var(--bt-ink);font:800 17px/1.25 var(--bt-sans);padding:8px 10px;touch-action:manipulation;cursor:pointer;text-transform:none;letter-spacing:0;--bt-r:#5a4fa0}
+.bt-es:active{transform:translateY(3px);border-bottom-width:3px}
+.bt-es .bt-esn{flex:0 0 28px;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:900 15px/1 var(--bt-sans);background:#16112d;border:2px solid var(--bt-r);color:#fff}
+.bt-es .bt-esm{min-width:0;overflow-wrap:anywhere}
+.bt-es .bt-esm[lang=en]{font-family:var(--bt-mono)}
+.bt-es .bt-esd{color:#2b0d09;font-weight:900;white-space:nowrap}
+.bt-r0{--bt-r:#ffc93c}.bt-r1{--bt-r:#5cc8ff}.bt-r2{--bt-r:#ff5fa2}.bt-r3{--bt-r:#3ff0a8}.bt-r4{--bt-r:#c9a2ff}.bt-r5{--bt-r:#ff9a3d}
+.bt-es.bagli{border-color:var(--bt-r)}
+.bt-es.bagli .bt-esn{background:var(--bt-r);color:#16112d}
+.bt-es.secili{background:var(--bt-ink);color:#1f1638;border-color:#a99fe0}
+.bt-es.ok{background:var(--bt-mint);color:#082418;border-color:#1c9e68}
+.bt-es.bad{background:var(--bt-coral);color:#2b0d09;border-color:#b9473c}
+.bt-es[disabled]{cursor:default;transform:none;border-bottom-width:6px}
+
+.bt-geri{position:relative;min-height:96px;background:#0f0b21;border:2px solid var(--bt-line);border-radius:16px;padding:10px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.bt-geri:empty{display:none}
+.bt-gt{font:900 22px/1.25 var(--bt-sans)}
+.bt-geri.ok .bt-gt{color:var(--bt-mint)}
+.bt-geri.bad .bt-gt{color:var(--bt-coral)}
+.bt-gt .bt-pts{color:#fff;background:rgba(63,240,168,.22);border-radius:7px;padding:0 7px}
+.bt-gd{font:800 18px/1.35 var(--bt-sans);color:#fff;overflow-wrap:anywhere}
+.bt-gd b{color:var(--bt-amb)}
+.bt-ga{font:700 16px/1.4 var(--bt-sans);color:#ffd5cf;overflow-wrap:anywhere}
+.bt-kontrol{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:58px;align-items:center}
+.bt-cik{background:#19142f;border:2px solid var(--bt-coral);border-radius:14px;padding:10px 14px;margin:0 0 12px;font:800 16px/1.4 var(--bt-sans);color:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+
+.bt-sonuc{text-align:center}
+.bt-sonuc .bt-kisi{font:900 24px/1.2 var(--bt-sans);color:#fff;overflow-wrap:anywhere}
+.bt-sonuc .bt-kisi span{color:var(--bt-mute);font-weight:800}
+.bt-rak{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.bt-rak div{background:#0f0b21;border:2px solid var(--bt-line);border-radius:14px;padding:10px 6px}
+.bt-rak .bt-rn{display:block;font:900 clamp(26px,6vw,38px)/1.1 var(--bt-sans);color:var(--bt-amb);font-variant-numeric:tabular-nums}
+.bt-rak .bt-rk{display:block;font:700 14px/1.3 var(--bt-sans);color:var(--bt-mute)}
+.bt-durum{display:inline-flex;align-items:center;gap:8px;font:800 16px/1.35 var(--bt-sans);border-radius:999px;padding:6px 14px;margin:2px 0 12px;background:#19142f;border:2px solid var(--bt-line);color:var(--bt-mute)}
+.bt-durum::before{content:"";flex:0 0 10px;width:10px;height:10px;border-radius:50%;background:var(--bt-dim)}
+.bt-durum.ok{color:var(--bt-mint);border-color:#1c9e68}
+.bt-durum.ok::before{background:var(--bt-mint);box-shadow:0 0 8px var(--bt-mint)}
+.bt-durum.bek{color:var(--bt-amb);border-color:#b98309}
+.bt-durum.bek::before{background:var(--bt-amb)}
+.bt-tarih{font:700 14px/1.3 var(--bt-sans);color:var(--bt-dim);margin:0 0 10px}
+
+@media (max-width:560px){
+  .bt-secenek{grid-template-columns:1fr}
+  .bt-secenek.bt-dy{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bt-ic{padding:8px 10px 24px}
+  .bt-pan{padding:14px 12px}
+  .bt-hud{gap:6px 10px}
+  .bt-alev{min-width:0}
+  .bt-skor .bt-sn{font-size:26px}
+  .bt-kart .bt-key{flex:1 1 100%}
+  .bt-secenek.bt-kodsec{grid-template-columns:1fr}
+  .bt-esle{gap:8px}
+  .bt-es{font-size:15px;padding:6px 7px;gap:6px}
+  .bt-es .bt-esn{flex-basis:24px;width:24px;height:24px;font-size:13px}
+}
+@media (max-width:380px){.bt-pano{margin-left:-10px;margin-right:-10px;border-left:0;border-right:0;border-radius:0;padding-left:4px;padding-right:4px}}
+@media (prefers-reduced-motion:reduce){.bt-kart *,.bt-ortu,.bt-ortu *,.bt-ortu *::before,.bt-ortu *::after{animation:none!important;transition:none!important}}
+</style><script>window.BT_AYAR={"url":"","anahtar":""}</script><script type="application/json" id="bt-banka">{"ders":"03","bolumler":[{"no":1,"ad":{"tr":"Bir saniyede kaç resim?","en":"How many pictures in one second?"},"sorular":[{"id":"03-1-1","tur":"secmeli","soru":{"tr":"60 fps ne demektir?","en":"What does 60 fps mean?"},"secenekler":[{"tr":"Bir saniyede 60 kare","en":"60 frames in one second"},{"tr":"Ekranda 60 piksel","en":"60 pixels on the screen"},{"tr":"60 saniyede bir kare","en":"One frame in 60 seconds"},{"tr":"60 oyuncu","en":"60 players"}],"dogru":0,"aciklama":{"tr":"Fps, bir saniyede çizilen kare sayısıdır; buna kare hızı denir.","en":"Fps is the number of frames drawn in one second; we call it the frame rate."}},{"id":"03-1-2","tur":"secmeli","soru":{"tr":"Hangi kare hızında hareket en akıcı görünür?","en":"At which frame rate does the movement look the smoothest?"},"secenekler":[{"tr":"60 fps","en":"60 fps"},{"tr":"30 fps","en":"30 fps"},{"tr":"15 fps","en":"15 fps"}],"dogru":0,"aciklama":{"tr":"Saniyede ne kadar çok kare gelirse hareket o kadar akıcı görünür.","en":"The more frames we get every second, the smoother the movement looks."}},{"id":"03-1-3","tur":"dy","soru":{"tr":"Ekranımızdaki resim gerçekten hareket eder.","en":"The picture on our screen really moves."},"dogru":false,"aciklama":{"tr":"Hiçbir şey hareket etmez; bilgisayar tekrar tekrar yeni bir resim çizer.","en":"Nothing moves; the computer draws a new picture again and again."}},{"id":"03-1-4","tur":"sayi","soru":{"tr":"60 Hz'lik bir monitör bir saniyede en çok kaç resim gösterir?","en":"How many pictures can a 60 Hz monitor show in one second, at most?"},"dogru":60,"aciklama":{"tr":"Hz, monitörün bir saniyede kaç kez yeni resim gösterdiğini söyler.","en":"Hz tells us how many times the monitor shows a new picture in one second."}},{"id":"03-1-5","tur":"sayi","soru":{"tr":"1 saniye kaç milisaniyedir (ms)?","en":"How many milliseconds (ms) are in 1 second?"},"dogru":1000,"aciklama":{"tr":"1 saniye = 1000 ms.","en":"1 second = 1000 ms."}},{"id":"03-1-6","tur":"eslestir","soru":{"tr":"Her İngilizce kelimeyi Türkçesiyle eşleştirelim.","en":"Let's match each English word with the Turkish word."},"ciftler":[["frame","kare"],["frame rate","kare hızı"],["smooth","akıcı"]],"aciklama":{"tr":"Tek bir resim kare, saniyedeki kare sayısı kare hızıdır.","en":"One picture is a frame, and the number of frames in one second is the frame rate."}}]},{"no":2,"ad":{"tr":"Pikselleri kim boyuyor?","en":"Who paints the pixels?"},"sorular":[{"id":"03-2-1","tur":"dy","soru":{"tr":"Ekran kartı her karede her piksel için bir renk seçer.","en":"The graphics card chooses a colour for every pixel in every frame."},"dogru":true,"aciklama":{"tr":"Pikselleri boyamak ekran kartının işidir ve her karede yeniden yapılır.","en":"Painting the pixels is the job of the graphics card, and it does it again in every frame."}},{"id":"03-2-2","tur":"secmeli","soru":{"tr":"Hangisinde bir karede en çok piksel vardır?","en":"Which one has the most pixels in one frame?"},"secenekler":[{"tr":"720p","en":"720p"},{"tr":"4K","en":"4K"},{"tr":"1440p","en":"1440p"},{"tr":"1080p","en":"1080p"}],"dogru":1,"aciklama":{"tr":"4K'da bir karede 8 milyondan fazla piksel vardır.","en":"At 4K one frame has more than 8 million pixels."}},{"id":"03-2-3","tur":"sayi","soru":{"tr":"4K'da, 1080p'nin kaç katı piksel vardır?","en":"How many times more pixels does 4K have than 1080p?"},"dogru":4,"aciklama":{"tr":"4K iki kat geniş ve iki kat yüksektir: 2 × 2 = 4.","en":"4K is two times wider and two times higher: 2 × 2 = 4."}},{"id":"03-2-4","tur":"secmeli","soru":{"tr":"Ekran kartı pikselleri neden bu kadar hızlı boyar?","en":"Why can the graphics card paint the pixels so fast?"},"secenekler":[{"tr":"Piksellerin yarısını atlar","en":"It skips half of the pixels"},{"tr":"Binlerce basit çekirdeği aynı anda boyar","en":"Thousands of simple cores paint at the same time"},{"tr":"Tek bir çok hızlı çekirdeği vardır","en":"It has one very fast core"}],"dogru":1,"aciklama":{"tr":"Her piksel tek başına boyanabilir; bu yüzden iş binlerce çekirdeğe paylaştırılır.","en":"Every pixel can be painted alone, so the work is shared between thousands of cores."}},{"id":"03-2-5","tur":"secmeli","soru":{"tr":"Bir işlemcide yaklaşık kaç çekirdek olur?","en":"About how many cores does a CPU have?"},"secenekler":[{"tr":"Milyonlarca","en":"Millions"},{"tr":"4–16","en":"4–16"},{"tr":"Binlerce","en":"Thousands"}],"dogru":1,"aciklama":{"tr":"İşlemcide az sayıda ama hızlı ve yetenekli çekirdek vardır.","en":"A CPU has a few cores, but they are fast and clever."}},{"id":"03-2-6","tur":"secmeli","soru":{"tr":"Çözünürlüğü yükseltirsek ne artar?","en":"We choose a higher resolution. What goes up?"},"secenekler":[{"tr":"Bir karedeki piksel sayısı","en":"The number of pixels in one frame"},{"tr":"Monitörün boyu","en":"The size of the monitor"},{"tr":"RAM miktarı","en":"The amount of RAM"}],"dogru":0,"aciklama":{"tr":"Çözünürlük, bir karede kaç piksel olduğunu söyler.","en":"Resolution tells us how many pixels are in one frame."}}]},{"no":3,"ad":{"tr":"Dokular ve VRAM","en":"Textures and VRAM"},"sorular":[{"id":"03-3-1","tur":"secmeli","soru":{"tr":"Doku (texture) nedir?","en":"What is a texture?"},"secenekler":[{"tr":"Bir fare türü","en":"A kind of mouse"},{"tr":"Oyunun kayıt dosyası","en":"The save file of the game"},{"tr":"3B bir nesnenin üzerindeki resim","en":"The picture on a 3D object"},{"tr":"Oyunun müziği","en":"The music of the game"}],"dogru":2,"aciklama":{"tr":"Doku, nesnenin üzerindeki resimdir: kutuda tahta, zeminde çimen.","en":"A texture is the picture on an object: wood on a box, grass on the ground."}},{"id":"03-3-2","tur":"secmeli","soru":{"tr":"VRAM nedir?","en":"What is VRAM?"},"secenekler":[{"tr":"Ekran kartının üzerindeki bellek","en":"The memory on the graphics card"},{"tr":"Monitörün parlaklığı","en":"The brightness of the monitor"},{"tr":"Bir oyun türü","en":"A kind of game"},{"tr":"İnternet hızı","en":"The internet speed"}],"dogru":0,"aciklama":{"tr":"VRAM, ekran kartının kendi belleğidir.","en":"VRAM is the graphics card's own memory."}},{"id":"03-3-3","tur":"dy","soru":{"tr":"Daha yüksek doku kalitesi daha çok VRAM ister.","en":"Higher texture quality needs more VRAM."},"dogru":true,"aciklama":{"tr":"Büyük dokular ekran kartında daha çok bellek ister.","en":"Big textures need more memory on the graphics card."}},{"id":"03-3-4","tur":"secmeli","soru":{"tr":"Dokular karta sığmıyor. Ne yapabiliriz?","en":"The textures do not fit on the card. What can we do?"},"secenekler":[{"tr":"Doku kalitesini düşürürüz","en":"We choose a lower texture quality"},{"tr":"Monitörü kapatırız","en":"We switch the monitor off"},{"tr":"Fareyi değiştiririz","en":"We change the mouse"}],"dogru":0,"aciklama":{"tr":"Daha düşük doku kalitesi daha az VRAM kullanır.","en":"Lower texture quality uses less VRAM."}},{"id":"03-3-5","tur":"sayi","soru":{"tr":"Dokunun kenarını 2 katına çıkarıyoruz. Bellek kaç katına çıkar?","en":"We make the side of a texture 2 times longer. How many times more memory does it need?"},"dogru":4,"aciklama":{"tr":"Hem genişlik hem yükseklik 2 katına çıkar: 2 × 2 = 4.","en":"Both the width and the height become 2 times bigger: 2 × 2 = 4."}}]},{"no":4,"ad":{"tr":"RAM'i kim kullanıyor?","en":"Who is using the RAM?"},"sorular":[{"id":"03-4-1","tur":"secmeli","soru":{"tr":"RAM nedir?","en":"What is RAM?"},"secenekler":[{"tr":"Bir ekran kartı türü","en":"A kind of graphics card"},{"tr":"Bilgisayarın geçici belleği","en":"The working memory of the computer"},{"tr":"Ekranın çözünürlüğü","en":"The resolution of the screen"},{"tr":"Bir oyun dosyası","en":"A game file"}],"dogru":1,"aciklama":{"tr":"RAM geçici bellektir; açık programlar orada durur.","en":"RAM is the working memory; the open programs are kept there."}},{"id":"03-4-2","tur":"secmeli","soru":{"tr":"RAM'i neler kullanır?","en":"What uses the RAM?"},"secenekler":[{"tr":"Yalnız oyun","en":"Only the game"},{"tr":"Yalnız ekran kartı","en":"Only the graphics card"},{"tr":"Oyun, işletim sistemi ve açık bütün programlar","en":"The game, the operating system and all open programs"}],"dogru":2,"aciklama":{"tr":"İşletim sistemi ve açık bütün programlar da RAM'dedir.","en":"The operating system and all open programs are in RAM too."}},{"id":"03-4-3","tur":"secmeli","soru":{"tr":"RAM doldu ve oyun donuyor. Bedava çözüm hangisi?","en":"The RAM is full and the game freezes. What is the free solution?"},"secenekler":[{"tr":"Kullanmadığımız programları kapatmak","en":"Closing the programs we do not use"},{"tr":"Çözünürlüğü artırmak","en":"Choosing a higher resolution"},{"tr":"Daha çok sekme açmak","en":"Opening more tabs"}],"dogru":0,"aciklama":{"tr":"Program kapatmak bedavadır ve donmayı durdurur.","en":"Closing programs is free and it stops the freezing."}},{"id":"03-4-4","tur":"dy","soru":{"tr":"Daha çok RAM, oyunu her zaman hızlandırır.","en":"More RAM always makes the game faster."},"dogru":false,"aciklama":{"tr":"Daha çok RAM oyunu hızlandırmaz; yavaşlamayı önler.","en":"More RAM does not make the game faster; it stops it from slowing down."}},{"id":"03-4-5","tur":"secmeli","soru":{"tr":"RAM nerededir?","en":"Where is the RAM?"},"secenekler":[{"tr":"Monitörün içinde","en":"Inside the monitor"},{"tr":"Anakartta","en":"On the motherboard"},{"tr":"Ekran kartının üzerinde","en":"On the graphics card"}],"dogru":1,"aciklama":{"tr":"RAM anakarttadır; VRAM ise ekran kartının üzerindedir.","en":"RAM is on the motherboard; VRAM is on the graphics card."}},{"id":"03-4-6","tur":"dy","soru":{"tr":"SSD, RAM'den daha hızlıdır.","en":"An SSD is faster than RAM."},"dogru":false,"aciklama":{"tr":"SSD, RAM'den çok daha yavaştır; bu yüzden RAM dolunca oyun donar.","en":"An SSD is much slower than RAM, so the game freezes when the RAM is full."}}]},{"no":5,"ad":{"tr":"İşlemci mi, ekran kartı mı?","en":"CPU or graphics card?"},"sorular":[{"id":"03-5-1","tur":"secmeli","soru":{"tr":"Ekran kartı için “bu karede şunları çiz” listesini hangi parça hazırlar?","en":"Which part makes the list “draw these things in this frame” for the graphics card?"},"secenekler":[{"tr":"Fare","en":"The mouse"},{"tr":"İşlemci","en":"The CPU"},{"tr":"Monitör","en":"The monitor"},{"tr":"SSD","en":"The SSD"}],"dogru":1,"aciklama":{"tr":"İşlemci hesaplar ve listeyi hazırlar; ekran kartı çizer.","en":"The CPU calculates and makes the list; the graphics card draws."}},{"id":"03-5-2","tur":"secmeli","soru":{"tr":"Oyunun kare hızını hangi parça belirler?","en":"Which part decides the frame rate of the game?"},"secenekler":[{"tr":"Yavaş olan parça","en":"The slow part"},{"tr":"Hızlı olan parça","en":"The fast part"},{"tr":"Klavye","en":"The keyboard"}],"dogru":0,"aciklama":{"tr":"Kare hızını yavaş olan parça belirler; öbür parça onu bekler.","en":"The slow part decides the frame rate; the other part waits for it."}},{"id":"03-5-3","tur":"secmeli","soru":{"tr":"İşlemci kare başına 25 ms, ekran kartı 8 ms istiyor. Ekran kartını hızlandırırsak fps ne olur?","en":"The CPU needs 25 ms for a frame and the graphics card 8 ms. We make the graphics card faster. What happens to the fps?"},"secenekler":[{"tr":"İki katına çıkar","en":"It doubles"},{"tr":"Yarıya iner","en":"It halves"},{"tr":"Aynı kalır","en":"It stays the same"}],"dogru":2,"aciklama":{"tr":"Yavaş olan işlemcidir; ekran kartı yalnızca daha uzun bekler.","en":"The CPU is the slow part; the graphics card only waits longer."}},{"id":"03-5-4","tur":"secmeli","soru":{"tr":"Grafik ayarlarını düşürdük ve fps arttı. Oyunu yavaşlatan hangisiydi?","en":"We lowered the graphics settings and the fps went up. Which part was slowing the game?"},"secenekler":[{"tr":"Ekran kartı","en":"The graphics card"},{"tr":"İşlemci","en":"The CPU"},{"tr":"Klavye","en":"The keyboard"}],"dogru":0,"aciklama":{"tr":"Grafik ayarları ekran kartının işini azaltır; fps arttıysa yavaş olan oydu.","en":"Graphics settings make less work for the graphics card; if the fps goes up, it was the slow part."}},{"id":"03-5-5","tur":"secmeli","soru":{"tr":"Çok sayıda düşmanın olduğu bir oyunda hangi parçanın işi artar?","en":"In a game with very many enemies, which part gets more work?"},"secenekler":[{"tr":"Monitörün","en":"The monitor"},{"tr":"Güç kaynağının","en":"The power supply"},{"tr":"İşlemcinin","en":"The CPU"}],"dogru":2,"aciklama":{"tr":"Daha çok düşman, daha çok işlemci işi demektir.","en":"More enemies mean more work for the CPU."}},{"id":"03-5-6","tur":"dy","soru":{"tr":"Bir parça yavaşsa öbür parça onu bekler.","en":"If one part is slow, the other part waits for it."},"dogru":true,"aciklama":{"tr":"İşlemci ve ekran kartı işi birbirine teslim etmek zorundadır.","en":"The CPU and the graphics card must pass the work to each other."}}]},{"no":6,"ad":{"tr":"Yükleme ve giriş gecikmesi","en":"Loading and input lag"},"sorular":[{"id":"03-6-1","tur":"secmeli","soru":{"tr":"Oyun dosyaları oynamadığımız zaman nerede durur?","en":"Where are the game files kept when we are not playing?"},"secenekler":[{"tr":"Farede","en":"In the mouse"},{"tr":"SSD'de ya da sabit diskte","en":"On an SSD or a hard disk"},{"tr":"Monitörde","en":"In the monitor"}],"dogru":1,"aciklama":{"tr":"Dosyalar depolamada durur: SSD ya da sabit disk.","en":"Files are kept in storage: an SSD or a hard disk."}},{"id":"03-6-2","tur":"secmeli","soru":{"tr":"Haritayı hangisi en hızlı yükler?","en":"Which one loads the map the fastest?"},"secenekler":[{"tr":"NVMe SSD","en":"NVMe SSD"},{"tr":"SATA SSD","en":"SATA SSD"},{"tr":"Sabit disk (HDD)","en":"Hard disk (HDD)"}],"dogru":0,"aciklama":{"tr":"NVMe SSD tipik olarak saniyede yaklaşık 3.500 MB okur.","en":"An NVMe SSD typically reads about 3,500 MB per second."}},{"id":"03-6-3","tur":"dy","soru":{"tr":"Daha hızlı bir SSD bize daha çok fps verir.","en":"A faster SSD gives us more fps."},"dogru":false,"aciklama":{"tr":"SSD yüklemeyi kısaltır ama piksel boyamaz.","en":"An SSD makes loading shorter, but it does not paint pixels."}},{"id":"03-6-4","tur":"secmeli","soru":{"tr":"Tıklamamız sırayla nerelerden geçer? Fare → ? → Ekran kartı → Monitör","en":"Where does our click go, in order? Mouse → ? → Graphics card → Monitor"},"secenekler":[{"tr":"Hoparlör","en":"Speakers"},{"tr":"Yazıcı","en":"Printer"},{"tr":"İşlemci","en":"CPU"}],"dogru":2,"aciklama":{"tr":"İşlemci tıklamayı okur ve oyun dünyasını günceller; sonra ekran kartı çizer.","en":"The CPU reads the click and updates the game world; then the graphics card draws."}},{"id":"03-6-5","tur":"dy","soru":{"tr":"Daha çok fps, daha hızlı tepki demektir.","en":"More fps means a faster reaction."},"dogru":true,"aciklama":{"tr":"İşlemci ve ekran kartı birer kare süresi ister; kare kısalınca gecikme de kısalır.","en":"The CPU and the graphics card each need one frame time; shorter frames mean a shorter delay."}},{"id":"03-6-6","tur":"eslestir","soru":{"tr":"Her İngilizce terimi Türkçesiyle eşleştirelim.","en":"Let's match each English term with the Turkish term."},"ciftler":[["storage","depolama"],["loading screen","yükleme ekranı"],["input lag","giriş gecikmesi"]],"aciklama":{"tr":"Giriş gecikmesi, tıklamamızdan görüntüye kadar geçen süredir.","en":"Input lag is the time from our click to the picture."}}]}]}</script><script>/* Bölüm sonu testi motoru (ACI dersleri). Yayın betiği bu dosyayı her dersin </head>'inden önce satır içine koyar.
+   Dersin kendi kodu bu motoru beklemez. Dışarıya yalnız window.BolumTesti açılır.
+   Veri: window.BT_AYAR = {url, anahtar} (boşsa gönderim kapalı) ve id'si bt-banka olan JSON öğesi. */
+(function () {
+"use strict";
+if (window.BolumTesti) return;
+var K_OGR = "aci-ogrenci-v1", K_KUY = "aci-gonderilecek-v1", K_YER = "aci-bt-v1";
+var SURE = { secmeli: 20, dy: 20, bit: 20, sayi: 20, bosluk: 30, eslestir: 40 };
+var doc = document, kok = doc.documentElement;
+var AZ = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches);
+
+/* ---------- küçük yardımcılar ---------- */
+function dil() { return /^en/i.test(kok.getAttribute("lang") || "") ? "en" : "tr"; }
+function t(en, tr) { return dil() === "en" ? en : tr; }
+function L(o) {
+  if (o == null) return "";
+  if (typeof o !== "object") return String(o);
+  var d = dil(); return String(o[d] != null ? o[d] : (o.tr != null ? o.tr : (o.en != null ? o.en : "")));
+}
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function oku(k, v) { try { var x = JSON.parse(localStorage.getItem(k)); return x == null ? v : x; } catch (e) { return v; } }
+function yaz(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+function simdi() { return Date.now(); }
+function uuid() {
+  try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
+  var b = new Array(16), i;
+  try { var u = new Uint8Array(16); crypto.getRandomValues(u); for (i = 0; i < 16; i++) b[i] = u[i]; } catch (e2) { for (i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256); }
+  b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+  var h = ""; for (i = 0; i < 16; i++) { h += (b[i] < 16 ? "0" : "") + b[i].toString(16); if (i === 3 || i === 5 || i === 7 || i === 9) h += "-"; }
+  return h;
+}
+function karistir(n) { var a = [], i, j, x; for (i = 0; i < n; i++) a.push(i); for (i = n - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+function sayiYaz(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, dil() === "en" ? "," : "."); }
+function carpanYaz(m) { return m === 2 ? "×2" : m === 1.5 ? (dil() === "en" ? "×1.5" : "×1,5") : ""; }
+
+/* ---------- kimlik: ad düzeltme (Türkçe büyük-küçük harf) ---------- */
+function adDuzelt(s) {
+  s = String(s == null ? "" : s).replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
+  return s.split(" ").map(function (w) {
+    return w.split(/([-'’])/).map(function (p) { return p ? p.charAt(0).toLocaleUpperCase("tr") + p.slice(1).toLocaleLowerCase("tr") : p; }).join("");
+  }).join(" ").trim();
+}
+function sinifDuzelt(s) {
+  s = String(s == null ? "" : s).replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().toLocaleUpperCase("tr");
+  var m = /^(\d{1,2})\s*[-\/.]?\s*([A-ZÇĞİÖŞÜ])$/.exec(s);
+  if (m) s = m[1] + "-" + m[2];
+  return s.slice(0, 12);
+}
+function ogrenci() {
+  var o = oku(K_OGR, null);
+  if (!o || typeof o !== "object") return null;
+  var ad = adDuzelt(o.ad), sinif = sinifDuzelt(o.sinif);
+  return ad.length >= 3 && sinif.length >= 1 ? { ad: ad, sinif: sinif } : null;
+}
+function yer() {
+  var y = oku(K_YER, null);
+  if (!y || typeof y !== "object") y = {};
+  if (typeof y.cihaz !== "string" || !y.cihaz) { y.cihaz = uuid().slice(0, 8); yaz(K_YER, y); }
+  if (!y.k || typeof y.k !== "object") y.k = {};
+  if (typeof y.sure !== "boolean") y.sure = true;
+  if (typeof y.ses !== "boolean") y.ses = false;
+  return y;
+}
+function kAnahtar(o, ders, bolum) { return o.ad + "|" + o.sinif + "|" + ders + "|" + bolum; }
+
+/* ---------- banka ---------- */
+var BANKA = null;
+function soruGecerli(q) {
+  if (!q || typeof q !== "object" || typeof q.id !== "string" || !q.id || q.soru == null) return false;
+  if (q.tur === "secmeli") return Array.isArray(q.secenekler) && q.secenekler.length >= 2 && q.secenekler.length <= 6 && q.dogru === Math.floor(q.dogru) && q.dogru >= 0 && q.dogru < q.secenekler.length;
+  if (q.tur === "dy") return typeof q.dogru === "boolean";
+  if (q.tur === "bit") return q.hedef === Math.floor(q.hedef) && q.hedef >= 0 && q.hedef <= 255;
+  if (q.tur === "sayi") return typeof q.dogru === "number" && isFinite(q.dogru);
+  if (q.tur === "bosluk") return typeof q.kod === "string" && q.kod.indexOf("___") >= 0 && Array.isArray(q.secenekler) && q.secenekler.length >= 2 && q.secenekler.length <= 6 && q.dogru === Math.floor(q.dogru) && q.dogru >= 0 && q.dogru < q.secenekler.length;
+  if (q.tur === "eslestir") return Array.isArray(q.ciftler) && q.ciftler.length >= 2 && q.ciftler.length <= 6 && q.ciftler.every(function (c) { return Array.isArray(c) && c.length === 2 && c[0] != null && c[1] != null; });
+  return false;
+}
+function bankaOku() {
+  var el = doc.getElementById("bt-banka"), b = null;
+  if (el) { try { b = JSON.parse(el.textContent); } catch (e) { b = null; } }
+  if (!b || typeof b !== "object" || !/^[0-9]{2}$/.test(String(b.ders)) || !Array.isArray(b.bolumler)) return null;
+  var o = { ders: String(b.ders), bolumler: [] };
+  b.bolumler.forEach(function (x) {
+    if (!x || x.no !== Math.floor(x.no) || x.no < 1 || x.no > 20 || !Array.isArray(x.sorular)) return;
+    var s = x.sorular.filter(soruGecerli).slice(0, 50);
+    if (s.length) o.bolumler.push({ no: x.no, ad: x.ad, sorular: s });
+  });
+  return o;
+}
+function dersNo() {
+  if (BANKA) return BANKA.ders;
+  var m = /(?:^|\/)([0-9]{2})-[^\/]*$/.exec(location.pathname || "");
+  return m ? m[1] : null;
+}
+function bolumBul(no) { if (!BANKA) return null; for (var i = 0; i < BANKA.bolumler.length; i++) if (BANKA.bolumler[i].no === no) return BANKA.bolumler[i]; return null; }
+
+/* ---------- gönderim: kuyruk, 8 sn zaman aşımı, çift kayıt yok (aynı id ikinci kez 409 döner) ---------- */
+function ayar() {
+  var a = window.BT_AYAR;
+  if (!a || typeof a !== "object") return null;
+  var u = String(a.url || "").trim().replace(/\/+$/, ""), k = String(a.anahtar || "").trim();
+  return /^https?:\/\//.test(u) && k ? { url: u, anahtar: k } : null;
+}
+var GONDERIYOR = false, TEKRAR = false, dinleyen = null;
+function kuyruk() { var q = oku(K_KUY, []); return Array.isArray(q) ? q.filter(function (x) { return x && typeof x === "object" && x.s && typeof x.s.id === "string"; }) : []; }
+function kuyrukCikar(id) { yaz(K_KUY, kuyruk().filter(function (x) { return x.s.id !== id; })); }
+function kuyrukKalici(id) { yaz(K_KUY, kuyruk().map(function (x) { if (x.s.id === id) x.kalici = 1; return x; })); }
+function kuyrugaEkle(satir) {
+  var q = kuyruk(); q.push({ s: satir, z: simdi() });
+  while (q.length > 300) q.shift();
+  return yaz(K_KUY, q);
+}
+function postla(a, satir) {
+  var h = { apikey: a.anahtar, "Content-Type": "application/json", Prefer: "return=minimal" };
+  if (/^eyJ/.test(a.anahtar)) h.Authorization = "Bearer " + a.anahtar;
+  var ac = typeof AbortController === "function" ? new AbortController() : null;
+  var z = ac ? setTimeout(function () { ac.abort(); }, 8000) : null;
+  var o = { method: "POST", headers: h, body: JSON.stringify(satir), cache: "no-store" };
+  if (ac) o.signal = ac.signal;
+  return fetch(a.url + "/rest/v1/sonuclar", o).then(function (y) {
+    clearTimeout(z);
+    if (y.status >= 200 && y.status < 300) return "ok";
+    if (y.status === 409) return "ok";                      /* bu id zaten kayıtlı: daha önce ulaşmış */
+    if (y.status === 400 || y.status === 422) return "red"; /* satır kurala uymuyor: yeniden denemek işe yaramaz */
+    return "sonra";
+  }, function () { clearTimeout(z); return "sonra"; });
+}
+function gonder() {
+  var a = ayar();
+  if (!a) return;
+  if (GONDERIYOR) { TEKRAR = true; return; }
+  GONDERIYOR = true; TEKRAR = false;
+  var liste = kuyruk().filter(function (x) { return !x.kalici; }), i = 0;
+  function bitir() { GONDERIYOR = false; if (dinleyen) dinleyen(); if (TEKRAR) gonder(); }
+  function sonraki() {
+    if (i >= liste.length) return bitir();
+    var x = liste[i++];
+    postla(a, x.s).then(function (r) {
+      if (r === "ok") { kuyrukCikar(x.s.id); if (dinleyen) dinleyen(); return sonraki(); }
+      if (r === "red") { kuyrukKalici(x.s.id); return sonraki(); }
+      bitir();                                               /* ağ ya da sunucu hatası: sıra bozulmasın, sonra denenir */
+    });
+  }
+  sonraki();
+}
+function kuyruktaMi(id) { return kuyruk().some(function (x) { return x.s.id === id; }); }
+
+function cevapTemiz(c) {
+  if (!Array.isArray(c)) return [];
+  return c.slice(0, 50).map(function (x) {
+    x = x && typeof x === "object" ? x : {};
+    var s = x.secilen;
+    if (Array.isArray(s)) s = s.slice(0, 8).map(function (v) { return typeof v === "number" && isFinite(v) ? v : null; });
+    else if (typeof s === "string") s = s.slice(0, 40);
+    else if (typeof s !== "number" && typeof s !== "boolean") s = null;
+    else if (typeof s === "number" && !isFinite(s)) s = null;
+    return { id: String(x.id == null ? "" : x.id).slice(0, 24), secilen: s, dogru: !!x.dogru, sure_ms: Math.max(0, Math.min(3600000, Math.round(Number(x.sure_ms) || 0))) };
+  });
+}
+/* bir sonucu kaydeder: cihazdaki deneme sayacı, en iyi sonuç, kuyruk, gönderim */
+function kaydet(o, ders, bolum, r) {
+  var y = yer(), k = kAnahtar(o, ders, bolum), e = y.k[k] && typeof y.k[k] === "object" ? y.k[k] : { d: 0 };
+  e.d = (Number(e.d) || 0) + 1;
+  if (e.p == null || r.dogru > e.dg || (r.dogru === e.dg && r.puan > e.p)) { e.p = r.puan; e.dg = r.dogru; e.t = r.toplam; }
+  e.z = simdi(); y.k[k] = e;
+  var ad = Object.keys(y.k);
+  if (ad.length > 400) { ad.sort(function (a, b) { return (y.k[a].z || 0) - (y.k[b].z || 0); }); for (var i = 0; i < ad.length - 400; i++) delete y.k[ad[i]]; }
+  yaz(K_YER, y);
+  var satir = { id: uuid(), ad_soyad: o.ad, sinif: o.sinif, ders: ders, bolum: bolum, deneme: Math.min(999, e.d), puan: Math.max(0, Math.min(100000, Math.round(r.puan))),
+    dogru: r.dogru, toplam: r.toplam, sure_ms: Math.max(0, Math.min(36000000, Math.round(r.sure_ms || 0))), cevaplar: cevapTemiz(r.cevaplar), cihaz: String(y.cihaz).slice(0, 40) };
+  if (ayar()) { kuyrugaEkle(satir); gonder(); }
+  return satir;
+}
+
+/* ---------- askıda: sınıfı (ya da adı) eksik ders sonu sonuçları. Kimlik girilince gönderilir. ----------
+   Başka bir öğrencinin sonucu yanlış ada gitmesin: dersten ad geldiyse yalnız aynı adla girilen kimlikle gönderilir. */
+function adSade(s) { return adDuzelt(s).toLocaleLowerCase("tr"); }
+function askiyaAl(ders, r, ad) {
+  var y = yer(), a = Array.isArray(y.askida) ? y.askida : [];
+  a.push({ ders: ders, ad: ad || "", z: simdi(), r: { puan: Math.max(0, Number(r.puan) || 0), dogru: Math.round(Number(r.dogru)), toplam: Math.round(Number(r.toplam)), sure_ms: Number(r.sure_ms) || 0, cevaplar: cevapTemiz(r.cevaplar) } });
+  while (a.length > 20) a.shift();
+  y.askida = a; yaz(K_YER, y);
+}
+function askidaGonder() {
+  var o = ogrenci(), y = yer(), a = Array.isArray(y.askida) ? y.askida : [], kalan = [], gidecek = [], son = null;
+  if (!o || !a.length) return null;
+  a.forEach(function (x) {
+    if (!x || !x.r || simdi() - (x.z || 0) > 7 * 864e5) return;                      /* bir haftadan eski: bırakılır */
+    if (x.ad && adSade(x.ad) !== adSade(o.ad)) kalan.push(x); else gidecek.push(x);
+  });
+  y.askida = kalan; yaz(K_YER, y);
+  gidecek.forEach(function (x) { son = kaydet(o, x.ders, 0, x.r); });
+  return son;
+}
+function sinifSor(ad) {
+  if (T || !doc.body) return;
+  oncekiOdak = doc.activeElement;
+  T = { b: null, faz: "kimlik", uyari: "", askida: true, kAd: ad || "", kSinif: "" };
+  ortuKur(); ciz(true);
+  var s = ortu.querySelector(ad ? '[data-bt-in="sinif"]' : '[data-bt-in="ad"]'); if (s) { try { s.focus(); } catch (e) {} }
+}
+
+/* ---------- ses: kapalı başlar, yalnız düğmeyle açılır ---------- */
+var AC = null;
+function bip(f, d, tur, at) {
+  if (!yer().ses) return;
+  try {
+    if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === "suspended") AC.resume();
+    var t0 = AC.currentTime + (at || 0), o = AC.createOscillator(), g = AC.createGain();
+    o.type = tur || "sine"; o.frequency.setValueAtTime(f, t0);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.07, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+    o.connect(g); g.connect(AC.destination); o.start(t0); o.stop(t0 + d + 0.03);
+  } catch (e) {}
+}
+
+/* ---------- sayfadaki kart ---------- */
+function kartHTML(b) {
+  var o = ogrenci(), e = o ? yer().k[kAnahtar(o, BANKA.ders, b.no)] : null, lamba = "", i;
+  var bitler = ("00000000" + (b.no * 37 % 256).toString(2)).slice(-5);
+  for (i = 0; i < 5; i++) lamba += '<i' + (bitler.charAt(i) === "1" || i === 0 ? ' class="on"' : '') + '></i>';
+  var ad = L(b.ad), n = b.sorular.length;
+  return '<div class="bt-kart"><span class="bt-kart-l" aria-hidden="true">' + lamba + '</span><span class="bt-kart-m"><span class="bt-kart-b">' + t("Part " + b.no + " quiz", "Bölüm " + b.no + " testi") + '</span>' +
+    (ad ? '<span class="bt-kart-a">' + esc(ad) + '</span>' : '') +
+    '<span class="bt-kart-k">' + n + (dil() === "en" ? (n === 1 ? " question" : " questions") : " soru") +
+    (e && e.p != null ? ' · <span class="bt-iyi">' + t("Best: ", "En iyi: ") + e.dg + '/' + e.t + ' · ' + sayiYaz(e.p) + t(" points", " puan") + '</span>' : '') + '</span></span>' +
+    '<button type="button" class="bt-key bt-go bt-big" data-bt="ac" data-bolum="' + b.no + '">' + (e && e.d ? t("Try again", "Yeniden dene") : t("Start", "Başla")) + '</button></div>';
+}
+var kartSirada = false;
+function kartlar(zorla) {
+  kartSirada = false;
+  if (!BANKA || !doc.body) return;
+  var ks = doc.querySelectorAll(".bt-kutu[data-bolum]"), d = dil(), i, k, b;
+  for (i = 0; i < ks.length; i++) {
+    k = ks[i];
+    if (!zorla && k.firstElementChild && k.getAttribute("data-bt-dil") === d) continue;
+    b = bolumBul(parseInt(k.getAttribute("data-bolum"), 10));
+    if (!b) continue;
+    k.setAttribute("data-bt-dil", d);
+    k.innerHTML = kartHTML(b);
+  }
+}
+function kartIste() { if (kartSirada) return; kartSirada = true; (window.requestAnimationFrame || setTimeout)(function () { kartlar(false); }, 16); }
+
+/* ---------- pano (tam ekran) ---------- */
+var T = null, ortu = null, saat = null, oncekiOdak = null, ileriZ = null;
+function ac(no) {
+  var b = bolumBul(no);
+  if (!b || T) return;
+  oncekiOdak = doc.activeElement;
+  T = { b: b, faz: ogrenci() ? "hazir" : "kimlik", uyari: "" };
+  ortuKur(); ciz(true);
+}
+function ortuKur() {
+  if (!ortu) {
+    ortu = doc.createElement("div"); ortu.className = "bt-ortu"; ortu.setAttribute("role", "dialog"); ortu.setAttribute("aria-modal", "true");
+    ortu.addEventListener("click", tik);
+    ortu.addEventListener("input", function (e) { if (T && e.target && e.target.getAttribute("data-bt-in") === "sayi") T.girdi = e.target.value; e.stopPropagation(); });
+    ortu.addEventListener("keydown", tus);
+    ortu.addEventListener("keyup", function (e) { e.stopPropagation(); });
+    ortu.addEventListener("keypress", function (e) { e.stopPropagation(); });
+  }
+  doc.body.appendChild(ortu); kok.classList.add("bt-acik");
+}
+function kapat() {
+  durSaat(); clearTimeout(ileriZ);
+  T = null; dinleyen = null;
+  if (ortu && ortu.parentNode) ortu.parentNode.removeChild(ortu);
+  kok.classList.remove("bt-acik");
+  kartlar(true);
+  try { if (oncekiOdak && doc.contains(oncekiOdak)) oncekiOdak.focus(); } catch (e) {}
+}
+function baslik() { return T.b ? t("Part " + T.b.no + " quiz", "Bölüm " + T.b.no + " testi") : t("End-of-lesson quiz", "Ders sonu testi"); }
+function ustHTML() {
+  return '<div class="bt-ust"><div class="bt-marka">' + esc(baslik()) + (T.b && L(T.b.ad) ? ' <span>· ' + esc(L(T.b.ad)) + '</span>' : '') + '</div>' +
+    '<button type="button" class="bt-key" data-bt="kapat" aria-label="' + t("Close", "Kapat") + '">✕</button></div>';
+}
+function kimHTML(degistir) {
+  var o = ogrenci(); if (!o) return "";
+  return '<div class="bt-kim"><span class="bt-kimad">' + esc(o.ad) + '</span><span>· ' + esc(o.sinif) + '</span>' + (degistir ? '<button type="button" class="bt-link" data-bt="degistir">' + t("Change", "Değiştir") + '</button>' : '') + '</div>';
+}
+function alevHTML() {
+  var s = T.seri, c = s >= 6 ? " s1 s3 s6" : s >= 3 ? " s1 s3" : s >= 1 ? " s1" : "";
+  return '<div class="bt-alev' + c + '" title="' + t("Right answers in a row", "Üst üste doğru") + '"><svg viewBox="0 0 40 48" aria-hidden="true"><g class="bt-fl"><path class="bt-fo" d="M20 2C27 12 36 19 35 32C34 42 27 47 20 47C12 47 5 42 5 32C5 24 11 20 12 11C15 15 17 19 17 23C20 16 22 9 20 2Z"/><path class="bt-fi" d="M20 21C24 27 28 31 27 37C26.5 42 23.5 45 20 45C16 45 13 42 13 37C13 32 17 29 20 21Z"/></g></svg>' +
+    '<div><span class="bt-an" data-bt-seri>' + s + '</span><span class="bt-ak">' + t("streak", "seri") + '</span></div><span class="bt-mx" data-bt-carpan>' + carpanYaz(carpan(s)) + '</span></div>';
+}
+function carpan(s) { return s >= 6 ? 2 : s >= 3 ? 1.5 : 1; }
+function noktaHTML() {
+  var h = "", i;
+  for (i = 0; i < T.b.sorular.length; i++) h += '<i class="' + (i < T.cevaplar.length ? (T.cevaplar[i].dogru ? "ok" : "bad") : (i === T.i ? "cur" : "")) + '"></i>';
+  return '<span class="bt-nokta" aria-hidden="true">' + h + '</span>';
+}
+function lambaHTML(i, on, canli, fix) {
+  var v = 128 >> i, tag = canli ? "button" : "div";
+  var a = canli ? ' type="button" data-bt="lamba" data-i="' + i + '" aria-pressed="' + !!on + '" aria-label="' + t("Lamp ", "Lamba ") + v + '"' : ' role="img" aria-label="' + v + ': ' + (on ? t("on", "yanık") : t("off", "sönük")) + '"';
+  return '<' + tag + ' class="bt-lamba' + (on ? " on" : "") + (fix ? " fix" : "") + '"' + a + '><span class="bt-pv">' + v + '</span><span class="bt-amp"></span><span class="bt-tel"></span><span class="bt-anah"><i></i></span><span class="bt-bd">' + (on ? 1 : 0) + '</span></' + tag + '>';
+}
+function bitToplam(b) { var s = 0, i; for (i = 0; i < 8; i++) if (b[i]) s += 128 >> i; return s; }
+function toplamYazi(b) {
+  var p = [], i; for (i = 0; i < 8; i++) if (b[i]) p.push(128 >> i);
+  return (p.length > 1 ? p.join(" + ") + " = " : "") + '<b>' + bitToplam(b) + '</b>';
+}
+function ikili(n) { return ("00000000" + n.toString(2)).slice(-8); }
+function kodHTML(q, dolgu, sinif) {
+  var kutu = '<span class="bt-bosluk' + (sinif ? " " + sinif : "") + (dolgu == null ? " bos" : "") + '">' + (dolgu == null ? "&nbsp;" : esc(dolgu)) + '</span>';
+  return '<pre class="bt-kod" lang="en"><code>' + q.kod.split("___").map(esc).join(kutu) + '</code></pre>';
+}
+
+function soruHTML() {
+  var q = T.b.sorular[T.i], g = T.faz === "geri", c = g ? T.cevaplar[T.i] : null, h = "", i, j, n, cls, y = yer();
+  h += '<div class="bt-hud"><div class="bt-hm"><span class="bt-hb">' + esc(baslik()) + '</span><span class="bt-hs">' + t("Question ", "Soru ") + (T.i + 1) + ' / ' + T.b.sorular.length + '</span></div>' + alevHTML() +
+    '<div class="bt-skor"><span class="bt-ak">' + t("points", "puan") + '</span><span class="bt-sn" data-bt-puan>' + sayiYaz(T.puan) + '</span></div></div>';
+  h += '<div class="bt-cubuk' + (y.sure ? "" : " bt-kapali") + '" data-bt-cubuk><i></i></div><div class="bt-cizgi"><span data-bt-kalan></span>' + noktaHTML() + '</div>';
+  if (T.cikSor) h += '<div class="bt-cik" role="alert"><span>' + t("Leave the quiz? This try will not be saved.", "Testten çıkalım mı? Bu deneme kaydedilmez.") + '</span><span class="bt-satir"><button type="button" class="bt-key" data-bt="cik-evet">' + t("Leave", "Çık") + '</button><button type="button" class="bt-key bt-go" data-bt="cik-hayir">' + t("Keep going", "Devam et") + '</button></span></div>';
+  h += '<div class="bt-sahne"><div class="bt-soru"><span class="bt-sm" id="bt-sm">' + esc(L(q.soru)) + '</span></div>';
+  if (q.tur === "secmeli") {
+    h += '<div class="bt-secenek" role="group" aria-labelledby="bt-sm">';
+    for (j = 0; j < T.sira.length; j++) {
+      i = T.sira[j]; cls = g ? (i === q.dogru ? " ok" : (c.secilen === i ? " bad" : "")) : "";
+      h += '<button type="button" class="bt-sec' + cls + '" data-bt="sec" data-i="' + i + '"' + (g ? " disabled" : "") + '>' + esc(L(q.secenekler[i])) + '</button>';
+    }
+    h += '</div>';
+  } else if (q.tur === "dy") {
+    h += '<div class="bt-secenek bt-dy" role="group" aria-labelledby="bt-sm">';
+    [true, false].forEach(function (v) {
+      cls = g ? (v === q.dogru ? " ok" : (c.secilen === v ? " bad" : "")) : "";
+      h += '<button type="button" class="bt-sec' + cls + '" data-bt="dy" data-v="' + (v ? 1 : 0) + '"' + (g ? " disabled" : "") + '>' + (v ? t("True", "Doğru") : t("False", "Yanlış")) + '</button>';
+    });
+    h += '</div>';
+  } else if (q.tur === "bit") {
+    var hedef = ikili(q.hedef), goster = g ? hedef.split("").map(function (x) { return x === "1"; }) : T.bits;
+    h += '<div class="bt-pano' + (g ? (c.dogru ? " win" : " miss") : "") + '" data-bt-pano><div class="bt-lambalar">';
+    for (i = 0; i < 8; i++) h += lambaHTML(i, goster[i], !g, g && !c.dogru && T.bits[i] !== goster[i]);
+    h += '</div><div class="bt-toplam" data-bt-toplam aria-live="polite">' + (g ? '<span lang="en">' + hedef + '</span> = <b>' + q.hedef + '</b>' : toplamYazi(T.bits)) + '</div></div>';
+    if (!g) h += '<div class="bt-kontrol"><button type="button" class="bt-key bt-go bt-big" data-bt="bit-tamam">' + t("Check", "Kontrol et") + '</button></div>';
+  } else if (q.tur === "sayi") {
+    if (!g) h += '<div class="bt-sayi"><input class="bt-in" data-bt-in="sayi" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="14" aria-labelledby="bt-sm" value="' + esc(T.girdi || "") + '"><button type="button" class="bt-key bt-go bt-big" data-bt="sayi-tamam">' + t("Check", "Kontrol et") + '</button></div>';
+  } else if (q.tur === "bosluk") {
+    h += kodHTML(q, T.sec == null ? null : L(q.secenekler[T.sec]), g ? (c.dogru ? "ok" : "bad") : "");
+    h += '<div class="bt-secenek bt-kodsec" role="group" aria-labelledby="bt-sm">';
+    for (j = 0; j < T.sira.length; j++) {
+      i = T.sira[j]; cls = g ? (i === q.dogru ? " ok" : (c.secilen === i ? " bad" : "")) : "";
+      h += '<button type="button" class="bt-sec bt-mono' + cls + '" lang="en" data-bt="bosluk" data-i="' + i + '" aria-pressed="' + (T.sec === i) + '"' + (g ? " disabled" : "") + '>' + esc(L(q.secenekler[i])) + '</button>';
+    }
+    h += '</div>';
+    if (!g) h += '<div class="bt-kontrol"><button type="button" class="bt-key bt-go bt-big" data-bt="bosluk-tamam"' + (T.sec == null ? " disabled" : "") + '>' + t("OK", "Tamam") + '</button></div>';
+  } else if (q.tur === "eslestir") {
+    n = q.ciftler.length;
+    h += '<div class="bt-esle" role="group" aria-labelledby="bt-sm"><div class="bt-esk">';
+    for (i = 0; i < n; i++) {
+      cls = g ? (T.es[i] === i ? " ok" : " bad") : (T.sol === i ? " secili" : "");
+      h += '<button type="button" class="bt-es bt-r' + i + (T.es[i] != null ? " bagli" : "") + cls + '" data-bt="es-sol" data-i="' + i + '"' + (g ? " disabled" : "") + ' aria-pressed="' + (T.sol === i) + '"><span class="bt-esn">' + (i + 1) + '</span><span class="bt-esm"' + (typeof q.ciftler[i][0] === "string" ? ' lang="en"' : "") + '>' + esc(L(q.ciftler[i][0])) + '</span></button>';
+    }
+    h += '</div><div class="bt-esk">';
+    for (j = 0; j < n; j++) {
+      i = T.sira[j]; var kim = T.es.indexOf(i);
+      cls = g ? (kim === i ? " ok" : " bad") : (T.sag === i ? " secili" : "");
+      h += '<button type="button" class="bt-es' + (kim >= 0 ? " bagli bt-r" + kim : "") + cls + '" data-bt="es-sag" data-i="' + i + '"' + (g ? " disabled" : "") + ' aria-pressed="' + (T.sag === i) + '"><span class="bt-esn">' + (kim >= 0 ? kim + 1 : "?") + '</span><span class="bt-esm"' + (typeof q.ciftler[i][1] === "string" ? ' lang="en"' : "") + '>' + esc(L(q.ciftler[i][1])) + (g && kim !== i ? '<span class="bt-esd"> → ' + (i + 1) + '</span>' : "") + '</span></button>';
+    }
+    h += '</div></div>';
+    if (!g) h += '<div class="bt-kontrol"><button type="button" class="bt-key bt-go bt-big" data-bt="es-tamam"' + (T.es.indexOf(null) >= 0 ? " disabled" : "") + '>' + t("OK", "Tamam") + '</button></div>';
+  }
+  h += '<div class="bt-geri' + (g ? (c.dogru ? " ok" : " bad") : "") + '" aria-live="polite">' + (g ? geriHTML(q, c) : "") + '</div>';
+  if (g) h += '<div class="bt-kontrol"><button type="button" class="bt-key bt-go bt-big" data-bt="ileri">' + (T.i + 1 < T.b.sorular.length ? t("Next", "Devam") : t("See the result", "Sonucu gör")) + '</button></div>';
+  return h + '</div>';
+}
+function dogruYazi(q) {
+  if (q.tur === "secmeli" || q.tur === "bosluk") return L(q.secenekler[q.dogru]);
+  if (q.tur === "dy") return q.dogru ? t("True", "Doğru") : t("False", "Yanlış");
+  if (q.tur === "bit") return ikili(q.hedef) + " = " + q.hedef;
+  if (q.tur === "sayi") return String(q.dogru).replace(".", dil() === "en" ? "." : ",");
+  return "";
+}
+function geriHTML(q, c) {
+  if (c.dogru) return '<div class="bt-gt">' + [t("Right!", "Doğru!"), t("Spot on!", "Tam isabet!"), t("Great!", "Harika!")][T.dogru % 3] + ' <span class="bt-pts">+' + c.kazanc + '</span></div>';
+  var h = '<div class="bt-gt">' + (c.sureBitti ? t("Time is up.", "Süre doldu.") : t("Not this one.", "Bu değil.")) + '</div>';
+  if (q.tur === "eslestir") { var n = 0, i; for (i = 0; i < q.ciftler.length; i++) if (T.es[i] === i) n++; h += '<div class="bt-gd">' + t("Right pairs: ", "Doğru çift: ") + '<b>' + n + ' / ' + q.ciftler.length + '</b></div>'; }
+  else h += '<div class="bt-gd">' + t("Right answer: ", "Doğru cevap: ") + '<b' + (q.tur === "bosluk" || q.tur === "bit" ? ' lang="en"' : "") + '>' + esc(dogruYazi(q)) + '</b></div>';
+  if (L(q.aciklama)) h += '<div class="bt-ga">' + esc(L(q.aciklama)) + '</div>';
+  return h;
+}
+function hazirHTML() {
+  var y = yer(), n = T.b.sorular.length;
+  return '<div class="bt-pan"><div class="bt-h">' + esc(baslik()) + '</div>' + (L(T.b.ad) ? '<div class="bt-h2">' + esc(L(T.b.ad)) + '</div>' : '') +
+    '<p class="bt-p">' + n + (dil() === "en" ? (n === 1 ? " question. " : " questions. ") : " soru. ") + t("Right answer: 100 points, plus up to 50 for speed. 3 in a row: ×1.5, 6 in a row: ×2.", "Doğru cevap 100 puan, hız için en çok 50 puan daha. Üst üste 3 doğru: ×1,5; 6 doğru: ×2.") + '</p>' +
+    '<div class="bt-ayarlar"><button type="button" class="bt-key" data-bt="sure" aria-pressed="' + y.sure + '">' + t("Time bar: ", "Süre çubuğu: ") + (y.sure ? t("on", "açık") : t("off", "kapalı")) + '</button>' +
+    '<button type="button" class="bt-key" data-bt="ses" aria-pressed="' + y.ses + '">' + t("Sound: ", "Ses: ") + (y.ses ? t("on", "açık") : t("off", "kapalı")) + '</button></div>' +
+    (y.sure ? "" : '<p class="bt-p bt-kucuk">' + t("With the time bar off there are no speed points.", "Süre çubuğu kapalıyken hız puanı yok.") + '</p>') +
+    '<div class="bt-satir"><button type="button" class="bt-key bt-go bt-big" data-bt="basla">' + t("Start", "Başla") + '</button></div></div>';
+}
+function kimlikHTML() {
+  var o = ogrenci() || {}, a = T.kAd != null ? T.kAd : (o.ad || ""), s = T.kSinif != null ? T.kSinif : (o.sinif || "");
+  return '<div class="bt-pan"><div class="bt-h">' + (T.askida ? t("One more step", "Bir adım kaldı") : t("Who is playing?", "Kim oynuyor?")) + '</div><p class="bt-p">' + (T.askida ? t("Let's write our class to send the result to our teacher.", "Öğretmenine göndermek için sınıfını yazalım.") : t("We write our name and class once. Our teacher sees the result with this name.", "Adımızı ve sınıfımızı bir kez yazıyoruz. Öğretmenimiz sonucu bu adla görür.")) + '</p>' +
+    '<div class="bt-form"><label class="bt-lab">' + t("Name and surname", "Ad Soyad") + '<input class="bt-in" data-bt-in="ad" type="text" maxlength="60" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="' + t("Ali Yılmaz", "Ali Yılmaz") + '" value="' + esc(a) + '"></label>' +
+    '<label class="bt-lab">' + t("Class", "Sınıf") + '<input class="bt-in bt-kisa" data-bt-in="sinif" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="9-A" value="' + esc(s) + '"></label></div>' +
+    '<div class="bt-uyari" role="alert">' + esc(T.uyari || "") + '</div>' +
+    '<div class="bt-satir"><button type="button" class="bt-key bt-go bt-big" data-bt="kimlik-tamam">' + t("Continue", "Devam") + '</button>' + (T.askida ? '<button type="button" class="bt-key" data-bt="kapat">' + t("Later", "Sonra") + '</button>' : ogrenci() ? '<button type="button" class="bt-key" data-bt="kimlik-vazgec">' + t("Cancel", "Vazgeç") + '</button>' : "") + '</div></div>';
+}
+function durumHTML() {
+  var s = T.sonuc;
+  if (!ayar()) return '<div class="bt-durum" data-bt-durum="yerel">' + t("The result stays on this device", "Sonuç yalnız bu cihazda") + '</div>';
+  if (!s || !kuyruktaMi(s.id)) return '<div class="bt-durum ok" data-bt-durum="gitti">' + t("Sent to your teacher", "Öğretmenine gönderildi") + '</div>';
+  if (GONDERIYOR) return '<div class="bt-durum" data-bt-durum="gidiyor">' + t("Sending…", "Gönderiliyor…") + '</div>';
+  return '<div class="bt-durum bek" data-bt-durum="bekliyor">' + t("It will be sent when the internet is back", "İnternet gelince gönderilecek") + '</div>';
+}
+function sonucHTML() {
+  var s = T.sonuc, o = { ad: s.ad_soyad, sinif: s.sinif }, d = new Date(T.bitti);
+  function iki(n) { return (n < 10 ? "0" : "") + n; }
+  return '<div class="bt-pan bt-sonuc"><div class="bt-h">' + (s.dogru === s.toplam ? t("Full marks!", "Hepsi doğru!") : t("Quiz finished", "Test bitti")) + '</div>' +
+    '<div class="bt-kisi">' + esc(o.ad) + ' <span>· ' + esc(o.sinif) + '</span></div>' +
+    '<div class="bt-rak"><div><span class="bt-rn" data-bt-son="puan">' + sayiYaz(s.puan) + '</span><span class="bt-rk">' + t("points", "puan") + '</span></div>' +
+    '<div><span class="bt-rn" data-bt-son="dogru">' + s.dogru + ' / ' + s.toplam + '</span><span class="bt-rk">' + t("right", "doğru") + '</span></div>' +
+    '<div><span class="bt-rn" data-bt-son="seri">' + T.enSeri + '</span><span class="bt-rk">' + t("longest streak", "en uzun seri") + '</span></div></div>' +
+    '<div class="bt-cizgi" style="justify-content:center">' + noktaHTML() + '</div>' +
+    '<div data-bt-durumkutu>' + durumHTML() + '</div>' +
+    '<div class="bt-tarih">' + esc(baslik()) + ' · ' + t("try ", "deneme ") + s.deneme + ' · ' + iki(d.getDate()) + '.' + iki(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + iki(d.getHours()) + ':' + iki(d.getMinutes()) + '</div>' +
+    '<div class="bt-satir bt-orta"><button type="button" class="bt-key bt-big" data-bt="yeniden">' + t("Try again", "Yeniden dene") + '</button><button type="button" class="bt-key bt-go bt-big" data-bt="kapat">' + t("Back to the lesson", "Derse dön") + '</button></div></div>';
+}
+function ciz(odak) {
+  if (!T || !ortu) return;
+  var h = "";
+  ortu.setAttribute("aria-label", baslik());
+  if (T.faz === "kimlik") h = ustHTML() + kimlikHTML();
+  else if (T.faz === "hazir") h = ustHTML() + kimHTML(true) + hazirHTML();
+  else if (T.faz === "sonuc") h = ustHTML() + sonucHTML();
+  else if (T.faz === "gitti") h = ustHTML() + kimHTML(false) + '<div class="bt-pan bt-sonuc"><div class="bt-h">' + t("Thank you!", "Teşekkürler!") + '</div><div data-bt-durumkutu>' + durumHTML() + '</div><div class="bt-satir bt-orta"><button type="button" class="bt-key bt-go bt-big" data-bt="kapat">' + t("Back to the lesson", "Derse dön") + '</button></div></div>';
+  else h = '<div class="bt-ust"><div class="bt-marka">' + (L(T.b.ad) ? esc(L(T.b.ad)) : esc(baslik())) + '</div><button type="button" class="bt-key" data-bt="cik" aria-label="' + t("Leave the quiz", "Testten çık") + '">✕</button></div>' + soruHTML();
+  ortu.innerHTML = '<div class="bt-ic">' + h + '</div>';
+  if (T.faz === "soru" || T.faz === "geri") cubuk();
+  if (odak) {
+    var el = ortu.querySelector(T.faz === "kimlik" ? '[data-bt-in="ad"]' : T.faz === "soru" && T.b.sorular[T.i].tur === "sayi" ? '[data-bt-in="sayi"]' : T.faz === "geri" ? '[data-bt="ileri"]' : T.faz === "soru" ? ".bt-sm" : ".bt-go");
+    if (el) { try { if (el.className === "bt-sm") { el.setAttribute("tabindex", "-1"); } el.focus({ preventScroll: T.faz !== "geri" }); } catch (e) {} }
+    if (T.faz !== "geri") ortu.scrollTop = 0;
+    else { var gk = ortu.querySelector('[data-bt="ileri"]'); if (gk && gk.scrollIntoView) gk.scrollIntoView({ block: "nearest" }); }
+  }
+}
+
+/* ---------- süre ---------- */
+function sureMs(q) { return (SURE[q.tur] || 20) * 1000; }
+function durSaat() { if (saat) { clearInterval(saat); saat = null; } }
+function cubuk() {
+  if (!T || !ortu) return;
+  var c = ortu.querySelector("[data-bt-cubuk]"), k = ortu.querySelector("[data-bt-kalan]");
+  if (!c) return;
+  var acik = yer().sure, lim = sureMs(T.b.sorular[T.i]), kalan;
+  if (!acik) { if (k) k.textContent = t("Time bar is off", "Süre çubuğu kapalı"); return; }
+  if (T.faz === "geri") kalan = Math.max(0, lim - T.cevaplar[T.i].sure_ms);
+  else kalan = Math.max(0, T.bitis - (T.durdu || simdi()));
+  var oran = kalan / lim, sn = Math.ceil(kalan / 1000);
+  if (AZ) oran = Math.min(1, sn * 1000 / lim);
+  c.firstChild.style.transform = "scaleX(" + oran.toFixed(4) + ")";
+  c.classList.toggle("bt-az", oran < 0.25);
+  if (k) k.textContent = sn + t(" s", " sn");
+}
+function basSaat() {
+  durSaat();
+  if (!yer().sure) return;
+  saat = setInterval(function () {
+    if (!T || T.faz !== "soru") return durSaat();
+    if (T.durdu) return;
+    if (simdi() >= T.bitis) return cevapla(null, true);
+    cubuk();
+  }, 100);
+}
+function duraklat() { if (T && T.faz === "soru" && !T.durdu) T.durdu = simdi(); }
+function surdur() {
+  if (!T || !T.durdu) return;
+  if (T.cikSor || doc.hidden) return;
+  var f = simdi() - T.durdu; T.t0 += f; T.bitis += f; T.durdu = 0;
+}
+
+/* ---------- akış ---------- */
+function yeniTest() {
+  T.faz = "soru"; T.i = 0; T.puan = 0; T.dogru = 0; T.seri = 0; T.enSeri = 0; T.cevaplar = []; T.sonuc = null; T.cikSor = false; T.durdu = 0;
+  soruKur(); ciz(true); basSaat();
+}
+function soruKur() {
+  var q = T.b.sorular[T.i];
+  T.faz = "soru"; T.sira = null; T.bits = null; T.girdi = ""; T.sec = null; T.es = null; T.sol = null; T.sag = null;
+  if (q.tur === "secmeli" || q.tur === "bosluk") T.sira = karistir(q.secenekler.length);
+  if (q.tur === "bit") T.bits = [false, false, false, false, false, false, false, false];
+  if (q.tur === "eslestir") {
+    T.es = q.ciftler.map(function () { return null; });
+    T.sira = karistir(q.ciftler.length);
+    if (T.sira.every(function (v, i) { return v === i; })) T.sira.push(T.sira.shift());   /* sağ sütun hiç karışmamış kalmasın */
+  }
+  T.t0 = simdi(); T.bitis = T.t0 + sureMs(q);
+}
+function sayiCoz(s) {
+  s = String(s || "").replace(/\s+/g, "");
+  if (!s) return null;
+  if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
+  s = s.replace(",", ".");
+  if (!/^-?\d+(\.\d+)?$/.test(s)) return null;
+  return Number(s);
+}
+function cevapla(secilen, sureBitti) {
+  if (!T || T.faz !== "soru") return;
+  var q = T.b.sorular[T.i], lim = sureMs(q), acik = yer().sure, gecen = Math.max(0, (T.durdu || simdi()) - T.t0), ok = false, kazanc = 0;
+  if (acik && gecen > lim) gecen = lim;
+  if (sureBitti) {
+    if (q.tur === "bit") secilen = bitToplam(T.bits);
+    else if (q.tur === "eslestir") secilen = T.es.slice();
+    else if (q.tur === "bosluk") secilen = T.sec;
+    else secilen = null;
+  } else if (q.tur === "secmeli" || q.tur === "bosluk" || q.tur === "dy" || q.tur === "sayi") ok = secilen === q.dogru || (q.tur === "sayi" && secilen != null && Math.abs(secilen - q.dogru) < 1e-9);
+  else if (q.tur === "bit") ok = secilen === q.hedef;
+  else if (q.tur === "eslestir") ok = secilen.every(function (v, i) { return v === i; });
+  if (ok) {
+    T.seri++; if (T.seri > T.enSeri) T.enSeri = T.seri;
+    kazanc = Math.round((100 + (acik ? Math.round(50 * Math.max(0, 1 - gecen / lim)) : 0)) * carpan(T.seri));
+    T.puan += kazanc; T.dogru++;
+    bip(660, 0.09); bip(880, 0.14, "sine", 0.09);
+  } else { T.seri = 0; bip(180, 0.22, "square"); }
+  T.cevaplar.push({ id: q.id, secilen: secilen, dogru: ok, sure_ms: Math.round(gecen), kazanc: kazanc, sureBitti: !!sureBitti });
+  T.faz = "geri"; T.cikSor = false; T.durdu = 0; durSaat();
+  ciz(true);
+  if (!ok && !AZ) { var p = ortu.querySelector("[data-bt-pano]") || ortu.querySelector(".bt-sahne"); if (p) p.classList.add("bt-sars"); }
+  clearTimeout(ileriZ);
+  if (ok) ileriZ = setTimeout(function () { if (T && T.faz === "geri") ileri(); }, 1400);
+}
+function ileri() {
+  clearTimeout(ileriZ);
+  if (!T || T.faz !== "geri") return;
+  if (T.i + 1 < T.b.sorular.length) { T.i++; soruKur(); ciz(true); basSaat(); return; }
+  var o = ogrenci(), sure = 0;
+  T.cevaplar.forEach(function (c) { sure += c.sure_ms; });
+  T.bitti = simdi(); T.faz = "sonuc";
+  dinleyen = function () { if (!T || T.faz !== "sonuc" || !ortu) return; var k = ortu.querySelector("[data-bt-durumkutu]"); if (k) k.innerHTML = durumHTML(); };
+  T.sonuc = kaydet(o, BANKA.ders, T.b.no, { puan: T.puan, dogru: T.dogru, toplam: T.b.sorular.length, sure_ms: sure, cevaplar: T.cevaplar });
+  ciz(true);
+}
+function kimlikTamam() {
+  var a = ortu.querySelector('[data-bt-in="ad"]'), s = ortu.querySelector('[data-bt-in="sinif"]');
+  var ad = adDuzelt(a.value), sinif = sinifDuzelt(s.value);
+  T.kAd = a.value; T.kSinif = s.value;
+  if (ad.length < 3 || ad.split(" ").length < 2) { T.uyari = t("Let's write our name and surname.", "Adımızı ve soyadımızı yazalım."); ciz(); ortu.querySelector('[data-bt-in="ad"]').focus(); return; }
+  if (!sinif) { T.uyari = t("Let's write our class too, for example 9-A.", "Sınıfımızı da yazalım, örnek: 9-A."); ciz(); ortu.querySelector('[data-bt-in="sinif"]').focus(); return; }
+  yaz(K_OGR, { ad: ad, sinif: sinif });
+  var giden = askidaGonder();
+  T.uyari = ""; T.kAd = null; T.kSinif = null;
+  if (T.askida) {
+    T.faz = "gitti"; T.sonuc = giden;
+    dinleyen = function () { if (!T || T.faz !== "gitti" || !ortu) return; var k = ortu.querySelector("[data-bt-durumkutu]"); if (k) k.innerHTML = durumHTML(); };
+    return ciz(true);
+  }
+  T.faz = "hazir"; ciz(true);
+}
+function tik(e) {
+  e.stopPropagation();
+  if (!T) return;
+  var el = e.target && e.target.closest ? e.target.closest("[data-bt]") : null;
+  if (!el || el.disabled) return;
+  var a = el.getAttribute("data-bt"), i = parseInt(el.getAttribute("data-i"), 10), q = T.b ? T.b.sorular[T.i] : null, y;
+  if (a === "kapat") return kapat();
+  if (a === "degistir") { T.faz = "kimlik"; T.uyari = ""; return ciz(true); }
+  if (a === "kimlik-tamam") return kimlikTamam();
+  if (a === "kimlik-vazgec") { T.faz = "hazir"; T.kAd = null; T.kSinif = null; return ciz(true); }
+  if (a === "sure" || a === "ses") { y = yer(); y[a] = !y[a]; yaz(K_YER, y); if (a === "ses" && y.ses) bip(660, 0.08); ciz(); var b = ortu.querySelector('[data-bt="' + a + '"]'); if (b) b.focus(); return; }
+  if (a === "basla" || a === "yeniden") { if (!ogrenci()) { T.faz = "kimlik"; return ciz(true); } dinleyen = null; return yeniTest(); }
+  if (a === "cik") { if (T.faz === "geri") return kapat(); T.cikSor = true; duraklat(); ciz(); var ce = ortu.querySelector('[data-bt="cik-hayir"]'); if (ce) ce.focus(); return; }
+  if (a === "cik-evet") return kapat();
+  if (a === "cik-hayir") { T.cikSor = false; surdur(); return ciz(true); }
+  if (a === "ileri") return ileri();
+  if (T.faz !== "soru" || T.cikSor) return;
+  if (a === "sec") return cevapla(i, false);
+  if (a === "dy") return cevapla(el.getAttribute("data-v") === "1", false);
+  if (a === "lamba") {
+    T.bits[i] = !T.bits[i];
+    el.classList.toggle("on", T.bits[i]); el.setAttribute("aria-pressed", String(T.bits[i])); el.querySelector(".bt-bd").textContent = T.bits[i] ? 1 : 0;
+    ortu.querySelector("[data-bt-toplam]").innerHTML = toplamYazi(T.bits); bip(T.bits[i] ? 520 : 300, 0.05); return;
+  }
+  if (a === "bit-tamam") return cevapla(bitToplam(T.bits), false);
+  if (a === "sayi-tamam") {
+    var v = sayiCoz(T.girdi), inp = ortu.querySelector('[data-bt-in="sayi"]');
+    if (v == null) { if (inp) { inp.focus(); inp.setAttribute("aria-invalid", "true"); inp.placeholder = t("a number", "bir sayı"); } return; }
+    return cevapla(v, false);
+  }
+  if (a === "bosluk") { T.sec = T.sec === i ? null : i; ciz(); var bb = ortu.querySelector('[data-bt="bosluk"][data-i="' + i + '"]'); if (bb) bb.focus(); return; }
+  if (a === "bosluk-tamam") { if (T.sec != null) cevapla(T.sec, false); return; }
+  if (a === "es-sol" || a === "es-sag") {
+    var sol = a === "es-sol";
+    if (sol) { if (T.es[i] != null && T.sag == null) { T.es[i] = null; T.sol = i; } else T.sol = T.sol === i ? null : i; }
+    else { var kim = T.es.indexOf(i); if (kim >= 0 && T.sol == null) { T.es[kim] = null; T.sag = i; } else T.sag = T.sag === i ? null : i; }
+    if (T.sol != null && T.sag != null) {
+      var eski = T.es.indexOf(T.sag); if (eski >= 0) T.es[eski] = null;
+      T.es[T.sol] = T.sag; T.sol = null; T.sag = null; bip(520, 0.05);
+    }
+    ciz(); var eb = ortu.querySelector('[data-bt="' + a + '"][data-i="' + i + '"]'); if (eb) eb.focus(); return;
+  }
+  if (a === "es-tamam") { if (T.es.indexOf(null) < 0) cevapla(T.es.slice(), false); return; }
+}
+function tus(e) {
+  e.stopPropagation();
+  if (!T) return;
+  if (e.key === "Escape") { e.preventDefault(); var b = ortu.querySelector(T.cikSor ? '[data-bt="cik-hayir"]' : '[data-bt="cik"],[data-bt="kimlik-vazgec"],[data-bt="kapat"]'); if (b) b.click(); return; }
+  if (e.key === "Enter" && e.target && e.target.getAttribute) {
+    var n = e.target.getAttribute("data-bt-in");
+    if (n === "ad" || n === "sinif") { e.preventDefault(); kimlikTamam(); }
+    else if (n === "sayi") { e.preventDefault(); T.girdi = e.target.value; var k = ortu.querySelector('[data-bt="sayi-tamam"]'); if (k) k.click(); }
+  }
+  if (e.key === "Tab") {  /* odak panonun içinde kalsın */
+    var f = ortu.querySelectorAll("button:not([disabled]),input,[tabindex='0']"); if (!f.length) return;
+    var ilk = f[0], son = f[f.length - 1];
+    if (e.shiftKey && doc.activeElement === ilk) { e.preventDefault(); son.focus(); }
+    else if (!e.shiftKey && doc.activeElement === son) { e.preventDefault(); ilk.focus(); }
+  }
+}
+
+/* ---------- açılış ---------- */
+function kur() {
+  BANKA = bankaOku();
+  doc.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('.bt-kutu [data-bt="ac"]') : null;
+    if (el) ac(parseInt(el.getAttribute("data-bolum"), 10));
+  });
+  doc.addEventListener("visibilitychange", function () { if (doc.hidden) duraklat(); else surdur(); });
+  if (typeof MutationObserver === "function") {
+    new MutationObserver(function () { kartlar(true); if (T) ciz(); }).observe(kok, { attributes: true, attributeFilter: ["lang"] });
+    if (BANKA) new MutationObserver(kartIste).observe(doc.body, { childList: true, subtree: true });
+  }
+  kartlar(false);
+  window.addEventListener("online", gonder);
+  gonder();
+}
+if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", kur); else kur();
+
+window.BolumTesti = {
+  /* dersin kendi "Testi bitir" sonucu (bölüm 0). ad ve sinif dersten gelebilir.
+     Kimlik tamsa hemen kaydeder. Eksikse sonuç askıya alınır ve sınıfı soran küçük pencere açılır; kimlik girilince gönderilir.
+     Dönen değer: "gitti" (kaydedildi; ayar varsa gönderim başladı), "askida" (kimlik bekliyor), false (geçersiz sonuç). */
+  dersSonu: function (r) {
+    try {
+      r = r && typeof r === "object" ? r : {};
+      var ders = dersNo(), kayitli = ogrenci(), o = null, toplam = Math.round(Number(r.toplam)), dogru = Math.round(Number(r.dogru));
+      var ad = r.ad != null ? adDuzelt(r.ad) : "", sinif = r.sinif != null ? sinifDuzelt(r.sinif) : "";
+      if (ad.length < 3) ad = "";
+      if (!ders || !(toplam >= 1 && toplam <= 50) || !(dogru >= 0 && dogru <= toplam)) return false;
+      if (ad && sinif) { o = { ad: ad, sinif: sinif }; if (!kayitli) yaz(K_OGR, o); }
+      else if (kayitli && (!ad || adSade(ad) === adSade(kayitli.ad))) o = kayitli;
+      if (o) { kaydet(o, ders, 0, { puan: Math.max(0, Number(r.puan) || 0), dogru: dogru, toplam: toplam, sure_ms: Number(r.sure_ms) || 0, cevaplar: r.cevaplar }); return "gitti"; }
+      if (!ayar()) return false;                         /* gönderim kapalıyken sormaya gerek yok */
+      askiyaAl(ders, r, ad);
+      sinifSor(ad);
+      return "askida";
+    } catch (e) { return false; }
+  },
+  /* "Yeni sınıf": kimliği siler. Gönderilmeyi bekleyen sonuçlar silinmez. */
+  sifirla: function () {
+    try { localStorage.removeItem(K_OGR); } catch (e) {}
+    var y = yer(); if (y.askida) { delete y.askida; yaz(K_YER, y); }
+    if (T) kapat(); else kartlar(true);
+  },
+  ogrenci: function () { return ogrenci(); },
+  bekleyen: function () { return kuyruk().length; },
+  askida: function () { var a = yer().askida; return Array.isArray(a) ? a.length : 0; },
+  gonder: gonder,
+  surum: 1
+};
+})();
+</script></head>
 <body>
 <header class="hud">
   <div class="brand" id="brand"></div>
@@ -276,6 +1124,12 @@ function L(a){ return Array.isArray(a) ? a[S.lang === "tr" ? 1 : 0] : a; }
 function t(en, tr){ return S.lang === "tr" ? tr : en; }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
 function $(id){ return document.getElementById(id); }
+/* ---------- Bölüm sonu testi (ortak/bolum-testi.js): yer tutucu ve kancalar. Motor yoksa hiçbir şey olmaz. ---------- */
+var BTK = {};
+/* Yer tutucu düğümü bir kez üretilir ve her yeniden çizimde aynı düğüm geri takılır; motorun doldurduğu kart kaybolmaz. */
+function btKoy(sec, n, once){ if (!sec) return; var k = BTK[n], b = sec.lastElementChild; if (!k) { k = document.createElement("div"); k.className = "bt-kutu"; k.setAttribute("data-bolum", n); BTK[n] = k; } if (once && b && b.classList.contains(once)) sec.insertBefore(k, b); else sec.appendChild(k); }
+function btSon(){ try { if (!window.BolumTesti) return; var c = [], d = 0; QUIZ.forEach(function(x, j){ var s = S.quiz[j], ok = s != null && s == x.a; if (ok) d++; c.push({id:"03-0-" + (j + 1), secilen:s == null ? null : +s, dogru:ok}); }); window.BolumTesti.dersSonu({puan:d * 100, dogru:d, toplam:QUIZ.length, cevaplar:c, ad:S.name, sinif:S.cls}); } catch (e) {} }
+function btSifir(){ try { if (window.BolumTesti) window.BolumTesti.sifirla(); } catch (e) {} }
 function num(x, d){ var s = d == null ? String(Math.round(x)) : x.toFixed(d), p = s.split(".");
   p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, S.lang === "tr" ? "." : ","); return p.join(S.lang === "tr" ? "," : "."); }
 function nfps(x){ return num(x, Math.abs(x - Math.round(x)) < 0.05 ? 0 : 1); }
@@ -656,7 +1510,7 @@ function secGpu(i){
 
 function secVram(i){
   var used = vUsed(), over = used > S.v.card, segs = [{v:TEX[S.v.tex].gb, c:"#6ccbff", t:t("textures","dokular")}, {v:VRES[S.v.res].gb, c:"#c08bff", t:t("frames and other data","kareler ve öbür veriler")}];
-  var rows = [1024, 2048, 4096].map(function(n){ return '<tr><td>' + n + ' × ' + n + '</td><td class="r">' + num(n * n * 4 / 1e6, 1) + ' MB</td></tr>'; }).join("");
+  var rows = [1024, 2048, 4096].map(function(n){ return '<tr><td>' + n + ' × ' + n + '</td><td class="r">' + num(n * n * 4 / 1048576, 1) + ' MB</td></tr>'; }).join("");
   return kick(i) + '<h1>' + t("Will Ultra textures fit on this card?","Ultra dokular bu karta sığar mı?") + '</h1>' +
     lines([t("A ","") + tm("texture","doku","Doku") + t(" is a picture on a 3D object: wood on a box, grass on the ground.",", 3B bir nesnenin üzerindeki resimdir: kutuda tahta, zeminde çimen."),
       t("While we play, textures wait in VRAM. VRAM is the memory on the graphics card.","Biz oynarken dokular VRAM'de bekler. VRAM, ekran kartının üzerindeki bellektir.")]) +
@@ -676,7 +1530,7 @@ function secVram(i){
     '<div class="pan"><h2>' + t("Why are textures so big?","Dokular neden bu kadar büyük?") + '</h2>' +
     '<p>' + t("Every pixel of a texture needs 4 bytes. Let's make the side 2 times longer: the memory is 4 times bigger.","Dokunun her pikseli 4 bayt ister. Kenarı 2 katına çıkaralım: bellek 4 katına çıkar.") + '</p>' +
     '<table><tr><th>' + t("Texture size (pixels)","Doku boyutu (piksel)") + '</th><th class="r">' + t("Memory, not compressed","Bellek, sıkıştırılmamış") + '</th></tr>' + rows + '</table>' +
-    '<p class="note" style="margin-top:10px">' + t("Games compress textures, so real sizes are smaller. Here 1 MB = 1,000,000 bytes and 1 GB = 1,000 MB. Some systems count with 1,024 and show a slightly smaller number.","Oyunlar dokuları sıkıştırır, gerçek boyutlar daha küçüktür. Burada 1 MB = 1.000.000 bayt ve 1 GB = 1.000 MB'tır. Bazı sistemler 1.024 ile sayar ve biraz daha küçük bir sayı gösterir.") + '</p></div>' +
+    '<p class="note" style="margin-top:10px">' + t("Games compress textures, so real sizes are smaller. Here we count like the computer, as in Lesson 02: 1 MB = 1,024 KB = 1,048,576 bytes.","Oyunlar dokuları sıkıştırır, gerçek boyutlar daha küçüktür. Burada Ders 02'deki gibi bilgisayarın saydığı gibi sayıyoruz: 1 MB = 1.024 KB = 1.048.576 bayt.") + '</p></div>' +
     words([["texture","doku"],["VRAM","ekran kartı belleği"],["stutter","takılma"],["blurry","bulanık"]]);
 }
 
@@ -897,6 +1751,7 @@ function gotoTab(n){
 function renderSection(i){
   var el = $("sec-" + i);
   el.innerHTML = SECS[i].f(i) + navFoot(i);
+  if (i < SECS.length - 1) btKoy(el, i + 1, "foot");
   if (shakeSel) { var x = el.querySelector(shakeSel); if (x) { x.classList.add("shake"); } shakeSel = null; }
   if (i === S.tab) paint();
 }
@@ -922,7 +1777,7 @@ function renderFooter(){
     '<p>' + t("Slow-part prediction: 40 fps (no change). Missions: 1 = CPU stays at 25 ms, GPU at 4 ms or less. 2 = both sliders at 16 ms or less. 3 = GPU slider higher than CPU slider, and 33 ms or less.","Darboğaz tahmini: 40 fps (değişmez). Görevler: 1 = işlemci 25 ms'de kalır, ekran kartı 4 ms ya da az. 2 = iki sürgü de 16 ms ya da az. 3 = ekran kartı sürgüsü işlemci sürgüsünden yüksek ve 33 ms ya da az.") + '</p>' +
     '<p>' + t("Click path: mouse button, signal to the computer, CPU, GPU, monitor.","Tıklamanın yolu: fare düğmesi, bilgisayara sinyal, işlemci, ekran kartı, monitör.") + '</p>' +
     '<p>' + t("Help desk: 4K = GPU. Long loading of a huge map = SSD (loading). 200 enemies = CPU. Ultra textures at the same resolution = VRAM. 20 tabs = RAM.","Yardım masası: 4K = ekran kartı. Kocaman haritanın uzun yüklenmesi = SSD (yükleme). 200 düşman = işlemci. Aynı çözünürlükte Ultra doku = VRAM. 20 sekme = RAM.") + '</p></details>' +
-    '<details><summary>' + t("About this page","Bu sayfa hakkında") + '</summary><p>' + t("Works offline in any modern browser. All drawings were made for this page. Progress, the name and the class are saved only in this browser on this device. Nothing is sent anywhere. The VRAM and RAM sizes, the input lag times and the drive speeds are example or typical values. They are not measurements of a real game. The stutter in the small game is simulated to show the idea. Pixel counts, frame times and texture sizes are calculated. Units are SI (1 GB = 1,000 MB). The animation stops when you leave its part. If your device asks for reduced motion, the game starts paused.","İnternetsiz, her güncel tarayıcıda çalışır. Tüm çizimler bu sayfa için yapıldı. İlerleme, ad ve sınıf yalnız bu cihazdaki bu tarayıcıda saklanır. Hiçbir yere gönderilmez. VRAM ve RAM boyutları, giriş gecikmesi süreleri ve sürücü hızları örnek ya da tipik değerlerdir. Gerçek bir oyunun ölçümü değildir. Küçük oyundaki takılma, fikri göstermek için benzetilmiştir. Piksel sayıları, kare süreleri ve doku boyutları hesaplanır. Birimler SI'dır (1 GB = 1.000 MB). Animasyon, bölümünden çıkınca durur. Cihazın azaltılmış hareket istiyorsa oyun duraklatılmış başlar.") + '</p></details>';
+    '<details><summary>' + t("About this page","Bu sayfa hakkında") + '</summary><p>' + t("Works offline in any modern browser. All drawings were made for this page. Progress, the name and the class are saved only in this browser on this device. The name, class and answers of the tests go only to the teacher's panel. Nothing else is sent. The VRAM and RAM sizes, the input lag times and the drive speeds are example or typical values. They are not measurements of a real game. The stutter in the small game is simulated to show the idea. Pixel counts, frame times and texture sizes are calculated. Units are SI (1 GB = 1,000 MB). The animation stops when you leave its part. If your device asks for reduced motion, the game starts paused.","İnternetsiz, her güncel tarayıcıda çalışır. Tüm çizimler bu sayfa için yapıldı. İlerleme, ad ve sınıf yalnız bu cihazdaki bu tarayıcıda saklanır. Testlerdeki ad, sınıf ve cevaplar yalnız öğretmenin paneline gider; başka hiçbir şey gönderilmez. VRAM ve RAM boyutları, giriş gecikmesi süreleri ve sürücü hızları örnek ya da tipik değerlerdir. Gerçek bir oyunun ölçümü değildir. Küçük oyundaki takılma, fikri göstermek için benzetilmiştir. Piksel sayıları, kare süreleri ve doku boyutları hesaplanır. Birimler SI'dır (1 GB = 1.000 MB). Animasyon, bölümünden çıkınca durur. Cihazın azaltılmış hareket istiyorsa oyun duraklatılmış başlar.") + '</p></details>';
 }
 function renderAll(){
   renderHeader(); renderTabs(); renderFooter();
@@ -956,7 +1811,7 @@ document.addEventListener("click", function(ev){
       var sm = $("startMsg"); if (sm) sm.scrollIntoView({block:"start"});
       return;
     }
-    if (confirm(t("Delete all answers and start again?","Tüm cevaplar silinsin ve baştan başlansın mı?"))) { localStorage.setItem(KEY, JSON.stringify({lang:S.lang})); location.reload(); }
+    if (confirm(t("Delete all answers and start again?","Tüm cevaplar silinsin ve baştan başlansın mı?"))) { localStorage.setItem(KEY, JSON.stringify({lang:S.lang})); btSifir(); location.reload(); }
     return;
   }
   var a = el.dataset.act, id, j, v;
@@ -1028,7 +1883,7 @@ document.addEventListener("click", function(ev){
       if (!S.name.trim()) { QFB = {c:"bad", m:"<b>" + t("Name missing.","Ad eksik.") + "</b> " + t("Let's write our name at the top of the quiz first.","Önce testin başına adımızı yazalım.")}; FOCUS = "#qname"; shakeSel = "#qlock"; break; }
       for (j = 0; j < QUIZ.length && S.quiz[j] != null; j++) {}
       if (j < QUIZ.length) { v = QUIZ.length - qCount(); QFB = {c:"bad", m:"<b>" + t(v + " not answered.", v + " soru boş.") + "</b> " + t("Let's answer every question. We start with question " + (j + 1) + ".", "Bütün soruları cevaplayalım. " + (j + 1) + ". sorudan başlıyoruz.")}; SHOW = {s:"#q" + j, b:"center"}; break; }
-      S.qdone = true; S.qtime = Date.now(); QFB = null; SHOW = {s:"#resPan", b:"center"}; break;
+      S.qdone = true; S.qtime = Date.now(); btSon(); QFB = null; SHOW = {s:"#resPan", b:"center"}; break;
     case "vm":
       var side = el.dataset.side, vid = +el.dataset.id; if (S.vocab.indexOf(vid) >= 0) return;
       VSEL[side] = VSEL[side] === vid ? null : vid;
