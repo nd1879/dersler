@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Python 3: listeler, sözlükler ve şans · Ders 14</title>
+<title>Python 3: listeler, sözlükler ve şans · Ders 09</title>
 <style>
 :root{--pg:#e5e3ea;--pg2:#d8d5df;--ink:#1b1e27;--mute:#535866;--ed:#1e2230;--ed2:#161924;--edl:#2c3144;--tx:#e9e4d4;--dim:#8d93a8;--am:#f0a830;--te:#17a08c;--te2:#0d7566;--vi:#6d54e8;--re:#d8453b;--gr:#2f9a5d;--wh:#fbfaf6;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--sans:"Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif}
 *{box-sizing:border-box}
@@ -2516,8 +2516,8 @@ function preOf(id){ var p = PRE[id]; if (!p) return ""; return L(p).replace(/\u0
 function rTop(){
   document.documentElement.lang = S.lang;
   $("len").setAttribute("aria-pressed", S.lang === "en"); $("ltr").setAttribute("aria-pressed", S.lang === "tr");
-  $("brand").innerHTML = '<b>&gt;&gt;&gt;</b> Python 3 <i>· ' + t("Lesson 14", "Ders 14") + '</i>';
-  document.title = t("Python 3: lists, dictionaries and chance · Lesson 14", "Python 3: listeler, sözlükler ve şans · Ders 14");
+  $("brand").innerHTML = '<b>&gt;&gt;&gt;</b> Python 3 <i>· ' + t("Lesson 09", "Ders 09") + '</i>';
+  document.title = t("Python 3: lists, dictionaries and chance · Lesson 09", "Python 3: listeler, sözlükler ve şans · Ders 09");
   $("tabs").setAttribute("aria-label", t("Parts", "Bölümler"));
   var sb = $("startb"); sb.textContent = S.start ? t("Lesson running", "Ders sürüyor") : t("Start lesson", "Derse başla"); sb.disabled = !!S.start; $("newb").textContent = t("New class", "Yeni sınıf");
   tick();
@@ -2530,7 +2530,7 @@ function rTop(){
 function tick(){ var e = elapsed(), el = $("tm"); el.textContent = mmss(e) + " / 40:00"; el.className = "timer" + (e > 2400 ? " late" : ""); }
 setInterval(tick, 1000);
 function rIntro(){
-  $("intro").innerHTML = '<div class="intro"><div class="tag">' + t("Computer Science · Prep · Lesson 14 · 40 minutes", "Bilgisayar Bilimi · Hazırlık · Ders 14 · 40 dakika") + '</div><h1>' + t("Python 3: one box for many values, and the computer throws the dice", "Python 3: tek kutuda birçok değer, bir de bilgisayarın attığı zar") + '</h1>' +
+  $("intro").innerHTML = '<div class="intro"><div class="tag">' + t("Computer Science · Prep · Lesson 09 · 40 minutes", "Bilgisayar Bilimi · Hazırlık · Ders 09 · 40 dakika") + '</div><h1>' + t("Python 3: one box for many values, and the computer throws the dice", "Python 3: tek kutuda birçok değer, bir de bilgisayarın attığı zar") + '</h1>' +
     '<p class="lead">' + t("In Python 1 and 2 we worked with boxes, decisions, loops and functions. Today our boxes grow: one box holds a whole row of values. Then we let the computer throw the dice, and we finish two games ourselves. Python still runs inside this page.", "Python 1 ve 2'de kutularla, kararlarla, döngülerle ve fonksiyonlarla çalıştık. Bugün kutularımız büyüyor: tek kutu bir sıra dolusu değer tutuyor. Sonra bilgisayara zar attırıyoruz ve iki oyunu kendimiz tamamlıyoruz. Python yine bu sayfanın içinde çalışıyor.") + '</p>' +
     '<p><b>' + t("Today we will discover together:", "Bugün birlikte keşfedeceğiz:") + '</b></p><ol><li>' + t("how we reach the items of a list with their numbers,", "bir listenin öğelerine sıra numarasıyla nasıl ulaştığımızı,") + '</li><li>' + t("how we change a list, and what round brackets change,", "bir listeyi nasıl değiştirdiğimizi ve yuvarlak parantezin neyi değiştirdiğini,") + '</li><li>' + t("how a dictionary finds a value with its key,", "bir sözlüğün bir değeri anahtarıyla nasıl bulduğunu,") + '</li><li>' + t("how the computer picks a random number, and how a guessing game is built with it.", "bilgisayarın rastgele bir sayıyı nasıl tuttuğunu ve bununla bir tahmin oyununun nasıl kurulduğunu.") + '</li></ol><p class="prog" id="pg"></p></div>';
 }
@@ -2778,7 +2778,7 @@ function resultLine(){
 }
 function passCard(){
   var nm = S.name.trim() || "–", cl = S.cls.trim() || "–";
-  return '<div class="pm"><div class="tag">' + t("Lesson report · Lesson 14", "Ders raporu · Ders 14") + '</div><div class="pn" id="pname">' + esc(nm) + '</div><dl><dt>' + t("Class", "Sınıf") + '</dt><dd id="pcls">' + esc(cl) + '</dd><dt>' + t("Date and time", "Tarih ve saat") + '</dt><dd id="pdate">' + (S.sentAt ? when(S.sentAt) : "–") + '</dd><dt>' + t("Time spent", "Geçen süre") + '</dt><dd id="ptime">' + (S.quizSent && S.start ? mmss(elapsed()) : "–") + '</dd><dt>' + t("Parts", "Bölümler") + '</dt><dd>' + doneCount() + ' / ' + NSEC + '</dd></dl></div><div class="ps"><div><b id="pscore">' + (S.quizSent ? score() + "/" + QUIZ.length : "–") + '</b><span>' + t("quiz score", "test puanı") + '</span></div></div>';
+  return '<div class="pm"><div class="tag">' + t("Lesson report · Lesson 09", "Ders raporu · Ders 09") + '</div><div class="pn" id="pname">' + esc(nm) + '</div><dl><dt>' + t("Class", "Sınıf") + '</dt><dd id="pcls">' + esc(cl) + '</dd><dt>' + t("Date and time", "Tarih ve saat") + '</dt><dd id="pdate">' + (S.sentAt ? when(S.sentAt) : "–") + '</dd><dt>' + t("Time spent", "Geçen süre") + '</dt><dd id="ptime">' + (S.quizSent && S.start ? mmss(elapsed()) : "–") + '</dd><dt>' + t("Parts", "Bölümler") + '</dt><dd>' + doneCount() + ' / ' + NSEC + '</dd></dl></div><div class="ps"><div><b id="pscore">' + (S.quizSent ? score() + "/" + QUIZ.length : "–") + '</b><span>' + t("quiz score", "test puanı") + '</span></div></div>';
 }
 function r6(){
   var v = S.vc, done = isDone(6), h = '<div class="mh"><span class="ftab">06_test.py <i>· ' + t("Part", "Bölüm") + ' 6 · 2 ' + t("min", "dk") + '</i>' + (done ? ' <span class="dn">' + ico("ok", 14) + t("done", "tamam") + '</span>' : '') + '</span><h2>' + t("First the words, then the quiz", "Önce kelimeler, sonra test") + '</h2></div>';

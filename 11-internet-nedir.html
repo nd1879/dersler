@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>İnternet Nedir? · Ders 11</title>
+<title>İnternet Nedir? · Ders 13</title>
 <style>
 :root{--ink:#14202e;--mute:#4a5a6c;--bg:#d9e1ea;--win:#fff;--bar:#edf1f5;--line:#b4c0cd;--blue:#1846c8;--vis:#6a2bb0;--ok:#0d7340;--no:#bd2419;--amb:#8a5200;--sans:"Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box}
@@ -1395,8 +1395,8 @@ function after(){ if (T.last) { var el = $("fb" + T.last); T.last = null; if (el
 
 function rTop(){
   document.documentElement.lang = S.lang;
-  document.title = t("What Is the Internet? · Lesson 11", "İnternet Nedir? · Ders 11");
-  $("brand").innerHTML = t("What Is the Internet?", "İnternet Nedir?") + ' <small>· ' + t("Lesson 11", "Ders 11") + '</small>';
+  document.title = t("What Is the Internet? · Lesson 13", "İnternet Nedir? · Ders 13");
+  $("brand").innerHTML = t("What Is the Internet?", "İnternet Nedir?") + ' <small>· ' + t("Lesson 13", "Ders 13") + '</small>';
   var sb = $("startb"); sb.textContent = S.start ? t("Lesson running", "Ders sürüyor") : t("Start the lesson", "Derse başla"); sb.disabled = !!S.start;
   $("newb").textContent = t("New class", "Yeni sınıf");
   $("len").setAttribute("aria-pressed", S.lang === "en"); $("ltr").setAttribute("aria-pressed", S.lang === "tr");
@@ -1749,7 +1749,7 @@ var QUIZ = [
 function score(){ return QUIZ.filter(function(x, j){ return S.quiz[j] === x.a; }).length; }
 function resultLine(){
   var nm = S.name.trim() || "–", cl = S.cls.trim() || "–";
-  return t("What Is the Internet? · L11", "İnternet Nedir? · Ders 11") + " | " + t("name", "ad") + ": " + nm + " | " + t("class", "sınıf") + ": " + cl + " | " + t("quiz", "test") + ": " + (S.quizSent ? score() + "/" + QUIZ.length : "–") + " | " + t("date", "tarih") + ": " + (S.sentAt ? when(S.sentAt) : "–") + " | " + t("time spent", "geçen süre") + ": " + (S.start ? mmss(elapsed()) : "–") + " | " + t("parts", "bölüm") + ": " + doneCount() + "/7";
+  return t("What Is the Internet? · L11", "İnternet Nedir? · Ders 13") + " | " + t("name", "ad") + ": " + nm + " | " + t("class", "sınıf") + ": " + cl + " | " + t("quiz", "test") + ": " + (S.quizSent ? score() + "/" + QUIZ.length : "–") + " | " + t("date", "tarih") + ": " + (S.sentAt ? when(S.sentAt) : "–") + " | " + t("time spent", "geçen süre") + ": " + (S.start ? mmss(elapsed()) : "–") + " | " + t("parts", "bölüm") + ": " + doneCount() + "/7";
 }
 function r7(){
   var v = S.vc, h = head(7, t("First the words, then the quiz", "Önce kelimeler, sonra test"));
@@ -1771,7 +1771,7 @@ function r7(){
   h += '<div class="row"><button class="btn go" id="qsend" data-act="qsend"' + (S.quizSent ? " disabled" : "") + '>' + (S.quizSent ? t("Quiz finished", "Test bitti") + ' · ' + score() + ' / ' + QUIZ.length : t("Finish the quiz", "Testi bitir")) + '</button><span class="fb no" id="qfb" aria-live="polite" style="margin:0">' + T.qfb + '</span></div></div>';
   if (S.quizSent) {
     var nm = S.name.trim() || "–", cl = S.cls.trim() || "–";
-    h += '<div class="pass" id="pass"><div><div class="kick">' + t("Lesson report · Lesson 11", "Ders raporu · Ders 11") + '</div><div class="pn" id="pname">' + esc(nm) + '</div><dl><dt>' + t("Class", "Sınıf") + '</dt><dd>' + esc(cl) + '</dd><dt>' + t("Date and time", "Tarih ve saat") + '</dt><dd>' + when(S.sentAt) + '</dd><dt>' + t("Time spent", "Geçen süre") + '</dt><dd>' + (S.start ? mmss(elapsed()) : "–") + '</dd><dt>' + t("Parts", "Bölümler") + '</dt><dd>' + doneCount() + ' / 7</dd></dl></div><div class="ps"><div><b id="pscore">' + score() + '/' + QUIZ.length + '</b><span>' + t("quiz score", "test puanı") + '</span></div></div></div>';
+    h += '<div class="pass" id="pass"><div><div class="kick">' + t("Lesson report · Lesson 13", "Ders raporu · Ders 13") + '</div><div class="pn" id="pname">' + esc(nm) + '</div><dl><dt>' + t("Class", "Sınıf") + '</dt><dd>' + esc(cl) + '</dd><dt>' + t("Date and time", "Tarih ve saat") + '</dt><dd>' + when(S.sentAt) + '</dd><dt>' + t("Time spent", "Geçen süre") + '</dt><dd>' + (S.start ? mmss(elapsed()) : "–") + '</dd><dt>' + t("Parts", "Bölümler") + '</dt><dd>' + doneCount() + ' / 7</dd></dl></div><div class="ps"><div><b id="pscore">' + score() + '/' + QUIZ.length + '</b><span>' + t("quiz score", "test puanı") + '</span></div></div></div>';
     h += '<label class="lab" for="rline" style="display:block">' + t("Result line for our teacher", "Öğretmenimiz için sonuç satırı") + '</label><textarea class="linebox" id="rline" readonly>' + esc(resultLine()) + '</textarea><div class="row"><button class="btn" data-act="copy">' + ico("copy", 16) + (T.copied ? t("Copied", "Kopyalandı") : t("Copy the line", "Satırı kopyala")) + '</button></div>';
   }
   $("s7").innerHTML = h + '</div>'; after();
@@ -1805,7 +1805,7 @@ function rNotes(){
     '<li>' + t("Part 4: the 12 files and 4 servers are a made-up example. “Real sites often need many more files” is written without a number; I could not check a current figure (no network). The browser really asks for many files at the same time, not one by one; the 200/404 numbers, GET and HTTP are standard.", "Bölüm 4: 12 dosya ve 4 sunucu kurgu bir örnektir. “Gerçek siteler çoğu zaman çok daha fazla dosya ister” cümlesi sayısız yazıldı; güncel bir sayıyı doğrulayamadım (ağ yok). Tarayıcı gerçekte dosyaların çoğunu tek tek değil, aynı anda ister; 200/404, GET ve HTTP standarttır.") + '</li>' +
     '<li>' + t("HTTPS (Part 5): the mixed characters on the page are a drawing, not real encryption. “The road can often see which site” depends on the setup (encrypted DNS and newer browser features hide more). The lock icon: some browsers no longer show a lock (I believe Chrome replaced it with a settings icon in 2023; not checked), so the text says “many browsers”.", "HTTPS (Bölüm 5): sayfadaki karışık karakterler çizimdir, gerçek şifreleme değildir. “Yoldakiler hangi siteye girdiğimizi çoğu zaman görebilir” kuruluma bağlıdır (şifreli DNS ve yeni tarayıcı özellikleri daha fazlasını gizler). Kilit simgesi: bazı tarayıcılar artık kilit göstermiyor (Chrome'un 2023'te kilidi ayar simgesiyle değiştirdiğini biliyorum; doğrulamadım); metin bu yüzden “birçok tarayıcı” diyor.") + '</li>' +
     '<li>' + t("Cloud (Part 6): “hundreds or thousands of servers” and “usually more than one copy” are general statements, not numbers for a certain company. “No single owner”: names and numbers are coordinated by non-profit organisations (ICANN/IANA) and the protocols are written in open groups (IETF); this is not in the student text.", "Bulut (Bölüm 6): “yüzlerce, binlerce sunucu” ve “çoğu zaman birden fazla kopya” genel ifadelerdir, belli bir şirketin sayısı değildir. “Tek sahibi yok”: adları ve numaraları kâr amacı gütmeyen kuruluşlar (ICANN/IANA) eşgüdümler, protokoller açık topluluklarda (IETF) yazılır; öğrenci metninde yok.") + '</li>' +
-    '<li>' + t("“E-mail is older than the Web”: e-mail on the ARPANET dates from the early 1970s, the Web from 1989–1991 (Lesson 12 gives the dates).", "“E-posta web'den eskidir”: ARPANET'te e-posta 1970'lerin başına, web 1989–1991'e dayanır (tarihler Ders 12'de).") + '</li>' +
+    '<li>' + t("“E-mail is older than the Web”: e-mail on the ARPANET dates from the early 1970s, the Web from 1989–1991 (Lesson 14 gives the dates).", "“E-posta web'den eskidir”: ARPANET'te e-posta 1970'lerin başına, web 1989–1991'e dayanır (tarihler Ders 14'te).") + '</li>' +
     '<li>' + t("Names and numbers: .example is a reserved ending for examples; 192.0.2.x, 198.51.100.x and 203.0.113.x are reserved for documentation, as in Lesson 06.", "Adlar ve numaralar: .example örnekler için ayrılmış bir sondur; 192.0.2.x, 198.51.100.x ve 203.0.113.x belgeleme için ayrılmıştır (Ders 06'daki gibi).") + '</li></ul></details>' +
     '<details><summary>' + t("About this page", "Bu sayfa hakkında") + '</summary><p>' + t("One file. It works offline in any modern browser and it sends no requests of its own: the DNS, the servers and the “road” on this page are drawings and small simulations. All drawings were made for this page. The site names, the people and the password are invented. Progress is saved only in this browser on this device (localStorage). The name, class and answers of the tests go only to the teacher's panel. When the teacher starts a live lesson, whether this page is open in front and which part we are on also go there. Nothing else is sent.", "Tek dosya. İnternetsiz, her güncel tarayıcıda çalışır ve kendisi hiçbir istek yollamaz: bu sayfadaki DNS, sunucular ve “yol” çizim ve küçük benzetimlerdir. Tüm çizimler bu sayfa için yapıldı. Site adları, kişiler ve parola uydurmadır. İlerleme yalnız bu cihazdaki bu tarayıcıda saklanır (localStorage). Testlerdeki ad, sınıf ve cevaplar yalnız öğretmenin paneline gider. Öğretmen canlı ders başlatınca bu sayfanın önde açık olup olmadığı ve hangi bölümde olduğumuz da gider; başka hiçbir şey gönderilmez.") + '</p></details>';
   $("notes").innerHTML = h;

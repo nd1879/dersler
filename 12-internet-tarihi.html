@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>İnternetin Tarihi · Ders 12</title>
+<title>İnternetin Tarihi · Ders 14</title>
 <style>
 :root{--ink:#1c241f;--mute:#4d5a52;--desk:#33423b;--paper:#fbf9ef;--bar:#e2efdd;--line:#b9c4b4;--pen:#1a3fa8;--vis:#5b2a9d;--ok:#17663a;--no:#b3261e;--amb:#855000;--hi:#fff2a8;--sans:"Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace}
 *{box-sizing:border-box}
@@ -1407,8 +1407,8 @@ function rLine(){
 }
 function rTop(){
   document.documentElement.lang = S.lang;
-  document.title = t("The History of the Internet · Lesson 12", "İnternetin Tarihi · Ders 12");
-  $("brand").innerHTML = t("The History of the Internet", "İnternetin Tarihi") + ' <small>· ' + t("Lesson 12", "Ders 12") + '</small>';
+  document.title = t("The History of the Internet · Lesson 14", "İnternetin Tarihi · Ders 14");
+  $("brand").innerHTML = t("The History of the Internet", "İnternetin Tarihi") + ' <small>· ' + t("Lesson 14", "Ders 14") + '</small>';
   var sb = $("startb"); sb.textContent = S.start ? t("Lesson running", "Ders sürüyor") : t("Start the lesson", "Derse başla"); sb.disabled = !!S.start;
   $("newb").textContent = t("New class", "Yeni sınıf");
   $("len").setAttribute("aria-pressed", S.lang === "en"); $("ltr").setAttribute("aria-pressed", S.lang === "tr");
@@ -1422,7 +1422,7 @@ function tick(){ var e = elapsed(), el = $("tm"); el.textContent = mmss(e) + " /
 function rIntro(){
   var h = '<div class="shd"><span class="yr">1969 → ' + t("TODAY", "BUGÜN") + '</span><span class="mins">40 ' + t("min", "dk") + '</span></div><div class="wb">' +
     '<h1>' + t("How did a network of four computers become today's internet?", "Dört bilgisayarlık bir ağ, bugünkü internete nasıl dönüştü?") + '</h1>' +
-    '<p>' + t("In Lesson 11 we saw how the internet works today: the Web, addresses, DNS and https. Today we go back in time and watch each of them appear for the first time.", "Ders 11'de internetin bugün nasıl çalıştığını gördük: web, adresler, DNS ve https. Bugün zamanda geri gidiyoruz ve bunların her birinin ilk kez ortaya çıkışını izliyoruz.") + '</p>' +
+    '<p>' + t("In Lesson 13 we saw how the internet works today: the Web, addresses, DNS and https. Today we go back in time and watch each of them appear for the first time.", "Ders 13'te internetin bugün nasıl çalıştığını gördük: web, adresler, DNS ve https. Bugün zamanda geri gidiyoruz ve bunların her birinin ilk kez ortaya çıkışını izliyoruz.") + '</p>' +
     '<p><b>' + t("Today we will discover together:", "Bugün birlikte keşfedeceğiz:") + '</b></p><ul class="goals">' +
     '<li>' + t("what the first message on the network was,", "ağdaki ilk mesajın ne olduğunu,") + '</li>' +
     '<li>' + t("how the first four computers were connected,", "ilk dört bilgisayarın birbirine nasıl bağlandığını,") + '</li>' +
@@ -1526,7 +1526,7 @@ function r3(){
         '<div class="hop"><b>' + t("Computer B", "Bilgisayar B") + '</b><br>' + t("the name after the @", "@ işaretinden sonraki ad") + '</div>' +
         '<div class="hop"><b>' + t("defne's mailbox", "defne'nin posta kutusu") + '</b><br>' + t("the name before the @", "@ işaretinden önceki ad") + '</div></div>';
       h += '<p>' + t("In the first test in 1971 the two computers stood side by side in the same room. The message still travelled through the network. Tomlinson later said that he did not remember the text of his first test message; it was something like the top row of letters on the keyboard.", "1971'deki ilk denemede iki bilgisayar aynı odada, yan yana duruyordu. Mesaj yine de ağdan geçerek ulaştı. Tomlinson, ilk deneme mesajında ne yazdığını sonradan hatırlamadığını söyledi; klavyenin üst sırasındaki harfler gibi bir şeydi.") + '</p>';
-      if (!s.q) h += box("job", t("Our task", "Görevimiz") + " · " + t("Task ", "Görev ") + 3, ask("q3", t("An address of today: defne@okul.example. What is the part after the @ sign?", "Bugünkü bir adres: defne@okul.example. @ işaretinden sonraki parça nedir?"), [t("Defne's password", "Defne'nin parolası"), t("A domain name (Lesson 11)", "Bir alan adı (Ders 11)"), t("Defne's family name", "Defne'nin soyadı")]));
+      if (!s.q) h += box("job", t("Our task", "Görevimiz") + " · " + t("Task ", "Görev ") + 3, ask("q3", t("An address of today: defne@okul.example. What is the part after the @ sign?", "Bugünkü bir adres: defne@okul.example. @ işaretinden sonraki parça nedir?"), [t("Defne's password", "Defne'nin parolası"), t("A domain name (Lesson 13)", "Bir alan adı (Ders 13)"), t("Defne's family name", "Defne'nin soyadı")]));
       h += fb("3c");
     }
   }
@@ -1582,7 +1582,7 @@ var EV5 = [
 var DY5 = [
   [["The page from the 1990s also has links.", "1990'lardaki sayfada da bağlantılar var."], true, ["Links are the main idea of the Web. They have been there since the proposal of 1989.", "Bağlantı, web'in ana fikridir. 1989'daki öneriden beri var."]],
   [["A video plays on the page from the 1990s.", "1990'lardaki sayfada video oynuyor."], false, ["That page has text, links and one small picture. Video became common on the Web much later.", "O sayfada yazı, bağlantılar ve küçük bir resim var. Video web'de çok sonra yaygınlaştı."]],
-  [["Both pages have an address (URL).", "İki sayfanın da bir adresi (URL) var."], true, ["The address is the same in both. The URL of Lesson 11 has been part of the Web from the start.", "İkisinde de adres aynı. Ders 11'deki URL, web'in ilk gününden beri var."]]];
+  [["Both pages have an address (URL).", "İki sayfanın da bir adresi (URL) var."], true, ["The address is the same in both. The URL of Lesson 13 has been part of the Web from the start.", "İkisinde de adres aynı. Ders 13'teki URL, web'in ilk gününden beri var."]]];
 var ROBOT = '<rect x="30" y="18" width="36" height="26" rx="3" fill="#fff" stroke="#000" stroke-width="2.5"/><circle cx="41" cy="30" r="3.5"/><circle cx="55" cy="30" r="3.5"/><path d="M40 38h16M48 18V9M18 30h12M66 30h12M38 44v10M58 44v10" stroke="#000" stroke-width="2.5" fill="none"/><circle cx="48" cy="7" r="3"/>';
 function pageOld(){
   return '<div class="pg" id="pg"><div class="pgbar"><span>http://okul.example/kulupler/robotik.html</span></div><div class="old"><svg class="im" viewBox="0 0 96 64" aria-hidden="true">' + ROBOT + '</svg><h4>' + t("Robotics Club", "Robotik Kulübü") + '</h4><hr><p>' + t("Welcome to the page of our club. We meet every Wednesday.", "Kulübümüzün sayfasına hoş geldiniz. Her çarşamba toplanıyoruz.") + '</p><ul><li><span class="lk">' + t("Our robots", "Robotlarımız") + '</span></li><li><span class="lk v">' + t("Photos of the tournament", "Turnuva fotoğrafları") + '</span></li><li><span class="lk">' + t("Back to the school page", "Okul sayfasına dön") + '</span></li></ul><hr><p style="font-size:14px;margin:0">' + t("Last change: 3 March 1996", "Son değişiklik: 3 Mart 1996") + '</p></div></div>';
@@ -1600,7 +1600,7 @@ function r5(){
   if (s.checked) {
     h += box("aha", t("Nobody bought the Web", "Web'i kimse satın almadı"), '<p>' + t("In 1993 the Web was given to everyone. This is why anyone can make a website today.", "Web 1993'te herkese bırakıldı. Bugün herkesin web sitesi yapabilmesinin nedeni bu.") + '</p>', "aha5");
     h += '<h3>' + t("Two more things happened in 1993", "1993'te iki şey daha oldu") + '</h3><ul class="goals"><li>' + t("A browser called Mosaic came out. It showed pictures inside the text and it was easy to install. It carried the Web to people outside the research world.", "Mosaic adlı bir tarayıcı çıktı. Resimleri yazının içinde gösteriyordu ve kurması kolaydı. Web'i araştırma dünyasının dışındaki insanlara taşıdı.") + '</li><li>' + t("Türkiye connected to the internet: one leased line of 64 kilobits per second between ODTÜ in Ankara and the USA (Lesson 06).", "Türkiye internete bağlandı: Ankara'da ODTÜ ile ABD arasında saniyede 64 kilobitlik kiralık bir hat (Ders 06).") + '</li></ul>';
-    h += '<p class="small">' + t("In which year was the first website made? Some sources say 1990, others say 1991. Both are right: the site worked inside CERN at the end of 1990 and was announced to the outside in 1991. And one reminder from Lesson 11: the internet is the network that started in 1969; the Web is a service that was born on top of it.", "İlk web sitesi hangi yıl yapıldı? Kimi kaynak 1990 der, kimi 1991. İkisi de doğru: site 1990'ın sonunda CERN'in içinde çalışıyordu, dışarıya 1991'de duyuruldu. Ders 11'den bir hatırlatma: internet 1969'da başlayan ağdır; web onun üstünde doğan bir hizmettir.") + '</p>';
+    h += '<p class="small">' + t("In which year was the first website made? Some sources say 1990, others say 1991. Both are right: the site worked inside CERN at the end of 1990 and was announced to the outside in 1991. And one reminder from Lesson 13: the internet is the network that started in 1969; the Web is a service that was born on top of it.", "İlk web sitesi hangi yıl yapıldı? Kimi kaynak 1990 der, kimi 1991. İkisi de doğru: site 1990'ın sonunda CERN'in içinde çalışıyordu, dışarıya 1991'de duyuruldu. Ders 13'ten bir hatırlatma: internet 1969'da başlayan ağdır; web onun üstünde doğan bir hizmettir.") + '</p>';
     h += job(2, t("We open the same address at two different times: the middle of the 1990s and today. We look at both pages with the two buttons. Then we decide about three sentences.", "Aynı adresi iki ayrı zamanda açıyoruz: 1990'ların ortası ve bugün. İki düğmeyle iki sayfaya da bakıyoruz. Sonra üç cümle için karar veriyoruz."));
     h += '<div class="row" role="group"><button class="btn" data-act="view" data-v="old" id="vold" aria-pressed="' + (T.view === "old") + '">' + t("The 1990s", "1990'lar") + '</button><button class="btn" data-act="view" data-v="new" id="vnew" aria-pressed="' + (T.view === "new") + '">' + t("Today", "Bugün") + '</button></div>';
     h += (T.view === "old" ? pageOld() : pageNew()) + '<p class="small">' + t("Both pages were drawn for this lesson. A typical page of the 1990s: grey background, one font, blue underlined links, one small picture.", "İki sayfa da bu ders için çizildi. 1990'ların tipik sayfası: gri zemin, tek yazı tipi, mavi ve altı çizili bağlantılar, küçük bir resim.") + '</p>';
@@ -1700,7 +1700,7 @@ var QUIZ = [
 function score(){ return QUIZ.filter(function(x, j){ return S.quiz[j] === x.a; }).length; }
 function resultLine(){
   var nm = S.name.trim() || "–", cl = S.cls.trim() || "–";
-  return t("The History of the Internet · L12", "İnternetin Tarihi · Ders 12") + " | " + t("name", "ad") + ": " + nm + " | " + t("class", "sınıf") + ": " + cl + " | " + t("quiz", "test") + ": " + (S.quizSent ? score() + "/" + QUIZ.length : "–") + " | " + t("date", "tarih") + ": " + (S.sentAt ? when(S.sentAt) : "–") + " | " + t("time spent", "geçen süre") + ": " + (S.start ? mmss(elapsed()) : "–") + " | " + t("parts", "bölüm") + ": " + doneCount() + "/7";
+  return t("The History of the Internet · L12", "İnternetin Tarihi · Ders 14") + " | " + t("name", "ad") + ": " + nm + " | " + t("class", "sınıf") + ": " + cl + " | " + t("quiz", "test") + ": " + (S.quizSent ? score() + "/" + QUIZ.length : "–") + " | " + t("date", "tarih") + ": " + (S.sentAt ? when(S.sentAt) : "–") + " | " + t("time spent", "geçen süre") + ": " + (S.start ? mmss(elapsed()) : "–") + " | " + t("parts", "bölüm") + ": " + doneCount() + "/7";
 }
 function r7(){
   var v = S.vc, h = head(7, t("First the words, then the quiz", "Önce kelimeler, sonra test"));
@@ -1722,7 +1722,7 @@ function r7(){
   h += '<div class="row"><button class="btn go" id="qsend" data-act="qsend"' + (S.quizSent ? " disabled" : "") + '>' + (S.quizSent ? t("Quiz finished", "Test bitti") + ' · ' + score() + ' / ' + QUIZ.length : t("Finish the quiz", "Testi bitir")) + '</button><span class="fb no" id="qfb" aria-live="polite" style="margin:0">' + T.qfb + '</span></div></div>';
   if (S.quizSent) {
     var nm = S.name.trim() || "–", cl = S.cls.trim() || "–";
-    h += '<div class="pass" id="pass"><div><div class="kick">' + t("Lesson report · Lesson 12", "Ders raporu · Ders 12") + '</div><div class="pn" id="pname">' + esc(nm) + '</div><dl><dt>' + t("Class", "Sınıf") + '</dt><dd>' + esc(cl) + '</dd><dt>' + t("Date and time", "Tarih ve saat") + '</dt><dd>' + when(S.sentAt) + '</dd><dt>' + t("Time spent", "Geçen süre") + '</dt><dd>' + (S.start ? mmss(elapsed()) : "–") + '</dd><dt>' + t("Parts", "Bölümler") + '</dt><dd>' + doneCount() + ' / 7</dd></dl></div><div class="ps"><div><b id="pscore">' + score() + '/' + QUIZ.length + '</b><span>' + t("quiz score", "test puanı") + '</span></div></div></div>';
+    h += '<div class="pass" id="pass"><div><div class="kick">' + t("Lesson report · Lesson 14", "Ders raporu · Ders 14") + '</div><div class="pn" id="pname">' + esc(nm) + '</div><dl><dt>' + t("Class", "Sınıf") + '</dt><dd>' + esc(cl) + '</dd><dt>' + t("Date and time", "Tarih ve saat") + '</dt><dd>' + when(S.sentAt) + '</dd><dt>' + t("Time spent", "Geçen süre") + '</dt><dd>' + (S.start ? mmss(elapsed()) : "–") + '</dd><dt>' + t("Parts", "Bölümler") + '</dt><dd>' + doneCount() + ' / 7</dd></dl></div><div class="ps"><div><b id="pscore">' + score() + '/' + QUIZ.length + '</b><span>' + t("quiz score", "test puanı") + '</span></div></div></div>';
     h += '<label class="lab" for="rline" style="display:block">' + t("Result line for our teacher", "Öğretmenimiz için sonuç satırı") + '</label><textarea class="linebox" id="rline" readonly>' + esc(resultLine()) + '</textarea><div class="row"><button class="btn" data-act="copy">' + ico("copy", 16) + (T.copied ? t("Copied", "Kopyalandı") : t("Copy the line", "Satırı kopyala")) + '</button></div>';
   }
   $("s7").innerHTML = h + '</div>'; after();
@@ -1821,7 +1821,7 @@ function onClick(a){
   }
   if (act === "q3") {
     if (+g("o") === 1) { S.s3.q = true; setFb("3c", "ok", t("Today a domain name comes after the @: the place where the mailbox is. The @ sign itself has not changed since 1971.", "Bugün @ işaretinden sonra bir alan adı gelir: posta kutusunun durduğu yer. @ işareti ise 1971'den beri değişmedi.")); }
-    else setFb("3c", "no", t("Let's think of Lesson 11: okul.example is the name of a site.", "Ders 11'i düşünelim: okul.example bir sitenin adıydı."));
+    else setFb("3c", "no", t("Let's think of Lesson 13: okul.example is the name of a site.", "Ders 13'ü düşünelim: okul.example bir sitenin adıydı."));
     save(); r3(); rTop(); return;
   }
   /* 4 */
@@ -1835,7 +1835,7 @@ function onClick(a){
     save(); r4(); rTop(); return;
   }
   if (act === "q4") {
-    if (+g("o") === 0) { S.s4.q = true; setFb("4b", "ok", t("In 1983 Paul Mockapetris designed DNS: the job “name → IP address” is shared by many servers, not kept in one file. We were a DNS server in Lesson 11; that system has worked since the 1980s.", "1983'te Paul Mockapetris DNS'i tasarladı: “ad → IP adresi” işi tek dosyada durmaz, birçok sunucu arasında paylaşılır. Ders 11'de DNS sunucusu olmuştuk; o sistem 1980'lerden beri çalışıyor.")); }
+    if (+g("o") === 0) { S.s4.q = true; setFb("4b", "ok", t("In 1983 Paul Mockapetris designed DNS: the job “name → IP address” is shared by many servers, not kept in one file. We were a DNS server in Lesson 13; that system has worked since the 1980s.", "1983'te Paul Mockapetris DNS'i tasarladı: “ad → IP adresi” işi tek dosyada durmaz, birçok sunucu arasında paylaşılır. Ders 13'te DNS sunucusu olmuştuk; o sistem 1980'lerden beri çalışıyor.")); }
     else setFb("4b", "no", t("Let's think: new computers join every day, but everyone has an old copy of the file.", "Düşünelim: her gün yeni bilgisayarlar katılıyor, ama herkesin elinde dosyanın eski bir kopyası var."));
     save(); r4(); rTop(); return;
   }

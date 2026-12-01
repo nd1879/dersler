@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Yapay Zekâyı Anlamak · Ders 08</title>
+<title>Yapay Zekâyı Anlamak · Ders 10</title>
 <style>
 :root{--bg:#f3efe4;--dot:#d9d2bf;--ink:#1b1a22;--mute:#5a5766;--line:#cfc8b6;--wh:#fffdf7;--ye:#f7c81e;--yed:#7a5c00;--re:#d3273e;--red:#a3182c;--bl:#2146d8;--bld:#1936a6;--gr:#147a50;--grd:#0f5e3d;--pu:#6b3fc4;--sans:"Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box}
@@ -1335,8 +1335,8 @@ function doneCount(){ var c = 0; for (var i = 1; i <= NS; i++) if (isDone(i)) c+
 /* ================= üst çubuk ve giriş ================= */
 function rTop(){
   document.documentElement.lang = S.lang;
-  document.title = t("Understanding AI · Lesson 08", "Yapay Zekâyı Anlamak · Ders 08");
-  $("brand").innerHTML = t("Understanding AI", "Yapay Zekâyı Anlamak") + ' <i>· ' + t("Lesson 08", "Ders 08") + '</i>';
+  document.title = t("Understanding AI · Lesson 10", "Yapay Zekâyı Anlamak · Ders 10");
+  $("brand").innerHTML = t("Understanding AI", "Yapay Zekâyı Anlamak") + ' <i>· ' + t("Lesson 10", "Ders 10") + '</i>';
   var sb = $("startb"); sb.textContent = S.start ? t("Lesson running", "Ders sürüyor") : t("Start the lesson", "Derse başla"); sb.disabled = !!S.start;
   $("newb").textContent = t("New class", "Yeni sınıf");
   $("len").setAttribute("aria-pressed", S.lang === "en"); $("ltr").setAttribute("aria-pressed", S.lang === "tr");
@@ -1356,7 +1356,7 @@ function heroArt(){
   return h + '</svg>';
 }
 function rIntro(){
-  $("intro").innerHTML = '<div class="intro"><div><span class="tape ye">' + t("Prep · Lesson 08 · 40 minutes", "Hazırlık · Ders 08 · 40 dakika") + '</span>' +
+  $("intro").innerHTML = '<div class="intro"><div><span class="tape ye">' + t("Prep · Lesson 10 · 40 minutes", "Hazırlık · Ders 10 · 40 dakika") + '</span>' +
     '<h1>' + t("How do we teach a program what a 1 looks like, without writing rules?", "Kural yazmadan bir programa 1'in neye benzediğini nasıl öğretiriz?") + '</h1>' +
     '<p class="lead">' + t("Artificial intelligence (AI) is not magic. It finds patterns in examples and makes a guess. Sometimes the guess is very good. Sometimes it is wrong. Today we build two tiny models ourselves and watch them guess.", "Yapay zekâ sihir değil. Örneklerden kalıp bulur ve tahmin yapar. Bu tahmin bazen çok iyidir, bazen de yanlıştır. Bugün iki küçük modeli kendimiz kuruyoruz ve nasıl tahmin ettiklerini izliyoruz.") + '</p>' +
     '<p><b>' + t("Together we will discover:", "Birlikte keşfedeceğiz:") + '</b></p><ul>' +
@@ -1649,11 +1649,11 @@ var QUIZ = [
 function score(){ return QUIZ.filter(function(x, j){ return S.quiz[j] === x.a; }).length; }
 function resultLine(){
   var nm = S.name.trim() || "–", cl = S.cls.trim() || "–";
-  return t("Understanding AI · L08", "Yapay Zekâyı Anlamak · Ders 08") + " | " + t("name", "ad") + ": " + nm + " | " + t("class", "sınıf") + ": " + cl + " | " + t("quiz", "test") + ": " + (S.quizSent ? score() + "/" + QUIZ.length : "–") + " | " + t("date", "tarih") + ": " + (S.sentAt ? when(S.sentAt) : "–") + " | " + t("time spent", "geçen süre") + ": " + (S.start ? mmss(elapsed()) : "–") + " | " + t("parts", "bölüm") + ": " + doneCount() + "/" + NS;
+  return t("Understanding AI · L08", "Yapay Zekâyı Anlamak · Ders 10") + " | " + t("name", "ad") + ": " + nm + " | " + t("class", "sınıf") + ": " + cl + " | " + t("quiz", "test") + ": " + (S.quizSent ? score() + "/" + QUIZ.length : "–") + " | " + t("date", "tarih") + ": " + (S.sentAt ? when(S.sentAt) : "–") + " | " + t("time spent", "geçen süre") + ": " + (S.start ? mmss(elapsed()) : "–") + " | " + t("parts", "bölüm") + ": " + doneCount() + "/" + NS;
 }
 function passCard(){
   var nm = S.name.trim() || "–", cl = S.cls.trim() || "–";
-  return '<div><span class="tape">' + t("Lesson report · Lesson 08", "Ders raporu · Ders 08") + '</span><div class="pn" id="pname">' + esc(nm) + '</div><dl><dt>' + t("Class", "Sınıf") + '</dt><dd id="pcls">' + esc(cl) + '</dd><dt>' + t("Date and time", "Tarih ve saat") + '</dt><dd id="pdate">' + (S.sentAt ? when(S.sentAt) : "–") + '</dd><dt>' + t("Time spent", "Geçen süre") + '</dt><dd id="ptime">' + (S.quizSent && S.start ? mmss(elapsed()) : "–") + '</dd><dt>' + t("Parts", "Bölümler") + '</dt><dd id="pparts">' + doneCount() + ' / ' + NS + '</dd></dl></div><div class="ps"><b id="pscore">' + (S.quizSent ? score() + "/" + QUIZ.length : "–") + '</b><span>' + t("quiz score", "test puanı") + '</span></div>';
+  return '<div><span class="tape">' + t("Lesson report · Lesson 10", "Ders raporu · Ders 10") + '</span><div class="pn" id="pname">' + esc(nm) + '</div><dl><dt>' + t("Class", "Sınıf") + '</dt><dd id="pcls">' + esc(cl) + '</dd><dt>' + t("Date and time", "Tarih ve saat") + '</dt><dd id="pdate">' + (S.sentAt ? when(S.sentAt) : "–") + '</dd><dt>' + t("Time spent", "Geçen süre") + '</dt><dd id="ptime">' + (S.quizSent && S.start ? mmss(elapsed()) : "–") + '</dd><dt>' + t("Parts", "Bölümler") + '</dt><dd id="pparts">' + doneCount() + ' / ' + NS + '</dd></dl></div><div class="ps"><b id="pscore">' + (S.quizSent ? score() + "/" + QUIZ.length : "–") + '</b><span>' + t("quiz score", "test puanı") + '</span></div>';
 }
 function r7(){
   var v = S.vc, h = head(7, t("First the words, then the quiz", "Önce kelimeler, sonra test"));
@@ -1702,7 +1702,7 @@ function rNotes(){
     '<li><b>' + t("Part 6", "Bölüm 6") + '</b> ' + SC.map(function(x, j){ return (j + 1) + " " + "ABC".charAt(x.a); }).join(" · ") + '</li>' +
     '<li><b>' + t("Quiz", "Test") + '</b> ' + QUIZ.map(function(x, j){ return (j + 1) + " " + "ABCD".charAt(x.a); }).join(" · ") + '</li></ul></details>';
   h += '<details><summary>' + t("How the two small models work, and how they differ from real ones", "İki küçük model nasıl çalışıyor, gerçeklerinden farkı ne?") + '</summary><ul>' +
-    '<li>' + t("Drawing model (Parts 2 and 3): 6 × 6 squares. For a new drawing the page counts how many squares are different from each example and takes the label of the closest example (nearest neighbour with one neighbour). If an example with the other label is equally close, it says that it cannot decide. Real image models use much bigger images, far more examples and mostly neural networks. Lesson 09 comes back to nearest neighbour.", "Çizim modeli (Bölüm 2 ve 3): 6 × 6 kare. Sayfa yeni çizimin her örnekten kaç karede farklı olduğunu sayar ve en yakın örneğin etiketini alır (tek komşulu en yakın komşu). Öbür etiketten bir örnek aynı uzaklıktaysa kararsız olduğunu söyler. Gerçek görüntü modelleri çok daha büyük görüntüler, çok daha fazla örnek ve çoğunlukla yapay sinir ağı kullanır. Ders 09 en yakın komşuya geri döner.") + '</li>' +
+    '<li>' + t("Drawing model (Parts 2 and 3): 6 × 6 squares. For a new drawing the page counts how many squares are different from each example and takes the label of the closest example (nearest neighbour with one neighbour). If an example with the other label is equally close, it says that it cannot decide. Real image models use much bigger images, far more examples and mostly neural networks. Lesson 11 comes back to nearest neighbour.", "Çizim modeli (Bölüm 2 ve 3): 6 × 6 kare. Sayfa yeni çizimin her örnekten kaç karede farklı olduğunu sayar ve en yakın örneğin etiketini alır (tek komşulu en yakın komşu). Öbür etiketten bir örnek aynı uzaklıktaysa kararsız olduğunu söyler. Gerçek görüntü modelleri çok daha büyük görüntüler, çok daha fazla örnek ve çoğunlukla yapay sinir ağı kullanır. Ders 11 en yakın komşuya geri döner.") + '</li>' +
     '<li>' + t("Word model (Part 4): it counts word pairs in eight sentences and picks the next word by chance, in proportion to the counts. It sees only the last word. A real chatbot (a large language model) is a neural network trained on a very large amount of text; it looks at a long stretch of earlier text and produces pieces of words (tokens). Both produce text one piece at a time. The lesson never says that a model thinks, understands or knows.", "Kelime modeli (Bölüm 4): sekiz cümledeki kelime çiftlerini sayar ve sıradaki kelimeyi sayılarla orantılı olarak şansa bağlı seçer. Yalnız son kelimeyi görür. Gerçek bir sohbet robotu (büyük dil modeli) çok büyük miktarda yazıyla eğitilmiş bir yapay sinir ağıdır; önceki yazının uzun bir bölümüne bakar ve kelime parçaları (token) üretir. İkisi de yazıyı parça parça üretir. Ders hiçbir yerde modelin düşündüğünü, anladığını ya da bildiğini söylemez.") + '</li>' +
     '<li>' + t("The two languages use different texts in Part 4. TR: ", "Bölüm 4'te iki dilin metni farklıdır. TR: ") + esc(CORP.tr.join(" ")) + ' EN: <span lang="en">' + esc(CORP.en.join(" ")) + '</span></li></ul></details>';
   h += '<details><summary>' + t("Sentences I am not fully sure about", "Doğruluğundan tam emin olmadığım cümleler") + '</summary><ul>' +
