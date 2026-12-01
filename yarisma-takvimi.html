@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yarışma takvimi: Aralık 2026 – Kasım 2027</title>
+<style>
+:root{--kagit:#f3eee2;--yaprak:#fbf8f1;--murekkep:#1c2836;--soluk:#55606d;--cizgi:#c9bda3;--kirmizi:#a8231c;--yesil:#1d6546;--hardal:#7a5c0c;--lacivert:#22406b;--vurgu:#fff3c9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--kagit);color:var(--murekkep);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-wrap:anywhere}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--lacivert)}
+.sayfa{max-width:1080px;margin:0 auto;padding:0 14px 40px}
+/* üst şerit */
+.ust{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:18px 0 14px;border-bottom:3px double var(--murekkep)}
+.ust h1{font-size:clamp(24px,5.2vw,38px)}
+.ust p{margin:6px 0 0;color:var(--soluk);max-width:62ch}
+.dil{flex:none;min-width:56px;min-height:44px;background:var(--murekkep);color:#fff;border:0;font-weight:700;letter-spacing:.06em}
+.dil:focus-visible,.sec:focus-visible,.satir:focus-visible,.ekle:focus-visible,a:focus-visible{outline:3px solid #d98a00;outline-offset:2px}
+/* başarılar */
+.basari{margin:18px 0 0;border:2px solid var(--murekkep);background:var(--yaprak);padding:14px}
+.basari h2{font-size:20px}
+.basari ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.basari li{display:flex;gap:10px;align-items:center;border-top:1px solid var(--cizgi);padding-top:10px}
+.basari svg{flex:none}
+.basari b{display:block}
+.basari span{color:var(--soluk);font-size:14px}
+.basari .dip{margin:10px 0 0;font-size:14px;color:var(--soluk)}
+/* süzgeç */
+.suzgec{margin:22px 0 0;border-top:2px solid var(--murekkep);padding-top:12px}
+.suzgec h2{font-size:20px;margin-bottom:6px}
+.grup{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 0}
+.grup .ad{flex:0 0 100%;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soluk)}
+.sec{min-height:44px;min-width:48px;padding:8px 12px;background:transparent;border:1.5px solid var(--murekkep);border-radius:0}
+.sec[aria-pressed="true"]{background:var(--murekkep);color:#fff}
+.sayac{margin:12px 0 0;font-weight:700}
+/* zaman çizelgesi */
+.bolum{margin:28px 0 0}
+.bolum>h2{font-size:24px;border-bottom:2px solid var(--murekkep);padding-bottom:6px}
+.bolum>p{color:var(--soluk);margin:8px 0 0}
+.lejant{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 0;font-size:14px}
+.lejant span{display:inline-flex;gap:6px;align-items:center}
+.nokta{width:14px;height:14px;border-radius:50%;background:var(--kirmizi);flex:none}
+.nokta.g{background:transparent;border:2px dashed var(--hardal)}
+.ay{display:grid;grid-template-columns:1fr;gap:6px;border-bottom:1px solid var(--cizgi);padding:12px 0}
+.ay h3{font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-family:inherit;font-weight:800}
+.ay h3 small{display:block;font-weight:400;letter-spacing:0;text-transform:none;color:var(--soluk);font-size:13px}
+.ay .bos{color:var(--soluk);font-size:14px;margin:0;padding:11px 0}
+.satirlar{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.satir{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;text-align:left;min-height:48px;padding:6px 10px;background:var(--yaprak);border:1.5px solid var(--murekkep);border-left:8px solid var(--kirmizi);border-radius:0}
+.satir.g{border:1.5px dashed var(--hardal);border-left:8px dashed var(--hardal);background:transparent}
+.satir .gun{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.satir .ne{font-size:13px;color:var(--soluk)}
+.satir .kim{grid-column:1/-1;font-weight:600}
+.hepsi{margin:12px 0 0}
+@media (min-width:760px){.ay{grid-template-columns:150px 1fr;gap:14px}}
+/* fişler */
+.kume{margin:22px 0 0}
+.kume>h3{font-size:18px;padding:6px 10px;background:var(--murekkep);color:#fff;display:inline-block}
+.kume>p{margin:8px 0 0;color:var(--soluk);font-size:15px}
+.fisler{display:grid;gap:14px;margin:12px 0 0;grid-template-columns:1fr}
+@media (min-width:860px){.fisler{grid-template-columns:1fr 1fr}}
+.fis{background:var(--yaprak);border:1.5px solid var(--murekkep);border-top:7px solid var(--lacivert);padding:12px 14px 14px;min-width:0;scroll-margin-top:12px}
+.fis.tf{border-top-color:var(--kirmizi)}
+.fis.ulus{border-top-color:var(--yesil)}
+.fis.isik{background:var(--vurgu)}
+.fis h3{font-size:20px}
+.kunye{margin:6px 0 0;font-size:13px;letter-spacing:.04em;color:var(--soluk);text-transform:uppercase;font-weight:700}
+.rozet{margin:8px 0 0;padding:6px 8px;border:2px solid var(--yesil);color:var(--yesil);font-weight:700;font-size:14px;display:inline-block}
+.fis dl{margin:10px 0 0;display:grid;grid-template-columns:1fr;gap:0}
+.fis dt{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--soluk);margin-top:8px}
+.fis dd{margin:0}
+.fis dd.yok{color:var(--hardal);font-weight:600}
+.fis dd b.kesin{color:var(--kirmizi)}
+.fikir{margin:12px 0 0;border-left:4px solid var(--hardal);padding:2px 0 2px 12px}
+.fikir h4{margin:0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--hardal)}
+.fikir ul{margin:4px 0 0;padding-left:18px}
+.fikir li{margin:4px 0}
+.uyari{margin:10px 0 0;padding:8px 10px;border:1.5px dashed var(--kirmizi);font-size:14px}
+.bag{display:inline-block;padding:12px 0;min-height:44px;font-size:14px}
+.ekle{display:block;width:100%;min-height:46px;margin:6px 0 0;background:var(--kirmizi);color:#fff;border:0;font-weight:700;border-radius:0}
+.ekle.cizgili{background:transparent;color:var(--kirmizi);border:2px solid var(--kirmizi);width:auto;padding:8px 14px}
+.kontrol{margin:10px 0 0;padding-top:8px;border-top:1px solid var(--cizgi);font-size:13px;color:var(--soluk)}
+.yokmus{padding:18px;border:1.5px dashed var(--murekkep);margin:14px 0 0}
+/* notlar */
+#notes{margin:40px 0 0;border-top:3px double var(--murekkep);padding-top:14px;font-size:15px}
+#notes h2{font-size:22px}
+#notes h3{font-size:17px;margin-top:18px}
+#notes ul,#notes ol{padding-left:20px;margin:6px 0 0}
+#notes li{margin:4px 0}
+#notes .kaynak li{margin:0}
+#notes a{display:inline-block;padding:12px 0;min-height:44px}
+</style>
+<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}html:not(.ogretmen) .yeni-sinif{display:none!important}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script></head>
+<body>
+<div class="sayfa">
+<header class="ust">
+  <div>
+    <h1 data-tr="Yarışma takvimi: Aralık 2026 – Kasım 2027" data-en="Competition calendar: December 2026 – November 2027">Yarışma takvimi: Aralık 2026 – Kasım 2027</h1>
+    <p data-tr="Hangi yarışmaya, hangi fikirle gidebiliriz? Tarihlere birlikte bakıyoruz, bize uyanı seçiyoruz, fikri kendimiz buluyoruz." data-en="Which competition could we enter, and with which idea? We look at the dates together, pick what fits us and come up with our own idea.">Hangi yarışmaya, hangi fikirle gidebiliriz? Tarihlere birlikte bakıyoruz, bize uyanı seçiyoruz, fikri kendimiz buluyoruz.</p>
+  </div>
+  <button class="dil" id="dil" type="button" aria-label="Switch to English">EN</button>
+</header>
+
+<section class="basari" aria-labelledby="b-bas">
+  <h2 id="b-bas" data-tr="Geçmiş başarılarımız" data-en="What our school has achieved so far">Geçmiş başarılarımız</h2>
+  <ul>
+    <li><svg width="40" height="48" viewBox="0 0 40 48" aria-hidden="true"><path d="M10 26 4 46l10-5 6 6 6-6 10 5-6-20" fill="none" stroke="#a8231c" stroke-width="2.5" stroke-linejoin="round"/><circle cx="20" cy="17" r="14" fill="#fbf8f1" stroke="#a8231c" stroke-width="2.5"/><path d="M13 17l5 5 9-10" fill="none" stroke="#a8231c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><b data-tr="İnsanlık Yararına Teknoloji" data-en="Technology for the Benefit of Humanity">İnsanlık Yararına Teknoloji</b><span data-tr="TEKNOFEST · finale kaldık" data-en="TEKNOFEST · we reached the final">TEKNOFEST · finale kaldık</span></div></li>
+    <li><svg width="40" height="48" viewBox="0 0 40 48" aria-hidden="true"><path d="M10 26 4 46l10-5 6 6 6-6 10 5-6-20" fill="none" stroke="#1d6546" stroke-width="2.5" stroke-linejoin="round"/><circle cx="20" cy="17" r="14" fill="#fbf8f1" stroke="#1d6546" stroke-width="2.5"/><path d="M20 26c-7-3-8-10-4-15 3 1 5 3 4 15zm0 0c7-3 8-10 4-15" fill="none" stroke="#1d6546" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <div><b data-tr="Çevre ve Enerji" data-en="Environment and Energy">Çevre ve Enerji</b><span data-tr="TEKNOFEST · yarı finale kaldık" data-en="TEKNOFEST · we reached the semi-final">TEKNOFEST · yarı finale kaldık</span></div></li>
+    <li><svg width="40" height="48" viewBox="0 0 40 48" aria-hidden="true"><path d="M10 26 4 46l10-5 6 6 6-6 10 5-6-20" fill="none" stroke="#22406b" stroke-width="2.5" stroke-linejoin="round"/><circle cx="20" cy="17" r="14" fill="#fbf8f1" stroke="#22406b" stroke-width="2.5"/><path d="M20 8v18M11 17h18M14 11l12 12M26 11 14 23" fill="none" stroke="#22406b" stroke-width="2" stroke-linecap="round"/></svg>
+      <div><b data-tr="Turizm" data-en="Tourism">Turizm</b><span data-tr="TEKNOFEST · yarı finale kaldık" data-en="TEKNOFEST · we reached the semi-final">TEKNOFEST · yarı finale kaldık</span></div></li>
+  </ul>
+  <p class="dip" data-tr="Bunları bizden önceki takımlar yaptı. Sıradaki takım biz olabiliriz." data-en="Earlier teams from our school did this. The next team could be us.">Bunları bizden önceki takımlar yaptı. Sıradaki takım biz olabiliriz.</p>
+</section>
+
+<section class="suzgec" aria-labelledby="b-suz">
+  <h2 id="b-suz" data-tr="Bize uyanı süzelim" data-en="Let's filter what fits us">Bize uyanı süzelim</h2>
+  <div class="grup" id="g-sev" role="group" aria-labelledby="a-sev"><span class="ad" id="a-sev" data-tr="Seviye" data-en="Level">Seviye</span></div>
+  <div class="grup" id="g-kat" role="group" aria-labelledby="a-kat"><span class="ad" id="a-kat" data-tr="Nasıl katılıyoruz" data-en="How we enter">Nasıl katılıyoruz</span></div>
+  <div class="grup" id="g-alan" role="group" aria-labelledby="a-alan"><span class="ad" id="a-alan" data-tr="Alan" data-en="Field">Alan</span></div>
+  <div class="grup" id="g-tar" role="group" aria-labelledby="a-tar"><span class="ad" id="a-tar" data-tr="Tarih" data-en="Dates">Tarih</span></div>
+  <p class="sayac" id="sayac" aria-live="polite"></p>
+</section>
+
+<section class="bolum" aria-labelledby="b-tak">
+  <h2 id="b-tak" data-tr="Ay ay takvim" data-en="Month by month">Ay ay takvim</h2>
+  <p data-tr="Bir satıra dokununca o yarışmanın fişine iniyoruz." data-en="Tap a row and we jump to that competition's card.">Bir satıra dokununca o yarışmanın fişine iniyoruz.</p>
+  <div class="lejant">
+    <span><i class="nokta"></i><b data-tr="Duyurulmuş tarih" data-en="Announced date">Duyurulmuş tarih</b></span>
+    <span><i class="nokta g"></i><b data-tr="Geçen sezonun tarihi; yenisi duyurulmadı" data-en="Last season's date; the new one is not announced">Geçen sezonun tarihi; yenisi duyurulmadı</b></span>
+  </div>
+  <div class="hepsi" id="hepsi-kutu"></div>
+  <div id="takvim"></div>
+</section>
+
+<section class="bolum" aria-labelledby="b-fis">
+  <h2 id="b-fis" data-tr="Yarışma fişleri" data-en="Competition cards">Yarışma fişleri</h2>
+  <p data-tr="Fikirler birer örnek. Asıl fikir çevremizde gördüğümüz gerçek bir sorundan çıkar; başka takımın projesini kopyalamıyoruz." data-en="The ideas are only examples. A real idea comes from a real problem we see around us; we do not copy another team's project.">Fikirler birer örnek. Asıl fikir çevremizde gördüğümüz gerçek bir sorundan çıkar; başka takımın projesini kopyalamıyoruz.</p>
+  <div id="fisler"></div>
+</section>
+
+<footer id="notes">
+  <h2 data-tr="Öğretmen notları" data-en="Teacher notes">Öğretmen notları</h2>
+  <p data-tr="Bu sayfadaki her tarih ve şart, 30 Kasım 2026 tarihli iki araştırma raporundan ve 1 Aralık 2026 tarihli final ayları raporundan alındı (teknofest/rapor-30kas.md, rapor-uluslararasi-30kas.md, rapor-final-aylari-1ara.md). Sayfa ağ isteği yapmaz; yalnız süzgeç ve dil seçimi tarayıcıda saklanır. Öğrenci yanıtı tutulmadığı için Yeni sınıf düğmesi yok." data-en="Every date and condition on this page comes from two research reports dated 30 November 2026. The page makes no network requests; only the filter and language choice are stored in the browser. No student answers are kept, so there is no New class button.">Bu sayfadaki her tarih ve şart, 30 Kasım 2026 tarihli iki araştırma raporundan ve 1 Aralık 2026 tarihli final ayları raporundan alındı (teknofest/rapor-30kas.md, rapor-uluslararasi-30kas.md, rapor-final-aylari-1ara.md). Sayfa ağ isteği yapmaz; yalnız süzgeç ve dil seçimi tarayıcıda saklanır. Öğrenci yanıtı tutulmadığı için Yeni sınıf düğmesi yok.</p>
+
+  <h3 data-tr="Elenenler (kurucu kuralı: TEKNOFEST finali Temmuz ya da Ağustos'ta olan gösterilmez)" data-en="Removed (rule: TEKNOFEST competitions with a July or August final are not shown)">Elenenler (kurucu kuralı: TEKNOFEST finali Temmuz ya da Ağustos'ta olan gösterilmez)</h3>
+  <ul id="n-elenen">
+    <li><span data-tr="İnsansız Su Altı Sistemleri: 2026 finali 20–23 Ağustos, Gölcük Tersanesi Komutanlığı." data-en="Unmanned Underwater Systems: 2026 final 20–23 August, Gölcük Shipyard Command.">İnsansız Su Altı Sistemleri: 2026 finali 20–23 Ağustos, Gölcük Tersanesi Komutanlığı.</span> <a href="https://www.teknofest.org/tr/yarismalar/insansiz-su-alti-sistemleri-yarismasi/" target="_blank" rel="noopener noreferrer">https://www.teknofest.org/tr/yarismalar/insansiz-su-alti-sistemleri-yarismasi/</a></li>
+    <li><span data-tr="TÜBİTAK 2204-D İklim Değişikliği: 2026 finali Temmuz, çevrim içi değerlendirme; kesin gün yayımlanmadı, sonuç 24 Temmuz'da açıklandı." data-en="TÜBİTAK 2204-D Climate Change: 2026 final in July, online evaluation; no exact day published, results announced on 24 July.">TÜBİTAK 2204-D İklim Değişikliği: 2026 finali Temmuz, çevrim içi değerlendirme; kesin gün yayımlanmadı, sonuç 24 Temmuz'da açıklandı.</span> <a href="https://tubitak.gov.tr/tr/duyuru/2204-d-lise-ogrencileri-iklim-degisikligi-arastirma-projeleri-yarismasi-degerlendirme-sonuclari-aciklandi" target="_blank" rel="noopener noreferrer">https://tubitak.gov.tr/tr/duyuru/2204-d-lise-ogrencileri-iklim-degisikligi-arastirma-projeleri-yarismasi-degerlendirme-sonuclari-aciklandi</a></li>
+    <li><span data-tr="TÜBİTAK 2204-C Kutup Araştırma: 2026 finali Temmuz, çevrim içi değerlendirme; kesin gün yayımlanmadı, sonuç 29 Temmuz'da açıklandı." data-en="TÜBİTAK 2204-C Polar Research: 2026 final in July, online evaluation; no exact day published, results announced on 29 July.">TÜBİTAK 2204-C Kutup Araştırma: 2026 finali Temmuz, çevrim içi değerlendirme; kesin gün yayımlanmadı, sonuç 29 Temmuz'da açıklandı.</span> <a href="https://tubitak.gov.tr/tr/yarismalar/2204-c-lise-ogrencileri-kutup-arastirma-projeleri-yarismasi" target="_blank" rel="noopener noreferrer">https://tubitak.gov.tr/tr/yarismalar/2204-c-lise-ogrencileri-kutup-arastirma-projeleri-yarismasi</a></li>
+    <li><span data-tr="Robotaksi: 2026 finali 23–26 Ağustos, Bilişim Vadisi." data-en="Robotaxi: 2026 final 23–26 August, Bilişim Vadisi.">Robotaksi: 2026 finali 23–26 Ağustos, Bilişim Vadisi.</span> <a href="https://www.teknofest.org/tr/yarismalar/robotaksi-binek-otonom-arac-yarismasi/" target="_blank" rel="noopener noreferrer">https://www.teknofest.org/tr/yarismalar/robotaksi-binek-otonom-arac-yarismasi/</a></li>
+    <li><span data-tr="Savaşan İHA: 2026 finali 24–30 Ağustos, Siirt Havalimanı." data-en="Fighting UAV: 2026 final 24–30 August, Siirt Airport.">Savaşan İHA: 2026 finali 24–30 Ağustos, Siirt Havalimanı.</span> <a href="https://www.teknofest.org/tr/yarismalar/savasan-iha-yarismasi/" target="_blank" rel="noopener noreferrer">https://www.teknofest.org/tr/yarismalar/savasan-iha-yarismasi/</a></li>
+    <li><span data-tr="Savaşan İHA Avcı Drone: 2026 finali 31 Ağustos–1 Eylül, Siirt Havalimanı (Ağustos'ta başlıyor)." data-en="Fighting UAV Hunter Drone: 2026 final 31 August–1 September, Siirt Airport (starts in August).">Savaşan İHA Avcı Drone: 2026 finali 31 Ağustos–1 Eylül, Siirt Havalimanı (Ağustos'ta başlıyor).</span> <a href="https://www.teknofest.org/tr/yarismalar/savasan-iha-avci-drone-yarismasi/" target="_blank" rel="noopener noreferrer">https://www.teknofest.org/tr/yarismalar/savasan-iha-avci-drone-yarismasi/</a></li>
+    <li><span data-tr="Uluslararası Elektrikli Araç (Elektromobil): 2026 yarış haftası 31 Ağustos–6 Eylül; resmî sayfa yer belirtmiyor (Ağustos'ta başlıyor)." data-en="International Electric Vehicle (Electromobile): 2026 race week 31 August–6 September; the official page gives no venue (starts in August).">Uluslararası Elektrikli Araç (Elektromobil): 2026 yarış haftası 31 Ağustos–6 Eylül; resmî sayfa yer belirtmiyor (Ağustos'ta başlıyor).</span> <a href="https://www.teknofest.org/tr/yarismalar/uluslararasi-elektrikli-arac-yarislari/" target="_blank" rel="noopener noreferrer">https://www.teknofest.org/tr/yarismalar/uluslararasi-elektrikli-arac-yarislari/</a></li>
+    <li><span data-tr="Kural dışı, ayrıca kaldırıldı: Çevre ve Enerji Teknolojileri. 2025 şartnamesinde lise katılımı yok, liseliler takıma da alınamıyor; lise projeleri 2204-D'ye yönlendiriliyor. 2204-D de Temmuz finali yüzünden yukarıda elendi. 2025 finali Ağustos–Eylül, yeri açıklanmamış. Fişi soluk göstermek yerine kaldırmayı seçtim; 'Geçmiş başarılarımız'daki satırı duruyor." data-en="Outside the rule, also removed: Environment and Energy Technologies. The 2025 rules do not admit high school students, not even as team members; high school projects are directed to 2204-D. 2204-D itself is removed above for its July final. 2025 final August–September, venue not published. I chose to remove the card rather than grey it out; its line under achievements stays.">Kural dışı, ayrıca kaldırıldı: Çevre ve Enerji Teknolojileri. 2025 şartnamesinde lise katılımı yok, liseliler takıma da alınamıyor; lise projeleri 2204-D'ye yönlendiriliyor. 2204-D de Temmuz finali yüzünden yukarıda elendi. 2025 finali Ağustos–Eylül, yeri açıklanmamış. Fişi soluk göstermek yerine kaldırmayı seçtim; 'Geçmiş başarılarımız'daki satırı duruyor.</span> <a href="https://www.teknofest.org/tr/yarismalar/cevre-ve-enerji-teknolojileri-yarismasi/" target="_blank" rel="noopener noreferrer">https://www.teknofest.org/tr/yarismalar/cevre-ve-enerji-teknolojileri-yarismasi/</a></li>
+    <li><span data-tr="Elenmeyen ama sınırda olanlar: KÜRE Mavi Vatan (final yok; ödül töreni 20–23 Ağustos), Pardus (final yok; kazananlar 28 Ağustos), E-Ticaret (hackathon 5–6 Eylül). Rapor yalnız yarışma finalini saydı, ödül törenini saymadı." data-en="Not removed but borderline: KÜRE Blue Homeland (no final; award ceremony 20–23 August), Pardus (no final; winners 28 August), E-Commerce (hackathon 5–6 September). The report counted only competition finals, not award ceremonies.">Elenmeyen ama sınırda olanlar: KÜRE Mavi Vatan (final yok; ödül töreni 20–23 Ağustos), Pardus (final yok; kazananlar 28 Ağustos), E-Ticaret (hackathon 5–6 Eylül). Rapor yalnız yarışma finalini saydı, ödül törenini saymadı.</span></li>
+    <li><span data-tr="Yaz tatiline düşen 2026 son başvuruları (final değil): Bağımlılıklarla Mücadele 29 Temmuz, KÜRE Mavi Vatan 3 Ağustos, NSOSYAL 21 Ağustos. Fişleri duruyor." data-en="2026 application deadlines in the summer break (not finals): Fighting Addiction 29 July, KÜRE Blue Homeland 3 August, NSOSYAL 21 August. Their cards stay.">Yaz tatiline düşen 2026 son başvuruları (final değil): Bağımlılıklarla Mücadele 29 Temmuz, KÜRE Mavi Vatan 3 Ağustos, NSOSYAL 21 Ağustos. Fişleri duruyor.</span></li>
+  </ul>
+
+  <h3 data-tr="Fişi yapılmayanlar (kural dışı nedenlerle)" data-en="No card made (for other reasons)">Fişi yapılmayanlar (kural dışı nedenlerle)</h3>
+  <ul>
+    <li data-tr="TEKNOFEST Mesleki Yetenek: lise seviyesi yalnız mesleki ve teknik liselere açık; ACI'nin uygunluğu doğrulanamadı." data-en="TEKNOFEST Vocational Skills: the high school level is only for vocational schools; ACI's eligibility could not be verified.">TEKNOFEST Mesleki Yetenek: lise seviyesi yalnız mesleki ve teknik liselere açık; ACI'nin uygunluğu doğrulanamadı.</li>
+    <li data-tr="TEKNOFEST Uluslararası İHA: liseliler yalnız karma takım kuralıyla katılabiliyor; üniversite ortağı gerekir." data-en="TEKNOFEST International UAV: high school students can only join under the mixed-team rule; a university partner is needed.">TEKNOFEST Uluslararası İHA: liseliler yalnız karma takım kuralıyla katılabiliyor; üniversite ortağı gerekir.</li>
+    <li data-tr="Savaşan İHA Yıldızlar ve İnsansız Su Altı Yıldızlar: yalnız önceki yıl ilk beşe giren takımlara açıktı." data-en="Fighting UAV Stars and Unmanned Underwater Stars: only open to last year's top five teams.">Savaşan İHA Yıldızlar ve İnsansız Su Altı Yıldızlar: yalnız önceki yıl ilk beşe giren takımlara açıktı.</li>
+    <li data-tr="FIRST Tech Challenge (FTC): Türkiye'nin 2026–27 etkinlikleri ortaokulla sınırlı." data-en="FIRST Tech Challenge (FTC): Türkiye's 2026–27 events are limited to middle school.">FIRST Tech Challenge (FTC): Türkiye'nin 2026–27 etkinlikleri ortaokulla sınırlı.</li>
+    <li data-tr="Congressional App Challenge: yalnız ABD'de yaşayan ya da okuyan öğrenciler." data-en="Congressional App Challenge: only students living or studying in the USA.">Congressional App Challenge: yalnız ABD'de yaşayan ya da okuyan öğrenciler.</li>
+    <li data-tr="Google Science Fair (son kazanan duyurusu 29 Temmuz 2019) ve Google Code-in (23 Ocak 2020'de bitti): güncel başvuru yok. Code Jam, Hash Code ve Kick Start için son turlar 2023'te duyuruldu. Bugün Türkiye'den liselilere açık bir Google yarışması doğrulanamadı; Google Solution Challenge üniversiteliler için." data-en="Google Science Fair (last winners announced 29 July 2019) and Google Code-in (ended 23 January 2020): no current applications. The final rounds of Code Jam, Hash Code and Kick Start were announced in 2023. No Google competition open to high school students from Türkiye could be verified; Google Solution Challenge is for university students.">Google Science Fair (son kazanan duyurusu 29 Temmuz 2019) ve Google Code-in (23 Ocak 2020'de bitti): güncel başvuru yok. Code Jam, Hash Code ve Kick Start için son turlar 2023'te duyuruldu. Bugün Türkiye'den liselilere açık bir Google yarışması doğrulanamadı; Google Solution Challenge üniversiteliler için.</li>
+    <li data-tr="Microsoft Imagine Cup Junior: 13–18 yaş için listeleniyor ama 2026–27 Türkiye uygunluğu, ücret ve tarih doğrulanamadı. Imagine Cup 18 yaş üstü. AWS DeepRacer Student 15 Eylül 2025'te sonlandı. Deneyap düzenli bir yarışma değil, eğitim programı." data-en="Microsoft Imagine Cup Junior: listed for ages 13–18, but 2026–27 eligibility from Türkiye, fee and dates could not be verified. Imagine Cup is 18+. AWS DeepRacer Student ended on 15 September 2025. Deneyap is a training programme, not a regular competition.">Microsoft Imagine Cup Junior: 13–18 yaş için listeleniyor ama 2026–27 Türkiye uygunluğu, ücret ve tarih doğrulanamadı. Imagine Cup 18 yaş üstü. AWS DeepRacer Student 15 Eylül 2025'te sonlandı. Deneyap düzenli bir yarışma değil, eğitim programı.</li>
+  </ul>
+
+  <h3 data-tr="Emin olunmayanlar" data-en="What we are not sure about">Emin olunmayanlar</h3>
+  <ul>
+    <li data-tr="Turizm fişindeki her şey 2025 şartnamesi ve takviminden (başvuru 30 Ocak, final 1–4 Mayıs, KKTC); 2026 ve 2027 takvimi bulunamadı. Çevre ve Enerji'de bugünkü şartname liseyi kabul etmediği için, okulumuzun yarı finalinin hangi sezon ve kuralla olduğu doğrulanamadı." data-en="Everything on the Tourism card comes from the 2025 rules and calendar; no 2026 or 2027 calendar was found. Since today's Environment and Energy rules exclude high school, we could not verify in which season and under which rules our semi-final took place.">Turizm fişindeki her şey 2025 şartnamesi ve takviminden (başvuru 30 Ocak, final 1–4 Mayıs, KKTC); 2026 ve 2027 takvimi bulunamadı. Çevre ve Enerji'de bugünkü şartname liseyi kabul etmediği için, okulumuzun yarı finalinin hangi sezon ve kuralla olduğu doğrulanamadı.</li>
+    <li data-tr="TEKNOFEST fişlerindeki bütün tarihler, finaller ve ödüller 2026 sezonuna ait (Turizm'de 2025). 2027 takvimi doğrulanamadı; takvimde kesikli çizgiyle gösterildi, takvime ekle düğmesi yok. 2027 finali başka aya ya da yere kayabilir." data-en="All dates, finals and prizes on TEKNOFEST cards belong to the 2026 season (2025 for Tourism). The 2027 calendar could not be verified; they are shown with a dashed line and have no add-to-calendar button. The 2027 final may move to another month or place.">TEKNOFEST fişlerindeki bütün tarihler, finaller ve ödüller 2026 sezonuna ait (Turizm'de 2025). 2027 takvimi doğrulanamadı; takvimde kesikli çizgiyle gösterildi, takvime ekle düğmesi yok. 2027 finali başka aya ya da yere kayabilir.</li>
+    <li data-tr="Bireysel mi takım mı olduğu doğrulanamayanlar: Liseler Arası İHA, Pardus, Tarım, Robolig, MEB Robot. Bunlar 'bireysel' ve 'takım' süzgecinin ikisinde de görünür. Roket raporda takım diye geçiyor ama kişi sayısı doğrulanamadı." data-en="Individual or team not verified: Inter-High-School UAV, Pardus, Agriculture, Robolig, MEB Robot. These appear under both the 'individual' and 'team' filters. Rocket is described as a team, but the size is not verified.">Bireysel mi takım mı olduğu doğrulanamayanlar: Liseler Arası İHA, Pardus, Tarım, Robolig, MEB Robot. Bunlar 'bireysel' ve 'takım' süzgecinin ikisinde de görünür. Roket raporda takım diye geçiyor ama kişi sayısı doğrulanamadı.</li>
+    <li data-tr="TEKNOFEST başvuru ücreti raporda geçmiyor; fişlerde 'raporda ücret bilgisi yok' yazıyor." data-en="The TEKNOFEST application fee is not mentioned in the report; the cards say 'no fee information in the report'.">TEKNOFEST başvuru ücreti raporda geçmiyor; fişlerde 'raporda ücret bilgisi yok' yazıyor.</li>
+    <li data-tr="Saat çevirileri bana ait: Swift 28 Şubat 23.59 PST = Türkiye saatiyle 1 Mart 10.59; Technovation 11 Mart 23.59 UTC = 12 Mart 02.59; 5 Mayıs 17.00 PDT = 6 Mayıs 03.00. Hesap: PST = UTC−8, PDT = UTC−7, Türkiye = UTC+3." data-en="The time conversions are mine: Swift 28 Feb 23:59 PST = 1 March 10:59 in Türkiye; Technovation 11 March 23:59 UTC = 12 March 02:59; 5 May 17:00 PDT = 6 May 03:00. Based on PST = UTC−8, PDT = UTC−7, Türkiye = UTC+3.">Saat çevirileri bana ait: Swift 28 Şubat 23.59 PST = Türkiye saatiyle 1 Mart 10.59; Technovation 11 Mart 23.59 UTC = 12 Mart 02.59; 5 Mayıs 17.00 PDT = 6 Mayıs 03.00. Hesap: PST = UTC−8, PDT = UTC−7, Türkiye = UTC+3.</li>
+    <li data-tr="Conrad: Innovation teslimi kaynaklarda 7 Ocak 23.59 CST ve 8 Ocak olarak iki biçimde geçiyor; yeni takım kaydı bu sezon kapalı. Takvime konmadı." data-en="Conrad: the Innovation deadline appears both as 7 January 23:59 CST and as 8 January; new team registration is closed this season. Not placed on the calendar.">Conrad: Innovation teslimi kaynaklarda 7 Ocak 23.59 CST ve 8 Ocak olarak iki biçimde geçiyor; yeni takım kaydı bu sezon kapalı. Takvime konmadı.</li>
+    <li data-tr="Bebras: 2026 kayıt son tarihi iki resmî sayfada farklı (31 Ekim / 6 Kasım). 2027 tarihi ve ücreti yok; 600 TL 2026 ücreti." data-en="Bebras: the 2026 registration deadline differs between two official pages (31 October / 6 November). No 2027 date or fee; 600 TL was the 2026 fee.">Bebras: 2026 kayıt son tarihi iki resmî sayfada farklı (31 Ekim / 6 Kasım). 2027 tarihi ve ücreti yok; 600 TL 2026 ücreti.</li>
+    <li data-tr="Coolest Projects: kayıt açılışı ve gösterim günü belli, son teslim tarihi yayımlanmadı. WRO, FLL ve MEB Robot için 2027 Türkiye takvimi yok. Space Apps'in sonraki tarihi yok." data-en="Coolest Projects: the opening and showcase days are known, the submission deadline is not published. No 2027 Türkiye calendar for WRO, FLL and MEB Robot. No next date for Space Apps.">Coolest Projects: kayıt açılışı ve gösterim günü belli, son teslim tarihi yayımlanmadı. WRO, FLL ve MEB Robot için 2027 Türkiye takvimi yok. Space Apps'in sonraki tarihi yok.</li>
+    <li data-tr="'Kolay başlangıç / orta / zor' etiketi araştırma raporunun ACI için değerlendirmesi; resmî bir sınıflama değil. Uluslararası yarışmalarda bu etiket yok." data-en="The 'easy start / medium / hard' label is the research report's assessment for ACI, not an official rating. International competitions have no such label.">'Kolay başlangıç / orta / zor' etiketi araştırma raporunun ACI için değerlendirmesi; resmî bir sınıflama değil. Uluslararası yarışmalarda bu etiket yok.</li>
+    <li data-tr="'Seviye' süzgeci benim sınıflamam: 'yalnız lise çağı' ayrı lise kategorisi ya da 18–19 yaş sınırı olanlar; 'lise + üniversite' raporda lise dâhil, üniversite ya da mezunla birlikte sayılanlar. Aynı kategoride yarışıp yarışmadıkları şartnameden kontrol edilmeli." data-en="The 'level' filter is my own grouping: 'school age only' means a separate high school category or an age limit of 18–19; 'school + university' means the report lists high school together with university or graduates. Whether they compete in the same category must be checked in the rules.">'Seviye' süzgeci benim sınıflamam: 'yalnız lise çağı' ayrı lise kategorisi ya da 18–19 yaş sınırı olanlar; 'lise + üniversite' raporda lise dâhil, üniversite ya da mezunla birlikte sayılanlar. Aynı kategoride yarışıp yarışmadıkları şartnameden kontrol edilmeli.</li>
+    <li data-tr="Fikir örnekleri rapordaki fikir havuzundan uyarlandı ya da bu sayfa için yazıldı; hiçbirinin özgünlük taraması yapılmadı. Sıcaklık, nüfus gibi hiçbir sayı içermiyorlar." data-en="The idea examples were adapted from the report's idea pool or written for this page; none has been checked for originality. They contain no figures.">Fikir örnekleri rapordaki fikir havuzundan uyarlandı ya da bu sayfa için yazıldı; hiçbirinin özgünlük taraması yapılmadı. Sıcaklık, nüfus gibi hiçbir sayı içermiyorlar.</li>
+  </ul>
+
+  <h3 data-tr="Kurucuya sorulacaklar" data-en="Questions for the founder">Kurucuya sorulacaklar</h3>
+  <ol>
+    <li data-tr="Başarılar hangi yıllarda? (İnsanlık Yararına final; Çevre ve Enerji ile Turizm yarı final.) Raporda yıl yok, sayfaya da yazılmadı." data-en="In which years were the achievements? The report has no year, so none is written on the page.">Başarılar hangi yıllarda? (İnsanlık Yararına final; Çevre ve Enerji ile Turizm yarı final.) Raporda yıl yok, sayfaya da yazılmadı.</li>
+    <li data-tr="Çevre ve Enerji bugün liseye kapalı görünüyor. Yarı finale kaldığımız yıl hangi kategoride ve hangi kuralla katıldık? 'Geçmiş başarılarımız'daki satır aynı kalsın mı?" data-en="Environment and Energy now looks closed to high school. In the year of our semi-final, in which category and under which rules did we enter? Should its line under achievements stay as it is?">Çevre ve Enerji bugün liseye kapalı görünüyor. Yarı finale kaldığımız yıl hangi kategoride ve hangi kuralla katıldık? 'Geçmiş başarılarımız'daki satır aynı kalsın mı?</li>
+    <li data-tr="Ödül töreni Ağustos'ta olan KÜRE Mavi Vatan (20–23 Ağustos) kalsın mı? Yarışma finali olmadığı için elenmedi." data-en="Should KÜRE Blue Homeland, whose award ceremony is in August (20–23 August), stay? It was not removed because it has no competition final.">Ödül töreni Ağustos'ta olan KÜRE Mavi Vatan (20–23 Ağustos) kalsın mı? Yarışma finali olmadığı için elenmedi.</li>
+    <li data-tr="Son başvurusu 2026'da Temmuz–Ağustos'a düşen üç yarışma (Bağımlılıklarla Mücadele, KÜRE Mavi Vatan, NSOSYAL) kalsın mı?" data-en="Should the three competitions whose 2026 application deadline fell in July–August stay?">Son başvurusu 2026'da Temmuz–Ağustos'a düşen üç yarışma (Bağımlılıklarla Mücadele, KÜRE Mavi Vatan, NSOSYAL) kalsın mı?</li>
+    
+    <li data-tr="Ücretli olanlar öğrenciye gösterilsin mi: Conrad (takım başına 499 USD, zirve kişi başı 499 USD), Bebras (2026'da 600 TL), FRC (başlangıç paketi 6.500 USD düzeyi)?" data-en="Should the paid ones be shown to students: Conrad, Bebras, FRC?">Ücretli olanlar öğrenciye gösterilsin mi: Conrad (takım başına 499 USD, zirve kişi başı 499 USD), Bebras (2026'da 600 TL), FRC (başlangıç paketi 6.500 USD düzeyi)?</li>
+    <li data-tr="TÜBİTAK 2204-A son başvurusu 4 Ocak 2027: bu yıl bir takım çıkarmak istiyor muyuz? Süre bir aydan biraz fazla." data-en="The TÜBİTAK 2204-A deadline is 4 January 2027: do we want to send a team this year? A little over a month is left.">TÜBİTAK 2204-A son başvurusu 4 Ocak 2027: bu yıl bir takım çıkarmak istiyor muyuz? Süre bir aydan biraz fazla.</li>
+  </ol>
+
+  <h3 data-tr="Kaynak listesi (hepsi raporlardan; sayfa bu adreslere istek yapmaz)" data-en="Sources (all from the reports; the page does not request these addresses)">Kaynak listesi (hepsi raporlardan; sayfa bu adreslere istek yapmaz)</h3>
+  <ul class="kaynak" id="kaynaklar"></ul>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var KEY="yarisma-takvimi-v1";
+var TF_LISTE="https://www.teknofest.org/tr/yarismalar/";
+var TF="https://teknofest.org/tr/yarismalar/";
+// Ortak cümleler
+var UCRET_TF=["Raporda ücret bilgisi yok.","No fee information in the report."];
+var YOK=["Duyurulmadı.","Not announced."];
+var DOGR=["Doğrulanamadı.","Could not be verified."];
+function tfTarih(tr,en){return ["2027 takvimi duyurulmadı. 2026'da son başvuru "+tr+" idi.","The 2027 calendar is not announced. In 2026 the application deadline was "+en+"."];}
+function odul(a,b,c){return ["2026 ödülü: "+a+" / "+b+" / "+c+" bin TL.","2026 prize: "+a+" / "+b+" / "+c+" thousand TL."];}
+var GECEN_BASV=["Son başvuru (2026)","Application deadline (2026)"];
+
+var ALANLAR=[
+ ["yazilim","Yazılım","Software"],["yz","Yapay zekâ","AI"],["robot","Robot","Robotics"],["arac","İHA, roket, araç","UAV, rocket, vehicle"],
+ ["cevre","Çevre","Environment"],["turizm","Turizm","Tourism"],["insanlik","İnsanlık yararına","For humanity"],["arastirma","Bilim araştırması","Science research"],["tasarim","Tasarım ve yazı","Design and writing"]
+];
+var ZOR={K:["kolay başlangıç","easy start"],O:["orta","medium"],KO:["kolay–orta","easy–medium"],Z:["zor","hard"]};
+
+// g: tf | ulus | ulusal ; sev: lise | karma | ? ; kat: b, t, ?
+var Y=[
+{id:"iyt",g:"tf",sev:"lise",kat:["t"],alan:["insanlik","yazilim"],zor:"KO",rozet:["Okulumuz bu yarışmada finale kaldı.","Our school reached the final in this competition."],
+ ad:["İnsanlık Yararına Teknolojiler (lise)","Technologies for the Benefit of Humanity (high school)"],url:TF+"insanlik-yararina-teknolojiler-yarismasi-lise-seviyesi/",
+ kim:["Lise öğrencileri ya da son 3 yılda mezun olanlar.","High school students, or graduates of the last 3 years."],
+ takim:["En çok 6 kişi; danışman sayıya dahil değil.","Up to 6 people; the adviser is not counted."],
+ asama:["Ön değerlendirme raporu, proje detay raporu ve yarı final, prototip ve final.","Preliminary report, detailed project report and semi-final, prototype and final."],
+ tarih:tfTarih("28 Şubat","28 February"),gecen:[["02-28",2026]],odul:odul(90,80,70),
+ fikir:[["Okulda bozuk rampa, dar kapı, okunmayan tabela gibi erişim sorunlarını fotoğrafla bildirip çözülene kadar izlediğimiz iki dilli bir kampüs uygulaması.","A bilingual campus app where we report access problems at school (a broken ramp, a narrow door, an unreadable sign) with a photo and follow them until they are fixed."],
+        ["Sınıfta kimseyi kaydetmeden yalnız gürültü düzeyini ışıkla gösteren bir farkındalık panosu.","A classroom board that shows only the noise level with lights, without recording anyone."]]},
+{id:"turizm",g:"tf",sev:"lise",kat:["b","t"],alan:["turizm"],rozet:["Okulumuz bu yarışmada yarı finale kaldı.","Our school reached the semi-final in this competition."],
+ ad:["Turizm Teknolojileri","Tourism Technologies"],url:"https://www.teknofest.org/tr/yarismalar/turizm-teknolojileri-yarismasi/",
+ kim:["2025 koşullarında lise öğrencileri katılabiliyor.","Under the 2025 rules high school students can enter."],
+ takim:["Bireysel ya da danışman hariç en çok 6 kişi; lise takımında danışman zorunlu.","Individual, or up to 6 people not counting the adviser; an adviser is required for a high school team."],
+ ucret:["Başvuru ücreti belirtilmemiş.","No application fee is stated."],
+ asama:["2025'te: ön rapor, çevrim içi yarı final, final.","In 2025: preliminary report, online semi-final, final."],
+ tarih:["2026 ve 2027 takvimi bulunamadı. Son yayımlanan takvim 2025: son başvuru 30 Ocak, ön rapor 3 Şubat, çevrim içi yarı final 24–29 Mart.","No 2026 or 2027 calendar was found. The last published calendar is 2025: application deadline 30 January, preliminary report 3 February, online semi-final 24–29 March."],
+ gecen:[["01-30",2025,["Son başvuru (2025)","Application deadline (2025)"]],["05-01",2025,["Final (2025): 1–4 Mayıs, KKTC","Final (2025): 1–4 May, Northern Cyprus"]]],
+ finBas:["2025 finali (son yayımlanan sezon)","2025 final (last published season)"],fin:["1–4 Mayıs, KKTC.","1–4 May, Northern Cyprus."],
+ odul:["2025 lise ödülü: 70 / 60 / 50 bin TL.","2025 high school prize: 70 / 60 / 50 thousand TL."],
+ fikir:[["Kemeraltı'nda internet olmadan çalışan, esnafın kendi anlattığı iki dilli bir yürüyüş rotası.","A bilingual walking route through Kemeraltı that works offline, told by the shopkeepers themselves."],
+        ["Agora ve Kadifekale çevresinde tekerlekli sandalye ve bebek arabası için eğimi ve basamakları gösteren bir rota haritası.","A route map around the Agora and Kadifekale that shows slopes and steps for wheelchairs and prams."]]},
+{id:"biyo",g:"tf",sev:"lise",kat:["b","t"],alan:["arastirma","cevre"],zor:"O",
+ ad:["Biyoteknoloji İnovasyon (lise)","Biotechnology Innovation (high school)"],url:TF+"biyoteknoloji-inovasyon-yarismasi/",
+ kim:["14–30 yaş; lise kategorisinde lise öğrencileri.","Ages 14–30; high school students in the high school category."],
+ takim:["Bireysel ya da takım; lisede danışman zorunlu, en çok 1 danışman. Takım üst sınırı doğrulanamadı.","Individual or team; an adviser is required for high school, one at most. The team size limit could not be verified."],
+ asama:["Ön değerlendirme raporu, proje detay raporu, final.","Preliminary report, detailed project report, final."],
+ tarih:tfTarih("28 Şubat","28 February"),gecen:[["02-28",2026]],odul:odul(90,80,70),
+ fikir:[["Okul bahçesinin yaprak ve dal atığını iki farklı kompost kutusunda karşılaştırıyoruz; sıcaklık ve nemi sensörle izliyoruz.","We compare two compost bins for the school garden's leaves and branches and follow temperature and humidity with sensors."]]},
+{id:"eticaret",g:"tf",sev:"karma",kat:["t"],alan:["yazilim","yz"],zor:"O",
+ ad:["E-Ticaret Hackathon","E-Commerce Hackathon"],url:TF+"e-ticaret-yarismasi/",
+ kim:["Lise dâhil 15–30 yaş.","Ages 15–30, high school included."],
+ takim:["2–5 kişi; lise takımında danışman zorunlu.","2–5 people; an adviser is required for a high school team."],
+ asama:["Kaggle veri yarışması, çözüm raporu, yüz yüze hackathon.","Kaggle datathon, solution report, on-site hackathon."],
+ tarih:tfTarih("19 Haziran","19 June"),gecen:[["06-19",2026]],odul:odul(150,120,100),
+ fikir:[["İkinci el ders kitabı ve forma ararken Türkçe ve İngilizce yazılan aramayı doğru ürüne götüren, nedenini de gösteren bir arama modeli.","A search model that takes Turkish and English queries for second-hand textbooks and uniforms to the right item and shows why."]]},
+{id:"havayz",g:"tf",sev:"karma",kat:["t"],alan:["yz","arac"],zor:"O",
+ ad:["Havacılıkta Yapay Zekâ","AI in Aviation"],url:TF+"havacilikta-yapay-zeka-yarismasi/",
+ kim:["Lise, üniversite öğrencileri ve mezunlar.","High school and university students and graduates."],
+ takim:["2–5 kişi; danışman koşulu doğrulanamadı.","2–5 people; the adviser rule could not be verified."],
+ asama:["Ön tasarım raporu, çevrim içi simülasyon, final sunumu.","Preliminary design report, online simulation, final presentation."],
+ tarih:tfTarih("28 Şubat","28 February"),gecen:[["02-28",2026]],odul:odul(250,225,200),
+ fikir:[["Yaz yangınlarında çekilen fotoğraflarda dumanı buluttan ayıran bir görüntü sınıflandırıcı; nerede yanıldığını da raporluyoruz.","An image classifier that tells smoke from cloud in photos of summer wildfires; we also report where it gets it wrong."]]},
+{id:"liseiha",g:"tf",sev:"lise",kat:["?"],alan:["arac"],zor:"Z",
+ ad:["Liseler Arası İHA (sabit, döner, serbest)","Inter-High-School UAV (fixed wing, rotary, free)"],url:TF+"liseler-arasi-insansiz-hava-araclari-yarismasi/",
+ kim:["Lise ve dengi okul öğrencileri.","Students of high schools and equivalent schools."],
+ takim:["Takım büyüklüğü ve danışman şartı doğrulanamadı.","Team size and adviser rule could not be verified."],
+ asama:["Proje sunum raporu, hazırlık ve görev videosu, final.","Project report, preparation and mission video, final."],
+ tarih:tfTarih("28 Şubat","28 February"),gecen:[["02-28",2026]],odul:["2026 ödülü: her kategoride 200 / 150 / 120 bin TL.","2026 prize: 200 / 150 / 120 thousand TL in each category."],
+ fikir:[["Kampüsün hangi köşesi öğlen gölgede kalıyor? Önce simülasyonda uçuş planı kurup gölge haritası çıkarıyoruz.","Which corner of the campus is in shade at noon? We first build the flight plan in simulation and draw a shade map."]]},
+{id:"pardus",g:"tf",sev:"karma",kat:["?"],alan:["yazilim"],zor:"K",
+ ad:["Pardus Hata Yakalama ve Öneri","Pardus Bug Hunting and Suggestions"],url:TF+"pardus-hata-yakalama-ve-oneri-yarismasi/",
+ kim:["İlkokuldan üniversiteye herkes.","Everyone from primary school to university."],
+ takim:["Takım ve danışman koşulu doğrulanamadı.","Team and adviser rule could not be verified."],
+ asama:["Süreç boyunca hata ve öneri gönderiyoruz.","We send bug reports and suggestions throughout the period."],
+ tarih:tfTarih("28 Şubat","28 February"),gecen:[["02-28",2026]],odul:["2026 ödülü: Öneri ve Hata 75 / 60 / 45, Geliştirme 80 / 70 / 60 bin TL.","2026 prize: Suggestion and Bug 75 / 60 / 45, Development 80 / 70 / 60 thousand TL."],
+ fikir:[["Pardus'u sanal makinede kurup bir okul haftasında kullandığımız her şeyi deniyoruz; bulduğumuz hatayı adım adım tekrar edilebilir biçimde yazıyoruz.","We install Pardus in a virtual machine and try everything we use in a school week; we write up each bug so that anyone can repeat it step by step."]]},
+{id:"roket",g:"tf",sev:"lise",kat:["t"],alan:["arac"],zor:"Z",
+ ad:["Roket (A1 Lise)","Rocket (A1 High School)"],url:TF+"roket-yarismasi/",
+ kim:["Takımın bütün üyeleri lise öğrencisi olmalı.","All team members must be high school students."],
+ takim:["Takım ve danışman sayısı doğrulanamadı.","Team and adviser numbers could not be verified."],
+ asama:["Ön tasarım raporu, kritik tasarım raporu, atışa hazırlık raporu, montaj, uçuş ve kurtarma.","Preliminary design report, critical design report, launch readiness report, assembly, flight and recovery."],
+ tarih:tfTarih("28 Şubat","28 February"),gecen:[["02-28",2026]],odul:odul(180,160,140),
+ fikir:[["Roketten önce yer testi: uçuş verisini kaydeden ve iniş yerini haritada gösteren bir telemetri kutusu.","A ground test before any rocket: a telemetry box that logs flight data and shows the landing spot on a map."]]},
+{id:"saglikyz",g:"tf",sev:"lise",kat:["t"],alan:["yz"],zor:"O",
+ ad:["Sağlıkta Yapay Zekâ (lise)","AI in Health (high school)"],url:TF+"saglikta-yapay-zeka-yarismasi/",
+ kim:["Lise öğrencileri ya da son 3 yılda mezun olanlar.","High school students, or graduates of the last 3 years."],
+ takim:["2–5 kişi; danışman sayıya dahil değil.","2–5 people; the adviser is not counted."],
+ asama:["Sunuş raporu, detay raporu, final.","Presentation report, detailed report, final."],
+ tarih:tfTarih("28 Şubat","28 February"),gecen:[["02-28",2026]],odul:odul(150,120,100),
+ fikir:[["Yarışmanın verdiği veride emin olmadığı örnekleri 'uzman baksın' diye ayıran, kararını açıklayan bir sınıflandırıcı.","A classifier for the competition's data that sets aside the cases it is unsure about for an expert and explains its decision."]]},
+{id:"sanayirobot",g:"tf",sev:"karma",kat:["t"],alan:["robot"],zor:"Z",
+ ad:["Sanayide Robotik Uygulamalar","Robotics Applications in Industry"],url:TF+"sanayide-robotik-uygulamalar-yarismasi/",
+ kim:["Lise, üniversite öğrencileri ve mezunlar.","High school and university students and graduates."],
+ takim:["3–15 kişi; danışman koşulu doğrulanamadı.","3–15 people; the adviser rule could not be verified."],
+ asama:["Teknik yeterlik, kritik tasarım raporu, video, final.","Technical qualification, critical design report, video, final."],
+ tarih:tfTarih("28 Şubat","28 February"),gecen:[["02-28",2026]],odul:odul(250,200,150),
+ fikir:[["Robotik atölyemizde malzeme kutularını karekodla tanıyıp doğru rafa götüren küçük bir taşıyıcı robot.","A small carrier robot for our robotics workshop that reads a QR code on each parts box and takes it to the right shelf."]]},
+{id:"tarim",g:"tf",sev:"lise",kat:["?"],alan:["cevre","yazilim"],zor:"O",
+ ad:["Tarım Teknolojileri (lise)","Agricultural Technologies (high school)"],url:TF+"tarim-teknolojileri-yarismasi/",
+ kim:["Lise öğrencileri dâhil.","High school students included."],
+ takim:["Takım ve danışman koşulu doğrulanamadı.","Team and adviser rule could not be verified."],
+ asama:["Ön değerlendirme, yarı final sunumu, prototip ve final.","Preliminary evaluation, semi-final presentation, prototype and final."],
+ tarih:tfTarih("28 Şubat","28 February"),gecen:[["02-28",2026]],odul:odul(90,80,70),
+ fikir:[["Okul bahçesini toprak nemine ve hava tahminine bakarak sulamayı öneren bir sistem; yaz sıcağında boşa akan suyu ölçüyoruz.","A system that suggests when to water the school garden from soil moisture and the forecast; we measure the water wasted in summer heat."]]},
+{id:"mimari",g:"tf",sev:"karma",kat:["b","t"],alan:["tasarim"],zor:"O",
+ ad:["Mimari ve Görsel Tasarım","Architecture and Visual Design"],url:TF+"teknofest-mimari-ve-gorsel-tasarim-yarismasi/",
+ kim:["Lise, üniversite öğrencileri ve mezunlar.","High school and university students and graduates."],
+ takim:["Bireysel ya da en çok 5 kişi.","Individual, or up to 5 people."],
+ asama:["Başvuru değerlendirmesi, final.","Application review, final."],
+ tarih:tfTarih("1 Haziran","1 June"),gecen:[["06-01",2026]],odul:["2026 ödülü: üç kategoride de 180 / 150 / 120 bin TL.","2026 prize: 180 / 150 / 120 thousand TL in all three categories."],
+ fikir:[["Okul şenliği için iki dilli, renk körlüğü olan arkadaşlarımızın da okuyabildiği sökülüp takılan bir yönlendirme sistemi.","A bilingual, modular wayfinding system for the school fair that our colour-blind friends can read too."]]},
+{id:"robolig",g:"tf",sev:"lise",kat:["?"],alan:["robot"],zor:"O",
+ ad:["Robolig (lise)","Robolig (high school)"],url:TF+"teknofest-robolig-yarismasi/",
+ kim:["Ortaokul, lise ve üniversite öğrencileri; açık öğretim hariç.","Middle school, high school and university students; open education excluded."],
+ takim:["Takım ve danışman şartı doğrulanamadı.","Team and adviser rule could not be verified."],
+ asama:["Ön değerlendirme raporu, proje detay raporu, video, sunum ve parkur finali.","Preliminary report, detailed project report, video, presentation and course final."],
+ tarih:tfTarih("28 Şubat","28 February"),gecen:[["02-28",2026]],odul:odul(80,70,60),
+ fikir:[["Çizgi, renk ve karekod görevlerini yapan sade bir parkur robotu; her sensörü açılışta kendi kendine sınayan bir bakım ekranıyla.","A simple course robot for line, colour and QR tasks, with a service screen that tests every sensor at start-up."]]},
+{id:"nsosyal",g:"tf",sev:"karma",kat:["t"],alan:["yazilim","yz"],zor:"O",
+ ad:["NSOSYAL İnovasyon","NSOSYAL Innovation"],url:TF+"nsosyal-inovasyon-yarismasi/",
+ kim:["Lise öğrencileri dâhil.","High school students included."],
+ takim:["2–5 kişi; danışman sayıya dahil değil.","2–5 people; the adviser is not counted."],
+ asama:["Teknik rapor, prototip ve final sunumu.","Technical report, prototype and final presentation."],
+ tarih:tfTarih("21 Ağustos","21 August"),gecen:[["08-21",2026]],odul:odul(250,150,100),
+ fikir:[["İlgi alanımıza göre okul kulüplerini ve etkinliklerini öneren, neden önerdiğini de açıkça yazan bir akış.","A feed that suggests school clubs and events by our interests and states plainly why it suggested each one."]]},
+{id:"kureguney",g:"tf",sev:"karma",kat:["b"],alan:["tasarim","arastirma"],zor:"K",
+ ad:["KÜRE Güneydoğu Madde ve Blog Yazımı","KÜRE Southeast Article and Blog Writing"],url:TF+"kure-teknofest-guneydogu-madde-yazim-yarismasi/",
+ kim:["Lise öğrencileri dâhil; 18 yaş altı için ebeveyn onayı.","High school students included; parental consent under 18."],
+ takim:["Bireysel; kategori başına en çok bir içerik.","Individual; one entry per category at most."],
+ asama:["Editör ön değerlendirmesi, hakem değerlendirmesi.","Editorial pre-review, referee review."],
+ tarih:tfTarih("4 Eylül","4 September"),gecen:[["09-04",2026]],odul:["2026 ödülü: madde 50 / 40 / 30, blog 35 / 25 / 20 bin TL.","2026 prize: article 50 / 40 / 30, blog 35 / 25 / 20 thousand TL."],
+ fikir:[["Yarışmanın o yılki konusuna uyan, her cümlesi kaynağa dayanan bir ansiklopedi maddesi; konuyu duyuruda görünce seçiyoruz.","An encyclopedia article that fits that year's theme, with a source behind every sentence; we pick the topic once the call is out."]]},
+{id:"bagimlilik",g:"tf",sev:"karma",kat:["t"],alan:["insanlik","yazilim"],zor:"O",
+ ad:["Bağımlılıklarla Mücadelede Teknolojik Uygulamalar","Technology Applications against Addiction"],url:TF+"bagimliliklarla-mucadelede-teknolojik-uygulamalar-yarismasi/",
+ kim:["Lise öğrencileri dâhil.","High school students included."],
+ takim:["4–9 kişi; danışman sayıya dahil değil.","4–9 people; the adviser is not counted."],
+ asama:["Ön değerlendirme raporu, yarı final sunumu, prototip ve final.","Preliminary report, semi-final presentation, prototype and final."],
+ tarih:tfTarih("29 Temmuz","29 July"),gecen:[["07-29",2026]],odul:odul(100,85,70),
+ fikir:[["Ekran süremizi kimseyle paylaşmadan, yalnız kendi telefonumuzda tutan ve hedefi bizim koyduğumuz bir denge günlüğü.","A balance diary that keeps our screen time only on our own phone, shares it with nobody and lets us set the goal."]]},
+{id:"kuremavi",g:"tf",sev:"karma",kat:["b"],alan:["tasarim","arastirma"],zor:"K",
+ ad:["KÜRE Mavi Vatan Madde ve Blog Yazımı","KÜRE Blue Homeland Article and Blog Writing"],url:TF+"kure-teknofest-mavi-vatan-madde-yazim-yarismasi/",
+ kim:["Lise öğrencileri dâhil; 18 yaş altı için ebeveyn onayı.","High school students included; parental consent under 18."],
+ takim:["Bireysel; her kategoride en çok bir içerik.","Individual; one entry per category at most."],
+ asama:["Editör ön değerlendirmesi, hakem değerlendirmesi.","Editorial pre-review, referee review."],
+ tarih:tfTarih("3 Ağustos","3 August"),gecen:[["08-03",2026]],odul:["2026 ödülü: madde 80 / 65 / 40 bin TL.","2026 prize: article 80 / 65 / 40 thousand TL."],
+ fikir:[["İzmir Körfezi'ndeki deniz kirliliği kavramlarını resmî raporlara dayanarak, haritayla anlatan bir yazı.","A piece that explains the terms of sea pollution in the Gulf of İzmir with a map, based on official reports."]]},
+{id:"isef",g:"ulusal",sev:"lise",kat:["b","t"],alan:["arastirma"],
+ ad:["TÜBİTAK 2204-A Lise Araştırma Projeleri (Regeneron ISEF yolu)","TÜBİTAK 2204-A High School Research Projects (the road to Regeneron ISEF)"],
+ url:"https://tubitak.gov.tr/tr/yarismalar/2204-lise-ogrencileri-arastirma-projeleri-yarismasi",
+ url2:["https://www.societyforscience.org/isef/faq/"],
+ kim:["9–12. sınıf öğrencileri; son başvuru gününde 20 yaşını doldurmamış olmak gerekiyor. ISEF'e doğrudan başvurulmuyor; ulusal yarışmadan seçilmek gerekiyor.","Grades 9–12; we must be under 20 on the deadline day. Nobody applies to ISEF directly; we have to be selected through the national competition."],
+ takim:["En çok 3 öğrenci; danışman isteğe bağlı.","Up to 3 students; an adviser is optional."],
+ ucret:["Raporda ücret bilgisi yok.","No fee information in the report."],
+ asama:["Araştırma raporu, etik ve güvenlik belgeleri, sergi malzemesi. ISEF aşamasında sunum İngilizce.","Research report, ethics and safety documents, exhibition material. At the ISEF stage the presentation is in English."],
+ olay:[{d:"2027-01-04",utc:"20270104T143000Z",saat:["17.30","17:30"],tur:["Son başvuru","Application deadline"]}],
+ fikir:[["Okul bahçesinde asfalt, çim ve ağaç altını aynı saatte ölçüyoruz: ısı adası gerçekten var mı, gölgelik işe yarıyor mu?","We measure asphalt, grass and under the trees in the school yard at the same hour: is there really a heat island, and does shade help?"],
+        ["Uydu ve açık ölçüm verisiyle Ege'de yangın dumanının hangi günlerde şehre ulaştığını gösteren bir model.","A model built on satellite and open measurement data that shows on which days wildfire smoke reaches the city."]],
+ uyari:["İnsanlarla yapılan anket ya da sağlık çalışmaları için önceden onay gerekiyor.","Surveys or health studies with people need approval in advance."]},
+{id:"frc",g:"ulus",sev:"lise",kat:["t"],alan:["robot"],
+ ad:["FIRST Robotics Competition (FRC)","FIRST Robotics Competition (FRC)"],url:"https://www.firstinspires.org/programs/frc/get-started",
+ url2:["https://frcturkiye.org/frcye-ilk-adim/"],
+ kim:["Genellikle 14–18 yaş, 9–12. sınıf.","Usually ages 14–18, grades 9–12."],
+ takim:["Okul takımı ve yetişkin mentorlar.","A school team with adult mentors."],
+ ucret:["FRC Türkiye'ye göre başlangıç paketi 6.500 USD düzeyinde; yol masrafı ayrı. Okul takımı olarak katılıyoruz.","According to FRC Türkiye the starter package is around 6,500 USD; travel is extra. We take part as the school team."],
+ asama:["Oyun açıklanınca robot, kod, maçlar ve topluma etki çalışmaları. Kurallar İngilizce.","Once the game is announced: robot, code, matches and community impact work. The rules are in English."],
+ olay:[{d:"2027-01-09",tur:["Sezon açılışı: oyun açıklanıyor","Kickoff: the game is announced"]}],
+ ekTarih:["İlk kayıt ödemesi için belirtilen 17 Kasım 2026 tarihi geçti.","The 17 November 2026 date for the first registration payment has passed."],
+ fikir:[["Oyun açıklanmadan hazır olalım: her yıl işe yarayan bir sürüş sistemi ve kamera ile hedef bulma test düzeni.","Let's be ready before the game is announced: a drive system that works every year and a camera test rig for finding targets."],
+        ["İzmir'de robotik atölyesi olmayan okullara gidip verdiğimiz dersleri ve kaç öğrenciye ulaştığımızı kaydettiğimiz bir program.","A programme where we visit İzmir schools without a robotics workshop and record the lessons we give and how many students we reach."]]},
+{id:"coolest",g:"ulus",sev:"lise",kat:["b","t"],alan:["yazilim"],
+ ad:["Coolest Projects Online 2027","Coolest Projects Online 2027"],url:"https://online.coolestprojects.org/cp-online-2027",
+ kim:["Dünyanın her yerinden 18 yaş ve altı.","Anyone aged 18 or under, from anywhere in the world."],
+ takim:["Bireysel ya da en çok 5 kişi.","Individual, or up to 5 people."],
+ ucret:["Ücretsiz.","Free."],
+ asama:["Kod yazılmış dijital bir proje, herkese açık video ya da proje bağlantısı. Sunum İngilizce; altyazı kullanılabiliyor.","A coded digital project and a public video or project link. The presentation is in English; subtitles are allowed."],
+ olay:[{d:"2027-01-13",tur:["Kayıtlar açılıyor","Registration opens"]},{d:"2027-06-23",tur:["Çevrim içi gösterim","Online showcase"]}],
+ ekTarih:["Son teslim tarihi henüz yayımlanmadı.","The submission deadline is not published yet."],
+ fikir:[["Kordon'da geçen bir oyun: çöpü doğru kutuya atan puan alıyor, yanlış kutuya atınca nedenini öğreniyoruz.","A game set on the Kordon: sorting litter into the right bin scores points, and a wrong bin tells us why."],
+        ["Kantin kuyruğu ne zaman kısa? Sırayı sayıp teneffüs teneffüs gösteren bir öğrenci panosu.","When is the canteen queue short? A student dashboard that counts the line and shows it break by break."]]},
+{id:"swift",g:"ulus",sev:"karma",kat:["b"],alan:["yazilim"],
+ ad:["Apple Swift Student Challenge","Apple Swift Student Challenge"],url:"https://developer.apple.com/swift-student-challenge/eligibility/",
+ url2:["https://developer.apple.com/swift-student-challenge/policy/"],
+ kim:["Türkiye'den 13 yaş ve üstü öğrenciler.","Students aged 13 and over from Türkiye."],
+ takim:["Yalnız bireysel.","Individual only."],
+ ucret:["Ücretsiz; Apple geliştirici kaydı da ücretsiz.","Free; the Apple developer registration is free as well."],
+ asama:["En çok üç dakikada denenebilen, internetsiz çalışan bir Swift Playground ya da Xcode uygulaması ve kısa bir yazı. Her şey İngilizce.","A Swift Playground or Xcode app that can be experienced in three minutes and works offline, plus a short text. Everything is in English."],
+ olay:[{d:"2027-02-28",utc:"20270301T075900Z",saat:["23.59 PST (Türkiye saatiyle 1 Mart 10.59)","23:59 PST (1 March 10:59 in Türkiye)"],tur:["Son başvuru","Application deadline"]}],
+ fikir:[["Deprem çantasını süreye karşı hazırladığımız ve toplanma alanını bulduğumuz internetsiz bir alıştırma uygulaması.","An offline practice app where we pack an earthquake bag against the clock and find the assembly point."],
+        ["Ege kıyısındaki canlıları dokunarak tanıdığımız, her biri bir dakikalık küçük dersler.","One-minute lessons where we get to know the animals of the Aegean coast by touch."]]},
+{id:"technovation",g:"ulus",sev:"lise",kat:["b","t"],alan:["yazilim","insanlik","yz"],
+ ad:["Technovation","Technovation"],url:"https://technovationchallenge.org/get-involved/",
+ url2:["https://technovationchallenge.org/submission-guidelines/"],
+ kim:["Dünyanın her yerinden 8–18 yaş; Girls ya da Mixed kategorisi.","Ages 8–18 from anywhere in the world; Girls or Mixed category."],
+ takim:["1–5 kişi.","1–5 people."],
+ ucret:["Ücretsiz.","Free."],
+ asama:["Çalışan kod ya da erişim bağlantısı, video ve proje belgeleri. Yazılar İngilizce; video Türkçeyse İngilizce altyazı gerekiyor.","Working code or an access link, a video and project documents. Texts are in English; a Turkish video needs English subtitles."],
+ olay:[{d:"2027-03-11",utc:"20270311T235900Z",saat:["23.59 UTC (Türkiye saatiyle 12 Mart 02.59)","23:59 UTC (12 March 02:59 in Türkiye)"],tur:["Kayıt için son gün","Registration deadline"]},
+       {d:"2027-05-05",utc:"20270506T000000Z",saat:["17.00 PDT (Türkiye saatiyle 6 Mayıs 03.00)","17:00 PDT (6 May 03:00 in Türkiye)"],tur:["Proje teslimi","Project submission"]}],
+ fikir:[["Sıcak günlerde gölgeli yolları ve su doldurabileceğimiz yerleri gösteren, öğrencilerin kendi sınadığı bir yürüyüş haritası.","A walking map of shaded routes and places to refill water on hot days, tested by students themselves."],
+        ["Ödev yükümüzü ad vermeden işaretlediğimiz, sınıfın hangi hafta zorlandığını gösteren bir araç.","A tool where we mark our homework load without names and see in which week the class struggles."]]},
+{id:"spaceapps",g:"ulus",sev:"karma",kat:["b","t"],alan:["yazilim","arastirma","cevre"],
+ ad:["NASA International Space Apps Challenge","NASA International Space Apps Challenge"],url:"https://www.spaceappschallenge.org/resources/participant-faqs/",
+ url2:["https://www.spaceappschallenge.org/legal/"],
+ kim:["Her yaştan, dünyanın her yerinden; 18 yaşından küçüklere veli ya da vasi eşlik etmeli.","All ages, from anywhere; anyone under 18 must be accompanied by a parent or guardian."],
+ takim:["Genellikle 1–6 kişi; küresel değerlendirme için en az 2 kişi.","Usually 1–6 people; at least 2 for global judging."],
+ ucret:["Ücretsiz.","Free."],
+ asama:["NASA ve ortaklarının açık verileriyle kısa sürede bir prototip.","A quick prototype built with open data from NASA and its partners."],
+ tarih:["Sonraki tarih duyurulmadı. 2026 etkinliği 14–15 Kasım'daydı.","The next date is not announced. The 2026 event was on 14–15 November."],gecen:[["11-14",2026,["Etkinlik (2026): 14–15 Kasım","Event (2026): 14–15 November"]]],
+ fikir:[["NASA'nın açık uydu verisiyle İzmir'in hangi mahallesi daha çok ısınıyor, harita üzerinde gösteriyoruz.","With NASA's open satellite data we show on a map which İzmir neighbourhoods heat up the most."]]},
+{id:"conrad",g:"ulus",sev:"lise",kat:["t"],alan:["insanlik","cevre"],
+ ad:["Conrad Challenge","Conrad Challenge"],url:"https://conrad.spacecenter.org/the-challenge/",
+ url2:["https://conrad.spacecenter.org/the-challenge/rules-and-regulations/"],
+ kim:["Dünyanın her yerinden 13–18 yaş.","Ages 13–18 from anywhere in the world."],
+ takim:["2–5 kişi ve 18 yaşından büyük bir koç.","2–5 people and a coach over 18."],
+ ucret:["İlk aşama ücretsiz. Innovation aşaması takım başına 499 USD; zirveye katılım kişi başına 499 USD.","The first stage is free. The Innovation stage costs 499 USD per team; the summit costs 499 USD per person."],
+ asama:["Bütün teslimler İngilizce.","All submissions are in English."],
+ tarih:["Bu sezon yeni takım kaydı kapandı. Gelecek sezonun tarihi duyurulmadı.","New team registration is closed for this season. Next season's date is not announced."],
+ fikir:[["Okulda ve mahallede damlayan muslukları ve su kaçaklarını ucuz bir sensörle bulan bir sistem.","A low-cost sensor system that finds dripping taps and water leaks at school and in the neighbourhood."]]},
+{id:"bebras",g:"ulusal",sev:"lise",kat:["b"],alan:["yazilim"],
+ ad:["Bebras Türkiye","Bebras Türkiye"],url:"https://www.bebras-tr.com/",
+ url2:["https://www.kanguru-tr.com/Home/CompetitionDetail?examId=70"],
+ kim:["Türkiye'de 1–12. sınıflar. Uluslararası Bebras ağının Türkiye uygulaması; uluslararası final garantisi yok.","Grades 1–12 in Türkiye. The Türkiye edition of the international Bebras network; no guaranteed international final."],
+ takim:["Bireysel.","Individual."],
+ ucret:["2027 ücreti duyurulmadı. 2026'da 600 TL idi.","The 2027 fee is not announced. In 2026 it was 600 TL."],
+ asama:["Türkçe hesaplamalı düşünme soruları; kod yazmıyoruz.","Computational thinking questions in Turkish; we do not write code."],
+ tarih:["2027 tarihi duyurulmadı. 2026 sınavı 28 Kasım'daydı.","The 2027 date is not announced. The 2026 exam was on 28 November."],gecen:[["11-28",2026,["Sınav (2026)","Exam (2026)"]]],
+ fikir:[["Hazırlık için kendi sorularımızı yazıyoruz: İZBAN'da en az aktarmayla nasıl gideriz, kantin sırası en hızlı nasıl biter?","To prepare, we write our own puzzles: how do we travel on İZBAN with the fewest changes, how does the canteen queue finish fastest?"]]},
+{id:"wro",g:"ulus",sev:"lise",kat:["t"],alan:["robot"],
+ ad:["World Robot Olympiad (WRO)","World Robot Olympiad (WRO)"],url:"https://wro-association.org/competition/categories/",
+ url2:["https://www.bilimkahramanlari.org/isbirlikleri/"],
+ kim:["RoboMission ve Future Innovators çoğunlukla 8–19 yaş; Future Engineers 14–22 yaş. Türkiye'de ulusal organizatör üzerinden katılıyoruz.","RoboMission and Future Innovators mostly ages 8–19; Future Engineers ages 14–22. In Türkiye we enter through the national organiser."],
+ takim:["2–3 öğrenci ve bir koç.","2–3 students and a coach."],
+ ucret:["Türkiye 2027 ücreti duyurulmadı.","The 2027 fee for Türkiye is not announced."],
+ asama:["Robot kodu ya da robotik çözüm; kategoriye göre rapor, gösteri ve jüri sunumu. Uluslararası finale ulusal elemeyle gidiliyor.","Robot code or a robotics solution; a report, demo and jury presentation depending on the category. The international final is reached through the national round."],
+ tarih:["Türkiye 2027 takvimi duyurulmadı.","The 2027 calendar for Türkiye is not announced."],
+ fikir:[["Fen laboratuvarında deney malzemesini sayıp eksik olanı bildiren otonom bir mini robot.","An autonomous mini robot that counts the equipment in the science lab and reports what is missing."]]},
+{id:"fll",g:"ulus",sev:"lise",kat:["t"],alan:["robot","arastirma"],
+ ad:["FIRST LEGO League Challenge","FIRST LEGO League Challenge"],url:"https://www.firstinspires.org/programs/fll/get-started",
+ url2:["https://www.bilimkahramanlari.org/bilim-kahramanlari-bulusuyor-fll-challenge/"],
+ kim:["Türkiye'de 9–16 yaş. Okulumuzda yalnız 16 yaşına kadar olanlar uygun.","Ages 9–16 in Türkiye. At our school only students up to 16 are eligible."],
+ takim:["4–10 öğrenci ve yetişkin bir koç.","4–10 students and an adult coach."],
+ ucret:["Türkiye 2026–27 ücreti doğrulanamadı.","The 2026–27 fee for Türkiye could not be verified."],
+ asama:["LEGO robotla görevler ve yılın teması üzerine araştırma sunumu.","Missions with a LEGO robot and a research presentation on the year's theme."],
+ tarih:["Türkiye turnuva tarihi doğrulanamadı.","The tournament date for Türkiye could not be verified."],
+ fikir:[["Okul bahçesine hangi arılar ve kelebekler geliyor? Bir dönem sayıp bahçeye ne ekmemiz gerektiğini öneriyoruz.","Which bees and butterflies visit the school garden? We count for a term and suggest what we should plant."]]},
+{id:"mebrobot",g:"ulusal",sev:"lise",kat:["?"],alan:["robot"],
+ ad:["MEB Uluslararası Robot Yarışması","MEB International Robot Competition"],url:"https://robot.meb.gov.tr/duyurular/18-uluslararasi-meb-robot-yarismasi",
+ kim:["Lise düzeyine açık.","Open at high school level."],
+ takim:["Raporda bilgi yok.","No information in the report."],
+ ucret:["Raporda ücret bilgisi yok.","No fee information in the report."],
+ asama:["2027 koşulları henüz yayımlanmadı.","The 2027 conditions are not published yet."],
+ tarih:["2026 takvimi geçti; 2027 duyurulmadı.","The 2026 calendar has passed; 2027 is not announced."],
+ fikir:[["Kategoriler duyurulana kadar çizgi izleyen robotumuzu hızlandırıyoruz: aynı pisti her hafta ölçüp süreyi tahtaya yazıyoruz.","Until the categories are announced we speed up our line follower: we time the same track every week and write it on the board."]]}
+];
+
+// 2026 finalleri (rapor-final-aylari-1ara.md). Üçüncü öğe: takvim satırı [ay-gün, tr, en]
+var MEZO=["18–20 Eylül, Mezopotamya Uluslararası Fuar ve Kongre Merkezi.","18–20 September, Mezopotamya International Fair and Congress Centre.",["09-18","18–20 Eylül","18–20 September"]];
+var URFA=["30 Eylül–4 Ekim, Şanlıurfa Havalimanı.","30 September–4 October, Şanlıurfa Airport.",["09-30","30 Eylül–4 Ekim","30 September–4 October"]];
+var FIN={
+ iyt:["16–18 Eylül, Dicle Üniversitesi 15 Temmuz Kongre ve Kültür Merkezi.","16–18 September, Dicle University 15 Temmuz Congress and Culture Centre.",["09-16","16–18 Eylül","16–18 September"]],
+ biyo:MEZO,havayz:MEZO,sanayirobot:MEZO,tarim:URFA,mimari:URFA,robolig:URFA,bagimlilik:URFA,
+ eticaret:["5–6 Eylül, yüz yüze hackathon; resmî takvim yer belirtmiyor. Ödül töreni 30 Eylül–4 Ekim, Şanlıurfa.","5–6 September, on-site hackathon; the official calendar gives no venue. Award ceremony 30 September–4 October, Şanlıurfa.",["09-05","5–6 Eylül","5–6 September"]],
+ liseiha:["8–13 Eylül, Malatya Tulga Havaalanı.","8–13 September, Malatya Tulga Airfield.",["09-08","8–13 Eylül","8–13 September"]],
+ roket:["7–13 Eylül, Aksaray Hisar Atış Alanı.","7–13 September, Aksaray Hisar Launch Site.",["09-07","7–13 Eylül","7–13 September"]],
+ saglikyz:["16–18 Eylül, Dicle Üniversitesi.","16–18 September, Dicle University.",["09-16","16–18 Eylül","16–18 September"]],
+ nsosyal:["20 Eylül, İstanbul KÜME Vakfı.","20 September, İstanbul KÜME Foundation.",["09-20","20 Eylül","20 September"]],
+ pardus:["Yüz yüze final yok. Hata ve öneri süreci 16 Mart–31 Temmuz; kazananlar 28 Ağustos'ta açıklandı.","No on-site final. The bug and suggestion period ran 16 March–31 July; winners were announced on 28 August."],
+ kureguney:["Yüz yüze final belirtilmemiş. Dereceler 22 Eylül; ödül töreni 30 Eylül–4 Ekim.","No on-site final is stated. Results 22 September; award ceremony 30 September–4 October."],
+ kuremavi:["Yüz yüze final belirtilmemiş. Dereceler 15 Ağustos; ödül töreni 20–23 Ağustos, TEKNOFEST Mavi Vatan.","No on-site final is stated. Results 15 August; award ceremony 20–23 August, TEKNOFEST Blue Homeland."]
+};
+Y.forEach(function(y){var f=FIN[y.id];if(!f)return;y.fin=[f[0],f[1]];if(f[2]){y.gecen=(y.gecen||[]).concat([[f[2][0],2026,["Final (2026): "+f[2][1],"Final (2026): "+f[2][2]]]]);}});
+
+var AYLAR_TR=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+var AYLAR_EN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var KISA_TR=["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];
+var KISA_EN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+// Aralık 2026 → Kasım 2027
+var PENCERE=[]; (function(){var y=2026,m=12;for(var i=0;i<12;i++){PENCERE.push([y,m]);m++;if(m>12){m=1;y++;}}})();
+
+var S={lang:"tr",f:{sev:"hepsi",kat:"hepsi",alan:"hepsi",tar:"hepsi"}};
+try{var k=JSON.parse(localStorage.getItem(KEY)||"null");if(k){if(k.lang==="en"||k.lang==="tr")S.lang=k.lang;if(k.f)for(var a in S.f)if(typeof k.f[a]==="string")S.f[a]=k.f[a];}}catch(e){}
+function kaydet(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function L(p){return p?p[S.lang==="en"?1:0]:"";}
+function T(tr,en){return S.lang==="en"?en:tr;}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function kesinMi(y){return !!(y.olay&&y.olay.length);}
+function gunYaz(d,kisa){var p=d.split("-"),m=+p[1]-1;return (+p[2])+" "+(kisa?(S.lang==="en"?KISA_EN:KISA_TR):(S.lang==="en"?AYLAR_EN:AYLAR_TR))[m]+(kisa?"":" "+p[0]);}
+
+var SUZ={
+ sev:[["hepsi","Hepsi","All"],["lise","Yalnız lise çağı","School age only"],["karma","Lise + üniversite","School + university"]],
+ kat:[["hepsi","Hepsi","All"],["b","Bireysel","Individual"],["t","Takım","Team"]],
+ alan:[["hepsi","Hepsi","All"]].concat(ALANLAR),
+ tar:[["hepsi","Hepsi","All"],["kesin","Yalnız tarihi duyurulmuş olanlar","Only with announced dates"]]
+};
+// geçerli olmayan kayıtlı değerleri temizle
+Object.keys(SUZ).forEach(function(g){if(!SUZ[g].some(function(o){return o[0]===S.f[g];}))S.f[g]="hepsi";});
+
+function uyar(y,f){
+ f=f||S.f;
+ if(f.sev!=="hepsi"&&y.sev!=="?"&&y.sev!==f.sev)return false;
+ if(f.kat!=="hepsi"&&y.kat.indexOf("?")<0&&y.kat.indexOf(f.kat)<0)return false;
+ if(f.alan!=="hepsi"&&y.alan.indexOf(f.alan)<0)return false;
+ if(f.tar==="kesin"&&!kesinMi(y))return false;
+ return true;
+}
+
+function suzgecCiz(){
+ Object.keys(SUZ).forEach(function(g){
+  var kutu=document.getElementById("g-"+g);
+  Array.prototype.slice.call(kutu.querySelectorAll("button")).forEach(function(b){b.remove();});
+  SUZ[g].forEach(function(o){
+   var b=el("button","sec",T(o[1],o[2]));b.type="button";b.dataset.g=g;b.dataset.v=o[0];
+   b.setAttribute("aria-pressed",S.f[g]===o[0]?"true":"false");
+   b.addEventListener("click",function(){S.f[g]=o[0];kaydet();suzgecCiz();ciz();});
+   kutu.appendChild(b);
+  });
+ });
+}
+
+// ---- .ics (RFC 5545) ----
+function kacis(s){return String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n");}
+function katla(satir){
+ var enc=new TextEncoder(),out=[],cur="",n=0,sinir=75;
+ Array.from(satir).forEach(function(ch){
+  var b=enc.encode(ch).length;
+  if(n+b>sinir){out.push(cur);cur=" ";n=1;}
+  cur+=ch;n+=b;
+ });
+ out.push(cur);return out;
+}
+function iki(n){return (n<10?"0":"")+n;}
+function damga(){var d=new Date();return d.getUTCFullYear()+iki(d.getUTCMonth()+1)+iki(d.getUTCDate())+"T"+iki(d.getUTCHours())+iki(d.getUTCMinutes())+iki(d.getUTCSeconds())+"Z";}
+function ertesi(d){var p=d.split("-"),t=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]+1));return t.getUTCFullYear()+iki(t.getUTCMonth()+1)+iki(t.getUTCDate());}
+function icsUret(ciftler){ // [[yarisma, olay], ...]
+ var s=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//ACI Izmir//Yarisma Takvimi//"+(S.lang==="en"?"EN":"TR"),"CALSCALE:GREGORIAN","METHOD:PUBLISH"],dm=damga();
+ ciftler.forEach(function(c){
+  var y=c[0],o=c[1],gun=o.d.replace(/-/g,"");
+  var ozet=L(y.ad)+": "+L(o.tur);
+  var acik=T("Resmî site: ","Official site: ")+y.url+"\n"+(o.saat?T("Saat: ","Time: ")+L(o.saat)+"\n":"")+T("Tarih 30 Kas 2026 araştırmasından; başvurmadan önce resmî sitede kontrol edelim.","The date is from our 30 Nov 2026 research; let's check the official site before we apply.");
+  s.push("BEGIN:VEVENT","UID:"+y.id+"-"+gun+"@yarisma-takvimi.aci","DTSTAMP:"+dm);
+  if(o.utc){s.push("DTSTART:"+o.utc);}
+  else{s.push("DTSTART;VALUE=DATE:"+gun,"DTEND;VALUE=DATE:"+ertesi(o.d));}
+  s.push("SUMMARY:"+kacis(ozet),"DESCRIPTION:"+kacis(acik),"URL:"+y.url,"TRANSP:TRANSPARENT",
+   "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+kacis(ozet),"TRIGGER:-P7D","END:VALARM","END:VEVENT");
+ });
+ s.push("END:VCALENDAR");
+ var cikti=[];s.forEach(function(x){katla(x).forEach(function(z){cikti.push(z);});});
+ return cikti.join("\r\n")+"\r\n";
+}
+function indir(ad,metin){
+ var blob=new Blob([metin],{type:"text/calendar;charset=utf-8"}),u=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=u;a.download=ad;a.style.display="none";document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(u);},2000);
+}
+window.yarismaVeri=Y; // sınama için
+
+// ---- takvim ----
+function satirlar(gor){
+ var r=[];
+ gor.forEach(function(y){
+  (y.olay||[]).forEach(function(o){var p=o.d.split("-");r.push({y:y,yil:+p[0],ay:+p[1],gun:+p[2],kesin:true,o:o});});
+  (y.gecen||[]).forEach(function(g){var p=g[0].split("-");r.push({y:y,ay:+p[0],gun:+p[1],kesin:false,g:g});});
+ });
+ return r;
+}
+function takvimCiz(gor){
+ var kutu=document.getElementById("takvim");kutu.textContent="";
+ var hepsi=satirlar(gor);
+ PENCERE.forEach(function(ym){
+  var ay=el("div","ay");ay.dataset.ay=ym[0]+"-"+iki(ym[1]);
+  var h=el("h3",null,(S.lang==="en"?AYLAR_EN:AYLAR_TR)[ym[1]-1]);h.appendChild(el("small",null,String(ym[0])));ay.appendChild(h);
+  var bu=hepsi.filter(function(x){return x.ay===ym[1]&&(!x.kesin||x.yil===ym[0]);});
+  bu.sort(function(a,b){return (a.kesin===b.kesin?0:(a.kesin?-1:1))||a.gun-b.gun||L(a.y.ad).localeCompare(L(b.y.ad),S.lang);});
+  if(!bu.length){ay.appendChild(el("p","bos",T("Bu ay için bildiğimiz bir tarih yok.","We know of no date for this month.")));}
+  else{
+   var liste=el("div","satirlar");
+   bu.forEach(function(x){
+    var b=el("button","satir"+(x.kesin?"":" g"));b.type="button";b.dataset.id=x.y.id;b.dataset.kesin=x.kesin?"1":"0";
+    var kisa=(S.lang==="en"?KISA_EN:KISA_TR)[x.ay-1];
+    b.appendChild(el("span","gun",x.gun+" "+kisa+(x.kesin?"":" "+x.g[1])));
+    b.appendChild(el("span","ne",x.kesin?L(x.o.tur):(x.g[2]?L(x.g[2]):L(GECEN_BASV))+T(" · yenisi duyurulmadı"," · new date not announced")));
+    b.appendChild(el("span","kim",L(x.y.ad)));
+    b.addEventListener("click",function(){git(x.y.id);});
+    liste.appendChild(b);
+   });
+   ay.appendChild(liste);
+  }
+  kutu.appendChild(ay);
+ });
+ // hepsini ekle
+ var hk=document.getElementById("hepsi-kutu");hk.textContent="";
+ var cift=[];gor.forEach(function(y){(y.olay||[]).forEach(function(o){cift.push([y,o]);});});
+ if(cift.length){
+  var b=el("button","ekle cizgili",T("Görünen "+cift.length+" duyurulmuş tarihi takvime ekle (.ics)","Add the "+cift.length+" announced dates shown to a calendar (.ics)"));
+  b.type="button";b.id="hepsi-ekle";b.addEventListener("click",function(){indir("yarisma-takvimi.ics",icsUret(cift));});hk.appendChild(b);
+ }
+}
+function git(id){
+ var f=document.getElementById("fis-"+id);if(!f)return;
+ Array.prototype.forEach.call(document.querySelectorAll(".fis.isik"),function(x){x.classList.remove("isik");});
+ f.classList.add("isik");f.setAttribute("tabindex","-1");
+ var az=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ f.scrollIntoView({behavior:az?"auto":"smooth",block:"start"});
+ try{f.focus({preventScroll:true});}catch(e){}
+}
+
+// ---- fişler ----
+function satirEkle(dl,bas,metin,yok){dl.appendChild(el("dt",null,bas));var dd=el("dd",yok?"yok":null,metin);dl.appendChild(dd);return dd;}
+function yokMu(p){return p===YOK||p===DOGR;}
+function fisCiz(y){
+ var a=el("article","fis "+y.g);a.id="fis-"+y.id;a.dataset.id=y.id;
+ a.appendChild(el("h3",null,L(y.ad)));
+ var kun=[y.g==="tf"?"TEKNOFEST":(y.g==="ulus"?T("Uluslararası","International"):T("Ulusal","National"))];
+ y.alan.forEach(function(al){var o=ALANLAR.filter(function(q){return q[0]===al;})[0];kun.push(T(o[1],o[2]));});
+ if(y.zor)kun.push(T("bizim için: ","for us: ")+L(ZOR[y.zor]));
+ a.appendChild(el("p","kunye",kun.join(" · ")));
+ if(y.rozet)a.appendChild(el("p","rozet",L(y.rozet)));
+ var dl=el("dl");
+ satirEkle(dl,T("Kimler katılabilir","Who can enter"),L(y.kim),yokMu(y.kim));
+ satirEkle(dl,T("Takım büyüklüğü","Team size"),L(y.takim),yokMu(y.takim));
+ var uc=y.ucret||(y.g==="tf"?(y.genelBag?YOK:UCRET_TF):YOK);
+ satirEkle(dl,T("Ücret","Fee"),L(uc),uc===YOK);
+ satirEkle(dl,T("Ne isteniyor","What is asked"),L(y.asama),yokMu(y.asama));
+ // tarihler
+ dl.appendChild(el("dt",null,T("Tarihler","Dates")));
+ if(kesinMi(y)){
+  y.olay.forEach(function(o){var dd=el("dd");var b=el("b","kesin",gunYaz(o.d)+(o.saat?", "+L(o.saat):""));dd.appendChild(b);dd.appendChild(document.createTextNode(" · "+L(o.tur)));dl.appendChild(dd);});
+  if(y.ekTarih)dl.appendChild(el("dd","yok",L(y.ekTarih)));
+ }else{dl.appendChild(el("dd","yok",L(y.tarih)));}
+ if(y.g==="tf"){satirEkle(dl,y.finBas?L(y.finBas):T("2026 finali (geçen sezon)","2026 final (last season)"),y.fin?L(y.fin):L(YOK),!y.fin);}
+ if(y.odul)satirEkle(dl,T("Ödül","Prize"),L(y.odul));
+ a.appendChild(dl);
+ var fk=el("div","fikir");fk.appendChild(el("h4",null,y.fikir.length>1?T("Fikir örnekleri","Idea examples"):T("Fikir örneği","Idea example")));
+ var ul=el("ul");y.fikir.forEach(function(f){ul.appendChild(el("li",null,L(f)));});fk.appendChild(ul);a.appendChild(fk);
+ if(y.uyari)a.appendChild(el("p","uyari",L(y.uyari)));
+ var bp=el("p");bp.style.margin="6px 0 0";
+ bp.appendChild(document.createTextNode(T(y.genelBag?"TEKNOFEST yarışma listesi: ":"Resmî site: ",y.genelBag?"TEKNOFEST competition list: ":"Official site: ")));
+ var l=el("a","bag",y.url);l.href=y.url;l.target="_blank";l.rel="noopener noreferrer";bp.appendChild(l);a.appendChild(bp);
+ if(kesinMi(y)){
+  var b=el("button","ekle",T("Takvime ekle (.ics)","Add to calendar (.ics)"));b.type="button";b.dataset.ics=y.id;
+  b.addEventListener("click",function(){indir("yarisma-"+y.id+".ics",icsUret(y.olay.map(function(o){return [y,o];})));});
+  a.appendChild(b);
+ }
+ a.appendChild(el("p","kontrol",T("Tarihler 30 Kas 2026 araştırmasından; başvurmadan önce resmî sitede kontrol edelim.","Dates are from our 30 Nov 2026 research; let's check the official site before we apply.")));
+ return a;
+}
+function ilkGun(y){return y.olay.map(function(o){return o.d;}).sort()[0];}
+function ciz(){
+ var gor=Y.filter(function(y){return uyar(y);});
+ document.getElementById("sayac").textContent=T(gor.length+" yarışma görünüyor (toplam "+Y.length+").",gor.length+" competitions shown (of "+Y.length+").");
+ takvimCiz(gor);
+ var kutu=document.getElementById("fisler");kutu.textContent="";
+ if(!gor.length){kutu.appendChild(el("p","yokmus",T("Bu süzgeçlere uyan yarışma yok. Bir süzgeci 'Hepsi' yapıp yeniden bakalım.","No competition matches these filters. Let's set one filter back to 'All' and look again.")));return;}
+ var kumeler=[
+  {ad:T("Tarihi duyurulmuş olanlar","With announced dates"),not:T("En yakın tarih en üstte.","Nearest date first."),
+   l:gor.filter(kesinMi).sort(function(a,b){return ilkGun(a)<ilkGun(b)?-1:1;})},
+  {ad:T("TEKNOFEST: 2027 takvimi duyurulmadı","TEKNOFEST: the 2027 calendar is not announced"),not:T("Aşağıdaki tarihler 2026 sezonundan. Yeni sezon duyurulunca öğretmenimizle birlikte güncelliyoruz.","The dates below are from the 2026 season. When the new season is announced we update them with our teacher."),
+   l:gor.filter(function(y){return y.g==="tf";})},
+  {ad:T("Diğerleri: tarihi duyurulmadı","Others: date not announced"),not:"",
+   l:gor.filter(function(y){return y.g!=="tf"&&!kesinMi(y);})}
+ ];
+ kumeler.forEach(function(k,i){
+  if(!k.l.length)return;
+  var d=el("div","kume");d.dataset.kume=String(i);d.appendChild(el("h3",null,k.ad+" ("+k.l.length+")"));
+  if(k.not)d.appendChild(el("p",null,k.not));
+  var g=el("div","fisler");k.l.forEach(function(y){g.appendChild(fisCiz(y));});d.appendChild(g);kutu.appendChild(d);
+ });
+}
+function kaynakCiz(){
+ var ul=document.getElementById("kaynaklar");ul.textContent="";
+ var gor={},liste=[TF_LISTE,"https://www.teknofest.org/tr/yarismalar/yarisma-takvimi/","https://www.teknofest.org/tr/duyurular/"];
+ Y.forEach(function(y){liste.push(y.url);(y.url2||[]).forEach(function(u){liste.push(u);});});
+ liste=liste.concat(["https://www.societyforscience.org/isef/international-rules/rules-for-all-projects/","https://online.coolestprojects.org/help","https://www.firstinspires.org/resources/library/frc/season-materials","https://frcturkiye.org/duyurular/17-07-2026/","https://www.firstinspires.org/programs/ftc/get-started",
+  "https://teknofest.org/tr/yarismalar/teknofest-mesleki-yetenek-yarismasi/","https://teknofest.org/tr/yarismalar/uluslararasi-insansiz-hava-araci-yarismasi/",
+  "https://blog.google/products-and-platforms/products/education/2019-google-science-fair-winners/","https://developers.google.com/open-source/gci/timeline?hl=en","https://developers.googleblog.com/celebrate-googles-coding-competitions-with-a-final-round-of-programming-fun/",
+  "https://www.microsoft.com/en-us/madc/student-and-university","https://imaginecup.microsoft.com/en-US/Support/FAQ","https://aws.amazon.com/blogs/machine-learning/update-on-the-aws-deepracer-student-portal/","https://www.congressionalappchallenge.us/students/rules/","https://www.deneyap.org/tr/","https://dicle.edu.tr/haberler/bilim-teknoloji-ve-inovasyon-heyecani-dicle-universitesi%E2%80%99nde-19396"]);
+ liste.forEach(function(u){if(gor[u])return;gor[u]=1;var li=el("li"),a=el("a",null,u);a.href=u;a.target="_blank";a.rel="noopener noreferrer";li.appendChild(a);ul.appendChild(li);});
+}
+function dilUygula(){
+ document.documentElement.lang=S.lang;
+ document.title=T("Yarışma takvimi: Aralık 2026 – Kasım 2027","Competition calendar: December 2026 – November 2027");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-tr]"),function(e){e.textContent=S.lang==="en"?e.getAttribute("data-en"):e.getAttribute("data-tr");});
+ var d=document.getElementById("dil");d.textContent=S.lang==="en"?"TR":"EN";d.setAttribute("aria-label",S.lang==="en"?"Türkçeye geç":"Switch to English");
+ suzgecCiz();ciz();
+}
+document.getElementById("dil").addEventListener("click",function(){S.lang=S.lang==="en"?"tr":"en";kaydet();dilUygula();});
+kaynakCiz();dilUygula();
+})();
+</script>
+</body>
+</html>
