@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>3B tasarım: 65 × 25 × 3 mm anahtarlık · Ders 15</title>
+<title>3B tasarım: önce anahtarlık, sonra oyun konsolu · Ders 15</title>
 <style>
 :root{--ink:#17324d;--ink2:#48607a;--paper:#eef2f5;--card:#fff;--line:#b9c7d3;--acc:#c9540a;--accbg:#fdeede;--ok:#1c7a45;--okbg:#e3f3e8;--no:#b3261e;--nobg:#fbe9e7;--sk:#1b6fd0;--skbg:#e4effb;--part:#f0a53a;--sans:"Avenir Next","Segoe UI","Helvetica Neue",Roboto,Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
 *{box-sizing:border-box}
@@ -183,6 +183,61 @@ details.tn code{overflow-wrap:anywhere;background:#e6ecf1;padding:0 4px}
 @media(max-width:520px){.mh .pf{min-width:58px;padding:6px}.act{padding:10px 10px 12px}.ad{grid-template-columns:34px minmax(0,1fr);gap:8px}.ad .no{width:32px;height:32px}.brand span{display:none}.top{gap:6px;padding:6px 8px}.top .btn{padding:6px 8px;font-size:14px}.tabb span{display:none}}
 @media(max-width:400px){main{padding-left:10px;padding-right:10px}.act>.fig.w{margin-left:-10px;margin-right:-10px}}
 @media print{.top,.tabs,.bt-kutu{display:none}}
+.tabb.p2 b{border-style:double;border-width:3px}
+.gor{max-width:680px}
+.shot{display:block;position:relative;padding:0;border:0;background:#dfe6ec;width:100%;cursor:zoom-in;line-height:0;border-radius:0}
+.shot img{display:block;width:100%;height:auto}
+.shot .zm{position:absolute;right:0;bottom:0;width:44px;height:44px;background:rgba(23,50,77,.9);color:#fff;display:flex;align-items:center;justify-content:center}
+.shot:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ring{position:absolute;border:3px solid var(--acc);border-radius:4px;box-shadow:0 0 0 2px rgba(255,255,255,.9);pointer-events:none;box-sizing:content-box;margin:-3px}
+.crop{display:block;position:relative;overflow:hidden;background:#dfe6ec;line-height:0}
+.crop img{position:absolute;max-width:none;height:auto;display:block}
+.pickw{overflow-x:auto;border:2px solid var(--ink);margin:8px 0 2px;background:#fff}
+.pick .crop{cursor:crosshair}
+.zone{position:absolute;background:transparent;border:0;padding:0;margin:0;cursor:crosshair;border-radius:3px}
+.zone:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.zone.fd{box-shadow:inset 0 0 0 3px var(--ok);background:rgba(28,122,69,.14)}
+.zone.on{box-shadow:inset 0 0 0 4px var(--ok);background:rgba(28,122,69,.3)}
+.zone[disabled]{cursor:default}
+.panhint{font:600 13px var(--mono);color:var(--ink2);margin:0 0 6px}
+@media(min-width:1100px){.panhint{display:none}}
+.heroes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-self:center}
+.heroes figure{margin:0;border:1.5px solid var(--ink);background:#fff}
+.heroes .hc{display:block}
+.heroes figcaption{font:700 12.5px var(--mono);padding:4px 6px;border-top:1.5px solid var(--ink);overflow-wrap:anywhere}
+.proj{margin:36px 0 0;border:2px solid var(--ink);background:var(--card);display:grid;grid-template-columns:minmax(0,1fr)}
+.proj .pm{background:var(--ink);color:#fff;padding:10px 14px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.proj .pt{font:700 13px var(--mono);color:#ffc98f}
+.proj .pm b{font-size:clamp(22px,3.4vw,30px);line-height:1.15}
+.proj .pl{font:600 13px var(--mono);color:#cfe0ee}
+.proj .pd{padding:8px 10px;max-width:440px;width:100%;justify-self:center}
+.proj .pd svg{width:100%;height:auto}
+@media(min-width:760px){.proj{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}}
+.chip[aria-pressed=true]{background:var(--skbg);border-color:var(--sk)}
+.thumbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:640px;margin:8px 0}
+.thumb{padding:0;border:2px solid var(--ink);background:#fff;display:block;text-align:left;border-radius:0;min-width:0}
+.thumb .cap{display:block;font:700 14px/1.3 var(--mono);padding:5px 7px;color:var(--ink2);overflow-wrap:anywhere}
+.thumb.dn{border-color:var(--ok);cursor:default}
+.thumb.dn .cap{background:var(--okbg);color:var(--ok)}
+.ubox{border:2px solid var(--ink);background:#fff;padding:6px 12px 8px;max-width:46em}
+.ulab{font:700 14px var(--mono)}
+.ures{border-left:4px solid var(--ink);background:#fbfcfd;padding:8px 12px;margin:8px 0;max-width:46em}
+.ures p{margin:.1em 0;font-family:var(--mono)}
+.ures b.g{color:var(--ok)}.ures b.b{color:var(--no)}
+.ures svg{width:100%;max-width:520px;height:auto}
+.ures p.why{font-family:var(--sans)}
+.tin.okin{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(12,24,36,.95);display:flex;flex-direction:column}
+.lb[hidden]{display:none}
+.lbbar{display:flex;gap:8px;align-items:center;padding:6px 8px;color:#fff}
+.lbbar p{flex:1;margin:0;font-size:15px;line-height:1.3;min-width:0}
+.lbbar .btn{background:transparent;color:#fff;border-color:#8ea3b8;box-shadow:none;padding:6px 10px;flex:0 0 auto}
+.lbbar .btn[hidden]{display:none}
+.lbsc{flex:1;overflow:auto;padding:0 8px 8px;display:flex;min-height:0}
+.lbin{position:relative;margin:auto;width:100%;max-width:1100px;line-height:0;flex:0 0 auto}
+.lbin.big{width:1100px;max-width:none}
+.lbin img{display:block;width:100%;height:auto;background:#dfe6ec}
+@media print{.lb{display:none}}
 </style>
 <style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}html:not(.ogretmen) .yeni-sinif{display:none!important}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script><style id="bt-stil">/* Bölüm sonu testi: Bit Ustası görünümü. Bütün sınıflar bt- ile başlar; dersin kendi stiliyle çakışmaz. */
 .bt-kutu:empty{display:none}
@@ -1264,22 +1319,29 @@ window.BolumTesti = {
 <nav class="tabs" id="tabs" aria-label="Bölümler"></nav>
 <main>
   <div id="intro"></div>
+  <div id="pj1"></div>
   <section id="m1"><div id="s1"></div><div class="bt-kutu" data-bolum="1"></div></section>
   <section id="m2"><div id="s2"></div><div class="bt-kutu" data-bolum="2"></div></section>
   <section id="m3"><div id="s3"></div><div class="bt-kutu" data-bolum="3"></div></section>
   <section id="m4"><div id="s4"></div><div class="bt-kutu" data-bolum="4"></div></section>
   <section id="m5"><div id="s5"></div><div class="bt-kutu" data-bolum="5"></div></section>
-  <div id="mx"></div>
-  <section id="m6"></section>
+  <div id="pj2"></div>
+  <section id="m6"><div id="s6"></div><div class="bt-kutu" data-bolum="6"></div></section>
+  <section id="m7"><div id="s7"></div><div class="bt-kutu" data-bolum="7"></div></section>
+  <section id="m8"></section>
   <footer id="notes"></footer>
 </main>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true">
+  <div class="lbbar"><p id="lbcap"></p><button class="btn" id="lbz" data-act="lbzoom"></button><button class="btn" id="lbx" data-act="lbclose"></button></div>
+  <div class="lbsc" id="lbsc" data-act="lbbg"><div class="lbin" id="lbin"></div></div>
+</div>
 <noscript><p style="padding:16px">This lesson needs JavaScript. Bu ders için JavaScript gerekir.</p></noscript>
 <script>
 (function(){
 "use strict";
-var KEY = "3d-tasarim-ders-15-v1";
-var NSEC = 6;
-var S = {lang:"tr", start:null, st:{}, pk:{}, pr:{}, mt:{}, bl:{}, od:{}, pl:{}, dr:{}, vw:{}, vc:{i:0, miss:0}, quiz:{}, quizSent:false, sentAt:null, name:"", cls:""};
+var KEY = "3d-tasarim-ders-15-v2";
+var NSEC = 8;
+var S = {lang:"tr", start:null, st:{}, pk:{}, pr:{}, mt:{}, bl:{}, od:{}, pl:{}, dr:{}, vw:{}, mu:{}, un:{}, ca:{}, cl:{}, vc:{i:0, miss:0}, quiz:{}, quizSent:false, sentAt:null, name:"", cls:""};
 try { var saved = JSON.parse(localStorage.getItem(KEY) || "{}"); for (var k0 in saved) if (k0 in S) S[k0] = saved[k0]; } catch (e) {}
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 var T = {fb:{}, msel:{}, shake:null, qfb:"", copied:false, startMsg:false, focus:null, dr:{}};
@@ -1301,27 +1363,16 @@ function num(v){ var s = String(Math.round(v * 100) / 100); return S.lang === "t
 var IC = {
   ok:'<path d="M4 12l5 5L20 6"/>', x:'<path d="M5 5l14 14M19 5L5 19"/>',
   hint:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.1 1-1.1 1.9M12 17v.2"/>',
+  zoom:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/>',
   copy:'<rect x="8" y="8" width="12" height="12"/><path d="M16 8V4H4v12h4"/>'
 };
 function ico(n, sz){ sz = sz || 18; return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + '</svg>'; }
 
-/* ================= drawings: our own plain sketch of the screen ================= */
+
+/* ================= drawings made for this page ================= */
 var INK = "#17324d", SKC = "#1b6fd0", ACC = "#c9540a", GRY = "#b9c7d3";
 function sT(x, y, s, o){ o = o || {}; return '<text x="' + x + '" y="' + y + '" font-size="' + (o.z || 8) + '"' + (o.b ? ' font-weight="700"' : '') + (o.a ? ' text-anchor="' + o.a + '"' : '') + ' fill="' + (o.f || INK) + '"' + (o.x || '') + '>' + esc(s) + '</text>'; }
 function pts(a){ return a.map(function(p){ return (Math.round(p[0] * 10) / 10) + "," + (Math.round(p[1] * 10) / 10); }).join(" "); }
-var TB = {
-  feat:[["sketch", "Sketch"], ["extrude", "Extrude"], ["fillet", "Fillet"], ["chamfer", "Chamfer"], ["hole", "Hole"]],
-  sk:[["line", "Line"], ["rect", "Rectangle"], ["circle", "Circle"], ["text", "Text"], ["dim", "Dimension"], ["sfillet", "Fillet"]]
-};
-function KL(k){
-  var m = {sketch:"Sketch", extrude:"Extrude", fillet:"Fillet", chamfer:"Chamfer", hole:"Hole", line:"Line", rect:"Rectangle", circle:"Circle", text:"Text", dim:"Dimension", sfillet:"Fillet", flist:"Feature list", parts:"Parts", top:"Top", front:"Front", right:"Right", cube:"View cube", tNew:"New", tAdd:"Add", tRemove:"Remove"};
-  if (m[k]) return ui(m[k]);
-  if (k === "depth") return t("the depth box", "derinlik kutusu");
-  if (k === "ok") return t("the check mark", "onay işareti");
-  if (k === "cancel") return t("the cross", "çarpı işareti");
-  return k;
-}
-function KA(k){ return KL(k).replace(/<[^>]+>/g, ""); }
 /* the keyring tag, drawn slanted. cx,cy = middle of the top face */
 function plate(cx, cy, s, o){
   o = o || {}; var th = o.t == null ? 3 : o.t, zs = 1.7;
@@ -1343,111 +1394,17 @@ function plate(cx, cy, s, o){
   if (o.up) { var a0 = P(32.5, 12.5, th + 0.6), a1 = P(32.5, 12.5, th + 9); h += '<path d="M' + pts([a0]) + 'L' + pts([a1]) + '" stroke="' + ACC + '" stroke-width="2.5"/><polygon points="' + pts([[a1[0] - 5, a1[1] + 2], [a1[0] + 5, a1[1] + 2], [a1[0], a1[1] - 8]]) + '" fill="' + ACC + '"/>'; }
   return h;
 }
-/* the screen of the CAD program, drawn very simply. Not a screenshot. */
-function scr(o){
-  var h = '', hots = '', i, hi = o.hi, id = o.hot;
-  function hot(k, x, y, w, hh){ if (id) hots += '<rect class="hot" data-act="hot" data-id="' + id + '" data-k="' + k + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + hh + '" fill="transparent" tabindex="0" role="button" aria-label="' + esc(KA(k)) + '"/>'; }
-  function ring(x, y, w, hh){ return '<rect x="' + (x - 3) + '" y="' + (y - 3) + '" width="' + (w + 6) + '" height="' + (hh + 6) + '" fill="none" stroke="' + ACC + '" stroke-width="2.5" rx="3"/>'; }
-  h += '<rect x=".5" y=".5" width="359" height="215" fill="#fbfcfd" stroke="' + INK + '"/><rect x="0" y="0" width="360" height="16" fill="' + INK + '"/>';
-  if (o.mode === "doc") {
-    h += sT(8, 11, "Onshape", {f:"#fff", b:1});
-    if (o.dlg === "login") {
-      h += '<rect x="105" y="42" width="150" height="140" fill="#fff" stroke="' + INK + '"/>' + sT(118, 66, t("e-mail", "e-posta"), {z:9}) + '<rect x="118" y="71" width="124" height="20" fill="#fff" stroke="' + GRY + '"/>' + sT(118, 110, t("password", "parola"), {z:9}) + '<rect x="118" y="115" width="124" height="20" fill="#fff" stroke="' + GRY + '"/>' + sT(124, 129, "• • • • • •", {z:9}) + '<rect x="118" y="148" width="124" height="22" fill="' + INK + '"/>';
-    } else {
-      h += '<rect x="10" y="26" width="64" height="22" fill="' + (hi === "create" ? "#fdeede" : "#fff") + '" stroke="' + INK + '"/>' + sT(42, 40.5, "Create", {a:"middle", b:1, z:9});
-      if (hi === "create") h += ring(10, 26, 64, 22);
-      h += sT(96, 41, "Documents", {b:1, z:10});
-      for (i = 0; i < 4; i++) h += '<rect x="96" y="' + (58 + i * 30) + '" width="250" height="20" fill="#eef2f5"/><rect x="102" y="' + (64 + i * 30) + '" width="' + (120 - i * 18) + '" height="8" fill="' + GRY + '"/>';
-      if (o.dlg === "menu") { h += '<rect x="10" y="50" width="96" height="74" fill="#fff" stroke="' + INK + '"/><rect x="12" y="52" width="92" height="22" fill="#fdeede"/>' + sT(20, 67, "Document", {b:1, z:9}) + ring(12, 52, 92, 22) + '<rect x="20" y="84" width="60" height="7" fill="' + GRY + '"/><rect x="20" y="104" width="46" height="7" fill="' + GRY + '"/>'; }
-      if (o.dlg === "name") { h += '<rect x="80" y="56" width="200" height="110" fill="#fff" stroke="' + INK + '" stroke-width="1.5"/>' + sT(94, 80, t("Document name", "Belge adı"), {z:9}) + '<rect x="94" y="86" width="172" height="24" fill="#fff" stroke="' + INK + '"/>' + sT(100, 102, "Anahtarlik - Ada", {z:10, b:1}) + '<rect x="206" y="128" width="60" height="24" fill="' + INK + '"/><path d="M228 140l5 5 10-11" stroke="#fff" stroke-width="2.5" fill="none"/>'; }
-    }
-    return '<svg viewBox="0 0 360 216" role="img" aria-label="' + esc(o.al || "") + '">' + h + '</svg>';
-  }
-  h += sT(8, 11, "Anahtarlik - Ada", {f:"#fff", b:1}) + sT(352, 11, "Part Studio 1", {f:"#cfe0ee", a:"end"});
-  var mode = o.mode === "sk" ? "sk" : "feat", bs = TB[mode], step = mode === "sk" ? 59 : 70, bw = step - 5, x0 = mode === "sk" ? 4 : 6;
-  h += '<rect x="0" y="16" width="360" height="32" fill="' + (mode === "sk" ? "#dbe9f8" : "#e6ecf1") + '"/><path d="M0 48H360" stroke="' + INK + '"/>';
-  bs.forEach(function(b, j){
-    var x = x0 + j * step, on = hi === b[0];
-    h += '<rect x="' + x + '" y="22" width="' + bw + '" height="20" rx="2" fill="' + (on ? "#fdeede" : "#fff") + '" stroke="' + INK + '"/>' + sT(x + bw / 2, 35, b[1], {a:"middle", b:1, z:mode === "sk" ? 8.2 : 9});
-    if (on) h += ring(x, 22, bw, 20);
-    hot(b[0], x - 2.5, 0, step, 50);
-  });
-  /* left: the list of our steps, and the parts */
-  h += '<rect x="0" y="48" width="84" height="168" fill="#f3f6f8"/><path d="M84 48V216M0 166H84" stroke="' + INK + '"/>' + sT(6, 60, "Feature list", {b:1, z:8});
-  ["Origin", "Top", "Front", "Right"].concat(o.fl || []).forEach(function(n, j){
-    var on = (hi === "fTop" && n === "Top") || (o.flhi && o.flhi === n);
-    if (on) h += '<rect x="2" y="' + (62.5 + j * 10) + '" width="80" height="10" fill="#fdeede" stroke="' + ACC + '"/>';
-    h += '<circle cx="9" cy="' + (67.5 + j * 10) + '" r="1.6" fill="' + INK + '"/>' + sT(15, 70.2 + j * 10, n, {z:7.5});
-  });
-  h += sT(6, 178, "Parts", {b:1, z:8});
-  if (o.parts) { if (hi === "part1") h += '<rect x="2" y="183" width="80" height="13" fill="#fdeede" stroke="' + ACC + '"/>'; h += '<rect x="7" y="186" width="7" height="7" fill="#f0a53a" stroke="' + INK + '" stroke-width=".7"/>' + sT(18, 193, "Part 1", {z:7.5}); }
-  hot("flist", 0, 48, 84, 118); hot("parts", 0, 166, 84, 50);
-  /* middle: the drawing area */
-  var cv = o.cv || "planes";
-  if (cv === "planes") {
-    var sel = o.sel;
-    h += '<polygon points="152,134 222,112 222,50 152,72" fill="' + (sel === "front" ? "#fbd7b5" : "#dbe9f8") + '" stroke="' + (sel === "front" ? ACC : SKC) + '" opacity=".9"/><polygon points="222,112 292,134 292,72 222,50" fill="' + (sel === "right" ? "#fbd7b5" : "#cfe0f3") + '" stroke="' + (sel === "right" ? ACC : SKC) + '" opacity=".9"/><polygon points="222,112 292,134 222,156 152,134" fill="' + (sel === "top" ? "#fbd7b5" : "#e9f2fb") + '" stroke="' + (sel === "top" ? ACC : SKC) + '" stroke-width="' + (sel === "top" ? 2.2 : 1) + '"/>';
-    h += sT(187, 95, "Front", {a:"middle", z:9, b:1}) + sT(257, 95, "Right", {a:"middle", z:9, b:1}) + sT(222, 141, "Top", {a:"middle", z:9, b:1}) + '<circle cx="222" cy="112" r="2.6" fill="' + INK + '"/>' + sT(226, 108, "Origin", {z:7});
-    hot("front", 157, 62, 60, 50); hot("right", 227, 62, 60, 50); hot("top", 192, 112, 60, 50);
-  }
-  if (cv === "rect") {
-    var w = o.raw ? 150 : 182, hh = o.raw ? 86 : 70, cx = 216, cy = 138, rx = o.r ? 11 : 0;
-    h += '<rect x="' + (cx - w / 2) + '" y="' + (cy - hh / 2) + '" width="' + w + '" height="' + hh + '" rx="' + rx + '" fill="#e4effb" stroke="' + SKC + '" stroke-width="1.8"/>';
-    if (o.d1) h += '<path d="M' + (cx - w / 2) + ' ' + (cy - hh / 2 - 12) + 'H' + (cx + w / 2) + 'M' + (cx - w / 2) + ' ' + (cy - hh / 2 - 17) + 'v10M' + (cx + w / 2) + ' ' + (cy - hh / 2 - 17) + 'v10" stroke="' + ACC + '" fill="none"/><rect x="' + (cx - 12) + '" y="' + (cy - hh / 2 - 19) + '" width="24" height="13" fill="#fff" stroke="' + ACC + '"/>' + sT(cx, cy - hh / 2 - 9, "65", {a:"middle", b:1, z:9, f:ACC});
-    if (o.d2) h += '<path d="M' + (cx + w / 2 + 12) + ' ' + (cy - hh / 2) + 'V' + (cy + hh / 2) + 'M' + (cx + w / 2 + 7) + ' ' + (cy - hh / 2) + 'h10M' + (cx + w / 2 + 7) + ' ' + (cy + hh / 2) + 'h10" stroke="' + ACC + '" fill="none"/><rect x="' + (cx + w / 2 + 2) + '" y="' + (cy - 7) + '" width="22" height="13" fill="#fff" stroke="' + ACC + '"/>' + sT(cx + w / 2 + 13, cy + 3, "25", {a:"middle", b:1, z:9, f:ACC});
-    if (o.q) h += sT(cx, cy + 4, "? mm", {a:"middle", b:1, z:13, f:ACC});
-  }
-  if (cv === "plate") {
-    var big = !o.dlg || o.dlg === "sk" || o.dlg === "ctx";
-    h += plate(big ? 226 : 306, big ? 136 : 132, big ? 2.1 : 1.22, o);
-    if (o.under) h += sT(226, 196, t("from below", "alttan bakış"), {a:"middle", z:9, f:ACC, b:1});
-  }
-  if (o.cube) {
-    h += '<g' + (hi === "cube" ? ' stroke-width="1.6"' : '') + '><polygon points="331,60 349,66 331,72 313,66" fill="#fff" stroke="' + INK + '"/><polygon points="313,66 331,72 331,92 313,86" fill="#e6ecf1" stroke="' + INK + '"/><polygon points="331,72 349,66 349,86 331,92" fill="#cfd9e2" stroke="' + INK + '"/></g>';
-    if (hi === "cube") h += ring(311, 58, 40, 36);
-    hot("cube", 306, 50, 52, 50);
-  }
-  if (o.dlg === "sk") {
-    h += '<rect x="88" y="52" width="112" height="22" fill="#fff" stroke="' + INK + '"/>' + sT(94, 67, "Sketch " + (o.skn || 1), {b:1, z:9}) + '<rect x="160" y="55" width="16" height="16" fill="#1c7a45"/><path d="M163.500 63l3.500 3.500 6-7" stroke="#fff" stroke-width="2" fill="none"/><rect x="180" y="55" width="16" height="16" fill="#fff" stroke="' + INK + '"/><path d="M184 59l8 8M192 59l-8 8" stroke="' + INK + '" stroke-width="1.5"/>';
-    if (hi === "ok") h += ring(160, 55, 16, 16);
-  }
-  if (o.dlg === "ext") {
-    var sl = o.tab || "New";
-    h += '<rect x="88" y="52" width="160" height="152" fill="#fff" stroke="' + INK + '" stroke-width="1.5"/><path d="M88 102H248M88 152H248" stroke="' + GRY + '"/>' + sT(96, 81, "Extrude " + (o.exn || 1), {b:1, z:10});
-    h += '<rect x="161" y="65" width="24" height="24" fill="#1c7a45"/><path d="M166 77l5 5 9-10" stroke="#fff" stroke-width="2.6" fill="none"/><rect x="211" y="65" width="24" height="24" fill="#fff" stroke="' + INK + '"/><path d="M217 71l12 12M229 71l-12 12" stroke="' + INK + '" stroke-width="2"/>';
-    if (hi === "ok") h += ring(161, 65, 24, 24);
-    ["New", "Add", "Remove"].forEach(function(n, j){
-      var x = 91 + j * 53, on = sl === n;
-      h += '<rect x="' + x + '" y="114" width="47" height="26" fill="' + (on ? INK : "#fff") + '" stroke="' + INK + '"/>' + sT(x + 23.5, 131, n, {a:"middle", b:1, z:9.5, f:on ? "#fff" : INK});
-      if (hi === "t" + n) h += ring(x, 114, 47, 26);
-      hot("t" + n, 88 + j * 53.3, 102, 53.3, 50);
-    });
-    h += sT(96, 164, t("depth", "derinlik"), {z:7.5, f:"#48607a"}) + '<rect x="96" y="168" width="96" height="24" fill="#fff" stroke="' + INK + '"/>' + sT(104, 184.5, o.val || "3 mm", {b:1, z:11});
-    if (hi === "depth") h += ring(96, 168, 96, 24);
-    hot("ok", 148, 52, 50, 50); hot("cancel", 198, 52, 50, 50); hot("depth", 88, 152, 160, 52);
-  }
-  if (o.dlg === "ctx") { h += '<rect x="30" y="148" width="86" height="40" fill="#fff" stroke="' + INK + '" stroke-width="1.5"/><rect x="32" y="150" width="82" height="18" fill="#fdeede"/>' + sT(40, 163, "Export", {b:1, z:9.5}) + ring(32, 150, 82, 18) + '<rect x="40" y="175" width="50" height="6" fill="' + GRY + '"/>'; }
-  if (o.dlg === "exp") {
-    h += '<rect x="96" y="56" width="178" height="150" fill="#fff" stroke="' + INK + '" stroke-width="1.5"/>' + sT(106, 76, "Export", {b:1, z:11});
-    h += sT(106, 100, "Format", {z:9}) + '<rect x="156" y="88" width="106" height="18" fill="#fff" stroke="' + INK + '"/>' + sT(162, 101, "STL", {b:1, z:9.5});
-    h += sT(106, 128, "Units", {z:9}) + '<rect x="156" y="116" width="106" height="18" fill="#fff" stroke="' + INK + '"/>' + sT(162, 129, "Millimeter", {b:1, z:9.5});
-    h += '<rect x="156" y="144" width="106" height="18" fill="#fff" stroke="' + INK + '"/>' + sT(162, 157, "Fine", {b:1, z:9.5});
-    h += '<rect x="196" y="174" width="66" height="22" fill="' + INK + '"/>' + sT(229, 189, "Export", {a:"middle", b:1, z:9.5, f:"#fff"});
-    if (hi === "fmt") h += ring(156, 88, 106, 18); if (hi === "units") h += ring(156, 116, 106, 18); if (hi === "expb") h += ring(196, 174, 66, 22);
-  }
-  return '<svg viewBox="0 0 360 216" role="img" aria-label="' + esc(o.al || "") + '">' + h + hots + '</svg>';
-}
 /* the paper drawing of our tag: top view with sizes. L = letters instead of numbers */
 function techSVG(o){
   o = o || {}; var s = 3.2, x = 46, y = 44, w = 65 * s, hh = 25 * s, h = '';
   function lab(tx, ty, v, l){ return '<rect x="' + (tx - 17) + '" y="' + (ty - 10) + '" width="34" height="15" fill="#fff"/>' + sT(tx, ty + 2, o.L ? l : v, {a:"middle", b:1, z:12, f:ACC}); }
-  h += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + hh + '" rx="' + (4 * s) + '" fill="#fdf3e1" stroke="' + INK + '" stroke-width="2"/>';
+  h += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + hh + '" rx="' + ((o.s2 ? 0 : 5) * s) + '" fill="#fdf3e1" stroke="' + INK + '" stroke-width="2"/>';
   if (!o.noHole) h += '<circle cx="' + (x + 8 * s) + '" cy="' + (y + 12.5 * s) + '" r="' + (2.5 * s) + '" fill="#fff" stroke="' + INK + '" stroke-width="2"/>';
   if (!o.noTxt) h += sT(x + 38 * s, y + 17 * s, "ACI", {a:"middle", b:1, z:34, f:"#b97a1a"});
   h += '<path d="M' + x + ' ' + (y - 16) + 'H' + (x + w) + 'M' + x + ' ' + (y - 22) + 'v12M' + (x + w) + ' ' + (y - 22) + 'v12" stroke="' + ACC + '" fill="none" stroke-width="1.3"/>' + lab(x + w / 2, y - 14, "65", "A");
   h += '<path d="M' + (x + w + 16) + ' ' + y + 'V' + (y + hh) + 'M' + (x + w + 10) + ' ' + y + 'h12M' + (x + w + 10) + ' ' + (y + hh) + 'h12" stroke="' + ACC + '" fill="none" stroke-width="1.3"/>' + lab(x + w + 20, y + hh / 2 + 3, "25", "B");
-  h += '<path d="M' + (x + w - 4 * s * 0.3) + ' ' + (y + hh - 4 * s * 0.3) + 'L' + (x + w + 8) + ' ' + (y + hh + 20) + '" stroke="' + ACC + '" stroke-width="1.3"/>' + lab(x + w + 12, y + hh + 30, "R4", "C");
-  if (!o.noHole && !o.L) h += '<path d="M' + (x + 8 * s) + ' ' + (y + 12.5 * s + 2.5 * s) + 'V' + (y + hh + 18) + '" stroke="' + ACC + '" stroke-width="1.3"/>' + lab(x + 8 * s, y + hh + 30, "ø5", "D");
+  if (!o.s2) h += '<path d="M' + (x + w - 5 * s * 0.3) + ' ' + (y + hh - 5 * s * 0.3) + 'L' + (x + w + 8) + ' ' + (y + hh + 20) + '" stroke="' + ACC + '" stroke-width="1.3"/>' + lab(x + w + 12, y + hh + 30, "R5", "C");
+  if (!o.noHole && (!o.L || o.s2)) h += '<path d="M' + (x + 8 * s) + ' ' + (y + 12.5 * s + 2.5 * s) + 'V' + (y + hh + 18) + '" stroke="' + ACC + '" stroke-width="1.3"/>' + lab(x + 8 * s, y + hh + 30, "ø5", o.s2 ? "C" : "D");
   if (o.side) { var sy = y + hh + 62; h += '<rect x="' + x + '" y="' + sy + '" width="' + w + '" height="' + (3 * s) + '" fill="#fdf3e1" stroke="' + INK + '" stroke-width="2"/><path d="M' + (x + w + 16) + ' ' + sy + 'v' + (3 * s) + 'M' + (x + w + 10) + ' ' + sy + 'h12M' + (x + w + 10) + ' ' + (sy + 3 * s) + 'h12" stroke="' + ACC + '" fill="none" stroke-width="1.3"/>' + sT(x + w + 30, sy + 9, "3", {b:1, z:12, f:ACC}) + sT(x, sy + 26, t("from the side · sizes in mm", "yandan görünüş · ölçüler mm"), {z:10, f:"#48607a"}); }
   return '<svg viewBox="0 0 320 ' + (o.side ? 230 : 170) + '" role="img" aria-label="' + esc(o.al || t("Drawing of the tag with its sizes", "Etiketin ölçülü çizimi")) + '">' + h + '</svg>';
 }
@@ -1457,7 +1414,7 @@ var FONT = {A:[14,17,17,31,17,17,17],B:[30,17,17,30,17,17,30],C:[14,17,16,16,16,
   "0":[14,17,19,21,25,17,14],"1":[4,12,4,4,4,4,14],"2":[14,17,1,2,4,8,31],"3":[30,1,1,14,1,1,30],"4":[2,6,10,18,31,2,2],"5":[31,16,30,1,1,17,14],"6":[6,8,16,30,17,17,14],"7":[31,1,2,4,8,8,8],"8":[14,17,17,14,17,17,14],"9":[14,17,17,15,1,2,12],
   "Ç":[14,17,16,16,17,14,4],"Ğ":[10,4,14,16,23,17,15],"İ":[4,0,14,4,4,4,14],"Ö":[10,0,14,17,17,17,14],"Ş":[15,16,14,1,30,4,8],"Ü":[10,0,17,17,17,17,14],"-":[0,0,0,31,0,0,0],".":[0,0,0,0,0,12,12]," ":[0,0,0,0,0,0,0]};
 function cleanName(s){ var o = "", u = String(s || "").toLocaleUpperCase("tr"), i; for (i = 0; i < u.length && o.length < 8; i++) if (FONT[u[i]]) o += u[i]; return o; }
-var CELL = 0.25, NX = 260, NY = 100, RC = 4, HX = 8, HY = 12.5, HR = 2.5;
+var CELL = 0.25, NX = 260, NY = 100, RC = 5, HX = 8, HY = 12.5, HR = 2.5;
 function buildMesh(cfg){
   var flat = !(cfg.t > 0), th = flat ? 0.08 : cfg.t, H = new Float32Array(NX * NY), C = new Uint8Array(NX * NY), i, j, x, y, dx, dy, k;
   for (j = 0; j < NY; j++) for (i = 0; i < NX; i++) {
@@ -1551,18 +1508,97 @@ function viewer(id){
 }
 if (location.hash.indexOf("olc") >= 0) window.__d15 = {V:V, buildMesh:buildMesh};
 
+/* ================= real screenshots (Onshape Education, taken on 2 December 2026) =================
+   Every file is 1100 x 583. The second number is the width of the screen it was taken from;
+   rings, crops and tap zones below are written in those screen pixels. */
+var IMG = {
+  a01:["01-olustur-menusu", 1176], a02:["02-yeni-belge", 1176], a03:["03-bos-part-studio", 1176], a04:["04-sketch-top", 1176],
+  a05:["05-olcusuz-dikdortgen", 1176], a06:["06-olcu-yaziyoruz-65", 1176], a07:["07-olculer-65x25", 1176], a08:["08-delik-5mm", 1176],
+  a09:["09-extrude-3mm", 1176], a10:["10-delikli-parca", 1176], a11:["11-kose-yuvarlama-sketch", 1176], a12:["12-yuvarlak-koseli-parca", 1176],
+  a13:["13-text-penceresi", 1176], a14:["14-aci-yazisi-sketch", 1176], a15:["15-remove-1mm", 1176], a16:["16-bitmis-anahtarlik", 1176],
+  a17:["17-export-menusu", 1176], a18:["18-export-stl-milimetre", 1176],
+  k01:["konsol-01-govde-taslagi-150x65-R12", 1470], k02:["konsol-02-extrude-20mm", 1470], k03:["konsol-03-shell-alt-yuz-2-5mm", 1470],
+  k04:["konsol-04-ust-yuz-taslagi", 1470], k05:["konsol-05-ekran-remove-1-5mm", 1470], k06:["konsol-06-tuslar-add-2mm", 1470], k07:["konsol-07-bitmis-konsol", 1470]
+};
+function isrc(k){ return "img/15/" + IMG[k][0] + ".jpg"; }
+function ih(k){ return IMG[k][1] * 583 / 1100; }
+function pc(v){ return (Math.round(v * 1000) / 1000) + "%"; }
+function imgTag(k, alt, st){ return '<img src="' + isrc(k) + '" loading="lazy" decoding="async" width="1100" height="583" alt="' + esc(alt || "") + '"' + (st ? ' style="' + st + '"' : '') + '>'; }
+function ringHtml(k, hi){ if (!hi) return ""; var w = IMG[k][1], h = ih(k); return '<span class="ring" style="left:' + pc(hi[0] / w * 100) + ';top:' + pc(hi[1] / h * 100) + ';width:' + pc(hi[2] / w * 100) + ';height:' + pc(hi[3] / h * 100) + '"></span>'; }
+/* a whole screenshot; a tap opens it large */
+function shot(k, alt, hi){
+  return '<button type="button" class="shot" data-act="zoom" data-k="' + k + '" data-hi="' + (hi ? hi.join(",") : "") + '" data-cap="' + esc(alt) + '" aria-label="' + esc(alt + " · " + t("tap to enlarge", "büyütmek için dokun")) + '">' + imgTag(k, alt) + ringHtml(k, hi) + '<span class="zm" aria-hidden="true">' + ico("zoom", 22) + '</span></button>';
+}
+/* a cut-out of a screenshot: c = [x, y, w, h] */
+function crop(k, c, inner, attrs){
+  var w = IMG[k][1];
+  return '<span class="crop"' + (attrs || '') + ' style="aspect-ratio:' + c[2] + '/' + c[3] + '">' + imgTag(k, "", 'width:' + pc(w / c[2] * 100) + ';left:' + pc(-c[0] / c[2] * 100) + ';top:' + pc(-c[1] / c[3] * 100)) + (inner || '') + '</span>';
+}
+function zoneBox(c, z){ return 'left:' + pc((z[0] - c[0]) / c[2] * 100) + ';top:' + pc((z[1] - c[1]) / c[3] * 100) + ';width:' + pc(z[2] / c[2] * 100) + ';height:' + pc(z[3] / c[3] * 100); }
+
+/* the paper drawing of the console: top view and a cut from the side */
+function consoleSVG(){
+  var s = 1.7, x = 30, y = 30, w = 150 * s, hh = 65 * s, cx = x + w / 2, cy = y + hh / 2, a = 4 * s, b = 12 * s, dx = cx - 52.5 * s, h = '';
+  function lab(tx, ty, v){ return '<rect x="' + (tx - 16) + '" y="' + (ty - 9) + '" width="32" height="14" fill="#fff"/>' + sT(tx, ty + 2, v, {a:"middle", b:1, z:11, f:ACC}); }
+  h += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + hh + '" rx="' + (12 * s) + '" fill="#fdf3e1" stroke="' + INK + '" stroke-width="2"/>';
+  h += '<rect x="' + (cx - 30 * s) + '" y="' + (cy - 20 * s) + '" width="' + (60 * s) + '" height="' + (40 * s) + '" fill="#fff" stroke="' + INK + '" stroke-width="1.6"/>' + sT(cx, cy + 4, "60 × 40", {a:"middle", b:1, z:12, f:ACC});
+  h += '<polygon points="' + pts([[dx - a, cy - b], [dx + a, cy - b], [dx + a, cy - a], [dx + b, cy - a], [dx + b, cy + a], [dx + a, cy + a], [dx + a, cy + b], [dx - a, cy + b], [dx - a, cy + a], [dx - b, cy + a], [dx - b, cy - a], [dx - a, cy - a]]) + '" fill="#f6c874" stroke="' + INK + '" stroke-width="1.6"/>';
+  h += '<circle cx="' + (cx + 58 * s) + '" cy="' + (cy - 5 * s) + '" r="' + (5 * s) + '" fill="#f6c874" stroke="' + INK + '" stroke-width="1.6"/><circle cx="' + (cx + 46 * s) + '" cy="' + (cy + 7 * s) + '" r="' + (5 * s) + '" fill="#f6c874" stroke="' + INK + '" stroke-width="1.6"/>';
+  h += '<path d="M' + x + ' ' + (y - 13) + 'H' + (x + w) + 'M' + x + ' ' + (y - 19) + 'v12M' + (x + w) + ' ' + (y - 19) + 'v12" stroke="' + ACC + '" fill="none" stroke-width="1.3"/>' + lab(cx, y - 11, "150");
+  h += '<path d="M' + (x + w + 13) + ' ' + y + 'V' + (y + hh) + 'M' + (x + w + 7) + ' ' + y + 'h12M' + (x + w + 7) + ' ' + (y + hh) + 'h12" stroke="' + ACC + '" fill="none" stroke-width="1.3"/>' + lab(x + w + 15, cy + 2, "65");
+  h += sT(x + 6, y + hh + 15, "R12", {b:1, z:11, f:ACC}) + sT(dx, y + hh + 15, t("24 long · arm 8", "boy 24 · kol 8"), {a:"middle", b:1, z:10, f:ACC}) + sT(cx + 52 * s, y + hh + 15, "ø10 × 2", {a:"middle", b:1, z:11, f:ACC});
+  var sy = y + hh + 34, th = 20 * s, wl = 2.5 * s;
+  h += '<path d="M' + x + ' ' + (sy + th) + 'V' + sy + 'H' + (x + w) + 'V' + (sy + th) + 'H' + (x + w - wl) + 'V' + (sy + wl) + 'H' + (x + wl) + 'V' + (sy + th) + 'Z" fill="#f6c874" stroke="' + INK + '" stroke-width="1.6"/>';
+  h += '<path d="M' + (x + w + 13) + ' ' + sy + 'V' + (sy + th) + 'M' + (x + w + 7) + ' ' + sy + 'h12M' + (x + w + 7) + ' ' + (sy + th) + 'h12" stroke="' + ACC + '" fill="none" stroke-width="1.3"/>' + lab(x + w + 15, sy + th / 2 + 2, "20");
+  h += sT(cx, sy + th / 2 + 8, t("hollow · wall 2.5", "içi boş · duvar 2,5"), {a:"middle", b:1, z:11, f:ACC}) + sT(x, sy + th + 15, t("cut from the side · sizes in mm", "yandan kesit · ölçüler mm"), {z:10, f:"#48607a"});
+  return '<svg viewBox="0 0 320 ' + (sy + th + 22) + '" role="img" aria-label="' + esc(t("Drawing of the console with its sizes: 150 by 65 by 20 mm, corners R12, screen 60 by 40, a plus 24 long with arms of 8, two buttons of 10 mm, wall 2.5 mm", "Konsolun ölçülü çizimi: 150 × 65 × 20 mm, köşeler R12, ekran 60 × 40, boyu 24 ve kolu 8 olan artı, 10 mm'lik iki düğme, duvar 2,5 mm")) + '">' + h + '</svg>';
+}
+/* a cut through the case: solid, or emptied by Shell. q = show question marks */
+function shellSVG(o){
+  o = o || {}; var s = 1.75, x = 22, y = 30, w = 150 * s, th = 20 * s, wl = 2.5 * s, h = '';
+  function dimH(x1, x2, yy, v){ return '<path d="M' + x1 + ' ' + yy + 'H' + x2 + 'M' + x1 + ' ' + (yy - 5) + 'v10M' + x2 + ' ' + (yy - 5) + 'v10" stroke="' + ACC + '" fill="none" stroke-width="1.3"/><rect x="' + ((x1 + x2) / 2 - 19) + '" y="' + (yy - 8) + '" width="38" height="15" fill="#fff"/>' + sT((x1 + x2) / 2, yy + 4, v, {a:"middle", b:1, z:12, f:ACC}); }
+  if (o.solid) h += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + th + '" fill="#f6c874" stroke="' + INK + '" stroke-width="1.8"/>';
+  else h += '<path d="M' + x + ' ' + (y + th) + 'V' + y + 'H' + (x + w) + 'V' + (y + th) + 'H' + (x + w - wl) + 'V' + (y + wl) + 'H' + (x + wl) + 'V' + (y + th) + 'Z" fill="#f6c874" stroke="' + INK + '" stroke-width="1.8"/>';
+  h += dimH(x, x + w, y - 12, "150");
+  h += '<path d="M' + (x + w + 12) + ' ' + y + 'V' + (y + th) + 'M' + (x + w + 7) + ' ' + y + 'h10M' + (x + w + 7) + ' ' + (y + th) + 'h10" stroke="' + ACC + '" fill="none" stroke-width="1.3"/>' + sT(x + w + 17, y + th / 2 + 4, "20", {b:1, z:12, f:ACC});
+  if (!o.solid) {
+    h += dimH(x + wl, x + w - wl, y + th + 12, o.q ? "?" : "145");
+    h += sT(x + w / 2, y + th / 2 + 6, o.q ? "?" : "17,5".replace(",", S.lang === "tr" ? "," : "."), {a:"middle", b:1, z:12, f:ACC});
+    h += '<path d="M' + (x + wl / 2) + ' ' + (y + th / 2) + 'L' + (x + 34) + ' ' + (y + th + 34) + '" stroke="' + ACC + '" stroke-width="1.3"/>' + sT(x + 38, y + th + 40, t("wall 2.5", "duvar 2,5"), {b:1, z:11, f:ACC});
+    h += sT(x + w, y + th + 40, t("open below", "altı açık"), {a:"end", z:10, f:"#48607a"});
+  } else h += sT(x + w / 2, y + th / 2 + 4, t("solid: no room inside", "dolu: içinde yer yok"), {a:"middle", b:1, z:11, f:"#8a5208"});
+  return '<svg viewBox="0 0 320 ' + (o.solid ? 76 : 112) + '" role="img" aria-label="' + esc(o.solid ? t("Cut through the solid block, 150 mm long and 20 mm high", "Dolu bloğun kesiti: 150 mm boy, 20 mm yükseklik") : t("Cut through the empty case: walls of 2.5 mm, open below", "Boş kasanın kesiti: 2,5 mm duvar, altı açık")) + '">' + h + '</svg>';
+}
+
 /* ================= content ================= */
+var PROJ = {
+  1:{t:["Project 1", "Proje 1"], n:["ACI keyring tag", "ACI anahtarlık"], d:"65 × 25 × 3 mm", l:["Lesson 1 · Parts 1 to 5", "1. ders · Bölüm 1–5"]},
+  2:{t:["Project 2 · final project", "Proje 2 · final projesi"], n:["ACI game console", "ACI oyun konsolu"], d:"150 × 65 × 20 mm", l:["Lesson 2 · Parts 6 to 8", "2. ders · Bölüm 6–8"]}
+};
 var SEC = {
   1:{min:6, nm:["start", "giriş"], h:["From a flat drawing to a part in our hand", "Düz bir çizimden elimizdeki parçaya"],
-    lead:["How does a drawing on the screen become a thing we can hold? Today we design our own keyring tag in a program called Onshape. It runs in the browser, so we install nothing. We need only four tools: [[Sketch]], [[Rectangle]], [[Dimension]] and [[Extrude]].", "Ekrandaki bir çizim, elimizde tutabileceğimiz bir parçaya nasıl dönüşür? Bugün Onshape adlı programda kendi anahtarlığımızı tasarlıyoruz. Program tarayıcıda çalışır, hiçbir şey kurmuyoruz. Yalnız dört araç yetiyor: [[Sketch]], [[Rectangle]], [[Dimension]] ve [[Extrude]]."]},
+    lead:["How does a drawing on the screen become a thing we can hold? We start small: a tag for our keys. The program is Onshape. It runs in the browser, so we install nothing.", "Ekrandaki bir çizim, elimizde tutabileceğimiz bir parçaya nasıl dönüşür? Küçük başlıyoruz: bir anahtarlık. Programın adı Onshape. Tarayıcıda çalışır, hiçbir şey kurmuyoruz."]},
   2:{min:9, nm:["sketch", "çizim"], h:["Sketch: we draw the tag and give it its sizes", "Sketch: etiketi çiziyor, ölçüsünü veriyoruz"],
-    lead:["Every part starts as a flat drawing. In Onshape this drawing is called a [[Sketch]]. We choose a plane, draw a rectangle and then tell the program how many millimetres each side is.", "Her parça düz bir çizimle başlar. Onshape'te bu çizimin adı [[Sketch]]. Bir düzlem seçiyor, bir dikdörtgen çiziyor, sonra programa her kenarın kaç milimetre olduğunu söylüyoruz."]},
-  3:{min:8, nm:["extrude", "yükseltme"], h:["Extrude: the drawing gets thick, then we cut a hole", "Extrude: çizim kalınlaşıyor, sonra delik açıyoruz"],
-    lead:["[[Extrude]] pulls a flat drawing up and makes a solid part. The same tool can also take material away: that is how we make the hole for the ring.", "[[Extrude]] düz çizimi yukarı çeker ve katı bir parça yapar. Aynı araç malzeme de çıkarabilir: halkanın geçeceği deliği böyle açıyoruz."]},
+    lead:["Every part starts as a flat drawing. In Onshape this drawing is called a [[Sketch]]. We choose a plane, draw a rectangle and tell the program how many millimetres each side is.", "Her parça düz bir çizimle başlar. Onshape'te bu çizimin adı [[Sketch]]. Bir düzlem seçiyor, bir dikdörtgen çiziyor ve programa her kenarın kaç milimetre olduğunu söylüyoruz."]},
+  3:{min:9, nm:["extrude", "yükseltme"], h:["Extrude: the drawing gets thick", "Extrude: çizim kalınlaşıyor"],
+    lead:["[[Extrude]] pulls a flat drawing up and makes a solid part. Its window opens with a ready number: 25 mm. We change that number.", "[[Extrude]] düz çizimi yukarı çeker ve katı bir parça yapar. Penceresi hazır bir sayıyla açılır: 25 mm. Bu sayıyı değiştiriyoruz."]},
   4:{min:7, nm:["name", "yazı"], h:["Our name on the tag", "Etikete adımızı yazıyoruz"],
-    lead:["Now the tag becomes ours. We write ACI or our own name on the top face and cut it 1 mm into the part. Then we turn the part and look at it from every side.", "Şimdi etiket bizim oluyor. Üst yüze ACI ya da kendi adımızı yazıyor ve yazıyı parçanın içine 1 mm oyuyoruz. Sonra parçayı döndürüp her yanından bakıyoruz."]},
-  5:{min:5, nm:["print", "baskı"], h:["From the screen to the 3D printer", "Ekrandan 3B yazıcıya"],
-    lead:["A 3D printer cannot open our Onshape document. It needs a file with the shape of the part: an STL file. We take this file out of Onshape and give it to our teacher.", "3B yazıcı Onshape belgemizi açamaz. Ona parçanın biçimini taşıyan bir dosya gerekir: STL dosyası. Bu dosyayı Onshape'ten dışarı alıp öğretmenimize veriyoruz."]}
+    lead:["Now the tag becomes ours. We write ACI or our own name on the top face and cut it 1 mm into the part.", "Şimdi etiket bizim oluyor. Üst yüze ACI ya da kendi adımızı yazıyor ve yazıyı parçanın içine 1 mm oyuyoruz."]},
+  5:{min:6, nm:["print", "baskı"], h:["From the screen to the 3D printer", "Ekrandan 3B yazıcıya"],
+    lead:["A 3D printer cannot open our Onshape document. It needs a file with the shape of the part: an STL file. One box in the export window decides how big the print is.", "3B yazıcı Onshape belgemizi açamaz. Ona parçanın biçimini taşıyan bir dosya gerekir: STL dosyası. Dışa aktarma penceresindeki tek bir kutu, baskının ne kadar büyük çıkacağını belirler."]},
+  6:{min:14, nm:["case", "kasa"], h:["The case: a block that we empty", "Kasa: içini boşalttığımız bir blok"],
+    lead:["Everything from the keyring, now on a bigger part: a game console that fits in the hand. One new tool, [[Shell]], empties the block so that the electronics fit inside.", "Anahtarlıkta öğrendiğimiz her şey, şimdi daha büyük bir parçada: avuca sığan bir oyun konsolu. Yeni bir araç, [[Shell]], bloğun içini boşaltıyor; elektronik parçalar içine böylece sığıyor."]},
+  7:{min:18, nm:["buttons", "tuşlar"], h:["One sketch, two results: the screen goes in, the buttons come out", "Tek çizim, iki sonuç: ekran içeri, tuşlar dışarı"],
+    lead:["On the top face we draw three things in one sketch. Then we use [[Extrude]] two times: [[Remove]] for the screen, [[Add]] for the buttons.", "Üst yüze tek bir çizimde üç şey çiziyoruz. Sonra [[Extrude]] aracını iki kez kullanıyoruz: ekran için [[Remove]], tuşlar için [[Add]]."]}
+};
+/* tap zones of the Extrude window, the same in screenshots 09 and 15 */
+var ZEXT = {
+  tNew:{r:[196, 106, 38, 28], n:["the tab [[New]]", "[[New]] sekmesi"]},
+  tAdd:{r:[234, 106, 34, 28], n:["the tab [[Add]]", "[[Add]] sekmesi"]},
+  tRemove:{r:[268, 106, 48, 28], n:["the tab [[Remove]]", "[[Remove]] sekmesi"]},
+  region:{r:[198, 135, 174, 36], n:["the box that lists what we selected", "seçtiklerimizi gösteren kutu"]},
+  depth:{r:[198, 194, 174, 27], n:["the box [[Depth]]", "[[Depth]] kutusu"]},
+  ok:{r:[320, 59, 32, 32], n:["the green check mark", "yeşil onay işareti"]}
 };
 var DEF = {
   /* ---------- Part 1 ---------- */
@@ -1574,181 +1610,281 @@ var DEF = {
     pre:["The blue shape is a flat drawing. The slider gives it a thickness. We can drag the part with a finger or the mouse to turn it.", "Mavi şekil düz bir çizim. Sürgü ona kalınlık veriyor. Parçayı parmakla ya da fareyle sürükleyip döndürebiliriz."],
     tasks:[["a", ["We move the slider and make the thickness exactly 3 mm.", "Sürgüyü çekip kalınlığı tam 3 mm yapıyoruz."]], ["u", ["We turn the part and look at it from below.", "Parçayı çevirip alttan bakıyoruz."]]]},
   stA:{k:"steps", h:["We open Onshape and make our first document", "Onshape'i açıp ilk belgemizi oluşturuyoruz"],
-    pre:["Now we work in a second browser tab, in Onshape itself. After each step we look at the small picture: is our screen like this? The pictures are plain drawings, so the real screen has more buttons.", "Şimdi tarayıcının ikinci sekmesinde, Onshape'in kendisinde çalışıyoruz. Her adımdan sonra küçük resme bakıyoruz: ekranımız böyle mi? Resimler sade çizimdir; gerçek ekranda daha çok düğme var."],
+    pre:["Now we work in a second browser tab, in Onshape itself. After each step we look at the picture: is our screen like this? A tap on a picture makes it big.", "Şimdi tarayıcının ikinci sekmesinde, Onshape'in kendisinde çalışıyoruz. Her adımdan sonra resme bakıyoruz: ekranımız böyle mi? Resme dokununca büyür."],
     steps:[
-      {id:"a1", yap:["If this is our first time: we open the e-mail from Onshape in our inbox and follow the link in it. We choose a password that only we know.", "İlk kez giriyorsak: gelen kutumuzdaki Onshape e-postasını açıp içindeki bağlantıya gidiyoruz. Yalnız bizim bildiğimiz bir parola belirliyoruz."],
-        gor:["A page that asks for our e-mail and password.", "E-postamızı ve parolamızı soran bir sayfa."], scr:{mode:"doc", dlg:"login"},
-        tak:[[["There is no e-mail from Onshape.", "Onshape'ten e-posta gelmemiş."], ["We look in the Spam or Junk folder. If it is not there, we tell our teacher; the e-mail can be late.", "Spam ya da Junk klasörüne bakıyoruz. Orada da yoksa öğretmenimize söylüyoruz; e-posta gecikebilir."]]]},
-      {id:"a2", yap:["We open [[cad.onshape.com]] and sign in with our e-mail and password.", "[[cad.onshape.com]] adresini açıp e-postamız ve parolamızla giriş yapıyoruz."],
-        gor:["The [[Documents]] page with a [[Create]] button.", "[[Documents]] sayfası ve [[Create]] düğmesi."], scr:{mode:"doc", hi:"create"},
-        tak:[[["The page stays white or shows an error about WebGL.", "Sayfa beyaz kalıyor ya da WebGL ile ilgili bir hata gösteriyor."], ["We close the browser, open it again and try once more. If it is the same, we call our teacher.", "Tarayıcıyı kapatıp yeniden açıyor ve bir kez daha deniyoruz. Yine aynıysa öğretmenimizi çağırıyoruz."]],
-          [["Our teacher gave us an assignment.", "Öğretmenimiz bize bir ödev açtı."], ["Then we go another way: [[Classes]], our assignment, [[Start assignment]]. The document opens by itself and we continue with Part 2.", "O zaman başka yoldan gidiyoruz: [[Classes]], ödevimiz, [[Start assignment]]. Belge kendiliğinden açılır; Bölüm 2'den devam ediyoruz."]]]},
-      {id:"a3", yap:["We press [[Create]] and choose [[Document]].", "[[Create]] düğmesine basıp [[Document]] seçiyoruz."],
-        gor:["A small window that asks for the name of the document.", "Belgenin adını soran küçük bir pencere."], scr:{mode:"doc", dlg:"menu"}, tak:[]},
-      {id:"a4", yap:["We write a name: Anahtarlik and our own name. Then we confirm.", "Bir ad yazıyoruz: Anahtarlik ve kendi adımız. Sonra onaylıyoruz."],
-        gor:["The name is in the box.", "Ad kutuda yazıyor."], scr:{mode:"doc", dlg:"name"}, tak:[]},
-      {id:"a5", yap:["The document opens in a [[Part Studio]]. This is where we build our part. We look around, we do not press anything yet.", "Belge bir [[Part Studio]] içinde açılıyor. Parçamızı burada kuracağız. Etrafa bakıyoruz, henüz bir şeye basmıyoruz."],
-        gor:["On the left the [[Feature list]], in the middle three planes: [[Top]], [[Front]], [[Right]].", "Solda [[Feature list]], ortada üç düzlem: [[Top]], [[Front]], [[Right]]."], scr:{mode:"feat", cv:"planes", cube:true},
-        tak:[[["We see no planes, the middle is empty.", "Düzlem görmüyoruz, orta alan boş."], ["We may be in the [[Assembly]] tab. A new document has two tabs: [[Part Studio]] and [[Assembly]]. We open the [[Part Studio]] tab.", "[[Assembly]] sekmesinde olabiliriz. Yeni belgede iki sekme vardır: [[Part Studio]] ve [[Assembly]]. [[Part Studio]] sekmesini açıyoruz."]]]}
+      {id:"a1", yap:["We open [[cad.onshape.com]] and sign in with the account our teacher gave us.", "[[cad.onshape.com]] adresini açıp öğretmenimizin verdiği hesapla giriş yapıyoruz."],
+        tak:[[["The page stays white or shows an error about WebGL.", "Sayfa beyaz kalıyor ya da WebGL ile ilgili bir hata gösteriyor."], ["We close the browser, open it again and try once more. If it is the same, we call our teacher.", "Tarayıcıyı kapatıp yeniden açıyor ve bir kez daha deniyoruz. Yine aynıysa öğretmenimizi çağırıyoruz."]]]},
+      {id:"a2", yap:["Top left: we press [[Create]] and choose [[Document...]].", "Sol üstte [[Create]] düğmesine basıp [[Document...]] seçiyoruz."],
+        gor:["The menu under [[Create]]. Its first line is [[Document...]].", "[[Create]] düğmesinin altında açılan menü. İlk satırı [[Document...]]."], img:"a01", hi:[38, 71, 104, 24], tak:[]},
+      {id:"a3", yap:["We write a name: ACI anahtarlik and our own name. Then the blue [[Create]].", "Bir ad yazıyoruz: ACI anahtarlik ve kendi adımız. Sonra mavi [[Create]]."],
+        gor:["The window [[New document]]. The name is in the first box.", "[[New document]] penceresi. Ad ilk kutuda yazıyor."], img:"a02", hi:[355, 86, 466, 30], tak:[]},
+      {id:"a4", yap:["The document opens in a [[Part Studio]]. This is where we build our part. We look around, we do not press anything yet.", "Belge bir [[Part Studio]] içinde açılıyor. Parçamızı burada kuracağız. Etrafa bakıyoruz, henüz bir şeye basmıyoruz."],
+        gor:["On the left the list [[Features]], in the middle three planes: [[Top]], [[Front]], [[Right]].", "Solda [[Features]] listesi, ortada üç düzlem: [[Top]], [[Front]], [[Right]]."], img:"a03", hi:[32, 94, 162, 130],
+        tak:[[["We see no planes, the middle is empty.", "Düzlem görmüyoruz, orta alan boş."], ["We may be in the tab [[Assembly 1]]. At the bottom there are two tabs. We open [[Part Studio 1]].", "[[Assembly 1]] sekmesinde olabiliriz. Altta iki sekme var. [[Part Studio 1]] sekmesini açıyoruz."]]]},
+      {id:"a5", yap:["The tools at the top are small pictures without a name. We hold the mouse over one and wait: its name appears. We can also type a name in the box [[Search tools...]].", "Üstteki araçlar adı yazmayan küçük simgeler. Fareyi birinin üstünde bekletiyoruz: adı çıkar. Adını [[Search tools...]] kutusuna da yazabiliriz."],
+        gor:["The box [[Search tools...]] at the right end of the tools.", "Araçların sağ ucunda [[Search tools...]] kutusu."], img:"a03", hi:[1016, 35, 132, 24], tak:[]}
     ]},
-  pk1:{k:"pick", h:["Which button do we press?", "Hangi düğmeye basarız?"], scene:{mode:"feat", cv:"planes", cube:true},
-    pre:["This is our plain drawing of a new [[Part Studio]]. We tap the right place.", "Bu, yeni bir [[Part Studio]] ekranının sade çizimi. Doğru yere dokunuyoruz."],
-    q:[{k:"flist", q:["Where is the list of all the steps we have made?", "Yaptığımız bütün adımların listesi nerede?"], ok:["Yes. The [[Feature list]] is on the left. Every step we make appears there.", "Evet. [[Feature list]] solda durur. Yaptığımız her adım orada görünür."]},
+  pk1:{k:"pick", h:["Where do we tap?", "Nereye dokunuruz?"], img:"a03", crop:[0, 28, 240, 442], maxw:330,
+    pre:["This is the left side of a new [[Part Studio]], cut from the real screen. We tap the right place.", "Bu, yeni bir [[Part Studio]] ekranının sol yanı; gerçek ekrandan kesildi. Doğru yere dokunuyoruz."],
+    zones:{
+      sketch:{r:[86, 30, 78, 36], n:["the button [[Sketch]]", "[[Sketch]] düğmesi"]},
+      features:{r:[32, 92, 162, 134], n:["the list [[Features]]", "[[Features]] listesi"]},
+      parts:{r:[32, 406, 162, 58], n:["the list [[Parts]]", "[[Parts]] listesi"]}
+    },
+    q:[{k:"features", q:["Where is the list of all the steps we make?", "Yaptığımız bütün adımların listesi nerede?"], ok:["Yes. [[Features]] is on the left. Every step we make appears there.", "Evet. [[Features]] solda durur. Yaptığımız her adım orada görünür."]},
        {k:"sketch", q:["Which button starts a flat drawing?", "Düz çizimi hangi düğme başlatır?"], ok:["Right: [[Sketch]].", "Doğru: [[Sketch]]."]},
-       {k:"top", q:["Which plane lies flat like a table?", "Hangi düzlem bir masa gibi yatay durur?"], ok:["Yes, [[Top]] lies flat.", "Evet, [[Top]] yatay durur."]},
-       {k:"parts", q:["Where will our finished part be listed?", "Bitmiş parçamız nerede listelenir?"], ok:["Right. [[Parts]] is under the [[Feature list]].", "Doğru. [[Parts]], [[Feature list]]'in altındadır."]}]},
+       {k:"parts", q:["Where will our finished part be listed?", "Bitmiş parçamız nerede listelenir?"], ok:["Right. [[Parts]] is under [[Features]]. Now it says 0: there is no part yet.", "Doğru. [[Parts]], [[Features]] listesinin altındadır. Şimdi 0 yazıyor: henüz parça yok."]}]},
   mt1:{k:"match", h:["Words on the screen", "Ekrandaki kelimeler"], pq:["We tap a word on the left, then its meaning on the right.", "Soldan bir kelimeye, sonra sağdan anlamına dokunuyoruz."],
-    left:["Document", "Part Studio", "Feature list", "Origin"],
+    left:["Document", "Part Studio", "Features", "Origin"],
     right:[["our file: everything we make is in it", "dosyamız: yaptığımız her şey bunun içinde"], ["the place where we build a part", "parçayı kurduğumuz alan"], ["the list of our steps, in order", "adımlarımızın sırayla listesi"], ["the starting point in the middle", "ortadaki başlangıç noktası"]], ro:[2, 0, 3, 1]},
   /* ---------- Part 2 ---------- */
   pl2:{k:"plane", h:["Which plane do we draw on?", "Hangi düzleme çiziyoruz?"],
     pq:["We want the tag to lie flat, like a tag on a table. We tap a plane.", "Etiket masada duruyor gibi yatık dursun istiyoruz. Bir düzleme dokunuyoruz."]},
   stB1:{k:"steps", h:["We start a Sketch and draw a rectangle", "Sketch başlatıp bir dikdörtgen çiziyoruz"],
     steps:[
-      {id:"b1", yap:["We click the [[Top]] plane, in the middle of the screen or in the [[Feature list]].", "Ekranın ortasında ya da [[Feature list]]'te [[Top]] düzlemine tıklıyoruz."],
-        gor:["The [[Top]] plane changes colour: it is selected.", "[[Top]] düzleminin rengi değişir: seçilmiştir."], scr:{mode:"feat", cv:"planes", sel:"top", hi:"fTop", cube:true}, tak:[]},
-      {id:"b2", yap:["We press [[Sketch]].", "[[Sketch]] düğmesine basıyoruz."],
-        gor:["The buttons at the top change to drawing tools: [[Line]], [[Rectangle]], [[Circle]]…", "Üstteki düğmeler çizim araçlarına döner: [[Line]], [[Rectangle]], [[Circle]]…"], scr:{mode:"sk", cv:"none", dlg:"sk", fl:["Sketch 1"]},
-        tak:[[["The plane looks slanted, not from above.", "Düzlem yukarıdan değil, eğik görünüyor."], ["We click the top face of the [[View cube]] in the corner. Now we look straight down.", "Köşedeki [[View cube]] küpünün üst yüzüne tıklıyoruz. Artık tam yukarıdan bakıyoruz."]]]},
-      {id:"b3", yap:["We choose [[Rectangle]] (in its small menu: [[Corner rectangle]]). We click once for one corner and once more for the opposite corner.", "[[Rectangle]] aracını seçiyoruz (küçük menüsünde [[Corner rectangle]]). Bir köşe için bir kez, karşı köşe için bir kez daha tıklıyoruz."],
-        gor:["A rectangle. We do not know its size yet.", "Bir dikdörtgen. Ölçüsünü henüz bilmiyoruz."], scr:{mode:"sk", cv:"rect", raw:true, q:true, hi:"rect", dlg:"sk", fl:["Sketch 1"]},
-        tak:[[["Every click draws another rectangle.", "Her tıklama yeni bir dikdörtgen çiziyor."], ["The tool is still on. We press the Esc key on the keyboard to put the tool down.", "Araç hâlâ açık. Klavyede Esc tuşuna basıp aracı bırakıyoruz."]],
+      {id:"b1", yap:["In the list [[Features]] we click [[Top]]. Then we press [[Sketch]].", "[[Features]] listesinde [[Top]] satırına tıklıyoruz. Sonra [[Sketch]] düğmesine basıyoruz."],
+        gor:["The window [[Sketch 1]]. Under [[Sketch plane]] it says Top plane. The tools at the top are now drawing tools.", "[[Sketch 1]] penceresi. [[Sketch plane]] altında Top plane yazıyor. Üstteki araçlar artık çizim araçları."], img:"a04", hi:[198, 89, 154, 38], tak:[]},
+      {id:"b2", yap:["We choose the rectangle tool ([[Corner rectangle]]). We click once for one corner and once more for the opposite corner.", "Dikdörtgen aracını seçiyoruz ([[Corner rectangle]]). Bir köşe için bir kez, karşı köşe için bir kez daha tıklıyoruz."],
+        gor:["A rectangle. The numbers next to it follow the mouse: here 108.755 and 39.877. Nobody chose them.", "Bir dikdörtgen. Yanındaki sayılar fareyi izliyor: burada 108,755 ve 39,877. Bu sayıları kimse seçmedi."], img:"a05", hi:[192, 35, 40, 24],
+        tak:[[["The plane looks slanted, not from above.", "Düzlem yukarıdan değil, eğik görünüyor."], ["Top right there is a small cube. We click its face [[Top]]. Now we look straight down.", "Sağ üstte küçük bir küp var. [[Top]] yazan yüzüne tıklıyoruz. Artık tam yukarıdan bakıyoruz."]],
+          [["Every click draws another rectangle.", "Her tıklama yeni bir dikdörtgen çiziyor."], ["The tool is still on. We press the Esc key to put the tool down.", "Araç hâlâ açık. Esc tuşuna basıp aracı bırakıyoruz."]],
           [["We drew a wrong shape.", "Yanlış bir şekil çizdik."], ["We click its line and press the Delete key. Then we draw again.", "Çizgisine tıklayıp Delete tuşuna basıyoruz. Sonra yeniden çiziyoruz."]]]}
     ]},
   dr2:{k:"draw", h:["How big is a rectangle without a size?", "Ölçüsüz dikdörtgen kaç milimetre?"]},
-  stB2:{k:"steps", h:["Dimension: we give the sizes, then round the corners", "Dimension: ölçüleri veriyor, köşeleri yuvarlıyoruz"],
+  stB2:{k:"steps", h:["Dimension: 65, 25 and a circle of 5", "Dimension: 65, 25 ve 5'lik bir daire"],
     steps:[
-      {id:"b4", yap:["We choose [[Dimension]] (or press the D key). We click the top line of the rectangle, then click a little above it. A box opens: we type 65 and press Enter.", "[[Dimension]] aracını seçiyoruz (ya da D tuşuna basıyoruz). Dikdörtgenin üst çizgisine, sonra biraz yukarısına tıklıyoruz. Bir kutu açılır: 65 yazıp Enter'a basıyoruz."],
-        gor:["The number 65 above the rectangle. The rectangle changed its length.", "Dikdörtgenin üstünde 65 sayısı. Dikdörtgenin boyu değişti."], scr:{mode:"sk", cv:"rect", d1:true, hi:"dim", dlg:"sk", fl:["Sketch 1"]},
-        tak:[[["No box for the number opens.", "Sayı kutusu açılmıyor."], ["First [[Dimension]] must be selected. Then: one click on the line, one click on an empty place.", "Önce [[Dimension]] seçili olmalı. Sonra: çizgiye bir tık, boş bir yere bir tık."]],
-          [["The number shows inches (in), not mm.", "Sayı mm değil, inç (in) gösteriyor."], ["We type the unit too: 65 mm.", "Birimi de yazıyoruz: 65 mm."]]]},
+      {id:"b4", yap:["We choose [[Dimension]] (or press the D key). We click the top line of the rectangle, then a little above it. A small box opens: we type 65 and press Enter.", "[[Dimension]] aracını seçiyoruz (ya da D tuşuna basıyoruz). Dikdörtgenin üst çizgisine, sonra biraz yukarısına tıklıyoruz. Küçük bir kutu açılır: 65 yazıp Enter'a basıyoruz."],
+        gor:["The small box above the rectangle, with 65 in it.", "Dikdörtgenin üstünde küçük kutu; içinde 65 yazıyor."], img:"a06", hi:[536, 234, 170, 40],
+        tak:[[["No box for the number opens.", "Sayı kutusu açılmıyor."], ["First [[Dimension]] must be selected. Then: one click on the line, one click on an empty place.", "Önce [[Dimension]] seçili olmalı. Sonra: çizgiye bir tık, boş bir yere bir tık."]]]},
       {id:"b5", yap:["In the same way we click a short side and type 25.", "Aynı yolla kısa kenarlardan birine tıklayıp 25 yazıyoruz."],
-        gor:["Two sizes: 65 and 25. Now the rectangle is exactly 65 × 25 mm.", "İki ölçü: 65 ve 25. Dikdörtgen artık tam 65 × 25 mm."], scr:{mode:"sk", cv:"rect", d1:true, d2:true, hi:"dim", dlg:"sk", fl:["Sketch 1"]}, tak:[]},
-      {id:"b6", yap:["We choose [[Fillet]] and click the four corners one by one. We type 4 and press Enter.", "[[Fillet]] aracını seçip dört köşeye tek tek tıklıyoruz. 4 yazıp Enter'a basıyoruz."],
-        gor:["The four corners are round.", "Dört köşe yuvarlak."], scr:{mode:"sk", cv:"rect", d1:true, d2:true, r:true, hi:"sfillet", dlg:"sk", fl:["Sketch 1"]},
-        tak:[[["We cannot find [[Fillet]] in the drawing tools.", "Çizim araçlarında [[Fillet]] aracını bulamıyoruz."], ["We skip this step. After [[Extrude]] in Part 3 we press [[Fillet]] at the top, click the four short standing edges at the corners and type 4.", "Bu adımı atlıyoruz. Bölüm 3'teki [[Extrude]]'dan sonra üstteki [[Fillet]] düğmesine basıyor, köşelerdeki dört kısa dik kenara tıklıyor ve 4 yazıyoruz."]]]},
-      {id:"b7", yap:["We finish the drawing with the green check mark.", "Çizimi yeşil onay işaretiyle bitiriyoruz."],
-        gor:["The buttons at the top are as before. [[Sketch 1]] is in the [[Feature list]].", "Üstteki düğmeler eski hâline döner. [[Feature list]]'te [[Sketch 1]] yazıyor."], scr:{mode:"feat", cv:"plate", t:0, fl:["Sketch 1"], cube:true}, tak:[]}
+        gor:["Two sizes: 65 and 25. The rectangle is now exactly 65 × 25 mm.", "İki ölçü: 65 ve 25. Dikdörtgen artık tam 65 × 25 mm."], img:"a07", hi:[548, 262, 212, 122], tak:[]},
+      {id:"b6", yap:["The hole for the ring: we choose the circle tool ([[Center point circle]]). One click near the left end for the centre, one click a little to the side. With [[Dimension]] we click the circle and type 5.", "Halka deliği: daire aracını seçiyoruz ([[Center point circle]]). Merkez için sol uca yakın bir yere, sonra biraz yanına tıklıyoruz. [[Dimension]] ile daireye tıklayıp 5 yazıyoruz."],
+        gor:["A small circle inside the rectangle. Ø5 means: 5 mm across.", "Dikdörtgenin içinde küçük bir daire. Ø5 şu demek: çapı 5 mm."], img:"a08", hi:[570, 336, 82, 56],
+        tak:[[["The circle is too close to the edge.", "Daire kenara çok yakın."], ["We put the tool down with Esc and drag the centre of the circle a little to the middle.", "Esc ile aracı bırakıp dairenin merkezini biraz ortaya sürüklüyoruz."]]]},
+      {id:"b7", yap:["We finish the drawing with the green check mark in the window [[Sketch 1]].", "Çizimi [[Sketch 1]] penceresindeki yeşil onay işaretiyle bitiriyoruz."], tak:[]}
     ]},
-  pk2:{k:"pick", h:["Which tool do we need?", "Hangi araç gerekiyor?"], scene:{mode:"sk", cv:"rect", raw:true, q:true, fl:["Sketch 1"]},
-    pre:["We are inside a [[Sketch]]. We tap the tool for each job.", "Bir [[Sketch]] içindeyiz. Her iş için doğru araca dokunuyoruz."],
-    q:[{k:"rect", q:["We want to draw a rectangle.", "Bir dikdörtgen çizmek istiyoruz."], ok:["Right: [[Rectangle]].", "Doğru: [[Rectangle]]."]},
-       {k:"dim", q:["We want this side to be exactly 65 mm.", "Bu kenar tam 65 mm olsun istiyoruz."], ok:["Yes. [[Dimension]] gives the exact size.", "Evet. Kesin ölçüyü [[Dimension]] verir."]},
-       {k:"sfillet", q:["We want round corners.", "Köşeler yuvarlak olsun istiyoruz."], ok:["Right: [[Fillet]] rounds.", "Doğru: [[Fillet]] yuvarlatır."]},
-       {k:"circle", q:["Later we need a circle for the hole.", "Birazdan delik için bir daire gerekecek."], ok:["Yes: [[Circle]].", "Evet: [[Circle]]."]}]},
-  mt2:{k:"match", h:["Reading the drawing", "Çizimi okuyoruz"], pq:["Which letter is which size? All sizes are in millimetres.", "Hangi harf hangi ölçü? Bütün ölçüler milimetre."], fig:function(){ return techSVG({L:1, noTxt:1, noHole:1}); },
-    left:["A", "B", "C"], right:[["65 mm: the long side", "65 mm: uzun kenar"], ["25 mm: the short side", "25 mm: kısa kenar"], ["4 mm: the round corner", "4 mm: yuvarlak köşe"]], ro:[1, 2, 0]},
-  bl2:{k:"blank", h:["One word is missing", "Bir kelime eksik"], s:["To make a side exactly 65 mm we use the tool ___.", "Bir kenarı tam 65 mm yapmak için ___ aracını kullanırız."], chips:["Extrude", "Dimension", "Rectangle"], ans:1,
-    ok:["Right. [[Dimension]] writes the size on the drawing.", "Doğru. [[Dimension]] ölçüyü çizimin üstüne yazar."], why:[["[[Extrude]] gives thickness, not a size on the drawing.", "[[Extrude]] kalınlık verir, çizime ölçü yazmaz."], null, ["[[Rectangle]] draws a new rectangle. Its size is still open.", "[[Rectangle]] yeni bir dikdörtgen çizer. Ölçüsü yine belli olmaz."]]},
+  pk2:{k:"pick", h:["Which tool do we need?", "Hangi araç gerekiyor?"], img:"a05", crop:[28, 28, 822, 68], minw:1070, maxw:1070,
+    pre:["This strip is the real row of drawing tools. The tools have no names here, only small pictures. We tap the tool for each job.", "Bu şerit, çizim araçlarının gerçek sırası. Araçların burada adı yok, yalnız küçük resimleri var. Her iş için doğru araca dokunuyoruz."],
+    zones:{
+      line:{r:[148, 28, 42, 34], n:["the line tool [[Line]]", "çizgi aracı [[Line]]"]},
+      rect:{r:[192, 28, 40, 34], n:["the rectangle tool", "dikdörtgen aracı"]},
+      circle:{r:[234, 28, 40, 34], n:["the circle tool", "daire aracı"]},
+      text:{r:[422, 28, 34, 34], n:["the tool [[Text]]", "[[Text]] aracı"]},
+      dim:{r:[760, 28, 34, 34], n:["the tool [[Dimension]]", "[[Dimension]] aracı"]},
+      ok:{r:[318, 62, 34, 34], n:["the green check mark", "yeşil onay işareti"]}
+    },
+    q:[{k:"rect", q:["We want to draw a rectangle.", "Bir dikdörtgen çizmek istiyoruz."], ok:["Right: the small rectangle.", "Doğru: küçük dikdörtgen simgesi."]},
+       {k:"dim", q:["We want this side to be exactly 65 mm.", "Bu kenar tam 65 mm olsun istiyoruz."], ok:["Yes. [[Dimension]] gives the exact size. It is far to the right.", "Evet. Kesin ölçüyü [[Dimension]] verir. Epey sağda duruyor."]},
+       {k:"circle", q:["We need a circle for the hole.", "Delik için bir daire gerekiyor."], ok:["Yes: the small circle.", "Evet: küçük daire simgesi."]},
+       {k:"ok", q:["The drawing is ready. What do we press to finish it?", "Çizim hazır. Bitirmek için neye basarız?"], ok:["Yes, the green check mark.", "Evet, yeşil onay işareti."]}]},
+  mt2:{k:"match", h:["Reading the drawing", "Çizimi okuyoruz"], pq:["Which letter is which size? All sizes are in millimetres.", "Hangi harf hangi ölçü? Bütün ölçüler milimetre."], fig:function(){ return techSVG({L:1, noTxt:1, s2:1}); },
+    left:["A", "B", "C"], right:[["65 mm: the long side", "65 mm: uzun kenar"], ["25 mm: the short side", "25 mm: kısa kenar"], ["5 mm: the hole for the ring", "5 mm: halka deliği"]], ro:[1, 2, 0]},
   /* ---------- Part 3 ---------- */
   pr3:{k:"pred", h:["What do you think will happen?", "Ne olacak sence?"],
     q:["Our drawing lies on the [[Top]] plane. We use [[Extrude]] with 3 mm. In which direction does the part grow?", "Çizimimiz [[Top]] düzleminde yatıyor. [[Extrude]] ile 3 mm veriyoruz. Parça hangi yöne büyür?"],
     opts:[["To the side: the rectangle gets longer", "Yana doğru: dikdörtgen uzar"], ["Straight up from the drawing", "Çizimden dümdüz yukarı"], ["It does not grow, only the lines get thicker", "Büyümez, yalnız çizgiler kalınlaşır"]], ans:1,
     exp:["[[Extrude]] always pulls the drawing straight out of its plane. Our drawing lies flat, so the part grows up.", "[[Extrude]] çizimi her zaman bulunduğu düzlemden dik olarak çeker. Çizimimiz yatık durduğu için parça yukarı büyür."],
     rfig:function(){ return '<svg viewBox="0 0 320 120" role="img" aria-label="' + esc(t("The plate grows up from the flat drawing", "Levha düz çizimden yukarı büyüyor")) + '">' + plate(160, 70, 2.6, {t:3, up:true}) + '</svg>'; }},
-  stC1:{k:"steps", h:["Extrude: 3 mm", "Extrude: 3 mm"],
+  stC1:{k:"steps", h:["Extrude: not 25, but 3 mm", "Extrude: 25 değil, 3 mm"],
     steps:[
-      {id:"c1", yap:["We press [[Extrude]].", "[[Extrude]] düğmesine basıyoruz."],
-        gor:["A window with three choices: [[New]], [[Add]], [[Remove]]. [[New]] is selected.", "Üç seçenekli bir pencere: [[New]], [[Add]], [[Remove]]. [[New]] seçili."], scr:{mode:"feat", cv:"plate", t:0, dlg:"ext", tab:"New", val:"", hi:"extrude", fl:["Sketch 1"]}, tak:[]},
-      {id:"c2", yap:["We click inside our rectangle. In the box for the depth we type 3.", "Dikdörtgenimizin içine tıklıyoruz. Derinlik kutusuna 3 yazıyoruz."],
-        gor:["The drawing is now a plate, 3 mm thick.", "Çizim artık 3 mm kalınlığında bir levha."], scr:{mode:"feat", cv:"plate", t:3, dlg:"ext", tab:"New", hi:"depth", fl:["Sketch 1"]},
-        tak:[[["Nothing gets thick.", "Hiçbir şey kalınlaşmıyor."], ["The program does not know which drawing we mean. We click [[Sketch 1]] in the [[Feature list]].", "Program hangi çizimi kastettiğimizi bilmiyor. [[Feature list]]'te [[Sketch 1]] satırına tıklıyoruz."]],
-          [["The part is very thick, like a brick.", "Parça tuğla gibi çok kalın."], ["We look at the box for the depth: it must say 3 mm.", "Derinlik kutusuna bakıyoruz: 3 mm yazmalı."]]]},
+      {id:"c1", yap:["We press [[Extrude]], the first tool to the right of [[Sketch]]. Then we click inside our rectangle, but not inside the circle.", "[[Extrude]] düğmesine basıyoruz: [[Sketch]] düğmesinin sağındaki ilk araç. Sonra dikdörtgenimizin içine tıklıyoruz; dairenin içine değil."],
+        gor:["The window [[Extrude 1]]. The tab [[New]] is selected.", "[[Extrude 1]] penceresi. [[New]] sekmesi seçili."], img:"a09", hi:[162, 35, 28, 24],
+        tak:[[["Nothing gets thick.", "Hiçbir şey kalınlaşmıyor."], ["The program does not know which drawing we mean. We click [[Sketch 1]] in the list [[Features]].", "Program hangi çizimi kastettiğimizi bilmiyor. [[Features]] listesinde [[Sketch 1]] satırına tıklıyoruz."]]]},
+      {id:"c2", yap:["The box [[Depth]] says 25 mm. That is the ready number of the program. We click the box, delete 25 and type 3.", "[[Depth]] kutusunda 25 mm yazıyor. Bu, programın hazır sayısı. Kutuya tıklıyor, 25'i silip 3 yazıyoruz."],
+        gor:["[[Depth]]: 3 mm. The drawing is a thin plate now, and the place of the circle is empty.", "[[Depth]]: 3 mm. Çizim artık ince bir levha; dairenin yeri boş."], img:"a09", hi:[212, 196, 132, 26],
+        tak:[[["The part is very thick, like a brick.", "Parça tuğla gibi çok kalın."], ["[[Depth]] still says 25 mm. We type 3.", "[[Depth]] kutusunda hâlâ 25 mm yazıyor. 3 yazıyoruz."]]]},
       {id:"c3", yap:["We confirm with the green check mark.", "Yeşil onay işaretiyle onaylıyoruz."],
-        gor:["[[Extrude 1]] is in the [[Feature list]], and [[Part 1]] is under [[Parts]].", "[[Feature list]]'te [[Extrude 1]], [[Parts]] altında [[Part 1]] yazıyor."], scr:{mode:"feat", cv:"plate", t:3, fl:["Sketch 1", "Extrude 1"], parts:true, cube:true}, tak:[]}
+        gor:["[[Extrude 1]] is in the list [[Features]], and [[Part 1]] is under [[Parts]]. The circle is a hole.", "[[Features]] listesinde [[Extrude 1]], [[Parts]] altında [[Part 1]] yazıyor. Daire bir delik oldu."], img:"a10", hi:[34, 240, 92, 22], tak:[]}
     ]},
-  pr3b:{k:"pred", h:["Add or Remove?", "Add mi, Remove mu?"],
-    q:["We draw a small circle on top of the plate and use [[Extrude]] again. This time we choose [[Add]]. What happens at the circle?", "Levhanın üstüne küçük bir daire çizip yine [[Extrude]] kullanıyoruz. Bu kez [[Add]] seçiyoruz. Dairenin olduğu yerde ne olur?"],
-    opts:[["A hole opens", "Bir delik açılır"], ["A small post stands up", "Küçük bir çubuk yükselir"], ["Nothing changes", "Hiçbir şey değişmez"]], ans:1,
-    exp:["[[Add]] means: put more material here. So a post grows. For a hole we need the opposite. We try both in the next task.", "[[Add]] şu demektir: buraya malzeme ekle. Bu yüzden bir çubuk yükselir. Delik için tersi gerekir. Sıradaki görevde ikisini de deniyoruz."]},
-  v3:{k:"view", h:["The same circle, two results", "Aynı daire, iki sonuç"], cfg:{t:3, hole:"sk"}, ctl:["mode"],
-    pre:["The blue circle is a drawing on top of the plate. We press each button and watch the circle.", "Mavi daire levhanın üstündeki bir çizim. Düğmelere sırayla basıp daireyi izliyoruz."],
-    tasks:[["add", ["We press [[Add]].", "[[Add]] düğmesine basıyoruz."]], ["rem", ["We press [[Remove]].", "[[Remove]] düğmesine basıyoruz."]]]},
-  stC2:{k:"steps", h:["The hole for the ring", "Halka deliği"],
-    steps:[
-      {id:"c4", yap:["We click the top face of the part and press [[Sketch]]. A sketch can start on a plane or on a flat face.", "Parçanın üst yüzüne tıklayıp [[Sketch]] düğmesine basıyoruz. Çizim bir düzlemde ya da düz bir yüzde başlayabilir."],
-        gor:["The drawing tools are back at the top.", "Çizim araçları yeniden üstte."], scr:{mode:"sk", cv:"plate", t:3, dlg:"sk", skn:2, fl:["Sketch 1", "Extrude 1", "Sketch 2"], parts:true}, tak:[]},
-      {id:"c5", yap:["We choose [[Circle]] (in its menu: [[Center point circle]]). We click near the left end for the centre, then a little to the side. With [[Dimension]] we click the circle and type 5. Then the green check mark.", "[[Circle]] aracını seçiyoruz (menüsünde [[Center point circle]]). Merkez için sol uca yakın bir yere, sonra biraz yanına tıklıyoruz. [[Dimension]] ile daireye tıklayıp 5 yazıyoruz. Sonra yeşil onay işareti."],
-        gor:["A circle of 5 mm near the left end.", "Sol uca yakın 5 mm'lik bir daire."], scr:{mode:"sk", cv:"plate", t:3, circ:"sk", hi:"circle", dlg:"sk", skn:2, fl:["Sketch 1", "Extrude 1", "Sketch 2"], parts:true},
-        tak:[[["The circle is too close to the edge.", "Daire kenara çok yakın."], ["We put the tools down with Esc and drag the centre of the circle a little to the middle.", "Esc ile aracı bırakıp dairenin merkezini biraz ortaya sürüklüyoruz."]]]},
-      {id:"c6", yap:["We press [[Extrude]] and choose [[Remove]]. We click inside the circle and type 3 for the depth. Then the green check mark.", "[[Extrude]] düğmesine basıp [[Remove]] seçiyoruz. Dairenin içine tıklayıp derinliğe 3 yazıyoruz. Sonra yeşil onay işareti."],
-        gor:["A hole through the plate.", "Levhayı delip geçen bir delik."], scr:{mode:"feat", cv:"plate", t:3, circ:"hole", dlg:"ext", tab:"Remove", exn:2, hi:"tRemove", fl:["Sketch 1", "Extrude 1", "Sketch 2"], parts:true},
-        tak:[[["A post came up, not a hole.", "Delik yerine bir çubuk çıktı."], ["[[Add]] is selected. We open the last [[Extrude]] in the [[Feature list]] and choose [[Remove]].", "[[Add]] seçili kalmış. [[Feature list]]'teki son [[Extrude]] satırını açıp [[Remove]] seçiyoruz."]],
-          [["[[Remove]] is selected, but we see no hole.", "[[Remove]] seçili ama delik görünmüyor."], ["The cut may point away from the part. We press the small arrow for the direction in the window.", "Kesme yönü parçanın dışına bakıyor olabilir. Penceredeki küçük yön okuna basıyoruz."]]]}
-    ]},
-  pk3:{k:"pick", h:["Inside the Extrude window", "Extrude penceresinin içinde"], scene:{mode:"feat", cv:"plate", t:3, circ:"sk", dlg:"ext", tab:"New", exn:2, fl:["Sketch 1", "Extrude 1", "Sketch 2"], parts:true},
-    pre:["We drew the circle. Now we want the hole. We tap the right place in our plain drawing.", "Daireyi çizdik. Şimdi delik istiyoruz. Sade çizimimizde doğru yere dokunuyoruz."],
-    q:[{k:"extrude", q:["Which button at the top opened this window?", "Bu pencereyi üstteki hangi düğme açtı?"], ok:["Right: [[Extrude]].", "Doğru: [[Extrude]]."]},
-       {k:"tRemove", q:["Which choice cuts a hole?", "Hangi seçenek delik açar?"], ok:["Yes. [[Remove]] takes material away.", "Evet. [[Remove]] malzeme çıkarır."]},
-       {k:"depth", q:["Where do we type how deep the cut goes?", "Kesmenin ne kadar derine gideceğini nereye yazarız?"], ok:["Right, the box for the depth.", "Doğru, derinlik kutusu."]},
+  pk3:{k:"pick", h:["Inside the Extrude window", "Extrude penceresinin içinde"], img:"a09", crop:[195, 58, 180, 292], maxw:340, zones:ZEXT,
+    pre:["This is the real window [[Extrude 1]]. We tap the right place.", "Bu, gerçek [[Extrude 1]] penceresi. Doğru yere dokunuyoruz."],
+    q:[{k:"depth", q:["The window opened with 25 mm. Where do we change this number?", "Pencere 25 mm ile açıldı. Bu sayıyı nerede değiştiririz?"], ok:["Right, the box [[Depth]]. Here it already says 3 mm.", "Doğru, [[Depth]] kutusu. Burada artık 3 mm yazıyor."]},
+       {k:"tNew", q:["We make a new part. Which tab must be selected?", "Yeni bir parça yapıyoruz. Hangi sekme seçili olmalı?"], ok:["Yes: [[New]].", "Evet: [[New]]."]},
+       {k:"region", q:["Where do we see which drawing we selected?", "Hangi çizimi seçtiğimizi nerede görürüz?"], ok:["Right. It says Face of Sketch 1.", "Doğru. Face of Sketch 1 yazıyor."]},
        {k:"ok", q:["Everything is ready. What do we press to finish?", "Her şey hazır. Bitirmek için neye basarız?"], ok:["Yes, the green check mark.", "Evet, yeşil onay işareti."]}]},
+  pr3b:{k:"pred", h:["Add or Remove?", "Add mi, Remove mu?"],
+    q:["The window has two more tabs. We draw a small circle on top of a plate and use [[Extrude]] with the tab [[Add]]. What happens at the circle?", "Pencerede iki sekme daha var. Bir levhanın üstüne küçük bir daire çizip [[Extrude]] aracını [[Add]] sekmesiyle kullanıyoruz. Dairenin olduğu yerde ne olur?"],
+    opts:[["A hole opens", "Bir delik açılır"], ["A small post stands up", "Küçük bir çubuk yükselir"], ["Nothing changes", "Hiçbir şey değişmez"]], ans:1,
+    exp:["[[Add]] means: put more material here. So a post grows. A hole needs the opposite. We try both in the next task.", "[[Add]] şu demektir: buraya malzeme ekle. Bu yüzden bir çubuk yükselir. Delik için tersi gerekir. Sıradaki görevde ikisini de deniyoruz."]},
+  v3:{k:"view", h:["The same circle, two results", "Aynı daire, iki sonuç"], cfg:{t:3, hole:"sk"}, ctl:["mode"],
+    pre:["This small preview runs inside this page. The blue circle is a drawing on top of the plate. We press each button and watch the circle.", "Bu küçük önizleme bu sayfanın içinde çalışıyor. Mavi daire levhanın üstündeki bir çizim. Düğmelere sırayla basıp daireyi izliyoruz."],
+    tasks:[["add", ["We press [[Add]].", "[[Add]] düğmesine basıyoruz."]], ["rem", ["We press [[Remove]].", "[[Remove]] düğmesine basıyoruz."]]]},
+  stC2:{k:"steps", h:["Back to the drawing: round corners", "Çizime dönüyoruz: köşeler yuvarlanıyor"],
+    pre:["The part is ready, but its corners are sharp. We do not start again. We open the old drawing and change it.", "Parça hazır ama köşeleri sivri. Baştan başlamıyoruz. Eski çizimi açıp onu değiştiriyoruz."],
+    steps:[
+      {id:"c4", yap:["In the list [[Features]] we double-click [[Sketch 1]]. The drawing opens again.", "[[Features]] listesinde [[Sketch 1]] satırına çift tıklıyoruz. Çizim yeniden açılır."], tak:[]},
+      {id:"c5", yap:["We choose the tool [[Sketch fillet]] and click the four corners one by one. The program gives each corner 5 mm. For another number we double-click the R and type it.", "[[Sketch fillet]] aracını seçip dört köşeye tek tek tıklıyoruz. Program her köşeye 5 mm verir. Başka bir sayı istersek R yazısına çift tıklayıp yazıyoruz."],
+        gor:["R5 at the corners. R means radius: how round the corner is.", "Köşelerde R5 yazıyor. R yarıçap demektir: köşenin ne kadar yuvarlak olduğu."], img:"a11", hi:[476, 366, 64, 56],
+        tak:[[["We cannot find [[Sketch fillet]].", "[[Sketch fillet]] aracını bulamıyoruz."], ["We type fillet in the box [[Search tools...]] and choose [[Sketch fillet]] from the list.", "[[Search tools...]] kutusuna fillet yazıp listeden [[Sketch fillet]] aracını seçiyoruz."]]]},
+      {id:"c6", yap:["Green check mark. We watch the part.", "Yeşil onay işareti. Parçayı izliyoruz."],
+        gor:["The plate has round corners too. We changed the drawing, and the part followed.", "Levhanın köşeleri de yuvarlak. Çizimi değiştirdik, parça arkasından geldi."], img:"a12", tak:[]}
+    ]},
   od3:{k:"order", h:["From nothing to a plate", "Sıfırdan levhaya"], pq:["We tap the four tools in the order we used them.", "Dört araca, kullandığımız sırayla dokunuyoruz."],
     items:["Sketch", "Rectangle", "Dimension", "Extrude"], sh:[2, 3, 0, 1]},
   /* ---------- Part 4 ---------- */
   stD:{k:"steps", h:["Text, then Extrude with Remove", "Text, sonra Remove ile Extrude"],
     steps:[
-      {id:"d1", yap:["We click the top face of the part and press [[Sketch]].", "Parçanın üst yüzüne tıklayıp [[Sketch]] düğmesine basıyoruz."],
-        gor:["The drawing tools at the top. One of them is [[Text]].", "Üstte çizim araçları. Biri [[Text]]."], scr:{mode:"sk", cv:"plate", t:3, circ:"hole", hi:"text", dlg:"sk", skn:3, fl:["Sketch 1", "Extrude 1", "Sketch 2", "Extrude 2", "Sketch 3"], parts:true}, tak:[]},
-      {id:"d2", yap:["We choose [[Text]]. With two clicks we draw a box where the name will be, to the right of the hole. We type ACI or our own name.", "[[Text]] aracını seçiyoruz. Deliğin sağında, adın duracağı yere iki tıklamayla bir kutu çiziyoruz. ACI ya da kendi adımızı yazıyoruz."],
-        gor:["The name lies on the top face as a drawing.", "Ad, üst yüzün üstünde bir çizim olarak duruyor."], scr:{mode:"sk", cv:"plate", t:3, circ:"hole", txt:"sk", hi:"text", dlg:"sk", skn:3, fl:["Sketch 1", "Extrude 1", "Sketch 2", "Extrude 2", "Sketch 3"], parts:true},
-        tak:[[["The name is too big or it touches the hole.", "Ad çok büyük ya da deliğe değiyor."], ["We delete the text and draw a smaller box, further to the right.", "Yazıyı silip daha küçük ve daha sağda bir kutu çiziyoruz."]],
-          [["We cannot find [[Text]].", "[[Text]] aracını bulamıyoruz."], ["We hold the mouse over the drawing tools one by one and read their names. If [[Text]] is not there, we call our teacher.", "Fareyi çizim araçlarının üstünde tek tek bekletip adlarını okuyoruz. [[Text]] yoksa öğretmenimizi çağırıyoruz."]]]},
-      {id:"d3", yap:["We finish the drawing with the green check mark. Then [[Extrude]], [[Remove]]. We click inside every letter and type 1 for the depth. Green check mark.", "Çizimi yeşil onay işaretiyle bitiriyoruz. Sonra [[Extrude]], [[Remove]]. Her harfin içine tıklayıp derinliğe 1 yazıyoruz. Yeşil onay işareti."],
-        gor:["The name is cut 1 mm into the part.", "Ad parçanın içine 1 mm oyulmuş."], scr:{mode:"feat", cv:"plate", t:3, circ:"hole", txt:"cut", dlg:"ext", tab:"Remove", exn:3, val:"1 mm", hi:"depth", fl:["Sketch 1", "Extrude 1", "Sketch 2", "Extrude 2", "Sketch 3"], parts:true},
-        tak:[[["One letter is not cut.", "Bir harf oyulmamış."], ["We open the last [[Extrude]] again and click inside that letter too.", "Son [[Extrude]] satırını yeniden açıp o harfin içine de tıklıyoruz."]],
-          [["The letters go through the whole plate.", "Harfler levhayı delip geçmiş."], ["The depth is too big. It must be 1 mm, not 3.", "Derinlik fazla. 3 değil, 1 mm olmalı."]]]},
-      {id:"d4", yap:["We turn the part: we hold the right mouse button and drag. The mouse wheel brings us closer. On a touch screen we press with one finger, hold and drag.", "Parçayı döndürüyoruz: farenin sağ tuşunu basılı tutup sürüklüyoruz. Fare tekeri yakınlaştırır. Dokunmatik ekranda tek parmakla basılı tutup sürüklüyoruz."],
-        gor:["The part from below: there is no name on this side.", "Parça alttan: bu yüzde ad yok."], scr:{mode:"feat", cv:"plate", t:3, circ:"hole", under:true, hi:"cube", cube:true, fl:["Sketch 1", "Extrude 1", "Sketch 2", "Extrude 2", "Sketch 3", "Extrude 3"], parts:true},
-        tak:[[["We lost the part, the screen is empty.", "Parçayı kaybettik, ekran boş."], ["We click a face of the [[View cube]] in the corner. It brings a ready view, for example from above.", "Köşedeki [[View cube]] küpünün bir yüzüne tıklıyoruz. Hazır bir görünüm getirir, örneğin üstten."]]]}
+      {id:"d1", yap:["We click the top face of the part and press [[Sketch]]. A sketch can start on a plane or on a flat face.", "Parçanın üst yüzüne tıklayıp [[Sketch]] düğmesine basıyoruz. Çizim bir düzlemde ya da düz bir yüzde başlayabilir."], tak:[]},
+      {id:"d2", yap:["We choose the tool [[Text]]: the picture with the letter A. With two clicks we draw a box to the right of the hole. In the window we type ACI or our own name. [[B]] makes the letters bold.", "[[Text]] aracını seçiyoruz: A harfli simge. Deliğin sağına iki tıklamayla bir kutu çiziyoruz. Açılan pencereye ACI ya da kendi adımızı yazıyoruz. [[B]] harfleri kalınlaştırır."],
+        gor:["The window [[Text]] with our name in it. The box we drew is the dashed line on the part.", "İçinde adımız yazan [[Text]] penceresi. Çizdiğimiz kutu, parçanın üstündeki kesikli çizgi."], img:"a13", hi:[198, 164, 322, 78],
+        tak:[[["The name is too big or it touches the hole.", "Ad çok büyük ya da deliğe değiyor."], ["We delete the text and draw a smaller box, further to the right.", "Yazıyı silip daha küçük ve daha sağda bir kutu çiziyoruz."]]]},
+      {id:"d3", yap:["We close the window [[Text]] with its green check mark. Then we finish the sketch with the green check mark too.", "[[Text]] penceresini yeşil onay işaretiyle kapatıyoruz. Sonra çizimi de yeşil onay işaretiyle bitiriyoruz."],
+        gor:["The name lies on the top face as blue lines. Under [[Sketch plane]] it says Face of Extrude 1.", "Ad, üst yüzde mavi çizgilerle duruyor. [[Sketch plane]] altında Face of Extrude 1 yazıyor."], img:"a14", hi:[444, 258, 354, 164], tak:[]},
+      {id:"d4", yap:["[[Extrude]] again, but this time the tab [[Remove]]. We click inside the letters. [[Depth]]: we delete 25 and type 1.", "Yine [[Extrude]], ama bu kez [[Remove]] sekmesi. Harflerin içine tıklıyoruz. [[Depth]]: 25'i silip 1 yazıyoruz."],
+        gor:["The window [[Extrude 2]]: [[Remove]] is selected, and the letters turn dark.", "[[Extrude 2]] penceresi: [[Remove]] seçili, harfler koyulaşıyor."], img:"a15", hi:[268, 108, 50, 24],
+        tak:[[["One letter is not cut.", "Bir harf oyulmamış."], ["The window is still open: we click inside that letter too.", "Pencere hâlâ açık: o harfin içine de tıklıyoruz."]],
+          [["The letters go through the whole plate.", "Harfler levhayı delip geçmiş."], ["[[Depth]] still says 25 mm. The plate is only 3 mm thick. We type 1.", "[[Depth]] kutusunda hâlâ 25 mm yazıyor. Levha yalnız 3 mm kalın. 1 yazıyoruz."]]]},
+      {id:"d5", yap:["Green check mark. Then we turn the part: we hold the right mouse button and drag. The mouse wheel brings us closer.", "Yeşil onay işareti. Sonra parçayı döndürüyoruz: farenin sağ tuşunu basılı tutup sürüklüyoruz. Fare tekeri yakınlaştırır."],
+        gor:["Our name is cut 1 mm into the tag.", "Adımız etiketin içine 1 mm oyulmuş."], img:"a16",
+        tak:[[["We lost the part, the screen is empty.", "Parçayı kaybettik, ekran boş."], ["We click a face of the small cube at the top right. It brings a ready view, for example [[Top]].", "Sağ üstteki küçük küpün bir yüzüne tıklıyoruz. Hazır bir görünüm getirir, örneğin [[Top]]."]]]}
     ]},
   pr4:{k:"pred", h:["What do you think will happen?", "Ne olacak sence?"],
     q:["The plate is 3 mm thick. We cut the name 1 mm deep. We turn the part over. Do we see the name on the back?", "Levha 3 mm kalınlığında. Adı 1 mm derinliğinde oyuyoruz. Parçayı ters çeviriyoruz. Arkada adı görür müyüz?"],
     opts:[["Yes, the letters are open on the back too", "Evet, harfler arkada da açıktır"], ["No, the back is closed", "Hayır, arka kapalıdır"], ["Yes, but mirrored and very thin", "Evet, ama ters ve çok ince"]], ans:1,
     exp:["3 − 1 = 2. Under the letters 2 mm of material is left, so the back stays closed. We check it in the next task.", "3 − 1 = 2. Harflerin altında 2 mm malzeme kalır, bu yüzden arka kapalı kalır. Sıradaki görevde gözümüzle görüyoruz."]},
-  v4:{k:"view", h:["Our tag in 3D, before Onshape cuts it", "Etiketimiz 3B olarak, Onshape oymadan önce"], cfg:{t:3, eng:0, name:"ACI", hole:"remove"}, ctl:["name", "t", "eng"], tmin:1, tmax:6,
+  v4:{k:"view", h:["Our own name, before Onshape cuts it", "Kendi adımız, Onshape oymadan önce"], cfg:{t:3, eng:0, name:"ACI", hole:"remove"}, ctl:["name", "t", "eng"], tmin:1, tmax:6,
     pre:["This small preview is not Onshape, it runs inside this page. The blue letters are still a drawing. The two sliders change the thickness of the plate and the depth of the cut.", "Bu küçük önizleme Onshape değil, bu sayfanın içinde çalışıyor. Mavi harfler henüz bir çizim. İki sürgü levhanın kalınlığını ve oymanın derinliğini değiştiriyor."],
     tasks:[["a", ["Thickness 3 mm, depth of the cut 1 mm.", "Kalınlık 3 mm, oyma derinliği 1 mm."]], ["u", ["With the cut at 1 mm we turn the part and look at the back.", "Oyma 1 mm iken parçayı çevirip arkasına bakıyoruz."]], ["c", ["We make the cut as deep as the plate is thick. What happens to the letters?", "Oymayı levhanın kalınlığı kadar derin yapıyoruz. Harflere ne olur?"]]]},
-  pk4:{k:"pick", h:["Which tool do we need?", "Hangi araç gerekiyor?"], scene:{mode:"sk", cv:"plate", t:3, circ:"hole", cube:true, fl:["Sketch 1", "Extrude 1", "Sketch 2", "Extrude 2", "Sketch 3"], parts:true},
-    pre:["We are in a [[Sketch]] on the top face.", "Üst yüzün üstünde bir [[Sketch]] içindeyiz."],
-    q:[{k:"text", q:["We want to write our name.", "Adımızı yazmak istiyoruz."], ok:["Right: [[Text]].", "Doğru: [[Text]]."]},
-       {k:"cube", q:["We want a ready view, for example straight from above.", "Hazır bir görünüm istiyoruz, örneğin tam üstten."], ok:["Yes, the [[View cube]].", "Evet, [[View cube]]."]},
-       {k:"dim", q:["A size is wrong and we want to give it again.", "Bir ölçü yanlış, yeniden vermek istiyoruz."], ok:["Right: [[Dimension]].", "Doğru: [[Dimension]]."]}]},
+  pk4:{k:"pick", h:["Where do we tap to cut the name?", "Adı oymak için nereye dokunuruz?"], img:"a15", crop:[195, 58, 180, 292], maxw:340, zones:ZEXT,
+    pre:["The real window [[Extrude 2]]. The letters are selected.", "Gerçek [[Extrude 2]] penceresi. Harfler seçili."],
+    q:[{k:"tRemove", q:["The letters must go into the part. Which tab?", "Harfler parçanın içine girecek. Hangi sekme?"], ok:["Yes. [[Remove]] takes material away.", "Evet. [[Remove]] malzeme çıkarır."]},
+       {k:"depth", q:["Where do we type how deep the cut goes?", "Oymanın ne kadar derine gideceğini nereye yazarız?"], ok:["Right, the box [[Depth]]: 1 mm.", "Doğru, [[Depth]] kutusu: 1 mm."]},
+       {k:"tAdd", q:["One more: with which tab would the letters stand up from the plate?", "Bir tane daha: hangi sekmeyle harfler levhadan yukarı kabarırdı?"], ok:["Right: [[Add]] puts material on.", "Doğru: [[Add]] malzeme ekler."]}]},
   bl4:{k:"blank", h:["One word is missing", "Bir kelime eksik"], s:["To cut our name into the part we choose ___ in the Extrude window.", "Adımızı parçanın içine oymak için Extrude penceresinde ___ seçeriz."], chips:["Add", "New", "Remove"], ans:2,
     ok:["Right. [[Remove]] takes material away, so the letters go into the part.", "Doğru. [[Remove]] malzeme çıkarır, harfler parçanın içine girer."], why:[["With [[Add]] the letters stand up from the plate. They are not cut in.", "[[Add]] ile harfler levhadan yukarı kabarır. Oyulmuş olmaz."], ["[[New]] makes the letters a new part of their own.", "[[New]] harfleri ayrı, yeni bir parça yapar."], null]},
   /* ---------- Part 5 ---------- */
   stE:{k:"steps", h:["Export: the STL file", "Export: STL dosyası"],
     steps:[
-      {id:"e1", yap:["In the [[Parts]] list we click our part with the right mouse button and choose [[Export]].", "[[Parts]] listesinde parçamıza farenin sağ tuşuyla tıklayıp [[Export]] seçiyoruz."],
-        gor:["A small menu with [[Export]] in it.", "İçinde [[Export]] olan küçük bir menü."], scr:{mode:"feat", cv:"plate", t:3, circ:"hole", txt:"cut", dlg:"ctx", hi:"part1", fl:["Sketch 1", "Extrude 1", "Sketch 2", "Extrude 2", "Sketch 3", "Extrude 3"], parts:true}, tak:[]},
-      {id:"e2", yap:["In the window we set [[Format]] to [[STL]] and [[Units]] to [[Millimeter]]. If we see the choice [[Fine]], we take it.", "Açılan pencerede [[Format]] için [[STL]], [[Units]] için [[Millimeter]] seçiyoruz. [[Fine]] seçeneğini görürsek onu alıyoruz."],
-        gor:["[[Format]]: STL and [[Units]]: Millimeter.", "[[Format]]: STL ve [[Units]]: Millimeter."], scr:{mode:"feat", cv:"none", dlg:"exp", hi:"units", fl:["Sketch 1", "Extrude 1", "Sketch 2", "Extrude 2", "Sketch 3", "Extrude 3"], parts:true}, tak:[]},
-      {id:"e3", yap:["We press [[Export]]. Then we give the file to our teacher in the way our teacher tells us.", "[[Export]] düğmesine basıyoruz. Sonra dosyayı öğretmenimizin söylediği yolla öğretmenimize veriyoruz."],
-        gor:["A file that ends with .stl comes to our computer.", "Bilgisayarımıza sonu .stl ile biten bir dosya iner."], scr:{mode:"feat", cv:"none", dlg:"exp", hi:"expb", fl:["Sketch 1", "Extrude 1", "Sketch 2", "Extrude 2", "Sketch 3", "Extrude 3"], parts:true},
+      {id:"e1", yap:["In the list [[Parts]] we click [[Part 1]] with the right mouse button and choose [[Export...]].", "[[Parts]] listesinde [[Part 1]] satırına farenin sağ tuşuyla tıklayıp [[Export...]] seçiyoruz."],
+        gor:["A long menu. [[Export...]] is in the middle of it.", "Uzun bir menü. [[Export...]] ortalarında duruyor."], img:"a17", hi:[92, 291, 142, 22], tak:[]},
+      {id:"e2", yap:["[[Format]] must say STL. The box [[Units]] says Meter: we open it and choose [[Millimeter]].", "[[Format]] kutusunda STL yazmalı. [[Units]] kutusunda Meter yazıyor: kutuyu açıp [[Millimeter]] seçiyoruz."],
+        gor:["[[Format]]: STL and [[Units]]: Millimeter.", "[[Format]]: STL ve [[Units]]: Millimeter."], img:"a18", hi:[353, 262, 470, 50], tak:[]},
+      {id:"e3", yap:["We press the blue [[Export]]. A file that ends with .stl comes to our computer. We give it to our teacher.", "Mavi [[Export]] düğmesine basıyoruz. Bilgisayarımıza sonu .stl ile biten bir dosya iner. Dosyayı öğretmenimize veriyoruz."],
         tak:[[["We cannot find the file.", "Dosyayı bulamıyoruz."], ["We look in the Downloads folder of the computer.", "Bilgisayarın İndirilenler (Downloads) klasörüne bakıyoruz."]]]}
     ]},
-  bl5:{k:"blank", h:["One word is missing", "Bir kelime eksik"], s:["We drew everything in millimetres. So in the Export window we set Units to ___.", "Her şeyi milimetreyle çizdik. Bu yüzden Export penceresinde Units için ___ seçeriz."], chips:["Fine", "STL", "Millimeter"], ans:2,
-    ok:["Right. Then 65 stays 65 mm at the printer.", "Doğru. Böylece 65, yazıcıda da 65 mm kalır."], why:[["[[Fine]] is about how smooth round shapes are. It is not a unit.", "[[Fine]] yuvarlak yerlerin ne kadar düzgün olacağıyla ilgilidir. Birim değildir."], ["[[STL]] is the kind of file, the format. It is not a unit.", "[[STL]] dosyanın türüdür, yani biçimi. Birim değildir."], null]},
+  pk5:{k:"pick", h:["Three taps in the Export window", "Export penceresinde üç dokunuş"], img:"a18", crop:[349, 20, 478, 466], minw:470, maxw:500,
+    pre:["The real window [[Export]].", "Gerçek [[Export]] penceresi."],
+    zones:{
+      fname:{r:[353, 62, 470, 56], n:["the box [[File name]]", "[[File name]] kutusu"]},
+      format:{r:[353, 120, 470, 54], n:["the box [[Format]]", "[[Format]] kutusu"]},
+      stlf:{r:[353, 202, 470, 54], n:["the box [[STL Format]]", "[[STL Format]] kutusu"]},
+      units:{r:[353, 259, 470, 54], n:["the box [[Units]]", "[[Units]] kutusu"]},
+      res:{r:[353, 316, 470, 54], n:["the box [[Resolution]]", "[[Resolution]] kutusu"]},
+      opt:{r:[353, 373, 470, 54], n:["the box [[Options]]", "[[Options]] kutusu"]},
+      exp:{r:[696, 438, 66, 48], n:["the button [[Export]]", "[[Export]] düğmesi"]},
+      cancel:{r:[762, 438, 62, 48], n:["the button [[Cancel]]", "[[Cancel]] düğmesi"]}
+    },
+    q:[{k:"format", q:["Where do we choose STL?", "STL'yi nerede seçeriz?"], ok:["Right: [[Format]].", "Doğru: [[Format]]."]},
+       {k:"units", q:["This box opens with Meter. We must change it. Which box?", "Bu kutu Meter ile açılır. Değiştirmemiz gerekir. Hangi kutu?"], ok:["Yes: [[Units]]. We choose Millimeter.", "Evet: [[Units]]. Millimeter seçiyoruz."]},
+       {k:"exp", q:["Which button gives us the file?", "Dosyayı bize hangi düğme verir?"], ok:["Right, the blue [[Export]].", "Doğru, mavi [[Export]]."]}]},
+  un5:{k:"units", h:["What comes out with this setting?", "Bu ayarla ne çıkar?"],
+    pre:["Our tag is 65 mm long. An STL file holds only numbers, no unit. The slicer program reads these numbers as millimetres (typical). We export with different units and look at the number in the file.", "Etiketimiz 65 mm boyunda. STL dosyası yalnız sayı taşır, birim taşımaz. Dilimleyici program bu sayıları milimetre diye okur (tipik). Farklı birimlerle dışa aktarıp dosyadaki sayıya bakıyoruz."],
+    tasks:[["m", ["We export with [[Meter]], as the window opens.", "Pencere nasıl açıldıysa öyle, [[Meter]] ile dışa aktarıyoruz."]], ["mm", ["We export with [[Millimeter]].", "[[Millimeter]] ile dışa aktarıyoruz."]]]},
   pr5:{k:"pred", h:["What do you think?", "Sence hangisi?"],
     q:["The printer builds the part in thin layers, from the bottom up. How do we put our tag on the printer bed?", "Yazıcı parçayı alttan yukarı, ince katmanlarla kurar. Etiketimizi yazıcı tablasına nasıl koyarız?"],
     fig:function(){ return '<svg viewBox="0 0 320 110" role="img" aria-label="' + esc(t("Left: the tag lies flat. Right: the tag stands on its thin edge.", "Solda etiket yatık, sağda ince kenarının üstünde dik.")) + '"><path d="M10 92H150M170 92H310" stroke="' + INK + '" stroke-width="3"/><rect x="28" y="82" width="104" height="9" fill="#f6c874" stroke="' + INK + '"/><rect x="236" y="14" width="9" height="77" fill="#f6c874" stroke="' + INK + '"/>' + sT(80, 106, "1", {a:"middle", b:1, z:12}) + sT(240, 106, "2", {a:"middle", b:1, z:12}) + '</svg>'; },
     opts:[["1: flat, the wide face on the bed", "1: yatık, geniş yüzü tablada"], ["2: standing on its thin edge", "2: ince kenarının üstünde dik"], ["It makes no difference", "Fark etmez"]], ans:0,
     exp:["If we can, we put the wide flat face on the bed. The part holds well and the printer needs no support.", "Yapabiliyorsak geniş düz yüzü tablaya koyarız. Parça iyi tutunur ve yazıcıya destek gerekmez."]},
   mt5:{k:"match", h:["Typical numbers of a school printer", "Bir okul yazıcısının tipik sayıları"], pq:["These numbers are typical. They change with the printer and its settings. We match each number with what it tells us.", "Bu sayılar tipiktir; yazıcıya ve ayarlarına göre değişir. Her sayıyı anlattığı şeyle eşleştiriyoruz."],
-    pre:["The printer pushes melted plastic through a small hole, the nozzle. A typical nozzle is 0.4 mm wide. A wall should be at least about 1.2 mm thick. A part that leans out more than 45° needs support under it. Our tag is 3 mm thick, and 2 mm is left under the letters: that is enough.", "Yazıcı erimiş plastiği küçük bir delikten iter: bu deliğe nozul denir. Tipik bir nozul 0,4 mm genişliğindedir. Bir duvar en az yaklaşık 1,2 mm kalın olmalıdır. 45°'den fazla dışarı eğilen bir parçanın altına destek gerekir. Etiketimiz 3 mm kalın, harflerin altında 2 mm kalıyor: bu yeterli."],
+    pre:["The printer pushes melted plastic through a small hole, the nozzle. A typical nozzle is 0.4 mm wide. A wall should be at least about 1.2 mm thick. A part that leans out more than 45° needs support under it.", "Yazıcı erimiş plastiği küçük bir delikten iter: bu deliğe nozul denir. Tipik bir nozul 0,4 mm genişliğindedir. Bir duvar en az yaklaşık 1,2 mm kalın olmalıdır. 45°'den fazla dışarı eğilen bir parçanın altına destek gerekir."],
     left:["0,4 mm", "1,2 mm", "45°"], right:[["the hole of the nozzle (typical)", "nozulun deliği (tipik)"], ["the thinnest safe wall (typical)", "güvenli en ince duvar (tipik)"], ["more lean than this needs support (typical)", "bundan fazla eğim destek ister (tipik)"]], ro:[2, 0, 1]},
   od5:{k:"order", h:["The way of our tag", "Etiketimizin yolu"], pq:["We tap the steps in the right order, from the idea to the part in our hand.", "Fikirden elimizdeki parçaya kadar adımlara doğru sırayla dokunuyoruz."],
     pre:["One more program stands between the STL file and the printer: the slicer. It cuts the shape into thin layers for the printer.", "STL dosyası ile yazıcının arasında bir program daha vardır: dilimleyici (slicer). Biçimi yazıcı için ince katmanlara böler."],
     items:[["Sketch with sizes", "Ölçülü Sketch"], ["Extrude", "Extrude"], ["Export: STL", "Export: STL"], ["slicer", "dilimleyici"], ["3D printer", "3B yazıcı"]], sh:[3, 1, 4, 0, 2]},
-  /* ---------- extra task ---------- */
-  sx:{k:"steps", h:["Our own shape", "Kendi biçimimiz"],
+  /* ---------- Part 6: the console, the case ---------- */
+  pr6:{k:"pred", h:["What do you think will happen?", "Ne olacak sence?"],
+    q:["We have a solid block, 150 × 65 × 20 mm. We choose the tool [[Shell]], click the bottom face and leave the number at 2.5 mm. What happens?", "Elimizde dolu bir blok var: 150 × 65 × 20 mm. [[Shell]] aracını seçiyor, alt yüze tıklıyor ve sayıyı 2,5 mm bırakıyoruz. Ne olur?"],
+    fig:function(){ return shellSVG({solid:1}); },
+    opts:[["The block gets 2.5 mm shorter", "Blok 2,5 mm kısalır"], ["The inside gets empty. Walls of 2.5 mm stay, and the bottom is open", "İçi boşalır. 2,5 mm'lik duvarlar kalır, altı açık olur"], ["A hole of 2.5 mm opens in the bottom face", "Alt yüzde 2,5 mm'lik bir delik açılır"]], ans:1,
+    exp:["[[Shell]] empties a solid part and leaves thin walls. The face we click is taken away, so the case is open there. Now a circuit board fits inside.", "[[Shell]] dolu bir parçanın içini boşaltır ve ince duvarlar bırakır. Tıkladığımız yüz kaldırılır; kasa oradan açık olur. Artık içine bir devre kartı sığar."],
+    rfig:function(){ return shellSVG({}); }},
+  stF:{k:"steps", h:["Sketch, Extrude, Shell", "Sketch, Extrude, Shell"],
+    pre:["A new document: ACI oyun konsolu. The first steps are the same as for the keyring, so the cards are short.", "Yeni bir belge: ACI oyun konsolu. İlk adımlar anahtarlıktakiyle aynı; bu yüzden kartlar kısa."],
     steps:[
-      {id:"x1", yap:["A softer edge: we press [[Chamfer]] and click the top edge of the tag. We type 0.5. [[Fillet]] rounds an edge, [[Chamfer]] cuts it at a slant.", "Daha yumuşak bir kenar: [[Chamfer]] düğmesine basıp etiketin üst kenarına tıklıyoruz. 0,5 yazıyoruz. [[Fillet]] kenarı yuvarlatır, [[Chamfer]] eğik keser."], tak:[]},
-      {id:"x2", yap:["A round tag: in a new document we start a [[Sketch]] on [[Top]], draw a [[Circle]] and give it 40 with [[Dimension]]. Then [[Extrude]] 3 mm.", "Yuvarlak etiket: yeni bir belgede [[Top]] üstünde [[Sketch]] başlatıyor, bir [[Circle]] çiziyor ve [[Dimension]] ile 40 veriyoruz. Sonra [[Extrude]] 3 mm."], tak:[]},
-      {id:"x3", yap:["We add a hole of 5 mm with [[Extrude]] and [[Remove]], and our name with [[Text]], 1 mm deep.", "[[Extrude]] ve [[Remove]] ile 5 mm'lik bir delik, [[Text]] ile 1 mm derinliğinde adımızı ekliyoruz."], tak:[]}
-    ]}
+      {id:"f1", yap:["[[Create]], [[Document...]], the name. Then [[Top]], [[Sketch]], a rectangle. With [[Dimension]]: 150 and 65.", "[[Create]], [[Document...]], ad. Sonra [[Top]], [[Sketch]], bir dikdörtgen. [[Dimension]] ile: 150 ve 65."], tak:[]},
+      {id:"f2", yap:["[[Sketch fillet]] on the four corners. The program writes R5. We double-click the R5 and type 12. Green check mark.", "Dört köşeye [[Sketch fillet]]. Program R5 yazar. R5 yazısına çift tıklayıp 12 yazıyoruz. Yeşil onay işareti."],
+        gor:["A rectangle of 150 × 65 with R12 at the corners.", "Köşelerinde R12 yazan 150 × 65'lik dikdörtgen."], img:"k01", hi:[620, 410, 70, 48],
+        tak:[[["A corner still says R5.", "Bir köşede hâlâ R5 yazıyor."], ["We double-click that R5 too and type 12.", "O R5 yazısına da çift tıklayıp 12 yazıyoruz."]]]},
+      {id:"f3", yap:["[[Extrude]]. We click inside the drawing. [[Depth]] says 25 mm again: we type 20. Green check mark.", "[[Extrude]]. Çizimin içine tıklıyoruz. [[Depth]] yine 25 mm diyor: 20 yazıyoruz. Yeşil onay işareti."],
+        gor:["[[Extrude 1]], [[Depth]]: 20 mm. A solid block with round corners.", "[[Extrude 1]], [[Depth]]: 20 mm. Köşeleri yuvarlak, dolu bir blok."], img:"k02", hi:[262, 247, 180, 28], tak:[]},
+      {id:"f4", yap:["We choose the tool [[Shell]]. We turn the part with the right mouse button and click its bottom face. [[Shell thickness]] stays at 2.5 mm. Green check mark.", "[[Shell]] aracını seçiyoruz. Parçayı farenin sağ tuşuyla çevirip alt yüzüne tıklıyoruz. [[Shell thickness]] 2,5 mm kalıyor. Yeşil onay işareti."],
+        gor:["We look from below: the small cube says [[Bottom]]. The inside is empty, with a thin wall around it.", "Alttan bakıyoruz: küçük küp [[Bottom]] diyor. İçi boş, çevresinde ince bir duvar var."], img:"k03", hi:[248, 140, 218, 80],
+        tak:[[["We cannot find [[Shell]].", "[[Shell]] aracını bulamıyoruz."], ["We type shell in the box [[Search tools...]].", "[[Search tools...]] kutusuna shell yazıyoruz."]],
+          [["The top face opened, not the bottom.", "Alt yüz yerine üst yüz açıldı."], ["In the box [[Faces to remove]] we delete the line with the small x and click the bottom face.", "[[Faces to remove]] kutusundaki satırı küçük x ile silip alt yüze tıklıyoruz."]]]}
+    ]},
+  pk6:{k:"pick", h:["Inside the Shell window", "Shell penceresinin içinde"], img:"k03", crop:[244, 78, 224, 166], maxw:340,
+    pre:["The real window [[Shell 1]].", "Gerçek [[Shell 1]] penceresi."],
+    zones:{
+      faces:{r:[248, 138, 216, 46], n:["the box [[Faces to remove]]", "[[Faces to remove]] kutusu"]},
+      thick:{r:[248, 186, 216, 34], n:["the line [[Shell thickness]]", "[[Shell thickness]] satırı"]},
+      ok:{r:[402, 78, 36, 34], n:["the green check mark", "yeşil onay işareti"]}
+    },
+    q:[{k:"thick", q:["Where do we see how thick the walls will be?", "Duvarların ne kadar kalın olacağını nerede görürüz?"], ok:["Right: [[Shell thickness]], 2.5 mm.", "Doğru: [[Shell thickness]], 2,5 mm."]},
+       {k:"faces", q:["Where do we see which face will be open?", "Hangi yüzün açık kalacağını nerede görürüz?"], ok:["Yes: [[Faces to remove]]. It says Face of Extrude 1.", "Evet: [[Faces to remove]]. Face of Extrude 1 yazıyor."]}]},
+  ca6:{k:"calc", h:["What fits inside?", "İçine ne sığar?"],
+    pq:["A circuit board must fit into the case. We work out the empty room inside. Outside: 150 × 65 × 20 mm. Wall: 2.5 mm.", "Kasanın içine bir devre kartı sığmalı. İçerideki boş yeri hesaplıyoruz. Dış ölçü: 150 × 65 × 20 mm. Duvar: 2,5 mm."],
+    fig:function(){ return shellSVG({q:!(S.ca.ca6 && S.ca.ca6.done)}); },
+    fields:[
+      {p:"l", lab:["inside length, mm", "iç boy, mm"], ans:145, hint:["Length: there is a wall at both ends. 150 − 2.5 − 2.5.", "Boy: iki uçta birer duvar var. 150 − 2,5 − 2,5."]},
+      {p:"w", lab:["inside width, mm", "iç en, mm"], ans:60, hint:["Width: a wall on both sides. 65 − 2.5 − 2.5.", "En: iki yanda birer duvar var. 65 − 2,5 − 2,5."]},
+      {p:"h", lab:["inside height, mm", "iç yükseklik, mm"], ans:17.5, hint:["Height: only one wall, at the top. The bottom is open. 20 − 2.5.", "Yükseklik: yalnız üstte bir duvar var. Altı açık. 20 − 2,5."]}
+    ],
+    ok:["145 × 60 × 17.5 mm of room. A board must be smaller than that.", "İçeride 145 × 60 × 17,5 mm yer var. Kart bundan küçük olmalı."]},
+  /* ---------- Part 7: the console, screen and buttons ---------- */
+  cl7:{k:"closed", h:["When is a drawing a region?", "Çizim ne zaman bölge olur?"],
+    pq:["[[Extrude]] is open. We tap inside each of the three drawings to select it.", "[[Extrude]] açık. Seçmek için üç çizimin her birinin içine dokunuyoruz."]},
+  stG:{k:"steps", h:["Screen, plus and two buttons", "Ekran, artı ve iki düğme"],
+    steps:[
+      {id:"g1", yap:["We click the top face of the case and press [[Sketch]]. We draw three things: a rectangle of 60 × 40 for the screen, a plus for the direction button (24 long, arms 8 wide) and two circles of Ø10.", "Kasanın üst yüzüne tıklayıp [[Sketch]] düğmesine basıyoruz. Üç şey çiziyoruz: ekran için 60 × 40'lık bir dikdörtgen, yön tuşu için bir artı (boyu 24, kol genişliği 8) ve Ø10'luk iki daire."],
+        gor:["[[Sketch 2]]: the plus on the left, the screen in the middle, two circles on the right. Every line meets the next one at a corner.", "[[Sketch 2]]: solda artı, ortada ekran, sağda iki daire. Her çizgi bir sonrakiyle köşede birleşiyor."], img:"k04", hi:[452, 392, 190, 248],
+        tak:[[["How do we draw the plus?", "Artıyı nasıl çiziyoruz?"], ["With the tool [[Line]]: twelve short lines. Each line starts at the point where the last one ended, and the last line comes back to the first point.", "[[Line]] aracıyla: on iki kısa çizgi. Her çizgi bir öncekinin bittiği noktadan başlar; son çizgi ilk noktaya geri döner."]]]},
+      {id:"g2", yap:["Green check mark, then [[Extrude]] with the tab [[Remove]]. We click inside the screen rectangle. [[Depth]]: 1.5. Green check mark.", "Yeşil onay işareti, sonra [[Remove]] sekmesiyle [[Extrude]]. Ekran dikdörtgeninin içine tıklıyoruz. [[Depth]]: 1,5. Yeşil onay işareti."],
+        gor:["[[Extrude 2]]: the screen goes 1.5 mm into the case. The arrow points down.", "[[Extrude 2]]: ekran kasanın içine 1,5 mm giriyor. Ok aşağı bakıyor."], img:"k05", hi:[1134, 136, 58, 28], tak:[]},
+      {id:"g3", yap:["The plus and the circles are gone from the screen. A sketch hides itself after a tool has used it. In the list [[Features]] we right-click [[Sketch 2]] and choose [[Show]].", "Artı ve daireler ekrandan kayboldu. Bir araç kullandıktan sonra çizim kendini gizler. [[Features]] listesinde [[Sketch 2]] satırına sağ tıklayıp [[Show]] seçiyoruz."], tak:[]},
+      {id:"g4", yap:["[[Extrude]] once more, now the tab [[Add]]. While the window is open we click the plus, then one circle, then the other: three regions. [[Depth]]: 2. Green check mark.", "Bir kez daha [[Extrude]], bu kez [[Add]] sekmesi. Pencere açıkken artıya, sonra bir daireye, sonra öbürüne tıklıyoruz: üç bölge. [[Depth]]: 2. Yeşil onay işareti."],
+        gor:["[[Extrude 3]]: three lines in the box, each says Face of Sketch 2. The buttons rise 2 mm.", "[[Extrude 3]]: kutuda üç satır var, her biri Face of Sketch 2 diyor. Tuşlar 2 mm yükseliyor."], img:"k06", hi:[1044, 170, 218, 90],
+        tak:[[["Only the plus rises.", "Yalnız artı yükseliyor."], ["We open [[Extrude 3]] with a double click and click inside the two circles too.", "[[Extrude 3]] satırını çift tıklayıp açıyor, iki dairenin içine de tıklıyoruz."]]]},
+      {id:"g5", yap:["The console is ready. We turn it and look. The STL file comes out the same way as for the keyring: [[Parts]], right click, [[Export...]], [[Units]]: Millimeter.", "Konsol hazır. Döndürüp bakıyoruz. STL dosyası anahtarlıktaki yolla çıkar: [[Parts]], sağ tık, [[Export...]], [[Units]]: Millimeter."],
+        gor:["The finished case: the screen is a shallow pocket, the plus and the two buttons stand up.", "Bitmiş kasa: ekran sığ bir yuva, artı ve iki düğme yukarıda."], img:"k07", tak:[]}
+    ]},
+  pr7:{k:"pred", h:["Does the screen cut through?", "Ekran yuvası kasayı deler mi?"],
+    q:["The top wall of the case is 2.5 mm thick. We cut the screen 1.5 mm deep. Is there a hole into the case now?", "Kasanın üst duvarı 2,5 mm kalınlığında. Ekranı 1,5 mm derinliğinde oyduk. Kasanın içine bir delik açıldı mı?"],
+    opts:[["Yes, we can see inside", "Evet, içerisi görünür"], ["No, 1 mm of the wall is left", "Hayır, duvarın 1 mm'si kalır"], ["No, nothing is cut at all", "Hayır, hiçbir şey oyulmaz"]], ans:1,
+    exp:["2.5 − 1.5 = 1. Under the screen 1 mm is left. If we forget the box [[Depth]] and leave 25 mm there, the cut goes through the whole case.", "2,5 − 1,5 = 1. Ekranın altında 1 mm kalır. [[Depth]] kutusunu unutup 25 mm bırakırsak, oyma bütün kasayı delip geçer."]},
+  rg7:{k:"multi", h:["Which regions rise?", "Hangi bölgeler yükselecek?"], img:"k04", crop:[380, 270, 1060, 470], minw:580, maxw:760,
+    pq:["[[Extrude]] with the tab [[Add]] is open. We tap every region that must rise 2 mm.", "[[Add]] sekmesiyle [[Extrude]] açık. 2 mm yükselecek her bölgeye dokunuyoruz."],
+    good:["dpad", "b1", "b2"],
+    zones:{
+      scr:{r:[702, 368, 416, 278], n:["the screen rectangle", "ekran dikdörtgeni"], no:["The screen is a pocket: we cut it with [[Remove]]. With [[Add]] it would stand up like a block.", "Ekran bir yuva: onu [[Remove]] ile oyduk. [[Add]] ile yükseltirsek bir blok gibi dışarı çıkar."]},
+      dpad:{r:[462, 422, 168, 168], n:["the plus", "artı"]},
+      b1:{r:[1270, 430, 84, 84], n:["the upper circle", "üstteki daire"]},
+      b2:{r:[1187, 514, 83, 84], n:["the lower circle", "alttaki daire"]}
+    }},
+  pk7:{k:"pick", h:["Inside the last Extrude window", "Son Extrude penceresinin içinde"], img:"k06", crop:[1040, 76, 224, 252], maxw:340,
+    pre:["The real window [[Extrude 3]].", "Gerçek [[Extrude 3]] penceresi."],
+    zones:{
+      tNew:{r:[1042, 132, 44, 34], n:["the tab [[New]]", "[[New]] sekmesi"]},
+      tAdd:{r:[1086, 132, 46, 34], n:["the tab [[Add]]", "[[Add]] sekmesi"]},
+      tRemove:{r:[1132, 132, 62, 34], n:["the tab [[Remove]]", "[[Remove]] sekmesi"]},
+      regions:{r:[1044, 170, 218, 90], n:["the box with the selected regions", "seçilen bölgelerin kutusu"]},
+      depth:{r:[1044, 290, 218, 34], n:["the box [[Depth]]", "[[Depth]] kutusu"]},
+      ok:{r:[1202, 76, 36, 36], n:["the green check mark", "yeşil onay işareti"]}
+    },
+    q:[{k:"regions", q:["Where do we count how many regions are selected?", "Kaç bölge seçtiğimizi nerede sayarız?"], ok:["Right. Three lines: the plus and two circles.", "Doğru. Üç satır: artı ve iki daire."]},
+       {k:"tAdd", q:["The buttons must rise. Which tab?", "Tuşlar yükselecek. Hangi sekme?"], ok:["Yes: [[Add]].", "Evet: [[Add]]."]},
+       {k:"depth", q:["Where do we type 2?", "2'yi nereye yazarız?"], ok:["Right, the box [[Depth]].", "Doğru, [[Depth]] kutusu."]}]},
+  im7:{k:"imatch", h:["Which tool made this?", "Bunu hangi araç yaptı?"],
+    pq:["Four pictures from our console. We tap a name, then its picture. The arrows help: up or down?", "Konsolumuzdan dört resim. Bir ada, sonra resmine dokunuyoruz. Oklar yardım ediyor: yukarı mı, aşağı mı?"],
+    left:["Extrude · New", "Shell", "Extrude · Remove", "Extrude · Add"],
+    right:[{img:"k02", c:[560, 250, 600, 330]}, {img:"k03", c:[600, 230, 838, 462]}, {img:"k05", c:[420, 100, 620, 342]}, {img:"k06", c:[420, 100, 620, 342]}],
+    alt:[["a solid block grows up from a drawing", "çizimden dolu bir blok yükseliyor"], ["the case seen from below, empty inside", "kasa alttan, içi boş"], ["a rectangle sinks into the top face", "üst yüzde bir dikdörtgen içeri giriyor"], ["a plus rises from the top face", "üst yüzden bir artı yükseliyor"]],
+    ro:[2, 0, 3, 1]},
+  od7:{k:"order", h:["The console, step by step", "Konsol, adım adım"], pq:["We tap the steps in the order we made them.", "Adımlara, yaptığımız sırayla dokunuyoruz."],
+    items:[["Sketch: 150 × 65, R12", "Sketch: 150 × 65, R12"], ["Extrude · New: 20 mm", "Extrude · New: 20 mm"], ["Shell: 2.5 mm", "Shell: 2,5 mm"], ["Sketch: screen, plus, circles", "Sketch: ekran, artı, daireler"], ["Extrude · Remove: 1.5 mm", "Extrude · Remove: 1,5 mm"], ["Extrude · Add: 2 mm", "Extrude · Add: 2 mm"], ["Export: STL, Millimeter", "Export: STL, Millimeter"]], sh:[4, 1, 6, 3, 0, 5, 2]}
 };
-var ORDER = {1:["pr1", "v1", "stA", "pk1", "mt1"], 2:["pl2", "stB1", "dr2", "stB2", "pk2", "mt2", "bl2"], 3:["pr3", "stC1", "pr3b", "v3", "stC2", "pk3", "od3"], 4:["stD", "pr4", "v4", "pk4", "bl4"], 5:["stE", "bl5", "pr5", "mt5", "od5"]};
-(function(){ for (var n = 1; n <= 5; n++) ORDER[n].forEach(function(id, i){ DEF[id].sec = n; DEF[id].no = i + 1; }); DEF.sx.no = null; })();
+var ORDER = {1:["pr1", "v1", "stA", "pk1", "mt1"], 2:["pl2", "stB1", "dr2", "stB2", "pk2", "mt2"], 3:["pr3", "stC1", "pk3", "pr3b", "v3", "stC2", "od3"], 4:["stD", "pr4", "v4", "pk4", "bl4"], 5:["stE", "pk5", "un5", "pr5", "mt5", "od5"], 6:["pr6", "stF", "pk6", "ca6"], 7:["cl7", "stG", "pr7", "rg7", "pk7", "im7", "od7"]};
+(function(){ for (var n = 1; n < NSEC; n++) ORDER[n].forEach(function(id, i){ DEF[id].sec = n; DEF[id].no = i + 1; }); })();
+var UNITS = [["mm", "Millimeter", 1], ["cm", "Centimeter", 10], ["m", "Meter", 1000], ["in", "Inch", 25.4]];
 var VC = [
   ["sketch", "çizim", ["The flat drawing that every part starts with.", "Her parçanın başladığı düz çizim."]],
   ["plane", "düzlem", ["A flat surface that we draw on, like Top.", "Üstüne çizdiğimiz düz yüzey; örneğin Top."]],
@@ -1756,23 +1892,25 @@ var VC = [
   ["extrude", "yükseltme", ["To pull a flat drawing out of its plane and make it thick.", "Düz çizimi düzleminden çekip ona kalınlık vermek."]],
   ["solid", "katı", ["A part with length, width and height.", "Boyu, eni ve yüksekliği olan parça."]],
   ["fillet", "köşe yuvarlama", ["To make a sharp corner round.", "Sivri bir köşeyi yuvarlak yapmak."]],
-  ["hole", "delik", ["The place where we take material away, all the way through.", "Malzemeyi bir uçtan öbür uca çıkardığımız yer."]],
+  ["region", "bölge", ["A closed area of a drawing. We can select it for Extrude.", "Çizimin kapalı bir alanı. Extrude için onu seçebiliriz."]],
+  ["shell", "kabuk", ["To empty a solid part and leave thin walls.", "Dolu bir parçanın içini boşaltıp ince duvarlar bırakmak."]],
+  ["depth", "derinlik", ["How far Extrude goes: 3 mm for the tag, 20 mm for the case.", "Extrude'un ne kadar gittiği: etikette 3 mm, kasada 20 mm."]],
   ["export", "dışa aktarma", ["To take a file out of the program, for example an STL file.", "Programdan dışarı bir dosya almak; örneğin STL dosyası."]]
 ];
-var VB = [5, 2, 7, 0, 3, 6, 1, 4];
+var VB = [5, 2, 7, 0, 9, 3, 6, 1, 8, 4];
 var QUIZ = [
   {q:["How does every part in Onshape start?", "Onshape'te her parça nasıl başlar?"], o:[["With a flat drawing, a Sketch", "Düz bir çizimle, yani bir Sketch ile"], ["With an STL file", "Bir STL dosyasıyla"], ["With a hole", "Bir delikle"]], a:0, w:["First we draw a flat Sketch, then we make it thick.", "Önce düz bir Sketch çizeriz, sonra ona kalınlık veririz."]},
   {q:["On which plane did we draw our tag so that it lies flat?", "Etiketimiz yatık dursun diye hangi düzleme çizdik?"], o:[["Front", "Front"], ["Right", "Right"], ["Top", "Top"]], a:2, w:["Top lies flat like a table.", "Top bir masa gibi yatay durur."]},
-  {q:["Which tool gives a line its exact size?", "Bir çizgiye kesin ölçüsünü hangi araç verir?"], o:[["Extrude", "Extrude"], ["Dimension", "Dimension"], ["Fillet", "Fillet"], ["Export", "Export"]], a:1, w:["Dimension writes the size on the drawing.", "Dimension ölçüyü çizimin üstüne yazar."]},
+  {q:["Which tool gives a line its exact size?", "Bir çizgiye kesin ölçüsünü hangi araç verir?"], o:[["Extrude", "Extrude"], ["Dimension", "Dimension"], ["Sketch fillet", "Sketch fillet"], ["Export", "Export"]], a:1, w:["Dimension writes the size on the drawing.", "Dimension ölçüyü çizimin üstüne yazar."]},
   {q:["We draw a rectangle with the mouse and give no size. How many millimetres is it?", "Fareyle bir dikdörtgen çizdik ve ölçü vermedik. Kaç milimetredir?"], o:[["Always 65 mm", "Her zaman 65 mm"], ["As big as it looks on the screen", "Ekranda göründüğü kadar"], ["We cannot know; it depends on how close the screen was", "Bilemeyiz; ekrana ne kadar yakın baktığımıza bağlıdır"]], a:2, w:["The screen can be near or far. Only a dimension makes the size sure.", "Ekran yakın da olabilir, uzak da. Ölçüyü yalnız Dimension kesinleştirir."]},
-  {q:["What does Extrude do?", "Extrude ne yapar?"], o:[["It gives a flat drawing a thickness", "Düz çizime kalınlık verir"], ["It rounds the corners", "Köşeleri yuvarlatır"], ["It turns the view", "Görünümü döndürür"], ["It saves the file", "Dosyayı kaydeder"]], a:0, w:["Extrude pulls the drawing out of its plane.", "Extrude çizimi düzleminden dışarı çeker."]},
-  {q:["We want a hole. Which choice do we take in the Extrude window?", "Delik istiyoruz. Extrude penceresinde hangisini seçeriz?"], o:[["New", "New"], ["Add", "Add"], ["Remove", "Remove"]], a:2, w:["Remove takes material away.", "Remove malzeme çıkarır."]},
+  {q:["The Extrude window opens and Depth says 25 mm. Our tag must be 3 mm thick. What do we do?", "Extrude penceresi açıldı, Depth kutusunda 25 mm yazıyor. Etiketimiz 3 mm kalın olacak. Ne yaparız?"], o:[["We delete 25 and type 3", "25'i silip 3 yazarız"], ["Nothing: the program knows the right number", "Hiçbir şey: program doğru sayıyı bilir"], ["We draw the rectangle again, smaller", "Dikdörtgeni daha küçük, yeniden çizeriz"]], a:0, w:["25 mm is only the ready number of the program.", "25 mm yalnızca programın hazır sayısıdır."]},
+  {q:["We want to cut our name into the part. Which tab do we take in the Extrude window?", "Adımızı parçanın içine oymak istiyoruz. Extrude penceresinde hangi sekmeyi seçeriz?"], o:[["New", "New"], ["Add", "Add"], ["Remove", "Remove"]], a:2, w:["Remove takes material away.", "Remove malzeme çıkarır."]},
   {q:["What happens to a circle with Extrude and Add?", "Bir daireye Extrude ile Add verirsek ne olur?"], o:[["A hole opens", "Delik açılır"], ["A post stands up", "Bir çubuk yükselir"], ["The circle is deleted", "Daire silinir"]], a:1, w:["Add puts more material there.", "Add oraya malzeme ekler."]},
   {q:["The plate is 3 mm thick. The name is cut 1 mm deep. How much material is left under the letters?", "Levha 3 mm kalın. Ad 1 mm derinliğinde oyuldu. Harflerin altında ne kadar malzeme kalır?"], o:[["1 mm", "1 mm"], ["2 mm", "2 mm"], ["3 mm", "3 mm"], ["4 mm", "4 mm"]], a:1, w:["3 − 1 = 2 mm.", "3 − 1 = 2 mm."]},
-  {q:["What does Fillet do?", "Fillet ne yapar?"], o:[["It makes a corner round", "Köşeyi yuvarlatır"], ["It writes text", "Yazı yazar"], ["It cuts a hole", "Delik açar"]], a:0, w:["Fillet rounds corners and edges.", "Fillet köşeleri ve kenarları yuvarlatır."]},
-  {q:["How do we turn the view with a mouse?", "Fareyle görünümü nasıl döndürürüz?"], o:[["We hold the right button and drag", "Sağ tuşu basılı tutup sürükleriz"], ["We press the D key", "D tuşuna basarız"], ["We turn the wheel", "Tekeri çeviririz"]], a:0, w:["Right button and drag turns; the wheel brings us closer.", "Sağ tuşla sürüklemek döndürür; teker yakınlaştırır."]},
-  {q:["Which file do we take out of Onshape for the 3D printer?", "3B yazıcı için Onshape'ten hangi dosyayı alırız?"], o:[["A photo of the screen", "Ekranın fotoğrafını"], ["An STL file", "Bir STL dosyası"], ["A text file with the sizes", "Ölçülerin yazdığı bir metin dosyası"]], a:1, w:["The STL file carries the shape of the part.", "STL dosyası parçanın biçimini taşır."]},
-  {q:["How do we put the tag on the printer bed?", "Etiketi yazıcı tablasına nasıl koyarız?"], o:[["Standing on its thin edge", "İnce kenarının üstünde dik"], ["Flat, the wide face on the bed", "Yatık, geniş yüzü tablada"], ["It makes no difference", "Fark etmez"]], a:1, w:["The wide flat face holds well on the bed.", "Geniş düz yüz tablaya iyi tutunur."]}
+  {q:["What does Shell do?", "Shell ne yapar?"], o:[["It rounds the corners", "Köşeleri yuvarlatır"], ["It empties a solid part and leaves thin walls", "Dolu parçanın içini boşaltır, ince duvarlar bırakır"], ["It writes text on a face", "Yüzün üstüne yazı yazar"]], a:1, w:["With Shell the block becomes a case.", "Shell ile blok bir kasaya dönüşür."]},
+  {q:["We click inside a drawing, but Extrude does not select it. What is the most likely reason?", "Bir çizimin içine tıklıyoruz ama Extrude onu seçmiyor. En olası neden nedir?"], o:[["The drawing is not closed: two lines do not meet", "Çizim kapalı değil: iki çizgi birleşmiyor"], ["The drawing is too big", "Çizim çok büyük"], ["The part has the wrong colour", "Parçanın rengi yanlış"]], a:0, w:["Only a closed drawing is a region.", "Yalnız kapalı çizim bölge olur."]},
+  {q:["We export the STL file. Which box do we change from Meter to Millimeter?", "STL dosyasını dışa aktarıyoruz. Hangi kutuyu Meter'den Millimeter'e çeviririz?"], o:[["Format", "Format"], ["Units", "Units"], ["Resolution", "Resolution"]], a:1, w:["With Meter the numbers in the file are 1000 times too small.", "Meter ile dosyadaki sayılar 1000 kat küçük olur."]},
+  {q:["One Extrude must lift the plus and both circles. How do we select them?", "Tek bir Extrude hem artıyı hem iki daireyi yükseltecek. Onları nasıl seçeriz?"], o:[["We make three documents", "Üç ayrı belge açarız"], ["While the window is open we click each region, one by one", "Pencere açıkken her bölgeye tek tek tıklarız"], ["It is not possible: one Extrude, one region", "Olmaz: bir Extrude, bir bölge"]], a:1, w:["The box in the window then lists three regions.", "Penceredeki kutu o zaman üç bölgeyi listeler."]}
 ];
 
 /* ================= state helpers ================= */
@@ -1780,45 +1918,63 @@ function merge(a, b){ var o = {}, k; for (k in a) o[k] = a[k]; for (k in b) o[k]
 function plain(s){ return String(s).replace(/\[\[|\]\]/g, ""); }
 function vState(id){ var d = DEF[id]; if (!S.vw[id]) S.vw[id] = {c:merge(d.cfg, {}), f:{}}; return S.vw[id]; }
 function drState(id){ if (!S.dr[id]) S.dr[id] = {g:null, st:0, r1:null, r2:null, w:"", h:"", done:false}; return S.dr[id]; }
+function unState(id){ if (!S.un[id]) S.un[id] = {cur:"m", out:null, f:{}}; return S.un[id]; }
+function caState(id){ if (!S.ca[id]) S.ca[id] = {v:{}, ok:{}, done:false}; return S.ca[id]; }
+function clState(id){ if (!S.cl[id]) S.cl[id] = {fix:false, f:{}}; return S.cl[id]; }
 function actDone(id){
   var d = DEF[id], st;
   if (d.k === "steps") return d.steps.every(function(s){ return !!S.st[s.id]; });
   if (d.k === "pick") return (S.pk[id] || 0) >= d.q.length;
+  if (d.k === "multi") { st = S.mu[id] || {}; return d.good.every(function(g){ return !!st[g]; }); }
   if (d.k === "pred") return !!(S.pr[id] && S.pr[id].ran);
-  if (d.k === "match") return Object.keys(S.mt[id] || {}).length >= d.left.length;
+  if (d.k === "match" || d.k === "imatch") return Object.keys(S.mt[id] || {}).length >= d.left.length;
   if (d.k === "blank") return !!(S.bl[id] && S.bl[id].ok);
   if (d.k === "order") return (S.od[id] || 0) >= d.items.length;
   if (d.k === "plane") return !!(S.pl[id] && S.pl[id].ok);
   if (d.k === "draw") return !!(S.dr[id] && S.dr[id].done);
+  if (d.k === "units") { st = S.un[id]; return !!st && d.tasks.every(function(x){ return !!st.f[x[0]]; }); }
+  if (d.k === "calc") return !!(S.ca[id] && S.ca[id].done);
+  if (d.k === "closed") { st = S.cl[id]; return !!st && !!st.f.r && !!st.f.p && !!st.f.c; }
   if (d.k === "view") { st = S.vw[id]; return !!st && d.tasks.every(function(x){ return !!st.f[x[0]]; }); }
   return false;
 }
 function wordsDone(){ return S.vc.i >= VC.length; }
-function isDone(n){ if (n === 6) return wordsDone() && S.quizSent; return ORDER[n].every(actDone); }
+function isDone(n){ if (n === NSEC) return wordsDone() && S.quizSent; return ORDER[n].every(actDone); }
 function doneCount(){ var c = 0; for (var i = 1; i <= NSEC; i++) if (isDone(i)) c++; return c; }
 function score(){ return QUIZ.filter(function(x, j){ return S.quiz[j] === x.a; }).length; }
+/* the second lesson is on another day: after three hours the timer may start again */
+function stale(){ return !!S.start && !S.quizSent && Date.now() - S.start > 3 * 3600 * 1000; }
 
 /* ================= top, intro, sections ================= */
+function rStart(){ var sb = $("startb"), st = stale(), tx = !S.start ? t("Start lesson", "Derse başla") : st ? t("Start lesson 2", "2. derse başla") : t("Lesson running", "Ders sürüyor"); if (sb.textContent !== tx) sb.textContent = tx; sb.disabled = !!S.start && !st; }
 function rTop(){
   document.documentElement.lang = S.lang;
   $("len").setAttribute("aria-pressed", S.lang === "en"); $("ltr").setAttribute("aria-pressed", S.lang === "tr");
   $("brand").innerHTML = t("Lesson 15", "Ders 15") + ' <span><i>·</i> ' + t("3D design", "3B tasarım") + '</span>';
-  document.title = t("3D design: a 65 × 25 × 3 mm keyring tag · Lesson 15", "3B tasarım: 65 × 25 × 3 mm anahtarlık · Ders 15");
+  document.title = t("3D design: a keyring tag, then a game console · Lesson 15", "3B tasarım: önce anahtarlık, sonra oyun konsolu · Ders 15");
   $("tabs").setAttribute("aria-label", t("Parts", "Bölümler"));
-  var sb = $("startb"); sb.textContent = S.start ? t("Lesson running", "Ders sürüyor") : t("Start lesson", "Derse başla"); sb.disabled = !!S.start; $("newb").textContent = t("New class", "Yeni sınıf");
+  rStart(); $("newb").textContent = t("New class", "Yeni sınıf");
+  $("lbx").textContent = t("Close", "Kapat"); $("lb").setAttribute("aria-label", t("Large picture", "Büyük resim"));
   tick();
   var h = "";
-  for (var i = 1; i <= NSEC; i++) { var nm = i === 6 ? "test" : L(SEC[i].nm); h += '<button class="tabb' + (isDone(i) ? " dn" : "") + '" data-act="go" data-n="' + i + '" aria-label="' + t("Part", "Bölüm") + ' ' + i + ': ' + nm + '"><b>' + i + '</b><span>' + nm + '</span></button>'; }
+  for (var i = 1; i <= NSEC; i++) { var nm = i === NSEC ? "test" : L(SEC[i].nm); h += '<button class="tabb' + (i >= 6 ? " p2" : "") + (isDone(i) ? " dn" : "") + '" data-act="go" data-n="' + i + '" aria-label="' + t("Part", "Bölüm") + ' ' + i + ': ' + nm + '"><b>' + i + '</b><span>' + nm + '</span></button>'; }
   $("tabs").innerHTML = h;
 }
-function tick(){ var e = elapsed(), el = $("tm"); el.textContent = mmss(e) + " / 40:00"; el.className = "timer" + (e > 2400 ? " late" : ""); }
+function tick(){ var st = stale(), e = st ? 0 : elapsed(), el = $("tm"); el.textContent = mmss(e) + " / 40:00"; el.className = "timer" + (e > 2400 ? " late" : ""); rStart(); }
 setInterval(tick, 1000);
+function heroFig(k, c, cap, alt){ return '<figure><span class="hc" role="img" aria-label="' + esc(alt) + '">' + crop(k, c) + '</span><figcaption>' + cap + '</figcaption></figure>'; }
 function rIntro(){
-  $("intro").innerHTML = '<div class="intro"><div><div class="tag">' + t("Computer Science · Prep · Lesson 15 · 40 minutes", "Bilgisayar Bilimi · Hazırlık · Ders 15 · 40 dakika") + '</div><h1>' + t("65 × 25 × 3: we design our own keyring tag", "65 × 25 × 3: kendi anahtarlığımızı tasarlıyoruz") + '</h1>' +
-    '<p class="lead">' + t("Three numbers and one name. At the end of this lesson they are a real part that a 3D printer can make: a tag for our keys with ACI or our own name cut into it.", "Üç sayı ve bir ad. Dersin sonunda bunlar 3B yazıcının basabileceği gerçek bir parça oluyor: içine ACI ya da kendi adımız oyulmuş bir anahtarlık.") + '</p></div>' +
-    '<div class="hero">' + techSVG({side:1}) + '</div>' +
-    '<div class="wide"><p><b>' + t("Today we will discover together:", "Bugün birlikte keşfedeceğiz:") + '</b></p><ol><li>' + t("how a flat drawing becomes a solid part,", "düz bir çizimin nasıl katı bir parçaya dönüştüğünü,") + '</li><li>' + t("why a drawing needs sizes in millimetres,", "bir çizime neden milimetreyle ölçü verdiğimizi,") + '</li><li>' + t("how one tool can add material and take it away,", "tek bir aracın nasıl hem malzeme ekleyip hem çıkardığını,") + '</li><li>' + t("how our name gets into the part,", "adımızın parçanın içine nasıl girdiğini,") + '</li><li>' + t("how the part goes from the screen to the 3D printer.", "parçanın ekrandan 3B yazıcıya nasıl gittiğini.") + '</li></ol>' +
-    '<p class="small">' + t("How we work: the tasks on this page we do here. For the cards with numbers in circles we change to the Onshape tab, do the step there and come back to tick it.", "Nasıl çalışıyoruz: bu sayfadaki görevleri burada yapıyoruz. Yuvarlak numaralı kartlarda Onshape sekmesine geçiyor, adımı orada yapıyor ve dönüp işaretliyoruz.") + '</p><p class="prog" id="pg"></p><p class="fb ok" id="startMsg" aria-live="polite">' + (T.startMsg ? t("Timer started. Let's begin with the first task.", "Süre başladı. İlk görevle başlıyoruz.") : "") + '</p></div></div>';
+  $("intro").innerHTML = '<div class="intro"><div><div class="tag">' + t("Computer Science · Prep · Lesson 15 · two lessons of 40 minutes", "Bilgisayar Bilimi · Hazırlık · Ders 15 · 40 dakikalık iki ders") + '</div><h1>' + t("First a keyring tag, then our own game console", "Önce anahtarlık, sonra kendi oyun konsolumuz") + '</h1>' +
+    '<p class="lead">' + t("Two parts that a 3D printer can make. The small one teaches us the tools. The big one is our final project: the case of a game console, empty inside, with a screen and buttons.", "3B yazıcının basabileceği iki parça. Küçüğü bize araçları öğretiyor. Büyüğü final projemiz: içi boş, ekranı ve tuşları olan bir oyun konsolu kasası.") + '</p></div>' +
+    '<div class="heroes">' + heroFig("a16", [270, 60, 840, 480], t("Project 1", "Proje 1") + ' · 65 × 25 × 3 mm', t("The finished keyring tag in Onshape, with ACI cut into it", "Onshape'te bitmiş anahtarlık; içine ACI oyulmuş")) + heroFig("k07", [400, 95, 920, 526], t("Project 2", "Proje 2") + ' · 150 × 65 × 20 mm', t("The finished game console case in Onshape", "Onshape'te bitmiş oyun konsolu kasası")) + '</div>' +
+    '<div class="wide"><p><b>' + t("We will discover together:", "Birlikte keşfedeceğiz:") + '</b></p><ol><li>' + t("how a flat drawing becomes a solid part,", "düz bir çizimin nasıl katı bir parçaya dönüştüğünü,") + '</li><li>' + t("why a drawing needs sizes in millimetres,", "bir çizime neden milimetreyle ölçü verdiğimizi,") + '</li><li>' + t("how one tool can add material and take it away,", "tek bir aracın nasıl hem malzeme ekleyip hem çıkardığını,") + '</li><li>' + t("how a solid block becomes an empty case,", "dolu bir bloğun nasıl içi boş bir kasaya dönüştüğünü,") + '</li><li>' + t("which box in the export window decides the size of the print.", "dışa aktarma penceresindeki hangi kutunun baskının boyunu belirlediğini.") + '</li></ol>' +
+    '<p class="small">' + t("How we work: the tasks on this page we do here. For the cards with numbers in circles we change to the Onshape tab, do the step there and come back to tick it. The pictures on the cards are real pictures of the Onshape screen.", "Nasıl çalışıyoruz: bu sayfadaki görevleri burada yapıyoruz. Yuvarlak numaralı kartlarda Onshape sekmesine geçiyor, adımı orada yapıyor ve dönüp işaretliyoruz. Kartlardaki resimler Onshape ekranının gerçek görüntüleri.") + '</p><p class="prog" id="pg"></p><p class="fb ok" id="startMsg" aria-live="polite">' + (T.startMsg ? t("Timer started. Let's begin.", "Süre başladı. Başlıyoruz.") : "") + '</p></div></div>';
+}
+function rProj(){
+  [1, 2].forEach(function(n){
+    var p = PROJ[n];
+    $("pj" + n).innerHTML = '<div class="proj"><div class="pm"><span class="pt">' + L(p.t) + '</span><b>' + L(p.n) + '</b><span class="pl">' + L(p.l) + ' · ' + p.d + '</span></div><div class="pd">' + (n === 1 ? techSVG({side:1}) : consoleSVG()) + '</div></div>';
+  });
 }
 function rHead(n){
   var el = $("h" + n); if (!el) return; var s = SEC[n], dn = isDone(n);
@@ -1830,30 +1986,28 @@ function rSec(n){
   $("s" + n).innerHTML = h; rHead(n);
   ORDER[n].forEach(rAct);
 }
-function rExtra(){
-  var open = $("xd") && $("xd").open;
-  $("mx").innerHTML = '<details class="ek" id="xd"' + (open ? " open" : "") + '><summary><span class="xt">' + t("Extra task", "Ek görev") + '</span>' + t("A softer edge and a round tag", "Daha yumuşak bir kenar ve yuvarlak bir etiket") + '</summary><p>' + t("Only if there is time, or at home. It does not count for the parts.", "Yalnız süre kalırsa ya da evde. Bölümlere sayılmaz.") + '</p><div class="act" id="c-sx"></div></details>';
-  rAct("sx");
-}
 function fbHtml(id){ var f = T.fb[id]; return '<p class="fb ' + (f ? f.k : "") + '" id="fb-' + id + '" aria-live="polite">' + (f ? f.h : "") + '</p>'; }
 function setFb(id, k, h){ T.fb[id] = {k:k, h:h}; var el = $("fb-" + id); if (el) { el.className = "fb " + k; el.innerHTML = h; } }
-function headOf(id){ var d = DEF[id], dn = actDone(id); return '<div class="ah"><span class="gn">' + (d.no ? t("Task", "Görev") + ' ' + d.no : t("Extra task", "Ek görev")) + '</span><h3>' + LL(d.h) + '</h3>' + (dn ? '<span class="dnm">' + ico("ok", 14) + t("done", "tamam") + '</span>' : '') + '</div>'; }
+function headOf(id){ var d = DEF[id], dn = actDone(id); return '<div class="ah"><span class="gn">' + t("Task", "Görev") + ' ' + d.no + '</span><h3>' + LL(d.h) + '</h3>' + (dn ? '<span class="dnm">' + ico("ok", 14) + t("done", "tamam") + '</span>' : '') + '</div>'; }
 function rAct(id){
   var d = DEF[id], el = $("c-" + id); if (!el) return;
+  var pw = $("pw-" + id), sl = pw ? pw.scrollLeft : 0;
   el.className = "act" + (actDone(id) ? " dn" : "");
   el.innerHTML = '<div id="ah-' + id + '">' + headOf(id) + '</div>' + BODY[d.k](id, d) + fbHtml(id);
+  if (sl) { pw = $("pw-" + id); if (pw) pw.scrollLeft = sl; }
   if (d.k === "view") mountViewer(id);
 }
 function touch(id){ /* refresh the head, the part head and the tabs without drawing the task again */
   var el = $("c-" + id), d = DEF[id]; if (el) el.className = "act" + (actDone(id) ? " dn" : ""); var ah = $("ah-" + id); if (ah) ah.innerHTML = headOf(id);
   if (d.sec) rHead(d.sec); rTabs();
 }
+function shakeNow(sel){ var el = document.querySelector(sel); if (!el) return; el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
 function after(id){
-  if (T.shake) { var el = document.querySelector(T.shake); if (el) el.classList.add("shake"); T.shake = null; }
+  if (T.shake) { shakeNow(T.shake); T.shake = null; }
   if (id) { var f = $("fb-" + id); if (f && f.textContent) f.scrollIntoView({block:"nearest"}); var d = DEF[id]; if (d && d.sec) rHead(d.sec); }
   rTabs();
 }
-function rTabs(){ for (var i = 1; i <= NSEC; i++) { var b = $("tabs").children[i - 1]; if (b) b.className = "tabb" + (isDone(i) ? " dn" : ""); } var pg = $("pg"); if (pg) pg.textContent = t("Parts done: ", "Biten bölüm: ") + doneCount() + " / " + NSEC; }
+function rTabs(){ for (var i = 1; i <= NSEC; i++) { var b = $("tabs").children[i - 1]; if (b) b.className = "tabb" + (i >= 6 ? " p2" : "") + (isDone(i) ? " dn" : ""); } var pg = $("pg"); if (pg) pg.textContent = t("Parts done: ", "Biten bölüm: ") + doneCount() + " / " + NSEC; }
 
 /* ================= task bodies ================= */
 var BODY = {};
@@ -1862,7 +2016,7 @@ BODY.steps = function(id, d){
   d.steps.forEach(function(s, i){
     var on = !!S.st[s.id];
     h += '<li class="ad' + (on ? " dn" : "") + '" id="a-' + s.id + '"><div class="no" aria-hidden="true">' + (i + 1) + '</div><div><p class="yap">' + LL(s.yap) + '</p>';
-    if (s.scr) h += '<figure class="gor"><figcaption><b>' + t("On the screen we should see:", "Ekranda şunu görmeliyiz:") + '</b> ' + LL(s.gor) + '</figcaption>' + scr(merge(s.scr, {al:plain(L(s.gor))})) + '</figure>';
+    if (s.img) h += '<figure class="gor"><figcaption><b>' + t("On the screen:", "Ekranda:") + '</b> ' + LL(s.gor) + '</figcaption>' + shot(s.img, plain(L(s.gor)), s.hi) + '</figure>';
     if (s.tak && s.tak.length) h += '<details class="takil"><summary>' + ico("hint", 18) + t("Stuck?", "Takıldıysak") + '</summary><dl class="sorun">' + s.tak.map(function(x){ return '<dt>' + LL(x[0]) + '</dt><dd>' + LL(x[1]) + '</dd>'; }).join("") + '</dl></details>';
     h += '<label class="tik"><input type="checkbox" data-st="' + s.id + '" data-id="' + id + '"' + (on ? " checked" : "") + '>' + t("Done", "Yaptık") + '</label></div></li>';
   });
@@ -1874,12 +2028,6 @@ BODY.pred = function(id, d){
   h += '</div>';
   if (!st.ran) h += '<div class="row"><button class="btn run" data-act="prun" data-id="' + id + '"' + (st.pick == null ? " disabled" : "") + '>' + t("Show what happens", "Ne olduğunu göster") + '</button></div>';
   else h += '<div class="reveal"><b>' + (st.pick === d.ans ? t("Our guess was right. ", "Tahminimiz tuttu. ") : t("Not what we guessed. ", "Tahminimiz tutmadı. ")) + '</b>' + LL(d.exp) + '</div>' + (d.rfig ? '<div class="fig">' + d.rfig() + '</div>' : '');
-  return h;
-};
-BODY.pick = function(id, d){
-  var n = S.pk[id] || 0, dn = n >= d.q.length, h = (d.pre ? '<p class="pre">' + LL(d.pre) + '</p>' : '');
-  h += '<p class="pq" id="pq-' + id + '">' + (dn ? t("All " + d.q.length + " found.", d.q.length + " yerin hepsi bulundu.") : '<span class="zb">' + (n + 1) + ' / ' + d.q.length + '</span> ' + LL(d.q[n].q)) + '</p>';
-  h += '<div class="fig w">' + scr(merge(d.scene, {hot:dn ? null : id, al:t("Plain drawing of the Onshape screen", "Onshape ekranının sade çizimi")})) + '</div>';
   return h;
 };
 BODY.match = function(id, d){
@@ -2000,6 +2148,70 @@ function mountViewer(id){
   } else box.innerHTML = '<div class="vno">' + t("The 3D preview cannot start on this device (WebGL is off). The tasks still work with the sliders and buttons.", "3B önizleme bu cihazda açılamadı (WebGL kapalı). Görevler sürgü ve düğmelerle yine çalışır.") + '</div>';
   vRead(id);
 }
+/* ---------- tasks on the real screenshots ---------- */
+function pickWrap(id, d, zs, lab){
+  return '<div class="pickw" id="pw-' + id + '" style="max-width:' + d.maxw + 'px"><div class="pick"' + (d.minw ? ' style="min-width:' + d.minw + 'px"' : '') + '>' + crop(d.img, d.crop, zs, ' data-act="miss" data-id="' + id + '" role="group" aria-label="' + esc(lab) + '"') + '</div></div>' + (d.minw ? '<p class="panhint">' + t("On a small screen we slide the picture sideways.", "Küçük ekranda resmi yana kaydırıyoruz.") + '</p>' : '');
+}
+BODY.pick = function(id, d){
+  var n = S.pk[id] || 0, dn = n >= d.q.length, h = (d.pre ? '<p class="pre">' + LL(d.pre) + '</p>' : ''), zs = '', found = {}, k, i;
+  h += '<p class="pq" id="pq-' + id + '">' + (dn ? t("All " + d.q.length + " found.", d.q.length + " yerin hepsi bulundu.") : '<span class="zb">' + (n + 1) + ' / ' + d.q.length + '</span> ' + LL(d.q[n].q)) + '</p>';
+  for (i = 0; i < n; i++) found[d.q[i].k] = 1;
+  for (k in d.zones) zs += '<button type="button" class="zone' + (found[k] ? " fd" : "") + '" data-act="hot" data-id="' + id + '" data-k="' + k + '" aria-label="' + esc(plain(L(d.zones[k].n))) + '"' + (dn ? " disabled" : "") + ' style="' + zoneBox(d.crop, d.zones[k].r) + '"></button>';
+  return h + pickWrap(id, d, zs, t("Part of the real Onshape screen", "Gerçek Onshape ekranından bir parça"));
+};
+BODY.multi = function(id, d){
+  var m = S.mu[id] || {}, c = d.good.filter(function(g){ return !!m[g]; }).length, dn = c >= d.good.length, zs = '', k;
+  var h = '<p class="pq" id="pq-' + id + '"><span class="zb">' + c + ' / ' + d.good.length + '</span> ' + LL(d.pq) + '</p>';
+  for (k in d.zones) zs += '<button type="button" class="zone' + (m[k] ? " on" : "") + '" data-act="hot" data-id="' + id + '" data-k="' + k + '" aria-label="' + esc(plain(L(d.zones[k].n))) + '" aria-pressed="' + (!!m[k]) + '"' + (dn || m[k] ? " disabled" : "") + ' style="' + zoneBox(d.crop, d.zones[k].r) + '"></button>';
+  return h + pickWrap(id, d, zs, t("The real sketch on the top face of the console", "Konsolun üst yüzündeki gerçek çizim"));
+};
+BODY.imatch = function(id, d){
+  var m = S.mt[id] || {}, sel = T.msel[id], h = '<p class="pq">' + LL(d.pq) + '</p><div class="chips" id="ch-' + id + '">';
+  d.left.forEach(function(x, i){ h += '<button class="chip' + (m[i] ? " sel" : "") + '" lang="en" id="ml-' + id + '-' + i + '" data-act="mleft" data-id="' + id + '" data-i="' + i + '" aria-pressed="' + (sel === i) + '"' + (m[i] ? " disabled" : "") + '>' + esc(x) + '</button>'; });
+  h += '</div><div class="thumbs">';
+  d.ro.forEach(function(j){ var r = d.right[j]; h += '<button class="thumb' + (m[j] ? " dn" : "") + '" id="mr-' + id + '-' + j + '" data-act="mright" data-id="' + id + '" data-i="' + j + '" aria-label="' + esc(L(d.alt[j])) + '"' + (m[j] ? " disabled" : "") + '>' + crop(r.img, r.c) + '<span class="cap"' + (m[j] ? ' lang="en"' : '') + '>' + (m[j] ? esc(d.left[j]) : t("which tool?", "hangi araç?")) + '</span></button>'; });
+  return h + '</div>';
+};
+/* the same tag, exported with different units */
+function unitLine(u){
+  var f = 65 / u[2], s = String(Math.round(f * 1000) / 1000); if (S.lang === "tr") s = s.replace(".", ",");
+  return {n:s, mm:f};
+}
+BODY.units = function(id, d){
+  var st = unState(id), h = '<p class="pre">' + LL(d.pre) + '</p><div class="ubox"><div class="ulab" lang="en">Units</div><div class="row" role="group" aria-label="Units">';
+  UNITS.forEach(function(u){ h += '<button class="btn" lang="en" data-act="uset" data-id="' + id + '" data-u="' + u[0] + '" aria-pressed="' + (st.cur === u[0]) + '">' + u[1] + '</button>'; });
+  h += '</div><div class="row"><button class="btn run" lang="en" data-act="uexp" data-id="' + id + '">Export</button></div></div>';
+  if (st.out) {
+    var u = UNITS.filter(function(x){ return x[0] === st.out; })[0], r = unitLine(u), bw = Math.max(0.6, r.mm * 280 / 220), good = st.out === "mm";
+    h += '<div class="ures" id="ur-' + id + '"><p><span lang="en">Units: ' + u[1] + '</span> → ' + t("number in the file: ", "dosyadaki sayı: ") + '<b>' + r.n + '</b></p><p>' + t("The slicer reads: ", "Dilimleyici okur: ") + '<b class="' + (good ? "g" : "b") + '">' + r.n + ' mm</b></p>';
+    h += '<svg viewBox="0 0 320 66" role="img" aria-label="' + esc(t("The part on a printer bed of 220 mm: it is " + r.n + " mm long", "220 mm'lik yazıcı tablasında parça: boyu " + r.n + " mm")) + '"><path d="M20 44H300" stroke="' + INK + '" stroke-width="3"/>' + sT(160, 60, t("printer bed, typical 220 mm", "yazıcı tablası, tipik 220 mm"), {a:"middle", z:10, f:"#48607a"}) + '<rect x="20" y="30" width="' + (Math.round(bw * 10) / 10) + '" height="12" fill="' + (good ? "#f6c874" : ACC) + '" stroke="' + INK + '" stroke-width="' + (bw < 3 ? 0 : 1) + '"/>' + (bw < 12 ? '<path d="M' + (20 + bw / 2) + ' 26V12" stroke="' + ACC + '" stroke-width="1.5"/>' + sT(26 + bw / 2, 16, t("our part is here", "parçamız burada"), {b:1, z:10, f:ACC}) : sT(24 + bw, 24, r.n + " mm", {b:1, z:11, f:INK})) + '</svg>';
+    h += '<p class="why">' + (st.out === "mm" ? t("65 stays 65. This is the tag we drew.", "65, 65 olarak kalıyor. Çizdiğimiz etiket bu.") : st.out === "m" ? t("65 mm is 0.065 m, so the file says 0.065. The slicer reads 0.065 mm: 1000 times too small, about as thin as a hair. We cannot even see it on the bed.", "65 mm, 0,065 m eder; dosyaya 0,065 yazılır. Dilimleyici bunu 0,065 mm okur: 1000 kat küçük, aşağı yukarı bir saç teli kadar ince. Tablada göremeyiz bile.") : st.out === "cm" ? t("65 mm is 6.5 cm, so the file says 6.5. The slicer reads 6.5 mm: 10 times too small.", "65 mm, 6,5 cm eder; dosyaya 6,5 yazılır. Dilimleyici bunu 6,5 mm okur: 10 kat küçük.") : t("65 mm is about 2.56 inches, so the file says 2.559. The slicer reads 2.559 mm: about 25 times too small.", "65 mm, yaklaşık 2,56 inç eder; dosyaya 2,559 yazılır. Dilimleyici bunu 2,559 mm okur: yaklaşık 25 kat küçük.")) + '</p></div>';
+  }
+  h += '<ul class="tasks">' + d.tasks.map(function(x){ var on = !!st.f[x[0]]; return '<li class="' + (on ? "dn" : "") + '" data-t="' + x[0] + '"><span class="bx">' + (on ? ico("ok", 14) : "") + '</span><span>' + LL(x[1]) + '</span></li>'; }).join("") + '</ul>';
+  return h;
+};
+BODY.calc = function(id, d){
+  var st = caState(id), h = '<p class="pq">' + LL(d.pq) + '</p><div class="fig">' + d.fig() + '</div><div class="row dimrow">';
+  d.fields.forEach(function(f){ var ok = !!st.ok[f.p]; h += '<label>' + L(f.lab) + '<input class="tin' + (ok ? " okin" : "") + '" id="ca-' + id + '-' + f.p + '" data-ca="' + id + '" data-p="' + f.p + '" inputmode="decimal" maxlength="6" autocomplete="off" value="' + esc(st.v[f.p] || "") + '"' + (ok ? " disabled" : "") + '></label>'; });
+  h += '<button class="btn run" data-act="cacheck" data-id="' + id + '"' + (st.done ? " disabled" : "") + '>' + t("Check", "Kontrol et") + '</button></div>';
+  if (st.done) h += '<div class="reveal">' + LL(d.ok) + '</div>';
+  return h;
+};
+/* three drawings; the plus has an open corner until we close it */
+BODY.closed = function(id, d){
+  var st = clState(id), f = st.f, h = '<p class="pq">' + LL(d.pq) + '</p><div class="fig"><svg viewBox="0 0 320 160" role="group" aria-label="' + esc(t("Three drawings: a plus, a rectangle and a circle", "Üç çizim: bir artı, bir dikdörtgen ve bir daire")) + '">';
+  var P = [[48, 38], [76, 38], [76, 66], [104, 66], [104, 94], [76, 94], [76, 122], [48, 122], [48, 94], [20, 94], [20, 66], [48, 66]];
+  function sh(k, tag, geo, name){ return '<' + tag + ' class="plane" data-act="cshape" data-id="' + id + '" data-k="' + k + '" tabindex="0" role="button" aria-label="' + esc(name) + '" ' + geo + ' fill="' + (f[k] ? "#cfe0f3" : "#fff") + '" fill-opacity="' + (f[k] ? 1 : 0.01) + '" stroke="none"/>'; }
+  h += sh("p", "polygon", 'points="' + pts(P) + '"', t("the plus", "artı")) + sh("r", "rect", 'x="128" y="38" width="100" height="84"', t("the rectangle", "dikdörtgen")) + sh("c", "circle", 'cx="274" cy="80" r="36"', t("the circle", "daire"));
+  h += '<rect x="128" y="38" width="100" height="84" fill="none" stroke="' + SKC + '" stroke-width="2.2" pointer-events="none"/><circle cx="274" cy="80" r="36" fill="none" stroke="' + SKC + '" stroke-width="2.2" pointer-events="none"/>';
+  if (st.fix) h += '<polygon points="' + pts(P) + '" fill="none" stroke="' + SKC + '" stroke-width="2.2" stroke-linejoin="round" pointer-events="none"/><circle cx="48" cy="66" r="4" fill="' + SKC + '" pointer-events="none"/>';
+  else {
+    h += '<polyline points="' + pts([[48, 56]].concat(P.slice(0, 11)).concat([[38, 66]])) + '" fill="none" stroke="' + SKC + '" stroke-width="2.2" stroke-linejoin="round" pointer-events="none"/><circle cx="48" cy="56" r="2.6" fill="' + SKC + '" pointer-events="none"/><circle cx="38" cy="66" r="2.6" fill="' + SKC + '" pointer-events="none"/>';
+    h += '<circle class="plane" data-act="cgap" data-id="' + id + '" tabindex="0" role="button" aria-label="' + esc(t("the open corner of the plus", "artının açık köşesi")) + '" cx="43" cy="60" r="23" fill="#fff" fill-opacity="0.01" stroke="' + (st.hint ? ACC : "none") + '" stroke-width="2" stroke-dasharray="4 3"/>';
+  }
+  ["p", "r", "c"].forEach(function(k, i){ if (f[k]) h += sT([62, 178, 274][i], 146, t("region", "bölge"), {a:"middle", b:1, z:11, f:"#1c7a45", x:' pointer-events="none"'}); });
+  return h + '</svg></div>';
+};
 
 /* ================= words, quiz ================= */
 function resultLine(){
@@ -2010,8 +2222,8 @@ function passCard(){
   var nm = S.name.trim() || "–", cl = S.cls.trim() || "–";
   return '<div class="pm"><div class="tag">' + t("Lesson report · Lesson 15", "Ders raporu · Ders 15") + '</div><div class="pn" id="pname">' + esc(nm) + '</div><dl><dt>' + t("Class", "Sınıf") + '</dt><dd id="pcls">' + esc(cl) + '</dd><dt>' + t("Date and time", "Tarih ve saat") + '</dt><dd id="pdate">' + (S.sentAt ? when(S.sentAt) : "–") + '</dd><dt>' + t("Time spent", "Geçen süre") + '</dt><dd id="ptime">' + (S.quizSent && S.start ? mmss(elapsed()) : "–") + '</dd><dt>' + t("Parts", "Bölümler") + '</dt><dd>' + doneCount() + ' / ' + NSEC + '</dd></dl></div><div class="ps"><div><b id="pscore">' + (S.quizSent ? score() + "/" + QUIZ.length : "–") + '</b><span>' + t("quiz score", "test puanı") + '</span></div></div>';
 }
-function r6(){
-  var v = S.vc, dn = isDone(6), h = '<div class="mh"><div class="pf">' + t("Part", "Bölüm") + '<b>6</b></div><h2>' + t("First the words, then the quiz", "Önce kelimeler, sonra test") + '</h2><div class="mi"><span>5 ' + t("min", "dk") + '</span>' + (dn ? '<span class="dn">' + ico("ok", 14) + t("done", "tamam") + '</span>' : '') + '</div></div>';
+function rEnd(){
+  var v = S.vc, dn = isDone(NSEC), h = '<div class="mh"><div class="pf">' + t("Part", "Bölüm") + '<b>' + NSEC + '</b></div><h2>' + t("First the words, then the quiz", "Önce kelimeler, sonra test") + '</h2><div class="mi"><span>8 ' + t("min", "dk") + '</span>' + (dn ? '<span class="dn">' + ico("ok", 14) + t("done", "tamam") + '</span>' : '') + '</div></div>';
   h += '<p class="lead sec-lead">' + t("We read the meaning and tap the right word. Then everyone writes their name and does the quiz.", "Anlamı okuyup doğru kelimeye dokunuyoruz. Sonra herkes adını yazıp testi çözüyor.") + '</p>';
   h += '<div class="lab">' + t("Words", "Kelimeler") + ' · ' + Math.min(v.i, VC.length) + ' / ' + VC.length + '</div>';
   h += '<div class="vdef" id="vdef">' + (v.i >= VC.length ? t("All " + VC.length + " words found. We can say them in two languages now.", VC.length + " kelimenin hepsi bulundu. Artık onları iki dilde söyleyebiliriz.") : esc(L(VC[v.i][2]))) + '</div><div class="vgrid">';
@@ -2031,7 +2243,7 @@ function r6(){
   h += '<div class="row"><button class="btn run" data-act="qsend"' + (S.quizSent ? " disabled" : "") + '>' + (S.quizSent ? t("Quiz finished", "Test bitti") + ' · ' + score() + ' / ' + QUIZ.length : t("Finish the quiz", "Testi bitir")) + '</button><span class="fb no" id="qfb" aria-live="polite" style="margin:0">' + T.qfb + '</span></div></div>';
   h += '<div class="pass" id="pass">' + passCard() + '</div>';
   if (S.quizSent) h += '<label class="lab" for="rline" style="display:block">' + t("Result line for our teacher", "Öğretmenimiz için sonuç satırı") + '</label><textarea class="linebox" id="rline" readonly>' + esc(resultLine()) + '</textarea><div class="row"><button class="btn" data-act="copy">' + ico("copy", 16) + (T.copied ? t("Copied", "Kopyalandı") : t("Copy the line", "Satırı kopyala")) + '</button></div>';
-  $("m6").innerHTML = h;
+  $("m8").innerHTML = h;
   if (T.shake) { var el = document.querySelector(T.shake); if (el) el.classList.add("shake"); T.shake = null; }
   if (T.focus) { var fe = $(T.focus); T.focus = null; if (fe) { fe.scrollIntoView({block:"center"}); try { fe.focus({preventScroll:true}); } catch (e) {} } }
 }
@@ -2042,16 +2254,29 @@ function rNotes(){
   function tb(a, cls){ return '<table' + (cls ? ' class="' + cls + '"' : '') + '>' + a.map(function(r, i){ return '<tr>' + [0, 1].map(function(c){ return (i ? '<td>' : '<th>') + (typeof r[c] === "string" ? mk(r[c]) : LL(r[c])) + (i ? '</td>' : '</th>'); }).join("") + '</tr>'; }).join("") + '</table>'; }
   function dt(sum, body, open){ return '<details class="tn"' + (open ? " open" : "") + '><summary>' + sum + '</summary>' + body + '</details>'; }
   var h = '<h2>' + t("Teacher notes", "Öğretmen notları") + '</h2>';
-  h += dt(t("40-minute flow", "40 dakikalık akış"), tb([
-    [["min", "dk"], ["what we do", "ne yapıyoruz"]],
+  h += dt(t("Two lessons of 40 minutes", "40 dakikalık iki ders"), '<p>' + LL(["This page is two lessons. Lesson 1: the keyring tag, Parts 1 to 5. Lesson 2: the game console (the final project), Parts 6 and 7, then the words and the quiz in Part 8. The timer shows one lesson. After three hours the button changes to Start lesson 2 and the timer starts again; the progress stays.", "Bu sayfa iki derstir. 1. ders: anahtarlık, Bölüm 1–5. 2. ders: oyun konsolu (final projesi), Bölüm 6 ve 7, ardından Bölüm 8'de kelimeler ve test. Süre tek dersi gösterir. Üç saat geçince düğme 2. derse başla olur ve süre yeniden başlar; ilerleme silinmez."]) + '</p>' + tb([
+    [["min", "dk"], ["lesson 1: the keyring tag", "1. ders: anahtarlık"]],
     ["0–1", ["One question: how does a drawing on a screen become a thing in our hand? Then Start lesson (the timer starts only with this button).", "Tek soru: ekrandaki bir çizim nasıl elimizde tuttuğumuz bir şeye dönüşür? Sonra Derse başla (süre yalnız bu düğmeyle başlar)."]],
-    ["1–7", ["Part 1. The guess and the first preview on the projector (the slider from 0 to 3 mm). Then everybody signs in and makes a document. The accounts should exist before the lesson.", "Bölüm 1. Tahmin ve ilk önizleme yansıda (sürgü 0'dan 3 mm'ye). Sonra herkes giriş yapıp belge oluşturuyor. Hesaplar dersten önce açılmış olmalı."]],
-    ["7–16", ["Part 2. Plane, [[Sketch]], rectangle. Stop the class at Task 3: count hands for each guess, then two students draw on the projector, one near and one far. This is the peak of the lesson. Then [[Dimension]] 65 and 25, [[Fillet]] 4.", "Bölüm 2. Düzlem, [[Sketch]], dikdörtgen. Görev 3'te sınıfı durdurun: her tahmin için el sayın, sonra iki öğrenci yansıda biri yakın biri uzak çizsin. Dersin doruğu burası. Sonra [[Dimension]] 65 ve 25, [[Fillet]] 4."]],
-    ["16–24", ["Part 3. [[Extrude]] 3 mm. The guess for [[Add]] and the preview with [[Add]] and [[Remove]]. Then the hole of 5 mm.", "Bölüm 3. [[Extrude]] 3 mm. [[Add]] tahmini ve [[Add]] ile [[Remove]] önizlemesi. Sonra 5 mm'lik delik."]],
-    ["24–31", ["Part 4. [[Text]] and [[Extrude]] with [[Remove]], 1 mm. In the preview the students write their own name and cut it through once: the middle of letters like A and O hangs in the air.", "Bölüm 4. [[Text]] ve [[Remove]] ile [[Extrude]], 1 mm. Önizlemede öğrenciler kendi adlarını yazıp bir kez delip geçiyor: A ve O gibi harflerin ortası havada kalıyor."]],
-    ["31–35", ["Part 5. [[Export]] as STL. Decide before the lesson how the files come to you.", "Bölüm 5. STL olarak [[Export]]. Dosyaların size nasıl ulaşacağına dersten önce karar verin."]],
-    ["35–40", ["Part 6. Words, then the quiz with names. The quiz can also open the next lesson.", "Bölüm 6. Kelimeler, sonra adlı test. Test bir sonraki dersin başına da bırakılabilir."]]
-  ], "fl") + '<p>' + LL(["The lesson is full. With a class that opens Onshape for the first time, two lessons are more realistic: Parts 1 to 3, then Parts 4 to 6. If time is short, the tasks Which button, the matching and the missing word can be left for home; the numbered cards and the previews stay. Please try the cards once yourself before the class: the times above are our estimate, not a measurement.", "Ders dolu. Onshape'i ilk kez açan bir sınıfta iki ders daha gerçekçi: Bölüm 1–3, sonra Bölüm 4–6. Süre yetmezse Hangi düğme görevleri, eşleştirmeler ve eksik kelime görevleri eve bırakılabilir; numaralı kartlar ve önizlemeler kalır. Kartları sınıftan önce bir kez kendiniz deneyin: yukarıdaki süreler ölçüm değil, bizim tahminimiz."]) + '</p><p>' + LL(["<b>Extra task</b> (folded, after Part 5): [[Chamfer]] on the top edge and a round tag with [[Circle]]. It does not count for the parts.", "<b>Ek görev</b> (katlanmış, Bölüm 5'ten sonra): üst kenara [[Chamfer]] ve [[Circle]] ile yuvarlak bir etiket. Bölümlere sayılmaz."]).replace(/&lt;b&gt;/g, "<b>").replace(/&lt;\/b&gt;/g, "</b>") + '</p>', true);
+    ["1–7", ["Part 1. The guess and the first preview on the projector. Then everybody signs in and makes a document. The accounts must exist before the lesson.", "Bölüm 1. Tahmin ve ilk önizleme yansıda. Sonra herkes giriş yapıp belge oluşturuyor. Hesaplar dersten önce açılmış olmalı."]],
+    ["7–16", ["Part 2. Plane, [[Sketch]], rectangle. Stop the class at Task 3: count hands for each guess, then two students draw on the projector, one near and one far. Then [[Dimension]] 65 and 25, and the circle of 5.", "Bölüm 2. Düzlem, [[Sketch]], dikdörtgen. Görev 3'te sınıfı durdurun: her tahmin için el sayın, sonra iki öğrenci yansıda biri yakın biri uzak çizsin. Sonra [[Dimension]] 65 ve 25, ardından 5'lik daire."]],
+    ["16–25", ["Part 3. [[Extrude]]: let everybody see the 25 mm before they change it. Then back to [[Sketch 1]] for the round corners: the part follows the drawing.", "Bölüm 3. [[Extrude]]: herkes 25 mm'yi değiştirmeden önce bir görsün. Sonra köşeler için [[Sketch 1]]'e dönüş: parça çizimin arkasından geliyor."]],
+    ["25–32", ["Part 4. [[Text]] and [[Extrude]] with [[Remove]], 1 mm. In the preview the students write their own name.", "Bölüm 4. [[Text]] ve [[Remove]] ile [[Extrude]], 1 mm. Önizlemede öğrenciler kendi adlarını yazıyor."]],
+    ["32–40", ["Part 5. [[Export]] as STL. Task 3 on the projector: export once with Meter and read the number together. Decide before the lesson how the files come to you.", "Bölüm 5. STL olarak [[Export]]. Görev 3 yansıda: bir kez Meter ile dışa aktarıp sayıyı birlikte okuyun. Dosyaların size nasıl ulaşacağına dersten önce karar verin."]]
+  ], "fl") + tb([
+    [["min", "dk"], ["lesson 2: the game console", "2. ders: oyun konsolu"]],
+    ["0–2", ["Start lesson 2. Show the finished console on the projector and ask: which of these shapes can we already make?", "2. derse başla. Bitmiş konsolu yansıda gösterip sorun: bu biçimlerden hangilerini zaten yapabiliyoruz?"]],
+    ["2–15", ["Part 6. The guess about [[Shell]], then sketch, [[Extrude]] 20 mm and [[Shell]]. The students turn the part and look inside. Then the small sum: what fits inside?", "Bölüm 6. [[Shell]] tahmini, sonra çizim, 20 mm [[Extrude]] ve [[Shell]]. Öğrenciler parçayı çevirip içine bakıyor. Sonra küçük hesap: içine ne sığar?"]],
+    ["15–33", ["Part 7. First the task about closed drawings, then the sketch on the top face. The plus takes the most time. [[Remove]] for the screen, [[Show]] for the hidden sketch, [[Add]] for three regions.", "Bölüm 7. Önce kapalı çizim görevi, sonra üst yüzdeki çizim. En çok zamanı artı alır. Ekran için [[Remove]], gizlenen çizim için [[Show]], üç bölge için [[Add]]."]],
+    ["33–40", ["Part 8. Words, then the quiz with names. If the plus took long, the quiz can open the next lesson.", "Bölüm 8. Kelimeler, sonra adlı test. Artı uzun sürdüyse test bir sonraki dersin başına bırakılabilir."]]
+  ], "fl") + '<p>' + LL(["The times are our estimate, not a measurement. If time is short, the tasks on the screenshots, the matching and the ordering can be left for home; the numbered cards stay.", "Süreler ölçüm değil, bizim tahminimiz. Süre yetmezse ekran görüntüsü görevleri, eşleştirmeler ve sıralamalar eve bırakılabilir; numaralı kartlar kalır."]) + '</p>', true);
+  h += dt(t("Six traps on the real screen", "Gerçek ekranda bizi bekleyen altı tuzak"), ul([
+    ["[[Extrude]] opens with [[Depth]] 25 mm. Every student must change it: 3 for the tag, 20 for the case, 1, 1.5 and 2 for the cuts and the buttons.", "[[Extrude]], [[Depth]] 25 mm ile açılır. Her öğrenci bunu değiştirmeli: etikette 3, kasada 20, oyma ve tuşlarda 1, 1,5 ve 2."],
+    ["[[Export]]: for STL the box [[Units]] opens with Meter. It must be Millimeter.", "[[Export]]: STL için [[Units]] kutusu Meter ile açılır. Millimeter olmalı."],
+    ["[[Sketch fillet]] gives R5. For another number: double-click the R and type it (12 for the console).", "[[Sketch fillet]] R5 verir. Başka bir sayı için: R yazısına çift tıklayıp yazıyoruz (konsolda 12)."],
+    ["A sketch hides itself after a tool has used it. To use it again: right click on it in [[Features]], then [[Show]].", "Bir araç kullandıktan sonra çizim kendini gizler. Yeniden kullanmak için: [[Features]] listesinde sağ tık, sonra [[Show]]."],
+    ["One [[Extrude]] can take many regions: while the window is open, click each region one by one.", "Tek bir [[Extrude]] birçok bölgeyi alabilir: pencere açıkken her bölgeye tek tek tıklıyoruz."],
+    ["A drawing that is not closed is not a region and cannot be selected. The lines must meet at the corners. This is the usual problem with the plus.", "Kapalı olmayan çizim bölge olmaz, seçilemez. Çizgiler köşelerde birleşmeli. Artıda en sık çıkan sorun budur."]
+  ]));
   h += dt(t("Setting up the class in Onshape", "Onshape'te sınıf kurulumu"), ul([
     ["The teacher signs up on the Onshape Education sign-up page as an educator and activates the account by e-mail. This gives the free [[Educator Plan]] with [[Classes & Assignments]].", "Öğretmen, Onshape Education kayıt sayfasında eğitimci olarak kaydolur ve hesabını e-postayla etkinleştirir. Böylece ücretsiz [[Educator Plan]] ve içindeki [[Classes & Assignments]] açılır."],
     ["New class: [[Documents]], [[Create]], [[Class]], name and description, [[Create]].", "Yeni sınıf: [[Documents]], [[Create]], [[Class]], ad ve açıklama, [[Create]]."],
@@ -2081,16 +2306,20 @@ function rNotes(){
     [["A student cannot submit", "Öğrenci teslim edemiyor"], ["Are the class and the assignment published? Is the closing date over?", "Sınıf ve ödev yayımlandı mı? Kapanış tarihi geçti mi?"]]
   ]));
   var key = '<ul>';
-  for (var n = 1; n <= 5; n++) ORDER[n].forEach(function(id){
+  for (var n = 1; n < NSEC; n++) ORDER[n].forEach(function(id){
     var d = DEF[id], pre = t("Part ", "Bölüm ") + n + ', ' + t("Task ", "Görev ") + d.no + ': ';
     if (d.k === "pred") key += '<li>' + pre + LL(d.opts[d.ans]) + '</li>';
-    if (d.k === "pick") key += '<li>' + pre + d.q.map(function(x){ return KL(x.k); }).join(", ") + '</li>';
+    if (d.k === "pick") key += '<li>' + pre + d.q.map(function(x){ return LL(d.zones[x.k].n); }).join(", ") + '</li>';
+    if (d.k === "multi") key += '<li>' + pre + d.good.map(function(g){ return LL(d.zones[g].n); }).join(", ") + '</li>';
     if (d.k === "match") key += '<li>' + pre + d.left.map(function(x, i){ return esc(x) + ' → ' + LL(d.right[i]); }).join("; ") + '</li>';
+    if (d.k === "imatch") key += '<li>' + pre + d.left.map(function(x, i){ return esc(x) + ' → ' + esc(L(d.alt[i])); }).join("; ") + '</li>';
     if (d.k === "blank") key += '<li>' + pre + ui(d.chips[d.ans]) + '</li>';
     if (d.k === "order") key += '<li>' + pre + d.items.map(function(x){ return esc(typeof x === "string" ? x : L(x)); }).join(" → ") + '</li>';
     if (d.k === "plane") key += '<li>' + pre + ui("Top") + '</li>';
     if (d.k === "draw") key += '<li>' + pre + t("the third guess (we cannot know); then 65 and 25", "üçüncü tahmin (bilemeyiz); sonra 65 ve 25") + '</li>';
-    if (d.k === "view") key += '<li>' + pre + d.tasks.map(function(x){ return LL(x[1]); }).join(" ") + '</li>';
+    if (d.k === "view" || d.k === "units") key += '<li>' + pre + d.tasks.map(function(x){ return LL(x[1]); }).join(" ") + '</li>';
+    if (d.k === "calc") key += '<li>' + pre + d.fields.map(function(f){ return esc(L(f.lab)) + ': ' + num(f.ans); }).join("; ") + '</li>';
+    if (d.k === "closed") key += '<li>' + pre + t("the rectangle and the circle are regions at once; the plus only after we close its open corner", "dikdörtgen ve daire hemen bölge olur; artı ancak açık köşesini kapatınca") + '</li>';
   });
   key += '<li>' + t("Quiz: ", "Test: ") + QUIZ.map(function(x, j){ return (j + 1) + ") " + esc(L(x.o[x.a])); }).join(" · ") + '</li></ul>';
   h += dt(t("Answer key", "Cevap anahtarı"), key);
@@ -2099,25 +2328,35 @@ function rNotes(){
     ["Next projects for a lesson of 40 minutes: a phone stand (a side profile with [[Line]], then [[Extrude]]) and a pencil cup ([[Circle]], [[Extrude]], then [[Shell]]).", "40 dakikalık sonraki projeler: telefon standı ([[Line]] ile yan profil, sonra [[Extrude]]) ve kalemlik ([[Circle]], [[Extrude]], sonra [[Shell]])."],
     ["Free courses in the Onshape Learning Center (in English, with an Onshape account): Introduction to Parametric Feature-Based CAD (15 minutes), CAD Basics (7 hours), Teaching a Class in Onshape (for teachers).", "Onshape Learning Center'da ücretsiz kurslar (İngilizce, Onshape hesabıyla): Introduction to Parametric Feature-Based CAD (15 dakika), CAD Basics (7 saat), Teaching a Class in Onshape (öğretmenler için)."]
   ]));
-  h += dt(t("Things we are not fully sure about", "Tam emin olmadıklarımız"), '<p>' + t("The names of menus come from a research report of 1 December 2026. The points below are not in that report; they come from our own knowledge of the program and must be checked on the real screen.", "Menü adları 1 Aralık 2026 tarihli araştırma raporundan alındı. Aşağıdakiler o raporda yok; programla ilgili kendi bilgimize dayanıyor ve gerçek ekranda denetlenmeli.") + '</p>' + ul([
-    ["Rounding corners inside a sketch: the report names only [[Fillet]]. In the drawing tools the button may have another name (for example Sketch fillet). The Stuck box of that card gives the other way: [[Fillet]] after [[Extrude]].", "Çizim içinde köşe yuvarlama: rapor yalnız [[Fillet]] adını veriyor. Çizim araçlarında düğmenin adı başka olabilir (örneğin Sketch fillet). O kartın Takıldıysak kutusu öbür yolu veriyor: [[Extrude]]'dan sonra [[Fillet]]."],
-    ["The green check mark that finishes a sketch and confirms a window, and the cross next to it.", "Çizimi bitiren ve pencereyi onaylayan yeşil onay işareti ile yanındaki çarpı."],
-    ["[[Text]]: the report gives only the name. Drawing a box with two clicks, typing the name, and clicking inside every letter for [[Extrude]] are our description.", "[[Text]]: rapor yalnız adını veriyor. İki tıklamayla kutu çizme, adı yazma ve [[Extrude]] için her harfin içine tıklama bizim anlatımımız."],
-    ["The [[Extrude]] window: the label of the box for the depth and the small arrow that turns the direction. The meanings of [[New]], [[Add]] and [[Remove]] (a new part, more material, less material) are also ours; the report only lists the three names.", "[[Extrude]] penceresi: derinlik kutusunun etiketi ve yönü çeviren küçük ok. [[New]], [[Add]] ve [[Remove]] anlamları da (yeni parça, malzeme ekleme, malzeme çıkarma) bize ait; rapor yalnız üç adı sayıyor."],
-    ["The names the program gives by itself: Sketch 1, Extrude 1, Part 1, Part Studio 1.", "Programın kendiliğinden verdiği adlar: Sketch 1, Extrude 1, Part 1, Part Studio 1."],
-    ["Units: we do not know whether a new account starts with millimetres. The card says to type 65 mm if the size shows inches.", "Birim: yeni hesabın milimetreyle başlayıp başlamadığını bilmiyoruz. Kart, ölçü inç görünürse 65 mm yazmayı söylüyor."],
-    ["The keys Esc (put a tool down) and Delete (delete a line), dragging the centre of a circle, and the names that appear when the mouse waits on a tool.", "Esc (aracı bırakma) ve Delete (çizgi silme) tuşları, daire merkezini sürükleme ve fare bir aracın üstünde bekleyince çıkan adlar."],
-    ["The sign-in page, the link in the activation e-mail and the button that confirms the name of a new document: the report does not give their names, so the cards do not name them.", "Giriş sayfası, etkinleştirme e-postasındaki bağlantı ve yeni belgenin adını onaylayan düğme: rapor adlarını vermiyor, kartlar da ad vermiyor."],
-    ["[[Export]]: [[Format]], [[Units]], [[Millimeter]] and [[Fine]] are in the report; the label of the field that holds [[Fine]] is not.", "[[Export]]: [[Format]], [[Units]], [[Millimeter]] ve [[Fine]] raporda var; [[Fine]] seçeneğinin durduğu alanın etiketi yok."],
-    ["Where the buttons are: our drawings are plain and show only a few buttons. The real places can be different.", "Düğmelerin yeri: çizimlerimiz sade ve yalnız birkaç düğmeyi gösteriyor. Gerçek yerler farklı olabilir."],
-    ["Typical printer numbers: nozzle 0.4 mm, wall about 1.2 mm and 45° come from the report. The bed of 220 × 220 mm in Part 2 is our own typical number. All change with the printer and the slicer.", "Tipik yazıcı sayıları: 0,4 mm nozul, yaklaşık 1,2 mm duvar ve 45° rapordan. Bölüm 2'deki 220 × 220 mm tabla bizim tipik sayımız. Hepsi yazıcıya ve dilimleyiciye göre değişir."],
+  h += dt(t("Things we are not fully sure about", "Tam emin olmadıklarımız"), '<p>' + t("The steps and the pictures come from a real session in Onshape Education on 2 December 2026. The points below are not in those pictures; they come from our own knowledge of the program. Please try them once before the class.", "Adımlar ve resimler 2 Aralık 2026'da Onshape Education'da yapılan gerçek bir çalışmadan alındı. Aşağıdakiler o resimlerde yok; programla ilgili kendi bilgimize dayanıyor. Sınıftan önce bir kez deneyin.") + '</p>' + ul([
+    ["The names [[Corner rectangle]] and [[Center point circle]], and that a name appears when the mouse waits on a tool. The place of [[Sketch fillet]] in the row of tools: the card does not point at it and gives [[Search tools...]] as the way.", "[[Corner rectangle]] ve [[Center point circle]] adları ile fare bir aracın üstünde bekleyince adının çıkması. [[Sketch fillet]] aracının araç sırasındaki yeri: kart yerini göstermiyor, yol olarak [[Search tools...]] kutusunu veriyor."],
+    ["The keys D ([[Dimension]]), Esc and Delete; the double click that opens a sketch or a feature again; turning the view with the right mouse button; dragging the centre of a circle.", "D ([[Dimension]]), Esc ve Delete tuşları; bir çizimi ya da özelliği yeniden açan çift tıklama; görünümü farenin sağ tuşuyla döndürme; daire merkezini sürükleme."],
+    ["[[Sketch fillet]]: whether one new number changes all four corners at once. The card says to change every R5 that is still there.", "[[Sketch fillet]]: tek bir yeni sayının dört köşeyi birden değiştirip değiştirmediği. Kart, hâlâ R5 yazan her köşeyi değiştirmeyi söylüyor."],
+    ["[[Export]]: we saw Meter and Millimeter in the list [[Units]]. Centimeter and Inch in Part 5, Task 3 come from our knowledge. We do not know whether [[Format]] opens with STL; the card says to check it.", "[[Export]]: [[Units]] listesinde Meter ve Millimeter'i gördük. Bölüm 5, Görev 3'teki Centimeter ve Inch kendi bilgimizden. [[Format]] kutusunun STL ile açılıp açılmadığını bilmiyoruz; kart bakmayı söylüyor."],
+    ["Units and the size of the print: an STL file carries no unit. With Meter a length of 65 mm is written as 0.065, and a slicer that reads millimetres sees a part 1000 times too small, not too big. Most slicers read millimetres, and some offer to scale such a small part up. Try it once with your own slicer.", "Birim ve baskının boyu: STL dosyası birim taşımaz. Meter ile 65 mm'lik boy 0,065 diye yazılır; sayıları milimetre okuyan dilimleyici parçayı 1000 kat büyük değil, 1000 kat küçük görür. Dilimleyicilerin çoğu milimetre okur; bazıları böyle küçük bir parçayı büyütmeyi önerir. Kendi dilimleyicinizle bir kez deneyin."],
+    ["The places of the screen, the plus and the buttons on the console have no sizes in our sketch; they were put by eye. Only the sizes of the shapes are given.", "Konsolda ekranın, artının ve düğmelerin yeri çizimimizde ölçülü değil; gözle yerleştirildi. Yalnız biçimlerin büyüklükleri ölçülü."],
+    ["Typical printer numbers: nozzle 0.4 mm, wall about 1.2 mm, 45° and a bed of 220 mm. All change with the printer and the slicer. The case walls are 2.5 mm, and 1 mm is left under the screen pocket: thin, but printable on most printers.", "Tipik yazıcı sayıları: 0,4 mm nozul, yaklaşık 1,2 mm duvar, 45° ve 220 mm tabla. Hepsi yazıcıya ve dilimleyiciye göre değişir. Kasanın duvarı 2,5 mm, ekran yuvasının altında 1 mm kalıyor: ince, ama çoğu yazıcıda basılabilir."],
     ["In Part 2 the two zoom levels are made up for the page (near: 0.2 mm for one unit of the drawing area; far: 1.5 mm). The idea is true, the numbers are only an example.", "Bölüm 2'deki iki yakınlık düzeyi sayfa için uyduruldu (yakında birim başına 0,2 mm, uzakta 1,5 mm). Fikir doğru, sayılar yalnız örnek."],
-    ["The middle of the letter A falls out when the name is cut through: true for letters with a closed middle, and in Onshape the loose piece may simply disappear from the part.", "Ad delip geçince A harfinin ortası düşer: ortası kapalı harfler için doğru; Onshape'te boşta kalan parça parçadan kendiliğinden silinebilir."]
+    ["The middle of the letter A falls out when the name is cut through (the preview in Part 4): true for letters with a closed middle; in Onshape the loose piece may simply disappear from the part.", "Ad delip geçince A harfinin ortası düşer (Bölüm 4'teki önizleme): ortası kapalı harfler için doğru; Onshape'te boşta kalan parça parçadan kendiliğinden silinebilir."]
   ]));
-  h += dt(t("About this page", "Bu sayfa hakkında"), '<p>' + t("One file. It works offline in any modern browser; only Onshape itself needs the internet. There is no screenshot of Onshape here: every picture of the screen is our own plain drawing, and the name Onshape is used only as text. The 3D previews are drawn by this page with WebGL; there is no library. Our progress stays in this browser. If the teacher has turned on result sending, only the name, the class and the quiz results go to the teacher.", "Tek dosya. Güncel her tarayıcıda internetsiz çalışır; yalnız Onshape'in kendisi internet ister. Burada Onshape'in ekran görüntüsü yok: ekranın her resmi kendi sade çizimimiz, Onshape adı yalnız metin olarak geçiyor. 3B önizlemeleri bu sayfa WebGL ile çiziyor; kütüphane yok. İlerlememiz bu tarayıcıda kalır. Öğretmen sonuç gönderimini açtıysa yalnız ad, sınıf ve test sonuçları öğretmene gider.") + '</p>');
+  h += dt(t("About this page", "Bu sayfa hakkında"), '<p>' + t("One page and a folder of 25 pictures (img/15). It works offline in any modern browser; only Onshape itself needs the internet. The pictures are real screenshots from an Onshape Education account, taken on 2 December 2026; the user name is covered. Onshape is a product of PTC Inc.; the screenshots are used here only to teach the program. The drawings with orange sizes and the 3D previews are made by this page; there is no library. Our progress stays in this browser. If the teacher has turned on result sending, only the name, the class and the quiz results go to the teacher.", "Tek sayfa ve 25 resimlik bir klasör (img/15). Güncel her tarayıcıda internetsiz çalışır; yalnız Onshape'in kendisi internet ister. Resimler bir Onshape Education hesabından 2 Aralık 2026'da alınan gerçek ekran görüntüleri; kullanıcı adı kapatıldı. Onshape, PTC Inc. şirketinin ürünüdür; ekran görüntüleri burada yalnız programı öğretmek için kullanılıyor. Turuncu ölçülü çizimleri ve 3B önizlemeleri bu sayfa çiziyor; kütüphane yok. İlerlememiz bu tarayıcıda kalır. Öğretmen sonuç gönderimini açtıysa yalnız ad, sınıf ve test sonuçları öğretmene gider.") + '</p>');
   $("notes").innerHTML = h;
 }
-function renderAll(){ rTop(); rIntro(); for (var i = 1; i <= 5; i++) rSec(i); rExtra(); r6(); rNotes(); rTabs(); }
+function renderAll(){ rTop(); rIntro(); rProj(); for (var i = 1; i < NSEC; i++) rSec(i); rEnd(); rNotes(); rTabs(); }
+
+/* ================= the large picture ================= */
+var LB = {from:null};
+function setLbBig(b){ $("lbin").className = "lbin" + (b ? " big" : ""); var z = $("lbz"); z.textContent = b ? t("Fit", "Sığdır") : t("Full size", "Tam boy"); z.setAttribute("aria-pressed", b ? "true" : "false"); z.hidden = window.innerWidth >= 1116; }
+function openLb(btn){
+  var k = btn.getAttribute("data-k"), hi = btn.getAttribute("data-hi"), cap = btn.getAttribute("data-cap") || "", a = hi ? hi.split(",").map(Number) : null, sc = $("lbsc"), big = window.innerWidth < 760;
+  LB.from = btn;
+  $("lbin").innerHTML = '<img src="' + isrc(k) + '" width="1100" height="583" alt="' + esc(cap) + '">' + ringHtml(k, a);
+  $("lbcap").textContent = cap; setLbBig(big);
+  $("lb").hidden = false; document.body.style.overflow = "hidden";
+  sc.scrollTop = 0; sc.scrollLeft = big && a ? Math.max(0, (a[0] + a[2] / 2) * 1100 / IMG[k][1] - sc.clientWidth / 2) : 0;
+  try { $("lbx").focus({preventScroll:true}); } catch (e) {}
+}
+function closeLb(){ if ($("lb").hidden) return; $("lb").hidden = true; document.body.style.overflow = ""; $("lbin").innerHTML = ""; var f = LB.from; LB.from = null; if (f && f.isConnected) { try { f.focus({preventScroll:true}); } catch (e) {} } }
 
 /* ================= events ================= */
 function svgPoint(el, e){ var sv = el.querySelector("svg"), r = sv.getBoundingClientRect(); return [Math.round((e.clientX - r.left) / r.width * 320), Math.round((e.clientY - r.top) / r.height * 190)]; }
@@ -2128,21 +2367,33 @@ document.addEventListener("click", function(e){
   if (act === "go") { var sec = $("m" + d.n); if (sec) sec.scrollIntoView(); return; }
   if (act === "lang") { S.lang = d.l; T.fb = {}; T.qfb = ""; save(); renderAll(); return; }
   if (act === "reset") { if (confirm(t("Clear all answers and start over?", "Tüm cevaplar silinsin ve baştan başlansın mı?"))) { try { localStorage.setItem(KEY, JSON.stringify({lang:S.lang})); } catch (er) {} if (window.BolumTesti) { try { BolumTesti.sifirla(); } catch (er2) {} } location.reload(); } return; }
+  if (act === "zoom") { openLb(a); return; }
+  if (act === "lbclose") { closeLb(); return; }
+  if (act === "lbbg") { if (e.target === a) closeLb(); return; }
+  if (act === "lbzoom") { setLbBig($("lbin").className.indexOf("big") < 0); return; }
   if (act === "start") {
-    if (S.start) return;
-    S.start = Date.now(); T.startMsg = true; save(); rTop(); $("startMsg").textContent = t("Timer started. Let's begin with the first task.", "Süre başladı. İlk görevle başlıyoruz.");
-    var f1 = $("c-" + ORDER[1][0]); if (f1) f1.scrollIntoView(); return;
+    var was = stale(); if (S.start && !was) return;
+    S.start = Date.now(); T.startMsg = true; save(); rTop(); $("startMsg").textContent = t("Timer started. Let's begin.", "Süre başladı. Başlıyoruz.");
+    var f1 = was ? $("pj2") : $("c-" + ORDER[1][0]); if (f1) f1.scrollIntoView(); return;
   }
   /* guess */
   if (act === "ppick") { st = S.pr[id] || {}; if (st.ran) return; S.pr[id] = {pick:i, ran:false}; T.fb[id] = {k:"ok", h:t("Guess saved. Now let's see what happens.", "Tahmin kaydedildi. Şimdi ne olduğuna bakalım.")}; save(); rAct(id); after(null); return; }
   if (act === "prun") { st = S.pr[id]; if (!st || st.pick == null) return; st.ran = true; T.fb[id] = null; save(); rAct(id); var rv = $("c-" + id).querySelector(".reveal"); if (rv) rv.scrollIntoView({block:"nearest"}); after(id); return; }
   /* which button */
+  /* taps on a real screenshot */
   if (act === "hot") {
+    if (def.k === "multi") {
+      var mu = S.mu[id] = S.mu[id] || {};
+      if (def.good.indexOf(d.k) >= 0) { mu[d.k] = 1; var cnt = def.good.filter(function(g){ return !!mu[g]; }).length; T.fb[id] = {k:"ok", h:cnt >= def.good.length ? mk(t("Three regions in one [[Extrude]]: the plus and both circles.", "Tek [[Extrude]] içinde üç bölge: artı ve iki daire.")) : t("Selected. There is more.", "Seçildi. Dahası var.")}; save(); rAct(id); after(id); }
+      else { setFb(id, "no", LL(def.zones[d.k].no)); shakeNow("#pw-" + id); }
+      return;
+    }
     var n = S.pk[id] || 0, q = def.q[n]; if (!q) return;
-    if (d.k === q.k) { S.pk[id] = n + 1; T.fb[id] = {k:"ok", h:LL(q.ok)}; }
-    else { T.fb[id] = {k:"no", h:t("This is ", "Burası ") + KL(d.k) + ". " + t("Let's read the question again and try another place.", "Soruyu bir kez daha okuyup başka bir yeri deneyelim.")}; T.shake = "#c-" + id + " .fig"; }
-    save(); rAct(id); after(id); return;
+    if (d.k === q.k) { S.pk[id] = n + 1; T.fb[id] = {k:"ok", h:LL(q.ok)}; save(); rAct(id); after(id); }
+    else { setFb(id, "no", t("This is ", "Burası ") + LL(def.zones[d.k].n) + ". " + t("Let's read the question again and try another place.", "Soruyu bir kez daha okuyup başka bir yeri deneyelim.")); shakeNow("#pw-" + id); }
+    return;
   }
+  if (act === "miss") { if (def && !actDone(id)) { setFb(id, "no", t("Not the place we are looking for. Let's try another place.", "Aradığımız yer burası değil. Başka bir yeri deneyelim.")); shakeNow("#pw-" + id); } return; }
   /* match */
   if (act === "mleft") { T.msel[id] = T.msel[id] === i ? null : i; T.fb[id] = null; rAct(id); return; }
   if (act === "mright") {
@@ -2205,27 +2456,53 @@ document.addEventListener("click", function(e){
     var bs = $("c-" + id).querySelectorAll("[data-act=vmode]"); for (var b = 0; b < bs.length; b++) bs[b].setAttribute("aria-pressed", bs[b].getAttribute("data-m") === d.m);
     vCheck(id, d.m); return;
   }
+  /* units of the export */
+  if (act === "uset") { st = unState(id); st.cur = d.u; save(); var ub = $("c-" + id).querySelectorAll("[data-act=uset]"); for (var u0 = 0; u0 < ub.length; u0++) ub[u0].setAttribute("aria-pressed", ub[u0].getAttribute("data-u") === d.u); return; }
+  if (act === "uexp") {
+    st = unState(id); st.out = st.cur; if (st.cur === "m") st.f.m = 1; if (st.cur === "mm") st.f.mm = 1;
+    T.fb[id] = st.cur === "mm" ? (st.f.m ? {k:"ok", h:mk(t("That is why [[Units]] is always Millimeter for us.", "[[Units]] bizde bu yüzden her zaman Millimeter."))} : {k:"ok", h:mk(t("The right size. And if we leave [[Meter]], as the window opens? Let's try it.", "Doğru boy. Peki pencere nasıl açıldıysa öyle, [[Meter]] bıraksaydık? Deneyelim."))}) : {k:"no", h:mk(t("This file is no use to the printer. Let's choose [[Millimeter]] and export again.", "Bu dosya yazıcının işine yaramaz. [[Millimeter]] seçip yeniden dışa aktaralım."))};
+    save(); rAct(id); var ur = $("ur-" + id); if (ur) ur.scrollIntoView({block:"nearest"}); after(id); return;
+  }
+  /* the room inside the case */
+  if (act === "cacheck") {
+    st = caState(id); var bad = null;
+    def.fields.forEach(function(f){ var v = parseFloat(String(st.v[f.p] || "").replace(",", ".")); if (v === f.ans) st.ok[f.p] = 1; else { delete st.ok[f.p]; if (!bad) bad = f; } });
+    if (!bad) { st.done = true; T.fb[id] = {k:"ok", h:t("All three are right.", "Üçü de doğru.")}; }
+    else { T.fb[id] = {k:"no", h:LL(bad.hint)}; T.shake = "#ca-" + id + "-" + bad.p; }
+    save(); rAct(id); after(id); return;
+  }
+  /* closed and open drawings */
+  if (act === "cshape") {
+    st = clState(id);
+    if (d.k === "p" && !st.fix) { st.hint = 1; T.fb[id] = {k:"no", h:t("The plus cannot be selected. At one corner two lines do not meet, so it is not a closed region. Let's find the open corner and tap it.", "Artı seçilemiyor. Bir köşede iki çizgi birleşmiyor; bu yüzden kapalı bir bölge değil. Açık köşeyi bulup ona dokunalım.")}; T.shake = "#c-" + id + " .fig"; }
+    else { st.f[d.k] = 1; T.fb[id] = {k:"ok", h:actDone(id) ? t("Three closed drawings, three regions.", "Üç kapalı çizim, üç bölge.") : t("Closed all around: it is a region and gets selected.", "Çepeçevre kapalı: bölge oldu ve seçildi.")}; }
+    save(); rAct(id); after(id); return;
+  }
+  if (act === "cgap") { st = clState(id); st.fix = true; T.fb[id] = {k:"ok", h:t("The corner is closed. Now the plus is a region too. Let's tap inside it.", "Köşe kapandı. Artık artı da bir bölge. İçine dokunalım.")}; save(); rAct(id); after(id); return; }
   /* words and quiz */
-  if (act === "voc") { i = +d.k; if (i === S.vc.i) { S.vc.i++; T.fb.v = {k:"ok", h:VC[i][0] + " = " + VC[i][1]}; } else { S.vc.miss++; T.fb.v = {k:"no", h:t("Not this word. Let's read the meaning again.", "Bu kelime değil. Anlamı yeniden okuyalım.")}; T.shake = "#vb" + i; } save(); var sy0 = window.scrollY; r6(); window.scrollTo(0, sy0); rTabs(); return; }
-  if (act === "qa") { if (S.quizSent) return; if (!S.name.trim()) { T.shake = "#qlock"; T.focus = "sname"; r6(); return; } S.quiz[+d.q] = +d.o; T.qfb = ""; save(); var sy = window.scrollY; r6(); window.scrollTo(0, sy); return; }
+  if (act === "voc") { i = +d.k; if (i === S.vc.i) { S.vc.i++; T.fb.v = {k:"ok", h:VC[i][0] + " = " + VC[i][1]}; } else { S.vc.miss++; T.fb.v = {k:"no", h:t("Not this word. Let's read the meaning again.", "Bu kelime değil. Anlamı yeniden okuyalım.")}; T.shake = "#vb" + i; } save(); var sy0 = window.scrollY; rEnd(); window.scrollTo(0, sy0); rTabs(); return; }
+  if (act === "qa") { if (S.quizSent) return; if (!S.name.trim()) { T.shake = "#qlock"; T.focus = "sname"; rEnd(); return; } S.quiz[+d.q] = +d.o; T.qfb = ""; save(); var sy = window.scrollY; rEnd(); window.scrollTo(0, sy); return; }
   if (act === "qsend") {
-    if (!S.name.trim()) { T.qfb = t("Let's write our name at the top of the quiz first.", "Önce testin başına adımızı yazalım."); T.shake = "#qlock"; T.focus = "sname"; r6(); return; }
+    if (!S.name.trim()) { T.qfb = t("Let's write our name at the top of the quiz first.", "Önce testin başına adımızı yazalım."); T.shake = "#qlock"; T.focus = "sname"; rEnd(); return; }
     for (i = 0; i < QUIZ.length && S.quiz[i] != null; i++) {}
-    if (i < QUIZ.length) { T.qfb = t("Let's answer all " + QUIZ.length + " questions first. Question " + (i + 1) + " is empty.", "Önce " + QUIZ.length + " sorunun hepsini cevaplayalım. " + (i + 1) + ". soru boş."); r6(); var qe = $("qq" + i); if (qe) qe.scrollIntoView({block:"center"}); return; }
-    S.quizSent = true; S.sentAt = Date.now(); T.qfb = ""; save(); r6(); rTabs();
+    if (i < QUIZ.length) { T.qfb = t("Let's answer all " + QUIZ.length + " questions first. Question " + (i + 1) + " is empty.", "Önce " + QUIZ.length + " sorunun hepsini cevaplayalım. " + (i + 1) + ". soru boş."); rEnd(); var qe = $("qq" + i); if (qe) qe.scrollIntoView({block:"center"}); return; }
+    S.quizSent = true; S.sentAt = Date.now(); T.qfb = ""; save(); rEnd(); rTabs();
     if (window.BolumTesti) { try { BolumTesti.dersSonu({puan:score() * 100, ad:S.name.trim(), sinif:S.cls.trim(), dogru:score(), toplam:QUIZ.length, cevaplar:QUIZ.map(function(x, j){ return {id:"15-0-" + (j + 1), secilen:S.quiz[j], dogru:S.quiz[j] === x.a}; })}); } catch (er3) {} }
     var ps = $("pass"); if (ps) ps.scrollIntoView({block:"center"}); return;
   }
   if (act === "copy") {
     var tx = $("rline"); T.copied = true;
-    var fin = function(){ var sy2 = window.scrollY; r6(); window.scrollTo(0, sy2); };
+    var fin = function(){ var sy2 = window.scrollY; rEnd(); window.scrollTo(0, sy2); };
     try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tx.value).then(fin, function(){ tx.select(); try { document.execCommand("copy"); } catch (e2) {} fin(); }); else { tx.select(); document.execCommand("copy"); fin(); } } catch (e1) { fin(); }
     return;
   }
 });
 document.addEventListener("keydown", function(e){
+  if (e.key === "Escape" && !$("lb").hidden) { e.preventDefault(); closeLb(); return; }
+  if (e.key === "Tab" && !$("lb").hidden) { var fs = [$("lbz"), $("lbx")].filter(function(x){ return !x.hidden; }), ix = fs.indexOf(document.activeElement); e.preventDefault(); fs[(ix + (e.shiftKey ? fs.length - 1 : 1)) % fs.length].focus(); return; }
   if ((e.key === "Enter" || e.key === " ") && e.target && e.target.getAttribute && e.target.getAttribute("role") === "button" && e.target.tagName !== "BUTTON") { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", {bubbles:true})); }
   if (e.key === "Enter" && e.target && e.target.getAttribute && e.target.getAttribute("data-dr")) { var b = document.querySelector('[data-act="ddim"][data-id="' + e.target.getAttribute("data-dr") + '"]'); if (b) b.click(); }
+  if (e.key === "Enter" && e.target && e.target.getAttribute && e.target.getAttribute("data-ca")) { var b2 = document.querySelector('[data-act="cacheck"][data-id="' + e.target.getAttribute("data-ca") + '"]'); if (b2) b2.click(); }
 });
 document.addEventListener("change", function(e){
   var el = e.target, sid = el.getAttribute && el.getAttribute("data-st"); if (!sid) return;
@@ -2239,10 +2516,11 @@ document.addEventListener("input", function(e){
     if (el.id === "sname") S.name = el.value; else S.cls = el.value; save();
     var named = !!S.name.trim(), lk = $("qlock"); if (lk) lk.style.display = named ? "none" : "";
     var os = document.querySelectorAll("#quiz .opt"); for (var i = 0; i < os.length; i++) os[i].classList.toggle("lock", !named);
-    var pn = $("pname"); if (pn) pn.textContent = S.name.trim() || "–"; var pc = $("pcls"); if (pc) pc.textContent = S.cls.trim() || "–";
+    var pn = $("pname"); if (pn) pn.textContent = S.name.trim() || "–"; var pc0 = $("pcls"); if (pc0) pc0.textContent = S.cls.trim() || "–";
     return;
   }
   if ((id = el.getAttribute("data-dr"))) { var st = drState(id); st[el.getAttribute("data-p")] = el.value; save(); return; }
+  if ((id = el.getAttribute("data-ca"))) { caState(id).v[el.getAttribute("data-p")] = el.value; save(); return; }
   if ((id = el.getAttribute("data-v"))) {
     var vs = vState(id), p = el.getAttribute("data-p");
     if (p === "name") { vs.c.name = cleanName(el.value); } else vs.c[p] = parseFloat(el.value);

@@ -365,6 +365,7 @@ var Y=[
  kim:["Türkiye'den 13 yaş ve üstü öğrenciler.","Students aged 13 and over from Türkiye."],
  takim:["Yalnız bireysel.","Individual only."],
  ucret:["Ücretsiz; Apple geliştirici kaydı da ücretsiz.","Free; the Apple developer registration is free as well."],
+ yz:["Yapay zekâ araçları projenin belirli işlerinde yardımcı olarak kullanılabilir; her kullanım başvuruda açıkça yazılır. Uygulama baştan sona öğrencinin kendi işidir; yazılar da öğrencinin kendi cümleleridir. Yapay zekâya baştan sona yazdırılan bir uygulama bu kurala uymaz. (2027 koşulları)","AI tools may help with specific tasks of the project; every use must be fully disclosed. The app must be created entirely by the student, and the essays must be written by the student. An app written start to finish by AI does not meet this rule. (2027 terms)"],
  asama:["En çok üç dakikada denenebilen, internetsiz çalışan bir Swift Playground ya da Xcode uygulaması ve kısa bir yazı. Her şey İngilizce.","A Swift Playground or Xcode app that can be experienced in three minutes and works offline, plus a short text. Everything is in English."],
  olay:[{d:"2027-02-28",utc:"20270301T075900Z",saat:["23.59 PST (Türkiye saatiyle 1 Mart 10.59)","23:59 PST (1 March 10:59 in Türkiye)"],tur:["Son başvuru","Application deadline"]}],
  fikir:[["Deprem çantasını süreye karşı hazırladığımız ve toplanma alanını bulduğumuz internetsiz bir alıştırma uygulaması.","An offline practice app where we pack an earthquake bag against the clock and find the assembly point."],
@@ -602,6 +603,7 @@ function fisCiz(y){
  var uc=y.ucret||(y.g==="tf"?(y.genelBag?YOK:UCRET_TF):YOK);
  satirEkle(dl,T("Ücret","Fee"),L(uc),uc===YOK);
  satirEkle(dl,T("Ne isteniyor","What is asked"),L(y.asama),yokMu(y.asama));
+ if(y.yz)satirEkle(dl,T("Yapay zekâ kuralı","AI rule"),L(y.yz),false);
  // tarihler
  dl.appendChild(el("dt",null,T("Tarihler","Dates")));
  if(kesinMi(y)){
