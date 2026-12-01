@@ -380,6 +380,17 @@ div.bt-lamba{cursor:default}
   .bt-es{font-size:15px;padding:6px 7px;gap:6px}
   .bt-es .bt-esn{flex-basis:24px;width:24px;height:24px;font-size:13px}
 }
+/* canlı ders şeridi: köşede, kapatılamaz, dokunmayı engellemez */
+.bt-serit{position:fixed;left:8px;bottom:8px;z-index:2147483001;box-sizing:border-box;max-width:min(calc(100vw - 16px),440px);pointer-events:none;display:flex;align-items:center;gap:8px;background:rgba(18,14,36,.94);color:#f6f3ff;border:2px solid #ffc93c;border-radius:12px;padding:6px 10px;font:700 13px/1.3 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;text-align:left;letter-spacing:0;text-transform:none;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.bt-serit i{flex:0 0 10px;width:10px;height:10px;border-radius:50%;background:#ff6f61;box-shadow:0 0 8px #ff6f61}
+.bt-serit span{min-width:0;overflow-wrap:anywhere}
+html.bt-canli .bt-ic{padding-bottom:76px}
+html.bt-canli body{scroll-padding-bottom:60px}
+@media print{.bt-serit{display:none}}
+/* "Dinleyelim" perdesi: koyu, sakin, hareketsiz */
+.bt-dinle{position:fixed;inset:0;z-index:2147483000;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:24px 18px 84px;background:#0d0a1c;color:#f6f3ff;text-align:center;outline:0;overscroll-behavior:contain;touch-action:none;cursor:default}
+.bt-dinle-b{font:900 clamp(30px,7vw,64px)/1.1 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;letter-spacing:-.02em;color:#ffc93c;text-transform:none;overflow-wrap:anywhere}
+.bt-dinle-k{font:600 clamp(15px,2.6vw,20px)/1.4 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;color:#c4bde6;margin-top:14px;text-transform:none}
 @media (max-width:380px){.bt-pano{margin-left:-10px;margin-right:-10px;border-left:0;border-right:0;border-radius:0;padding-left:4px;padding-right:4px}}
 @media (prefers-reduced-motion:reduce){.bt-kart *,.bt-ortu,.bt-ortu *,.bt-ortu *::before,.bt-ortu *::after{animation:none!important;transition:none!important}}
 </style><script>window.BT_AYAR={"url":"","anahtar":""}</script><script type="application/json" id="bt-banka">{"ders":"09","bolumler":[{"no":1,"ad":{"tr":"Karar ağacı","en":"Decision tree"},"sorular":[{"id":"09-1-1","tur":"secmeli","soru":{"tr":"Karar ağacı bir hayvanı nasıl ayırır?","en":"How does a decision tree sort an animal?"},"secenekler":[{"tr":"Rastgele bir etiket seçer","en":"It picks a label at random"},{"tr":"Arka arkaya evet / hayır soruları sorar","en":"It asks yes / no questions, one after another"},{"tr":"Hayvanın fotoğrafına bakar","en":"It looks at a photo of the animal"}],"dogru":1,"aciklama":{"tr":"Her soru bir grubu ikiye ayırır.","en":"Each question splits a group into two."}},{"id":"09-1-2","tur":"dy","soru":{"tr":"“Uçar mı?” sorusu bütün kuşları tek grupta topladı.","en":"The question “Does it fly?” put all the birds in one group."},"dogru":false,"aciklama":{"tr":"Penguen kuştur ama uçmaz; yarasa uçar ama memelidir.","en":"The penguin is a bird and does not fly; the bat flies and is a mammal."}},{"id":"09-1-3","tur":"secmeli","soru":{"tr":"Hangi soru yalnız balıkları ayırdı?","en":"Which question separated only the fish?"},"secenekler":[{"tr":"Uçar mı?","en":"Does it fly?"},{"tr":"Kanadı var mı?","en":"Does it have wings?"},{"tr":"Solungaçla mı nefes alır?","en":"Does it breathe with gills?"}],"dogru":2,"aciklama":{"tr":"Dokuz hayvandan yalnız üç balık solungaçla nefes alır.","en":"Of the nine animals only the three fish breathe with gills."}},{"id":"09-1-4","tur":"sayi","soru":{"tr":"Dokuz hayvanı üç temiz gruba ayırmak için en az kaç soru yetti?","en":"How many questions were enough to sort the nine animals into three clean groups?"},"dogru":2,"aciklama":{"tr":"Örneğin önce gaga, sonra solungaç sorusu.","en":"For example the beak question, then the gills question."}},{"id":"09-1-5","tur":"eslestir","soru":{"tr":"Her hayvanı etiketiyle eşleştirelim.","en":"Let's match each animal with its label."},"ciftler":[[{"tr":"penguen","en":"penguin"},{"tr":"kuş","en":"bird"}],[{"tr":"yarasa","en":"bat"},{"tr":"memeli","en":"mammal"}],[{"tr":"köpek balığı","en":"shark"},{"tr":"balık","en":"fish"}]],"aciklama":{"tr":"Penguen uçmayan bir kuş, yarasa uçan bir memelidir.","en":"The penguin is a bird that does not fly; the bat is a mammal that flies."}},{"id":"09-1-6","tur":"secmeli","soru":{"tr":"“Temiz grup” ne demektir?","en":"What is a “clean group”?"},"secenekler":[{"tr":"İçinde tek etiket olan grup","en":"A group with only one label inside"},{"tr":"İçinde en çok hayvan olan grup","en":"The group with the most animals"},{"tr":"İçinde hiç hayvan olmayan grup","en":"A group with no animals"}],"dogru":0,"aciklama":{"tr":"Örneğin hepsi kuş olan grup temizdir.","en":"For example a group where all are birds is clean."}}]},{"no":2,"ad":{"tr":"En yakın komşu ve k","en":"Nearest neighbours and k"},"sorular":[{"id":"09-2-1","tur":"secmeli","soru":{"tr":"En yakın komşu modelinde k nedir?","en":"In the nearest neighbour model, what is k?"},"secenekler":[{"tr":"Oy veren komşu sayısı","en":"The number of neighbours that vote"},{"tr":"Şarkının hızı","en":"The speed of the song"},{"tr":"Listedeki şarkı sayısı","en":"The number of songs in the list"}],"dogru":0,"aciklama":{"tr":"k = 3 ise en yakın üç nokta oy verir.","en":"With k = 3, the three nearest dots vote."}},{"id":"09-2-2","tur":"secmeli","soru":{"tr":"k = 3. İki komşu “hareketli”, bir komşu “sakin”. Model ne der?","en":"k = 3. Two neighbours are “lively”, one is “calm”. What does the model say?"},"secenekler":[{"tr":"sakin","en":"calm"},{"tr":"hareketli","en":"lively"},{"tr":"Cevap veremez","en":"It cannot answer"}],"dogru":1,"aciklama":{"tr":"Çok oy alan etiket kazanır: 2'ye 1.","en":"The label with more votes wins: 2 against 1."}},{"id":"09-2-3","tur":"dy","soru":{"tr":"Yeni şarkı yerinden oynamasa da k değişince modelin cevabı değişebilir.","en":"The answer of the model can change when k changes, even if the new song does not move."},"dogru":true,"aciklama":{"tr":"Aynı şarkı için üç cevap gördük: sakin, hareketli, yine sakin.","en":"We saw three answers for the same song: calm, lively, calm again."}},{"id":"09-2-4","tur":"secmeli","soru":{"tr":"k = 1 iken model neden “sakin” dedi?","en":"Why did the model say “calm” with k = 1?"},"secenekler":[{"tr":"En yakın tek komşu, etiketi “sakin” olan tuhaf bir örnekti","en":"The one nearest neighbour was a strange example with the label “calm”"},{"tr":"Şarkı çok yavaştı","en":"The song was very slow"},{"tr":"Model rastgele seçti","en":"The model chose at random"}],"dogru":0,"aciklama":{"tr":"k = 1 iken tek bir komşu her şeye karar verir.","en":"With k = 1 one neighbour decides everything."}},{"id":"09-2-5","tur":"secmeli","soru":{"tr":"k bütün şarkıların sayısı kadar olunca kim kazanır?","en":"When k is the number of all the songs, who wins?"},"secenekler":[{"tr":"En yakın komşu","en":"The nearest neighbour"},{"tr":"Listede daha çok olan etiket","en":"The label that has more songs in the list"},{"tr":"Hiçbiri","en":"Nobody"}],"dogru":1,"aciklama":{"tr":"Bütün şarkılar oy verir; 6 sakin, 5 hareketliyi geçer.","en":"All the songs vote; 6 calm beat 5 lively."}},{"id":"09-2-6","tur":"sayi","soru":{"tr":"k = 5. Komşuların 3'ü “sakin”. Kaç komşu “hareketli”?","en":"k = 5. Three of the neighbours are “calm”. How many are “lively”?"},"dogru":2,"aciklama":{"tr":"5 komşu oy verir: 5 − 3 = 2.","en":"Five neighbours vote: 5 − 3 = 2."}}]},{"no":3,"ad":{"tr":"Yapay nöron","en":"Artificial neuron"},"sorular":[{"id":"09-3-1","tur":"sayi","soru":{"tr":"Girişler 1, 1, 0. Ağırlıklar 2, 3, 1. Nöronun toplamı kaç?","en":"The inputs are 1, 1, 0. The weights are 2, 3, 1. What is the sum of the neuron?"},"dogru":5,"aciklama":{"tr":"1 × 2 + 1 × 3 + 0 × 1 = 5.","en":"1 × 2 + 1 × 3 + 0 × 1 = 5."}},{"id":"09-3-2","tur":"secmeli","soru":{"tr":"Kural: toplam 1'den büyükse “istenmeyen”. Toplam 1 çıktı. Nöron ne der?","en":"The rule: if the sum is bigger than 1, “spam”. The sum is 1. What does the neuron say?"},"secenekler":[{"tr":"istenmeyen","en":"spam"},{"tr":"normal","en":"normal"},{"tr":"Hiçbir şey demez","en":"It says nothing"}],"dogru":1,"aciklama":{"tr":"1, 1'den büyük değildir.","en":"1 is not bigger than 1."}},{"id":"09-3-3","tur":"secmeli","soru":{"tr":"“Tanıdık gönderen” girişinin ağırlığı nasıl olunca arkadaşımızın mesajı “normal” çıktı?","en":"Which weight for “a sender we know” made our friend's message “normal”?"},"secenekler":[{"tr":"Sıfırın altında","en":"Below zero"},{"tr":"Çok büyük","en":"Very big"},{"tr":"Fark etmez","en":"It does not matter"}],"dogru":0,"aciklama":{"tr":"Sıfırın altındaki ağırlık toplamı aşağı çeker.","en":"A weight below zero pulls the sum down."}},{"id":"09-3-4","tur":"secmeli","soru":{"tr":"Yapay nöron için öğrenme nedir?","en":"What is learning for an artificial neuron?"},"secenekler":[{"tr":"Mesajları silmek","en":"Deleting the messages"},{"tr":"Ağırlıkları küçük adımlarla düzeltmek","en":"Fixing the weights in small steps"},{"tr":"Girişleri değiştirmek","en":"Changing the inputs"}],"dogru":1,"aciklama":{"tr":"Her yanlıştan sonra ağırlıklar biraz oynar.","en":"After each mistake the weights move a little."}},{"id":"09-3-5","tur":"dy","soru":{"tr":"Eğitimde nöron doğru cevap verince ağırlıklar değişir.","en":"In training, the weights change when the neuron is right."},"dogru":false,"aciklama":{"tr":"Ağırlıklar yalnız nöron yanılınca değişir.","en":"The weights change only when the neuron is wrong."}},{"id":"09-3-6","tur":"eslestir","soru":{"tr":"Her kelimeyi anlamıyla eşleştirelim.","en":"Let's match each word with its meaning."},"ciftler":[[{"tr":"giriş","en":"input"},{"tr":"nörona giren sayı: 1 ya da 0","en":"a number that goes into the neuron: 1 or 0"}],[{"tr":"ağırlık","en":"weight"},{"tr":"girişin çarpıldığı sayı","en":"the number an input is multiplied by"}],[{"tr":"toplam","en":"sum"},{"tr":"çarpımların hepsi bir arada","en":"all the products added together"}]],"aciklama":{"tr":"Nöron girişleri ağırlıklarla çarpar, sonra toplar.","en":"The neuron multiplies the inputs by the weights, then adds."}}]},{"no":4,"ad":{"tr":"Ödülle öğrenme","en":"Learning by reward"},"sorular":[{"id":"09-4-1","tur":"secmeli","soru":{"tr":"Araç ilk denemesinde ne yaptı?","en":"What did the rover do in its first trial?"},"secenekler":[{"tr":"En kısa yoldan gitti","en":"It took the shortest route"},{"tr":"Rastgele dolaştı","en":"It wandered at random"},{"tr":"Bizim adım listemizi izledi","en":"It followed our list of steps"}],"dogru":1,"aciklama":{"tr":"Bütün kareler 0 puandı; izleyeceği bir şey yoktu.","en":"All squares had 0 points; it had nothing to follow."}},{"id":"09-4-2","tur":"secmeli","soru":{"tr":"Araç ödülü ne zaman aldı?","en":"When did the rover get the reward?"},"secenekler":[{"tr":"Her adımda","en":"At every step"},{"tr":"Vericiye varınca","en":"When it reached the beacon"},{"tr":"Çukura düşünce","en":"When it fell into a pit"}],"dogru":1,"aciklama":{"tr":"Verici karesi 10 puandı.","en":"The beacon square was worth 10 points."}},{"id":"09-4-3","tur":"sayi","soru":{"tr":"Verici 10 puan. Vericiden bir önceki kareye araç kaç puan yazar?","en":"The beacon is worth 10 points. How many points does the rover write on the square just before the beacon?"},"dogru":9,"aciklama":{"tr":"Her kare, sonraki karenin puanının 1 eksiğini alır.","en":"Each square gets 1 point less than the next square."}},{"id":"09-4-4","tur":"dy","soru":{"tr":"Ders 04'teki gibi, aracın adımlarını yine biz yazdık.","en":"As in Lesson 04, we wrote the steps of the rover again."},"dogru":false,"aciklama":{"tr":"Adım yazmadık; yalnız ödül verdik, araç deneyerek öğrendi.","en":"We wrote no steps; we only gave a reward and the rover learned by trying."}},{"id":"09-4-5","tur":"secmeli","soru":{"tr":"Araç neden bazen rastgele bir adım atar?","en":"Why does the rover sometimes take a random step?"},"secenekler":[{"tr":"Pili bittiği için","en":"Because the battery is empty"},{"tr":"Daha iyi bir yol bulabilmek için (keşif)","en":"To be able to find a better route (exploring)"},{"tr":"Vericiyi sevmediği için","en":"Because it does not like the beacon"}],"dogru":1,"aciklama":{"tr":"Rastgele adımlar olmasa araç daha iyi bir yolu hiç bulamazdı.","en":"Without random steps the rover would never find a better route."}},{"id":"09-4-6","tur":"dy","soru":{"tr":"Denemeler ilerledikçe çubuklar kısaldı: araç vericiye daha az adımda vardı.","en":"As the trials went on the bars got shorter: the rover reached the beacon in fewer steps."},"dogru":true,"aciklama":{"tr":"Araç artık hep daha yüksek puana doğru gidiyor.","en":"Now the rover always moves towards more points."}}]}]}</script><script>/* Bölüm sonu testi motoru (ACI dersleri). Yayın betiği bu dosyayı her dersin </head>'inden önce satır içine koyar.
@@ -654,7 +665,7 @@ function kapat() {
   kartlar(true);
   try { if (oncekiOdak && doc.contains(oncekiOdak)) oncekiOdak.focus(); } catch (e) {}
 }
-function baslik() { return T.b ? t("Part " + T.b.no + " quiz", "Bölüm " + T.b.no + " testi") : t("End-of-lesson quiz", "Ders sonu testi"); }
+function baslik() { return T.b ? t("Part " + T.b.no + " quiz", "Bölüm " + T.b.no + " testi") : T.canli ? t("Live lesson", "Canlı ders") : t("End-of-lesson quiz", "Ders sonu testi"); }
 function ustHTML() {
   return '<div class="bt-ust"><div class="bt-marka">' + esc(baslik()) + (T.b && L(T.b.ad) ? ' <span>· ' + esc(L(T.b.ad)) + '</span>' : '') + '</div>' +
     '<button type="button" class="bt-key" data-bt="kapat" aria-label="' + t("Close", "Kapat") + '">✕</button></div>';
@@ -774,11 +785,11 @@ function hazirHTML() {
 }
 function kimlikHTML() {
   var o = ogrenci() || {}, a = T.kAd != null ? T.kAd : (o.ad || ""), s = T.kSinif != null ? T.kSinif : (o.sinif || "");
-  return '<div class="bt-pan"><div class="bt-h">' + (T.askida ? t("One more step", "Bir adım kaldı") : t("Who is playing?", "Kim oynuyor?")) + '</div><p class="bt-p">' + (T.askida ? t("Let's write our class to send the result to our teacher.", "Öğretmenine göndermek için sınıfını yazalım.") : t("We write our name and class once. Our teacher sees the result with this name.", "Adımızı ve sınıfımızı bir kez yazıyoruz. Öğretmenimiz sonucu bu adla görür.")) + '</p>' +
+  return '<div class="bt-pan"><div class="bt-h">' + (T.canli ? t("The live lesson has started", "Canlı ders başladı") : T.askida ? t("One more step", "Bir adım kaldı") : t("Who is playing?", "Kim oynuyor?")) + '</div><p class="bt-p">' + (T.canli ? t("Live lesson has started: let's write our name and class. During the live lesson our teacher sees if this page is open in front.", "Canlı ders başladı: adımızı ve sınıfımızı yazalım. Canlı derste öğretmenimiz bu sayfanın önde açık olup olmadığını görür.") : T.askida ? t("Let's write our class to send the result to our teacher.", "Öğretmenine göndermek için sınıfını yazalım.") : t("We write our name and class once. Our teacher sees the result with this name.", "Adımızı ve sınıfımızı bir kez yazıyoruz. Öğretmenimiz sonucu bu adla görür.")) + '</p>' +
     '<div class="bt-form"><label class="bt-lab">' + t("Name and surname", "Ad Soyad") + '<input class="bt-in" data-bt-in="ad" type="text" maxlength="60" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="' + t("Ali Yılmaz", "Ali Yılmaz") + '" value="' + esc(a) + '"></label>' +
     '<label class="bt-lab">' + t("Class", "Sınıf") + '<input class="bt-in bt-kisa" data-bt-in="sinif" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="9-A" value="' + esc(s) + '"></label></div>' +
     '<div class="bt-uyari" role="alert">' + esc(T.uyari || "") + '</div>' +
-    '<div class="bt-satir"><button type="button" class="bt-key bt-go bt-big" data-bt="kimlik-tamam">' + t("Continue", "Devam") + '</button>' + (T.askida ? '<button type="button" class="bt-key" data-bt="kapat">' + t("Later", "Sonra") + '</button>' : ogrenci() ? '<button type="button" class="bt-key" data-bt="kimlik-vazgec">' + t("Cancel", "Vazgeç") + '</button>' : "") + '</div></div>';
+    '<div class="bt-satir"><button type="button" class="bt-key bt-go bt-big" data-bt="kimlik-tamam">' + t("Continue", "Devam") + '</button>' + (T.askida || T.canli ? '<button type="button" class="bt-key" data-bt="kapat">' + t("Later", "Sonra") + '</button>' : ogrenci() ? '<button type="button" class="bt-key" data-bt="kimlik-vazgec">' + t("Cancel", "Vazgeç") + '</button>' : "") + '</div></div>';
 }
 function durumHTML() {
   var s = T.sonuc;
@@ -849,7 +860,7 @@ function basSaat() {
 function duraklat() { if (T && T.faz === "soru" && !T.durdu) T.durdu = simdi(); }
 function surdur() {
   if (!T || !T.durdu) return;
-  if (T.cikSor || doc.hidden) return;
+  if (T.cikSor || doc.hidden || C.dinle) return;
   var f = simdi() - T.durdu; T.t0 += f; T.bitis += f; T.durdu = 0;
 }
 
@@ -923,6 +934,8 @@ function kimlikTamam() {
   yaz(K_OGR, { ad: ad, sinif: sinif });
   var giden = askidaGonder();
   T.uyari = ""; T.kAd = null; T.kSinif = null;
+  canliKimlik();
+  if (T.canli) return kapat();
   if (T.askida) {
     T.faz = "gitti"; T.sonuc = giden;
     dinleyen = function () { if (!T || T.faz !== "gitti" || !ortu) return; var k = ortu.querySelector("[data-bt-durumkutu]"); if (k) k.innerHTML = durumHTML(); };
@@ -991,21 +1004,139 @@ function tus(e) {
   }
 }
 
+/* ---------- canlı ders: yalnız öğretmen kendi sınıfımız için canlı dersi başlattıysa durum bildirilir ----------
+   Yoklama (30 sn): rpc/canli_dersler → açık sınıf kodları; öğrenci bilgisi gitmez.
+   Bildirim: rpc/durum_bildir(cihaz, ad, sınıf, ders, bölüm, önde). Önde = sayfa görünür ve odakta.
+   Önde değilken kalp atışı gönderilmez (tarayıcı arka sekmenin zamanlayıcısını zaten yavaşlatır; aynı tarayıcıdaki iki ders sekmesi de birbirini ezmez). */
+var C = { acik: [], ben: false, son: null, bakis: 0, bakiyor: false, sorulan: 0, serit: null, kaydirma: 0, dinle: false, dinleOk: 0, perde: null, perdeOdak: null };
+function rpc(ad, govde, kapanis) {
+  var a = ayar(); if (!a) return Promise.resolve(undefined);
+  var h = { apikey: a.anahtar, "Content-Type": "application/json" };
+  if (/^eyJ/.test(a.anahtar)) h.Authorization = "Bearer " + a.anahtar;
+  var ac = !kapanis && typeof AbortController === "function" ? new AbortController() : null, z = ac ? setTimeout(function () { ac.abort(); }, 8000) : null;
+  var o = { method: "POST", headers: h, body: JSON.stringify(govde || {}), cache: "no-store" };
+  if (kapanis) o.keepalive = true;
+  if (ac) o.signal = ac.signal;
+  try {
+    return fetch(a.url + "/rest/v1/rpc/" + ad, o).then(function (y) { clearTimeout(z); return y.ok ? y.json().catch(function () { return undefined; }) : undefined; }, function () { clearTimeout(z); return undefined; });
+  } catch (e) { return Promise.resolve(undefined); }
+}
+function ondeMi() { return doc.visibilityState === "visible" && (typeof doc.hasFocus !== "function" || doc.hasFocus()); }
+/* hangi bölümdeyiz: henüz yukarıda kalmamış ilk görünür yer tutucunun numarası; hepsi yukarıdaysa bir sonraki; bilinmiyorsa 0 */
+function bolumSimdi() {
+  if (T && T.b) return Math.min(20, T.b.no);
+  var ks = doc.querySelectorAll(".bt-kutu[data-bolum]"), i, n, son = 0, gorunen = false, r;
+  for (i = 0; i < ks.length; i++) {
+    n = parseInt(ks[i].getAttribute("data-bolum"), 10); if (!(n >= 1)) continue;
+    r = ks[i].getBoundingClientRect(); if (!r.width && !r.height) continue;            /* gizli sayfadaki ya da boş kutu */
+    gorunen = true; if (n > son) son = n;
+    if (r.bottom >= 0) return Math.min(20, n);
+  }
+  return gorunen ? Math.min(20, son + 1) : 0;
+}
+function seritCiz() {
+  if (!doc.body) return;
+  if (!C.ben) { if (C.serit && C.serit.parentNode) C.serit.parentNode.removeChild(C.serit); kok.classList.remove("bt-canli"); return; }
+  if (!C.serit) { C.serit = doc.createElement("div"); C.serit.className = "bt-serit"; C.serit.setAttribute("role", "status"); }
+  var m = t("Live lesson: our teacher sees if this page is open", "Canlı ders: öğretmenimiz bu sayfanın açık olup olmadığını görür");
+  if (C.serit.getAttribute("data-m") !== m) { C.serit.setAttribute("data-m", m); C.serit.innerHTML = '<i></i><span>' + esc(m) + '</span>'; }
+  if (C.serit.parentNode !== doc.body) doc.body.appendChild(C.serit);
+  kok.classList.add("bt-canli");
+}
+function canliDur() { dinleAyarla(false); if (!C.ben) return; C.ben = false; C.son = null; seritCiz(); }
+/* "Dinleyelim": öğretmen açınca sayfanın üstüne sakin, koyu bir perde gelir. Kapatılamaz; sayfa silinmez, perde kalkınca kalınan yerden devam edilir. */
+function perdeCiz() {
+  if (!C.perde) return;
+  C.perde.innerHTML = '<div class="bt-dinle-ic"><div class="bt-dinle-b">' + t("Let's listen to our teacher", "Öğretmenimizi dinliyoruz") + '</div><div class="bt-dinle-k">' + t("The page opens when our teacher lets go.", "Öğretmenimiz bırakınca sayfa açılır.") + '</div></div>';
+}
+function perdeTus(e) { if (C.dinle) { e.stopPropagation(); if (!e.metaKey && !e.ctrlKey && !e.altKey) e.preventDefault(); } }
+function dinleAyarla(ac) {
+  ac = !!ac;
+  if (ac === C.dinle || !doc.body) return;
+  C.dinle = ac;
+  if (ac) {
+    duraklat();                                                   /* test ortasındaysak süre durur */
+    if (!C.perde) { C.perde = doc.createElement("div"); C.perde.className = "bt-dinle"; C.perde.setAttribute("role", "alertdialog"); C.perde.setAttribute("aria-live", "assertive"); C.perde.setAttribute("tabindex", "-1"); }
+    perdeCiz(); C.perdeOdak = doc.activeElement;
+    doc.body.appendChild(C.perde);
+    try { C.perde.focus({ preventScroll: true }); } catch (e) {}
+  } else {
+    if (C.perde && C.perde.parentNode) C.perde.parentNode.removeChild(C.perde);
+    try { if (C.perdeOdak && doc.contains(C.perdeOdak)) C.perdeOdak.focus({ preventScroll: true }); } catch (e2) {}
+    C.perdeOdak = null;
+    surdur();
+  }
+}
+function canliBildir(zorla, kapanis) {
+  if (!C.ben) return;
+  var o = ogrenci(), ders = dersNo(); if (!o || !ders) return canliDur();
+  var onde = kapanis ? false : ondeMi(), bolum = bolumSimdi();
+  if (!zorla && C.son && C.son.onde === onde && C.son.bolum === bolum) return;
+  C.son = { onde: onde, bolum: bolum };
+  rpc("durum_bildir", { p_cihaz: String(yer().cihaz).slice(0, 40), p_ad: o.ad, p_sinif: o.sinif, p_ders: ders, p_bolum: bolum, p_onde: onde }, kapanis).then(function (r) {
+    if (r === false) canliDur();                                  /* sınıfımızın canlı dersi bitmiş */
+  });
+}
+function canliSor() {
+  if (T || !doc.body) return;
+  oncekiOdak = doc.activeElement;
+  T = { b: null, faz: "kimlik", uyari: "", canli: true };
+  ortuKur(); ciz(true);
+}
+function canliBak() {
+  if (!ayar() || C.bakiyor) return;
+  C.bakis = simdi(); C.bakiyor = true;
+  rpc("canli_dersler", {}).then(function (liste) {
+    C.bakiyor = false;
+    if (!Array.isArray(liste)) {                                  /* ağ hatası: eldeki durum kalır; perde 20 sn'den uzun teyitsiz kalmaz */
+      if (C.dinle && simdi() - C.dinleOk > 20000) dinleAyarla(false);
+      return;
+    }
+    var o = ogrenci(), benim = null;
+    C.acik = [];
+    liste.forEach(function (x) { if (x && typeof x.sinif === "string") { C.acik.push(x.sinif); if (o && x.sinif === o.sinif) benim = x; } });
+    if (benim) {
+      if (!C.ben) { C.ben = true; C.son = null; seritCiz(); canliBildir(true); }
+      if (benim.dinle === true) C.dinleOk = simdi();
+      dinleAyarla(benim.dinle === true);
+      return;
+    }
+    canliDur();
+    if (!o && C.acik.length && !T && C.sorulan < 3) { C.sorulan++; canliSor(); }
+  });
+}
+function canliKimlik() { C.ben && canliDur(); canliBak(); }      /* kimlik girildi ya da değişti: sınıfımız açık mı, yeniden bak */
+function canliKur() {
+  if (!ayar()) return;
+  function degisti() { canliBildir(false); if (!doc.hidden && simdi() - C.bakis >= (C.ben ? 2500 : 30000)) canliBak(); }
+  doc.addEventListener("visibilitychange", degisti);
+  window.addEventListener("blur", degisti); window.addEventListener("focus", degisti);
+  window.addEventListener("pagehide", function () { canliBildir(true, true); });
+  window.addEventListener("scroll", function () { var z = simdi(); if (z - C.kaydirma < 1000) return; C.kaydirma = z; setTimeout(function () { canliBildir(false); }, 1050); }, { passive: true });
+  /* yoklama: sınıfımızın canlı dersi açıkken 3 sn'de bir ("Dinleyelim" gecikmesi kısa olsun), değilken 30 sn'de bir; gizli sekmede hiç */
+  setInterval(function () { if (!doc.hidden && (C.ben || simdi() - C.bakis >= 30000)) canliBak(); }, 3000);
+  doc.addEventListener("keydown", perdeTus, true); doc.addEventListener("keypress", perdeTus, true); doc.addEventListener("keyup", perdeTus, true);
+  setInterval(function () { if (C.ben && ondeMi()) canliBildir(true); }, 15000);
+  canliBak();
+}
+
 /* ---------- açılış ---------- */
 function kur() {
   BANKA = bankaOku();
   doc.addEventListener("click", function (e) {
     var el = e.target && e.target.closest ? e.target.closest('.bt-kutu [data-bt="ac"]') : null;
     if (el) ac(parseInt(el.getAttribute("data-bolum"), 10));
+    setTimeout(function () { canliBildir(false); }, 400);          /* sayfalı derslerde bölüm tıklamayla değişir */
   });
   doc.addEventListener("visibilitychange", function () { if (doc.hidden) duraklat(); else surdur(); });
   if (typeof MutationObserver === "function") {
-    new MutationObserver(function () { kartlar(true); if (T) ciz(); }).observe(kok, { attributes: true, attributeFilter: ["lang"] });
+    new MutationObserver(function () { kartlar(true); if (T) ciz(); seritCiz(); perdeCiz(); }).observe(kok, { attributes: true, attributeFilter: ["lang"] });
     if (BANKA) new MutationObserver(kartIste).observe(doc.body, { childList: true, subtree: true });
   }
   kartlar(false);
   window.addEventListener("online", gonder);
   gonder();
+  canliKur();
 }
 if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", kur); else kur();
 
@@ -1033,12 +1164,14 @@ window.BolumTesti = {
   sifirla: function () {
     try { localStorage.removeItem(K_OGR); } catch (e) {}
     var y = yer(); if (y.askida) { delete y.askida; yaz(K_YER, y); }
+    canliDur();
     if (T) kapat(); else kartlar(true);
   },
   ogrenci: function () { return ogrenci(); },
   bekleyen: function () { return kuyruk().length; },
   askida: function () { var a = yer().askida; return Array.isArray(a) ? a.length : 0; },
   gonder: gonder,
+  canli: function () { return { acik: C.acik.slice(), bildiriyor: C.ben, dinle: C.dinle }; },
   surum: 1
 };
 })();

@@ -375,6 +375,17 @@ div.bt-lamba{cursor:default}
   .bt-es{font-size:15px;padding:6px 7px;gap:6px}
   .bt-es .bt-esn{flex-basis:24px;width:24px;height:24px;font-size:13px}
 }
+/* canlı ders şeridi: köşede, kapatılamaz, dokunmayı engellemez */
+.bt-serit{position:fixed;left:8px;bottom:8px;z-index:2147483001;box-sizing:border-box;max-width:min(calc(100vw - 16px),440px);pointer-events:none;display:flex;align-items:center;gap:8px;background:rgba(18,14,36,.94);color:#f6f3ff;border:2px solid #ffc93c;border-radius:12px;padding:6px 10px;font:700 13px/1.3 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;text-align:left;letter-spacing:0;text-transform:none;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.bt-serit i{flex:0 0 10px;width:10px;height:10px;border-radius:50%;background:#ff6f61;box-shadow:0 0 8px #ff6f61}
+.bt-serit span{min-width:0;overflow-wrap:anywhere}
+html.bt-canli .bt-ic{padding-bottom:76px}
+html.bt-canli body{scroll-padding-bottom:60px}
+@media print{.bt-serit{display:none}}
+/* "Dinleyelim" perdesi: koyu, sakin, hareketsiz */
+.bt-dinle{position:fixed;inset:0;z-index:2147483000;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:24px 18px 84px;background:#0d0a1c;color:#f6f3ff;text-align:center;outline:0;overscroll-behavior:contain;touch-action:none;cursor:default}
+.bt-dinle-b{font:900 clamp(30px,7vw,64px)/1.1 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;letter-spacing:-.02em;color:#ffc93c;text-transform:none;overflow-wrap:anywhere}
+.bt-dinle-k{font:600 clamp(15px,2.6vw,20px)/1.4 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;color:#c4bde6;margin-top:14px;text-transform:none}
 @media (max-width:380px){.bt-pano{margin-left:-10px;margin-right:-10px;border-left:0;border-right:0;border-radius:0;padding-left:4px;padding-right:4px}}
 @media (prefers-reduced-motion:reduce){.bt-kart *,.bt-ortu,.bt-ortu *,.bt-ortu *::before,.bt-ortu *::after{animation:none!important;transition:none!important}}
 </style><script>window.BT_AYAR={"url":"","anahtar":""}</script><script type="application/json" id="bt-banka">{"ders":"07","bolumler":[{"no":1,"ad":{"tr":"İlk satırımız: print","en":"Our first line: print"},"sorular":[{"id":"07-1-1","tur":"secmeli","soru":{"tr":"print ne yapar?","en":"What does print do?"},"secenekler":[{"tr":"Ekrana yazar","en":"It writes on the screen"},{"tr":"Kullanıcıya soru sorar","en":"It asks the user a question"},{"tr":"Bilgisayarı kapatır","en":"It turns the computer off"}],"dogru":0,"aciklama":{"tr":"print, parantezin içindekini ekrana yazar.","en":"print writes what is inside the brackets on the screen."}},{"id":"07-1-2","tur":"bosluk","soru":{"tr":"Ekrana HELLO WORLD! yazdıralım.","en":"Let's write HELLO WORLD! on the screen."},"kod":"___(\"HELLO WORLD!\")","secenekler":["print","Print","write"],"dogru":0,"aciklama":{"tr":"Python büyük ve küçük harfi ayırır: doğrusu küçük harfle print.","en":"Python cares about capital letters: the right word is print, in small letters."}},{"id":"07-1-3","tur":"secmeli","soru":{"tr":"print(\"2+3\") ekrana ne yazar?","en":"What does print(\"2+3\") write?"},"secenekler":[{"tr":"2+3","en":"2+3"},{"tr":"5","en":"5"},{"tr":"23","en":"23"},{"tr":"Hata verir","en":"An error"}],"dogru":0,"aciklama":{"tr":"Tırnak içindeki yazıdır; Python onu olduğu gibi yazar.","en":"Inside quotes it is text; Python writes it as it is."}},{"id":"07-1-4","tur":"sayi","soru":{"tr":"print(2+3) ekrana hangi sayıyı yazar?","en":"Which number does print(2+3) write?"},"dogru":5,"aciklama":{"tr":"Tırnak yoksa Python önce hesaplar: 2+3 = 5.","en":"Without quotes Python calculates first: 2+3 = 5."}},{"id":"07-1-5","tur":"dy","soru":{"tr":"Print(\"ACI\") ve print(\"ACI\") Python için aynıdır.","en":"Print(\"ACI\") and print(\"ACI\") are the same for Python."},"dogru":false,"aciklama":{"tr":"Python büyük ve küçük harfi ayırır. Print bir NameError verir.","en":"Python cares about capital letters. Print gives a NameError."}},{"id":"07-1-6","tur":"secmeli","soru":{"tr":"print(\"ACI\", 7) ekrana ne yazar?","en":"What does print(\"ACI\", 7) write?"},"secenekler":[{"tr":"ACI 7","en":"ACI 7"},{"tr":"ACI7","en":"ACI7"},{"tr":"ACI, 7","en":"ACI, 7"},{"tr":"Hata verir","en":"An error"}],"dogru":0,"aciklama":{"tr":"Virgülle ayrılan değerler aralarında bir boşlukla yazılır.","en":"Values with a comma between them are written with a space between them."}}]},{"no":2,"ad":{"tr":"Değişkenler: adı olan kutular","en":"Variables: boxes with a name"},"sorular":[{"id":"07-2-1","tur":"secmeli","soru":{"tr":"Değişken nedir?","en":"What is a variable?"},"secenekler":[{"tr":"Bellekte adı olan bir kutu","en":"A box in memory with a name"},{"tr":"Bir hata türü","en":"A kind of error"},{"tr":"Ekrandaki bir düğme","en":"A button on the screen"}],"dogru":0,"aciklama":{"tr":"Değişken bir değer saklar; ona adıyla ulaşırız.","en":"A variable keeps a value; we reach it by its name."}},{"id":"07-2-2","tur":"secmeli","soru":{"tr":"students=890 satırında 890 değerinin türü nedir?","en":"In students=890, what is the type of 890?"},"secenekler":[{"tr":"int","en":"int"},{"tr":"float","en":"float"},{"tr":"str","en":"str"},{"tr":"bool","en":"bool"}],"dogru":0,"aciklama":{"tr":"890 bir tam sayıdır: int.","en":"890 is a whole number: int."}},{"id":"07-2-3","tur":"secmeli","soru":{"tr":"weather=32.3 satırında 32.3 değerinin türü nedir?","en":"In weather=32.3, what is the type of 32.3?"},"secenekler":[{"tr":"float","en":"float"},{"tr":"int","en":"int"},{"tr":"str","en":"str"},{"tr":"bool","en":"bool"}],"dogru":0,"aciklama":{"tr":"32.3 ondalık bir sayıdır: float.","en":"32.3 is a decimal number: float."}},{"id":"07-2-4","tur":"secmeli","soru":{"tr":"user=\"aci\" satırından sonra print(\"user\") ekrana ne yazar?","en":"After user=\"aci\", what does print(\"user\") write?"},"secenekler":[{"tr":"user","en":"user"},{"tr":"aci","en":"aci"},{"tr":"\"aci\"","en":"\"aci\""},{"tr":"Hata verir","en":"An error"}],"dogru":0,"aciklama":{"tr":"Tırnak içindeki \"user\" bir yazıdır, kutu değildir.","en":"\"user\" in quotes is text, not the box."}},{"id":"07-2-5","tur":"bosluk","soru":{"tr":"weather kutusundaki değerin türünü yazdıralım.","en":"Let's print the type of the value in the weather box."},"kod":"weather=32.3\nprint(___(weather))","secenekler":["type","int","str"],"dogru":0,"aciklama":{"tr":"type(...) bir değerin türünü söyler.","en":"type(...) tells us the type of a value."}},{"id":"07-2-6","tur":"sayi","soru":{"tr":"score=0, sonra iki kez score=score+10. score kutusunda hangi sayı var?","en":"score=0, then score=score+10 two times. Which number is in the score box?"},"dogru":20,"aciklama":{"tr":"Her satır kutudaki değere 10 ekler: 0, 10, 20.","en":"Each line adds 10 to the value in the box: 0, 10, 20."}}]},{"no":3,"ad":{"tr":"input: program bize soruyor","en":"input: the program asks us"},"sorular":[{"id":"07-3-1","tur":"secmeli","soru":{"tr":"input ne yapar?","en":"What does input do?"},"secenekler":[{"tr":"Soru sorar ve cevabımızı alır","en":"It asks a question and takes our answer"},{"tr":"Ekrana yazar","en":"It writes on the screen"},{"tr":"Bir satırı tekrar eder","en":"It repeats a line"}],"dogru":0,"aciklama":{"tr":"input giriştir: program bekler, biz cevap yazarız.","en":"input is input: the program waits and we type an answer."}},{"id":"07-3-2","tur":"dy","soru":{"tr":"input, klavyeden 5 yazsak bile cevabı yazı (str) olarak verir.","en":"input gives the answer as text (str), even when we type 5."},"dogru":true,"aciklama":{"tr":"input her zaman yazı verir. Sayı için int(input(...)) yazarız.","en":"input always gives text. For a number we write int(input(...))."}},{"id":"07-3-3","tur":"secmeli","soru":{"tr":"print(\"5\"+\"5\") ekrana ne yazar?","en":"What does print(\"5\"+\"5\") write?"},"secenekler":[{"tr":"55","en":"55"},{"tr":"10","en":"10"},{"tr":"5+5","en":"5+5"},{"tr":"Hata verir","en":"An error"}],"dogru":0,"aciklama":{"tr":"İki yazı yan yana konur: 55.","en":"Two texts are put side by side: 55."}},{"id":"07-3-4","tur":"sayi","soru":{"tr":"print(int(\"5\")+int(\"5\")) ekrana hangi sayıyı yazar?","en":"Which number does print(int(\"5\")+int(\"5\")) write?"},"dogru":10,"aciklama":{"tr":"int yazıyı sayıya çevirir; + artık toplar.","en":"int turns the text into a number; now + adds."}},{"id":"07-3-5","tur":"bosluk","soru":{"tr":"Klavyeden 7 yazıyoruz. Ekranda 8 görmek istiyoruz.","en":"We type 7. We want to see 8 on the screen."},"kod":"number=___(input(\"number=\"))\nprint(number+1)","secenekler":["int","str","print"],"dogru":0,"aciklama":{"tr":"int(...) yazıyı tam sayıya çevirir; 7+1 = 8.","en":"int(...) turns the text into a whole number; 7+1 = 8."}},{"id":"07-3-6","tur":"secmeli","soru":{"tr":"print(\"5\"*3) ekrana ne yazar?","en":"What does print(\"5\"*3) write?"},"secenekler":[{"tr":"555","en":"555"},{"tr":"15","en":"15"},{"tr":"5*3","en":"5*3"},{"tr":"Hata verir","en":"An error"}],"dogru":0,"aciklama":{"tr":"Yazı * sayı, yazıyı o kadar kez yan yana koyar.","en":"Text * number puts the text side by side that many times."}}]},{"no":4,"ad":{"tr":"if: program karar veriyor","en":"if: the program decides"},"sorular":[{"id":"07-4-1","tur":"secmeli","soru":{"tr":"Hangi işaret \"eşit mi?\" diye sorar?","en":"Which sign asks \"are they equal?\""},"secenekler":[{"tr":"==","en":"=="},{"tr":"=","en":"="},{"tr":"!=","en":"!="},{"tr":"\u003c=","en":"\u003c="}],"dogru":0,"aciklama":{"tr":"== soru sorar. Tek = bir kutuya değer koyar.","en":"== asks. One = puts a value into a box."}},{"id":"07-4-2","tur":"bosluk","soru":{"tr":"Program Welcome APP! yazsın.","en":"The program should write Welcome APP!"},"kod":"user=\"aci\"\nif user ___ \"aci\":\n    print(\"Welcome APP!\")\nelse:\n    print(\"Try Again!\")","secenekler":["==","!=","="],"dogru":0,"aciklama":{"tr":"== \"eşit mi?\" diye sorar; user gerçekten \"aci\".","en":"== asks \"are they equal?\"; user really is \"aci\"."}},{"id":"07-4-3","tur":"secmeli","soru":{"tr":"weather=3. if weather\u003c5: snow day, elif weather\u003c15: Rainy Day, else: Sunny Day. Ekrana ne yazar?","en":"weather=3. if weather\u003c5: snow day, elif weather\u003c15: Rainy Day, else: Sunny Day. What is written?"},"secenekler":[{"tr":"snow day","en":"snow day"},{"tr":"Rainy Day","en":"Rainy Day"},{"tr":"snow day ve Rainy Day","en":"snow day and Rainy Day"},{"tr":"Sunny Day","en":"Sunny Day"}],"dogru":0,"aciklama":{"tr":"Python koşulu doğru olan ilk bloğu çalıştırır, gerisini atlar.","en":"Python runs the first block whose condition is true and skips the rest."}},{"id":"07-4-4","tur":"secmeli","soru":{"tr":"Aynı programda weather=20 olursa ekrana ne yazar?","en":"In the same program, what is written when weather=20?"},"secenekler":[{"tr":"Sunny Day","en":"Sunny Day"},{"tr":"Rainy Day","en":"Rainy Day"},{"tr":"snow day","en":"snow day"},{"tr":"Hata verir","en":"An error"}],"dogru":0,"aciklama":{"tr":"20, 5'ten de 15'ten de küçük değil; else çalışır.","en":"20 is not smaller than 5 or 15; else runs."}},{"id":"07-4-5","tur":"dy","soru":{"tr":"and kullanınca iki koşulun ikisi de doğru olmalıdır.","en":"With and, both conditions must be true."},"dogru":true,"aciklama":{"tr":"user==\"aci\" and password==\"12345\": ikisi de doğruysa içeri gireriz.","en":"user==\"aci\" and password==\"12345\": we get in only when both are true."}},{"id":"07-4-6","tur":"secmeli","soru":{"tr":"if satırına ait satırlar nasıl başlar?","en":"How do the lines that belong to an if line start?"},"secenekler":[{"tr":"4 boşlukla (girinti)","en":"With 4 spaces (indentation)"},{"tr":"Büyük harfle","en":"With a capital letter"},{"tr":"Tırnak işaretiyle","en":"With a quote"}],"dogru":0,"aciklama":{"tr":"Python bir satırın if bloğuna ait olduğunu girintiden anlar.","en":"Python knows from the indentation that a line belongs to the if block."}}]},{"no":5,"ad":{"tr":"for: tekrar ettiriyoruz","en":"for: we repeat"},"sorular":[{"id":"07-5-1","tur":"bosluk","soru":{"tr":"Ekrana 3 kez ACI yazdıralım.","en":"Let's write ACI on the screen 3 times."},"kod":"for x in ___(3):\n    print(\"ACI\")","secenekler":["range","print","int"],"dogru":0,"aciklama":{"tr":"range(3) üç tur sayar: 0, 1, 2.","en":"range(3) counts three turns: 0, 1, 2."}},{"id":"07-5-2","tur":"secmeli","soru":{"tr":"for x in range(3): print(x) ekrana hangi sayıları yazar?","en":"Which numbers does for x in range(3): print(x) write?"},"secenekler":[{"tr":"0 1 2","en":"0 1 2"},{"tr":"1 2 3","en":"1 2 3"},{"tr":"0 1 2 3","en":"0 1 2 3"},{"tr":"3 3 3","en":"3 3 3"}],"dogru":0,"aciklama":{"tr":"Saymaya 0'dan başlarız; 3 dahil değildir.","en":"Counting starts at 0; 3 is not included."}},{"id":"07-5-3","tur":"sayi","soru":{"tr":"for x in range(5): print(\"ACI\") ekrana kaç kez ACI yazar?","en":"How many times does for x in range(5): print(\"ACI\") write ACI?"},"dogru":5,"aciklama":{"tr":"range(5) beş tur sayar: 0, 1, 2, 3, 4.","en":"range(5) counts five turns: 0, 1, 2, 3, 4."}},{"id":"07-5-4","tur":"secmeli","soru":{"tr":"range(80,100,5) hangi sayıları sayar?","en":"Which numbers does range(80,100,5) count?"},"secenekler":[{"tr":"80 85 90 95","en":"80 85 90 95"},{"tr":"80 85 90 95 100","en":"80 85 90 95 100"},{"tr":"80 100 5","en":"80 100 5"},{"tr":"85 90 95 100","en":"85 90 95 100"}],"dogru":0,"aciklama":{"tr":"80'den başlar, 5'er atlar; bitiş sayısı 100 dahil değildir.","en":"It starts at 80 and jumps by 5; the stop number 100 is not included."}},{"id":"07-5-5","tur":"secmeli","soru":{"tr":"break bir döngünün içinde ne yapar?","en":"What does break do inside a loop?"},"secenekler":[{"tr":"Döngüyü bitirir","en":"It ends the loop"},{"tr":"Döngüyü baştan başlatır","en":"It starts the loop again"},{"tr":"Ekrana yazar","en":"It writes on the screen"}],"dogru":0,"aciklama":{"tr":"Giriş programı, break sayesinde Welcome APP'ten sonra sormayı bırakır.","en":"With break the login program stops asking after Welcome APP."}},{"id":"07-5-6","tur":"secmeli","soru":{"tr":"Giriş programında range(3) var. Son denemede x kaçtır?","en":"The login program has range(3). What is x in the last try?"},"secenekler":[{"tr":"2","en":"2"},{"tr":"3","en":"3"},{"tr":"1","en":"1"},{"tr":"0","en":"0"}],"dogru":0,"aciklama":{"tr":"range(3) 0, 1, 2 diye sayar; son deneme x==2'dir.","en":"range(3) counts 0, 1, 2; the last try is x==2."}}]}]}</script><script>/* Bölüm sonu testi motoru (ACI dersleri). Yayın betiği bu dosyayı her dersin </head>'inden önce satır içine koyar.
@@ -649,7 +660,7 @@ function kapat() {
   kartlar(true);
   try { if (oncekiOdak && doc.contains(oncekiOdak)) oncekiOdak.focus(); } catch (e) {}
 }
-function baslik() { return T.b ? t("Part " + T.b.no + " quiz", "Bölüm " + T.b.no + " testi") : t("End-of-lesson quiz", "Ders sonu testi"); }
+function baslik() { return T.b ? t("Part " + T.b.no + " quiz", "Bölüm " + T.b.no + " testi") : T.canli ? t("Live lesson", "Canlı ders") : t("End-of-lesson quiz", "Ders sonu testi"); }
 function ustHTML() {
   return '<div class="bt-ust"><div class="bt-marka">' + esc(baslik()) + (T.b && L(T.b.ad) ? ' <span>· ' + esc(L(T.b.ad)) + '</span>' : '') + '</div>' +
     '<button type="button" class="bt-key" data-bt="kapat" aria-label="' + t("Close", "Kapat") + '">✕</button></div>';
@@ -769,11 +780,11 @@ function hazirHTML() {
 }
 function kimlikHTML() {
   var o = ogrenci() || {}, a = T.kAd != null ? T.kAd : (o.ad || ""), s = T.kSinif != null ? T.kSinif : (o.sinif || "");
-  return '<div class="bt-pan"><div class="bt-h">' + (T.askida ? t("One more step", "Bir adım kaldı") : t("Who is playing?", "Kim oynuyor?")) + '</div><p class="bt-p">' + (T.askida ? t("Let's write our class to send the result to our teacher.", "Öğretmenine göndermek için sınıfını yazalım.") : t("We write our name and class once. Our teacher sees the result with this name.", "Adımızı ve sınıfımızı bir kez yazıyoruz. Öğretmenimiz sonucu bu adla görür.")) + '</p>' +
+  return '<div class="bt-pan"><div class="bt-h">' + (T.canli ? t("The live lesson has started", "Canlı ders başladı") : T.askida ? t("One more step", "Bir adım kaldı") : t("Who is playing?", "Kim oynuyor?")) + '</div><p class="bt-p">' + (T.canli ? t("Live lesson has started: let's write our name and class. During the live lesson our teacher sees if this page is open in front.", "Canlı ders başladı: adımızı ve sınıfımızı yazalım. Canlı derste öğretmenimiz bu sayfanın önde açık olup olmadığını görür.") : T.askida ? t("Let's write our class to send the result to our teacher.", "Öğretmenine göndermek için sınıfını yazalım.") : t("We write our name and class once. Our teacher sees the result with this name.", "Adımızı ve sınıfımızı bir kez yazıyoruz. Öğretmenimiz sonucu bu adla görür.")) + '</p>' +
     '<div class="bt-form"><label class="bt-lab">' + t("Name and surname", "Ad Soyad") + '<input class="bt-in" data-bt-in="ad" type="text" maxlength="60" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="' + t("Ali Yılmaz", "Ali Yılmaz") + '" value="' + esc(a) + '"></label>' +
     '<label class="bt-lab">' + t("Class", "Sınıf") + '<input class="bt-in bt-kisa" data-bt-in="sinif" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="9-A" value="' + esc(s) + '"></label></div>' +
     '<div class="bt-uyari" role="alert">' + esc(T.uyari || "") + '</div>' +
-    '<div class="bt-satir"><button type="button" class="bt-key bt-go bt-big" data-bt="kimlik-tamam">' + t("Continue", "Devam") + '</button>' + (T.askida ? '<button type="button" class="bt-key" data-bt="kapat">' + t("Later", "Sonra") + '</button>' : ogrenci() ? '<button type="button" class="bt-key" data-bt="kimlik-vazgec">' + t("Cancel", "Vazgeç") + '</button>' : "") + '</div></div>';
+    '<div class="bt-satir"><button type="button" class="bt-key bt-go bt-big" data-bt="kimlik-tamam">' + t("Continue", "Devam") + '</button>' + (T.askida || T.canli ? '<button type="button" class="bt-key" data-bt="kapat">' + t("Later", "Sonra") + '</button>' : ogrenci() ? '<button type="button" class="bt-key" data-bt="kimlik-vazgec">' + t("Cancel", "Vazgeç") + '</button>' : "") + '</div></div>';
 }
 function durumHTML() {
   var s = T.sonuc;
@@ -844,7 +855,7 @@ function basSaat() {
 function duraklat() { if (T && T.faz === "soru" && !T.durdu) T.durdu = simdi(); }
 function surdur() {
   if (!T || !T.durdu) return;
-  if (T.cikSor || doc.hidden) return;
+  if (T.cikSor || doc.hidden || C.dinle) return;
   var f = simdi() - T.durdu; T.t0 += f; T.bitis += f; T.durdu = 0;
 }
 
@@ -918,6 +929,8 @@ function kimlikTamam() {
   yaz(K_OGR, { ad: ad, sinif: sinif });
   var giden = askidaGonder();
   T.uyari = ""; T.kAd = null; T.kSinif = null;
+  canliKimlik();
+  if (T.canli) return kapat();
   if (T.askida) {
     T.faz = "gitti"; T.sonuc = giden;
     dinleyen = function () { if (!T || T.faz !== "gitti" || !ortu) return; var k = ortu.querySelector("[data-bt-durumkutu]"); if (k) k.innerHTML = durumHTML(); };
@@ -986,21 +999,139 @@ function tus(e) {
   }
 }
 
+/* ---------- canlı ders: yalnız öğretmen kendi sınıfımız için canlı dersi başlattıysa durum bildirilir ----------
+   Yoklama (30 sn): rpc/canli_dersler → açık sınıf kodları; öğrenci bilgisi gitmez.
+   Bildirim: rpc/durum_bildir(cihaz, ad, sınıf, ders, bölüm, önde). Önde = sayfa görünür ve odakta.
+   Önde değilken kalp atışı gönderilmez (tarayıcı arka sekmenin zamanlayıcısını zaten yavaşlatır; aynı tarayıcıdaki iki ders sekmesi de birbirini ezmez). */
+var C = { acik: [], ben: false, son: null, bakis: 0, bakiyor: false, sorulan: 0, serit: null, kaydirma: 0, dinle: false, dinleOk: 0, perde: null, perdeOdak: null };
+function rpc(ad, govde, kapanis) {
+  var a = ayar(); if (!a) return Promise.resolve(undefined);
+  var h = { apikey: a.anahtar, "Content-Type": "application/json" };
+  if (/^eyJ/.test(a.anahtar)) h.Authorization = "Bearer " + a.anahtar;
+  var ac = !kapanis && typeof AbortController === "function" ? new AbortController() : null, z = ac ? setTimeout(function () { ac.abort(); }, 8000) : null;
+  var o = { method: "POST", headers: h, body: JSON.stringify(govde || {}), cache: "no-store" };
+  if (kapanis) o.keepalive = true;
+  if (ac) o.signal = ac.signal;
+  try {
+    return fetch(a.url + "/rest/v1/rpc/" + ad, o).then(function (y) { clearTimeout(z); return y.ok ? y.json().catch(function () { return undefined; }) : undefined; }, function () { clearTimeout(z); return undefined; });
+  } catch (e) { return Promise.resolve(undefined); }
+}
+function ondeMi() { return doc.visibilityState === "visible" && (typeof doc.hasFocus !== "function" || doc.hasFocus()); }
+/* hangi bölümdeyiz: henüz yukarıda kalmamış ilk görünür yer tutucunun numarası; hepsi yukarıdaysa bir sonraki; bilinmiyorsa 0 */
+function bolumSimdi() {
+  if (T && T.b) return Math.min(20, T.b.no);
+  var ks = doc.querySelectorAll(".bt-kutu[data-bolum]"), i, n, son = 0, gorunen = false, r;
+  for (i = 0; i < ks.length; i++) {
+    n = parseInt(ks[i].getAttribute("data-bolum"), 10); if (!(n >= 1)) continue;
+    r = ks[i].getBoundingClientRect(); if (!r.width && !r.height) continue;            /* gizli sayfadaki ya da boş kutu */
+    gorunen = true; if (n > son) son = n;
+    if (r.bottom >= 0) return Math.min(20, n);
+  }
+  return gorunen ? Math.min(20, son + 1) : 0;
+}
+function seritCiz() {
+  if (!doc.body) return;
+  if (!C.ben) { if (C.serit && C.serit.parentNode) C.serit.parentNode.removeChild(C.serit); kok.classList.remove("bt-canli"); return; }
+  if (!C.serit) { C.serit = doc.createElement("div"); C.serit.className = "bt-serit"; C.serit.setAttribute("role", "status"); }
+  var m = t("Live lesson: our teacher sees if this page is open", "Canlı ders: öğretmenimiz bu sayfanın açık olup olmadığını görür");
+  if (C.serit.getAttribute("data-m") !== m) { C.serit.setAttribute("data-m", m); C.serit.innerHTML = '<i></i><span>' + esc(m) + '</span>'; }
+  if (C.serit.parentNode !== doc.body) doc.body.appendChild(C.serit);
+  kok.classList.add("bt-canli");
+}
+function canliDur() { dinleAyarla(false); if (!C.ben) return; C.ben = false; C.son = null; seritCiz(); }
+/* "Dinleyelim": öğretmen açınca sayfanın üstüne sakin, koyu bir perde gelir. Kapatılamaz; sayfa silinmez, perde kalkınca kalınan yerden devam edilir. */
+function perdeCiz() {
+  if (!C.perde) return;
+  C.perde.innerHTML = '<div class="bt-dinle-ic"><div class="bt-dinle-b">' + t("Let's listen to our teacher", "Öğretmenimizi dinliyoruz") + '</div><div class="bt-dinle-k">' + t("The page opens when our teacher lets go.", "Öğretmenimiz bırakınca sayfa açılır.") + '</div></div>';
+}
+function perdeTus(e) { if (C.dinle) { e.stopPropagation(); if (!e.metaKey && !e.ctrlKey && !e.altKey) e.preventDefault(); } }
+function dinleAyarla(ac) {
+  ac = !!ac;
+  if (ac === C.dinle || !doc.body) return;
+  C.dinle = ac;
+  if (ac) {
+    duraklat();                                                   /* test ortasındaysak süre durur */
+    if (!C.perde) { C.perde = doc.createElement("div"); C.perde.className = "bt-dinle"; C.perde.setAttribute("role", "alertdialog"); C.perde.setAttribute("aria-live", "assertive"); C.perde.setAttribute("tabindex", "-1"); }
+    perdeCiz(); C.perdeOdak = doc.activeElement;
+    doc.body.appendChild(C.perde);
+    try { C.perde.focus({ preventScroll: true }); } catch (e) {}
+  } else {
+    if (C.perde && C.perde.parentNode) C.perde.parentNode.removeChild(C.perde);
+    try { if (C.perdeOdak && doc.contains(C.perdeOdak)) C.perdeOdak.focus({ preventScroll: true }); } catch (e2) {}
+    C.perdeOdak = null;
+    surdur();
+  }
+}
+function canliBildir(zorla, kapanis) {
+  if (!C.ben) return;
+  var o = ogrenci(), ders = dersNo(); if (!o || !ders) return canliDur();
+  var onde = kapanis ? false : ondeMi(), bolum = bolumSimdi();
+  if (!zorla && C.son && C.son.onde === onde && C.son.bolum === bolum) return;
+  C.son = { onde: onde, bolum: bolum };
+  rpc("durum_bildir", { p_cihaz: String(yer().cihaz).slice(0, 40), p_ad: o.ad, p_sinif: o.sinif, p_ders: ders, p_bolum: bolum, p_onde: onde }, kapanis).then(function (r) {
+    if (r === false) canliDur();                                  /* sınıfımızın canlı dersi bitmiş */
+  });
+}
+function canliSor() {
+  if (T || !doc.body) return;
+  oncekiOdak = doc.activeElement;
+  T = { b: null, faz: "kimlik", uyari: "", canli: true };
+  ortuKur(); ciz(true);
+}
+function canliBak() {
+  if (!ayar() || C.bakiyor) return;
+  C.bakis = simdi(); C.bakiyor = true;
+  rpc("canli_dersler", {}).then(function (liste) {
+    C.bakiyor = false;
+    if (!Array.isArray(liste)) {                                  /* ağ hatası: eldeki durum kalır; perde 20 sn'den uzun teyitsiz kalmaz */
+      if (C.dinle && simdi() - C.dinleOk > 20000) dinleAyarla(false);
+      return;
+    }
+    var o = ogrenci(), benim = null;
+    C.acik = [];
+    liste.forEach(function (x) { if (x && typeof x.sinif === "string") { C.acik.push(x.sinif); if (o && x.sinif === o.sinif) benim = x; } });
+    if (benim) {
+      if (!C.ben) { C.ben = true; C.son = null; seritCiz(); canliBildir(true); }
+      if (benim.dinle === true) C.dinleOk = simdi();
+      dinleAyarla(benim.dinle === true);
+      return;
+    }
+    canliDur();
+    if (!o && C.acik.length && !T && C.sorulan < 3) { C.sorulan++; canliSor(); }
+  });
+}
+function canliKimlik() { C.ben && canliDur(); canliBak(); }      /* kimlik girildi ya da değişti: sınıfımız açık mı, yeniden bak */
+function canliKur() {
+  if (!ayar()) return;
+  function degisti() { canliBildir(false); if (!doc.hidden && simdi() - C.bakis >= (C.ben ? 2500 : 30000)) canliBak(); }
+  doc.addEventListener("visibilitychange", degisti);
+  window.addEventListener("blur", degisti); window.addEventListener("focus", degisti);
+  window.addEventListener("pagehide", function () { canliBildir(true, true); });
+  window.addEventListener("scroll", function () { var z = simdi(); if (z - C.kaydirma < 1000) return; C.kaydirma = z; setTimeout(function () { canliBildir(false); }, 1050); }, { passive: true });
+  /* yoklama: sınıfımızın canlı dersi açıkken 3 sn'de bir ("Dinleyelim" gecikmesi kısa olsun), değilken 30 sn'de bir; gizli sekmede hiç */
+  setInterval(function () { if (!doc.hidden && (C.ben || simdi() - C.bakis >= 30000)) canliBak(); }, 3000);
+  doc.addEventListener("keydown", perdeTus, true); doc.addEventListener("keypress", perdeTus, true); doc.addEventListener("keyup", perdeTus, true);
+  setInterval(function () { if (C.ben && ondeMi()) canliBildir(true); }, 15000);
+  canliBak();
+}
+
 /* ---------- açılış ---------- */
 function kur() {
   BANKA = bankaOku();
   doc.addEventListener("click", function (e) {
     var el = e.target && e.target.closest ? e.target.closest('.bt-kutu [data-bt="ac"]') : null;
     if (el) ac(parseInt(el.getAttribute("data-bolum"), 10));
+    setTimeout(function () { canliBildir(false); }, 400);          /* sayfalı derslerde bölüm tıklamayla değişir */
   });
   doc.addEventListener("visibilitychange", function () { if (doc.hidden) duraklat(); else surdur(); });
   if (typeof MutationObserver === "function") {
-    new MutationObserver(function () { kartlar(true); if (T) ciz(); }).observe(kok, { attributes: true, attributeFilter: ["lang"] });
+    new MutationObserver(function () { kartlar(true); if (T) ciz(); seritCiz(); perdeCiz(); }).observe(kok, { attributes: true, attributeFilter: ["lang"] });
     if (BANKA) new MutationObserver(kartIste).observe(doc.body, { childList: true, subtree: true });
   }
   kartlar(false);
   window.addEventListener("online", gonder);
   gonder();
+  canliKur();
 }
 if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", kur); else kur();
 
@@ -1028,12 +1159,14 @@ window.BolumTesti = {
   sifirla: function () {
     try { localStorage.removeItem(K_OGR); } catch (e) {}
     var y = yer(); if (y.askida) { delete y.askida; yaz(K_YER, y); }
+    canliDur();
     if (T) kapat(); else kartlar(true);
   },
   ogrenci: function () { return ogrenci(); },
   bekleyen: function () { return kuyruk().length; },
   askida: function () { var a = yer().askida; return Array.isArray(a) ? a.length : 0; },
   gonder: gonder,
+  canli: function () { return { acik: C.acik.slice(), bildiriyor: C.ben, dinle: C.dinle }; },
   surum: 1
 };
 })();

@@ -356,6 +356,17 @@ div.bt-lamba{cursor:default}
   .bt-es{font-size:15px;padding:6px 7px;gap:6px}
   .bt-es .bt-esn{flex-basis:24px;width:24px;height:24px;font-size:13px}
 }
+/* canlı ders şeridi: köşede, kapatılamaz, dokunmayı engellemez */
+.bt-serit{position:fixed;left:8px;bottom:8px;z-index:2147483001;box-sizing:border-box;max-width:min(calc(100vw - 16px),440px);pointer-events:none;display:flex;align-items:center;gap:8px;background:rgba(18,14,36,.94);color:#f6f3ff;border:2px solid #ffc93c;border-radius:12px;padding:6px 10px;font:700 13px/1.3 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;text-align:left;letter-spacing:0;text-transform:none;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.bt-serit i{flex:0 0 10px;width:10px;height:10px;border-radius:50%;background:#ff6f61;box-shadow:0 0 8px #ff6f61}
+.bt-serit span{min-width:0;overflow-wrap:anywhere}
+html.bt-canli .bt-ic{padding-bottom:76px}
+html.bt-canli body{scroll-padding-bottom:60px}
+@media print{.bt-serit{display:none}}
+/* "Dinleyelim" perdesi: koyu, sakin, hareketsiz */
+.bt-dinle{position:fixed;inset:0;z-index:2147483000;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:24px 18px 84px;background:#0d0a1c;color:#f6f3ff;text-align:center;outline:0;overscroll-behavior:contain;touch-action:none;cursor:default}
+.bt-dinle-b{font:900 clamp(30px,7vw,64px)/1.1 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;letter-spacing:-.02em;color:#ffc93c;text-transform:none;overflow-wrap:anywhere}
+.bt-dinle-k{font:600 clamp(15px,2.6vw,20px)/1.4 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;color:#c4bde6;margin-top:14px;text-transform:none}
 @media (max-width:380px){.bt-pano{margin-left:-10px;margin-right:-10px;border-left:0;border-right:0;border-radius:0;padding-left:4px;padding-right:4px}}
 @media (prefers-reduced-motion:reduce){.bt-kart *,.bt-ortu,.bt-ortu *,.bt-ortu *::before,.bt-ortu *::after{animation:none!important;transition:none!important}}
 </style><script>window.BT_AYAR={"url":"","anahtar":""}</script><script type="application/json" id="bt-banka">{"ders":"08","bolumler":[{"no":1,"ad":{"tr":"Kural mı, örnek mi?","en":"Rule or example?"},"sorular":[{"id":"08-1-1","tur":"secmeli","soru":{"tr":"Hesap makinesi 2 + 3 işlemini nasıl yapar?","en":"How does a calculator do 2 + 3?"},"secenekler":[{"tr":"Yazılmış kuralı uygular","en":"It follows a written rule"},{"tr":"Cevabı tahmin eder","en":"It guesses the answer"},{"tr":"Eski örneklere bakar","en":"It looks at old examples"}],"dogru":0,"aciklama":{"tr":"Kuralı programcı yazar, bilgisayar uygular; 2 + 3 her zaman 5 eder.","en":"A programmer writes the rule and the computer follows it; 2 + 3 is always 5."}},{"id":"08-1-2","tur":"dy","soru":{"tr":"“3. sütun baştan sona dolu” kuralı bütün 1'leri doğru tanıdı.","en":"The rule “column 3 is full from top to bottom” recognised every 1."},"dogru":false,"aciklama":{"tr":"Eğik ya da yana kaymış 1'lerde yanıldı.","en":"It was wrong for a slanted 1 and for a 1 in another column."}},{"id":"08-1-3","tur":"secmeli","soru":{"tr":"Dört kuralı denedik. Kaç tanesi dokuz çizimin hepsini doğru ayırdı?","en":"We tried four rules. How many of them sorted all nine drawings correctly?"},"secenekler":[{"tr":"Dördü de","en":"All four"},{"tr":"Yalnız biri","en":"Only one"},{"tr":"Hiçbiri","en":"None"}],"dogru":2,"aciklama":{"tr":"Her kural bazı çizimlerde yanıldı.","en":"Every rule was wrong for some drawings."}},{"id":"08-1-4","tur":"secmeli","soru":{"tr":"Kural yazmak yerine programa ne gösteririz?","en":"We do not write rules. What do we show the program?"},"secenekler":[{"tr":"Çok sayıda örnek","en":"Many examples"},{"tr":"Daha uzun bir kural","en":"A longer rule"},{"tr":"Boş bir ekran","en":"An empty screen"}],"dogru":0,"aciklama":{"tr":"Program kalıbı örneklerden kendisi bulur.","en":"The program finds the pattern in the examples itself."}},{"id":"08-1-5","tur":"dy","soru":{"tr":"Programın örneklerden kalıp bulmasına makine öğrenmesi denir.","en":"When a program finds patterns in examples, this is called machine learning."},"dogru":true,"aciklama":{"tr":"Bugün yapay zekâ dediğimiz programların çoğu böyle çalışır.","en":"Most of the programs we call AI today work this way."}}]},{"no":2,"ad":{"tr":"Makineye öğretiyoruz","en":"We teach the machine"},"sorular":[{"id":"08-2-1","tur":"secmeli","soru":{"tr":"Etiket nedir?","en":"What is a label?"},"secenekler":[{"tr":"Çizimin rengi","en":"The colour of the drawing"},{"tr":"Örneğin üstüne yazdığımız ad","en":"The name we write on an example"},{"tr":"Modelin parolası","en":"The model's password"}],"dogru":1,"aciklama":{"tr":"“Bu bir 1” ya da “bu bir 0” birer etikettir.","en":"“This is a 1” and “this is a 0” are labels."}},{"id":"08-2-2","tur":"eslestir","soru":{"tr":"Her kelimeyi anlamıyla eşleştirelim.","en":"Let's match each word with its meaning."},"ciftler":[[{"tr":"veri","en":"data"},{"tr":"etiketli örneklerin hepsi","en":"all the examples with labels"}],[{"tr":"model","en":"model"},{"tr":"kalıbı bulan program","en":"the program that finds the pattern"}],[{"tr":"eğitim","en":"training"},{"tr":"modele örnek gösterme işi","en":"showing examples to the model"}],[{"tr":"etiket","en":"label"},{"tr":"örneğin üstündeki ad","en":"the name on an example"}]],"aciklama":{"tr":"Etiketli örnekler veridir; modeli bu veriyle eğitiriz.","en":"Examples with labels are data; we train the model with this data."}},{"id":"08-2-3","tur":"secmeli","soru":{"tr":"Modelimiz iki çizimi nasıl karşılaştırdı?","en":"How did our model compare two drawings?"},"secenekler":[{"tr":"Çizimlere bir insan gibi baktı","en":"It looked at them like a person"},{"tr":"Kareleri tek tek karşılaştırıp farklı olanları saydı","en":"It compared the squares one by one and counted the different ones"},{"tr":"İnternetten baktı","en":"It looked on the internet"}],"dogru":1,"aciklama":{"tr":"Farkı en az olan örnek, en çok benzeyen örnektir.","en":"The example with the fewest different squares is the most similar one."}},{"id":"08-2-4","tur":"secmeli","soru":{"tr":"Yeni çizime en çok benzeyen örneğin etiketi 0. Model ne der?","en":"The example closest to the new drawing has the label 0. What does the model say?"},"secenekler":[{"tr":"0","en":"0"},{"tr":"1","en":"1"},{"tr":"Hiçbir şey demez","en":"It says nothing"}],"dogru":0,"aciklama":{"tr":"Model en çok benzeyen örneğin etiketini söyler.","en":"The model says the label of the most similar example."}},{"id":"08-2-5","tur":"dy","soru":{"tr":"Model çizimimizi bir insan gibi anladı.","en":"The model understood our drawing like a person."},"dogru":false,"aciklama":{"tr":"Yalnız kareleri karşılaştırdı ve en çok benzeyen örneği buldu.","en":"It only compared squares and found the most similar example."}},{"id":"08-2-6","tur":"dy","soru":{"tr":"Çizimlerimiz internete gönderildi.","en":"Our drawings were sent to the internet."},"dogru":false,"aciklama":{"tr":"Model tarayıcının içinde çalıştı; çizimler hiçbir yere gitmedi.","en":"The model worked inside the browser; the drawings were not sent anywhere."}}]},{"no":3,"ad":{"tr":"Veri kötüyse model de kötüdür","en":"Bad data, bad model"},"sorular":[{"id":"08-3-1","tur":"secmeli","soru":{"tr":"Modelin verisindeki 0 örnekleri nasıldı?","en":"What were the 0 examples in the model's data like?"},"secenekler":[{"tr":"Hepsi kocamandı","en":"They were all very big"},{"tr":"Hepsi küçücüktü","en":"They were all very small"},{"tr":"Her boydan vardı","en":"There were all sizes"}],"dogru":0,"aciklama":{"tr":"Veride yalnız tek tür 0 vardı: büyük 0.","en":"The data had only one kind of 0: a big 0."}},{"id":"08-3-2","tur":"secmeli","soru":{"tr":"Model küçük bir 0 için ne dedi?","en":"What did the model say for a small 0?"},"secenekler":[{"tr":"0","en":"0"},{"tr":"1","en":"1"},{"tr":"Cevap vermedi","en":"It did not answer"}],"dogru":1,"aciklama":{"tr":"Hiç küçük 0 görmemişti; en çok benzeyen örnek ince bir 1 oldu.","en":"It had never seen a small 0; the closest example was a thin 1."}},{"id":"08-3-3","tur":"sayi","soru":{"tr":"Model ilk denemede altı çizimin kaçını doğru bildi?","en":"In the first test, how many of the six drawings did the model get right?"},"dogru":3,"aciklama":{"tr":"6 çizimin 3'ünü bildi; küçük ve ince 0'larda yanıldı.","en":"It got 3 of 6; it was wrong for the small and thin 0s."}},{"id":"08-3-4","tur":"secmeli","soru":{"tr":"Veriye hangi örneği eklemek sonucu değiştirmedi?","en":"Which example did not change the score when we added it?"},"secenekler":[{"tr":"Küçük bir 0","en":"A small 0"},{"tr":"İnce bir 0","en":"A thin 0"},{"tr":"Bir büyük 0 daha","en":"One more big 0"}],"dogru":2,"aciklama":{"tr":"Büyük 0 zaten veride vardı; aynı türden bir örnek daha işe yaramadı.","en":"The data already had big 0s; one more of the same kind did not help."}},{"id":"08-3-5","tur":"dy","soru":{"tr":"Modeli düzeltmek için programı baştan yazdık.","en":"To fix the model, we rewrote the program."},"dogru":false,"aciklama":{"tr":"Program aynı kaldı; yalnız veriye farklı örnekler ekledik.","en":"The program stayed the same; we only added different examples to the data."}},{"id":"08-3-6","tur":"secmeli","soru":{"tr":"Veride tek tür örnek var ve model öbür türlerde yanılıyor. Buna ne denir?","en":"The data has only one kind of example and the model is wrong about other kinds. What is this called?"},"secenekler":[{"tr":"Etiket","en":"Label"},{"tr":"Önyargı","en":"Bias"},{"tr":"Eğitim","en":"Training"}],"dogru":1,"aciklama":{"tr":"Modelin hatası çoğu zaman verinin hatasıdır.","en":"A model's mistake is very often the data's mistake."}}]},{"no":4,"ad":{"tr":"Sıradaki kelime","en":"The next word"},"sorular":[{"id":"08-4-1","tur":"secmeli","soru":{"tr":"Bir sohbet robotu yazarken temel olarak ne yapar?","en":"What is the main thing a chatbot does when it writes?"},"secenekler":[{"tr":"Sıradaki kelimeyi tahmin eder","en":"It guesses the next word"},{"tr":"Hazır cevabı bir kitaptan kopyalar","en":"It copies a ready answer from a book"},{"tr":"İnsan gibi düşünür","en":"It thinks like a person"}],"dogru":0,"aciklama":{"tr":"Şimdiye kadarki yazıya bakar ve sıradakini tahmin eder; bunu tekrar tekrar yapar.","en":"It looks at the text so far and guesses what comes next, again and again."}},{"id":"08-4-2","tur":"secmeli","soru":{"tr":"Küçük modelimiz sıradaki kelimeyi seçerken neye baktı?","en":"What did our small model look at when it picked the next word?"},"secenekler":[{"tr":"Cümlenin tamamına","en":"The whole sentence"},{"tr":"Yalnız son kelimeye","en":"Only the last word"},{"tr":"Ders kitabına","en":"The course book"}],"dogru":1,"aciklama":{"tr":"Bu yüzden iki farklı soruda tablosu tıpatıp aynıydı.","en":"That is why its table was exactly the same in two different questions."}},{"id":"08-4-3","tur":"dy","soru":{"tr":"Küçük modelimiz yazdığı cümlenin doğru olup olmadığını bilir.","en":"Our small model knows if the sentence it writes is true."},"dogru":false,"aciklama":{"tr":"Elinde yalnız sayılar var: hangi kelimeden sonra hangisi gelmiş.","en":"It only has numbers: which word came after which word."}},{"id":"08-4-4","tur":"secmeli","soru":{"tr":"Kulağa doğru gelen ama yanlış olan cümleye ne denir?","en":"What do we call a sentence that sounds right but is false?"},"secenekler":[{"tr":"Etiket","en":"A label"},{"tr":"Eğitim","en":"Training"},{"tr":"Uydurma","en":"A hallucination"}],"dogru":2,"aciklama":{"tr":"Model akıcı ama yanlış bir cümle yazabilir.","en":"A model can write a fluent sentence that is false."}},{"id":"08-4-5","tur":"eslestir","soru":{"tr":"Küçük modelimizi ve gerçek sohbet robotunu eşleştirelim.","en":"Let's match our small model and a real chatbot."},"ciftler":[[{"tr":"Küçük modelin okuduğu","en":"Our small model read"},{"tr":"8 kısa cümle","en":"8 short sentences"}],[{"tr":"Gerçek robotun okuduğu","en":"A real chatbot read"},{"tr":"çok büyük miktarda yazı","en":"a very large amount of text"}],[{"tr":"Küçük model bakar","en":"Our small model looks at"},{"tr":"yalnız son kelimeye","en":"only the last word"}],[{"tr":"Gerçek robot bakar","en":"A real chatbot looks at"},{"tr":"yazının uzun bir bölümüne","en":"a long part of the text"}]],"aciklama":{"tr":"İkisi de sıradakini tahmin eder; ama aradaki fark çok büyüktür.","en":"Both guess what comes next, but the difference between them is very big."}},{"id":"08-4-6","tur":"dy","soru":{"tr":"Gerçek bir sohbet robotu hiç yanılmaz.","en":"A real chatbot is never wrong."},"dogru":false,"aciklama":{"tr":"Bizim modelden çok daha seyrek yanılır, ama yanılabilir; bu yüzden kontrol ederiz.","en":"It is wrong much less often than our model, but it can be wrong; that is why we check."}}]},{"no":5,"ad":{"tr":"Hayatımızda nerede?","en":"Where is it in our day?"},"sorular":[{"id":"08-5-1","tur":"secmeli","soru":{"tr":"Hangisinin içinde yapay zekâ vardır?","en":"Which one has AI inside?"},"secenekler":[{"tr":"Hesap makinesi","en":"A calculator"},{"tr":"Çeviri uygulaması","en":"A translation app"},{"tr":"Telefon alarmı","en":"A phone alarm"}],"dogru":1,"aciklama":{"tr":"Çeviri uygulaması çok sayıda çevrilmiş cümleden öğrenmiştir.","en":"A translation app learned from a very large number of translated sentences."}},{"id":"08-5-2","tur":"secmeli","soru":{"tr":"Hangisi yazılmış bir kuralla çalışır?","en":"Which one works with a written rule?"},"secenekler":[{"tr":"Asansör düğmesi","en":"A lift button"},{"tr":"Video önerileri","en":"Video suggestions"},{"tr":"Telefonu yüzle açma","en":"Unlocking a phone with a face"}],"dogru":0,"aciklama":{"tr":"3'e basarız, 3. kata gider: düz bir kural.","en":"We press 3 and it goes to floor 3: a plain rule."}},{"id":"08-5-3","tur":"dy","soru":{"tr":"Üstünde “akıllı” yazan her ürünün içinde yapay zekâ vardır.","en":"Every product with the word “smart” on it has AI inside."},"dogru":false,"aciklama":{"tr":"“Akıllı” yazması bunu göstermez; kural mı, örnek mi diye sorarız.","en":"The word “smart” does not show this; we ask: rules or examples?"}},{"id":"08-5-4","tur":"eslestir","soru":{"tr":"Her şeyi nasıl çalıştığıyla eşleştirelim.","en":"Let's match each thing with how it works."},"ciftler":[[{"tr":"Video önerileri","en":"Video suggestions"},{"tr":"izlediklerimizden kalıp bulur","en":"finds patterns in what we watched"}],[{"tr":"Hesap makinesi","en":"Calculator"},{"tr":"2 + 3 her zaman 5 eder","en":"2 + 3 is always 5"}],[{"tr":"Telefon alarmı","en":"Phone alarm"},{"tr":"saat 07.00 olunca çalar","en":"rings when it is 07.00"}],[{"tr":"Telefonu yüzle açma","en":"Face unlock"},{"tr":"yüz örnekleriyle eğitilmiştir","en":"was trained with examples of faces"}]],"aciklama":{"tr":"İkisi yazılmış kuralla çalışır, ikisi örneklerden öğrenmiştir.","en":"Two follow written rules and two learned from examples."}},{"id":"08-5-5","tur":"secmeli","soru":{"tr":"Bir şeyin içinde yapay zekâ var mı diye hangi soruyu sorduk?","en":"Which question did we ask to find out if something has AI inside?"},"secenekler":[{"tr":"Pahalı mı, ucuz mu?","en":"Is it expensive or cheap?"},{"tr":"Ekranı var mı?","en":"Does it have a screen?"},{"tr":"Kural mı yazılmış, örneklerden mi öğrenmiş?","en":"Written rules, or learned from examples?"}],"dogru":2,"aciklama":{"tr":"Yazılmış kural varsa yapay zekâ yok; örneklerden öğrenmişse var.","en":"Written rules mean no AI; learning from examples means AI."}}]},{"no":6,"ad":{"tr":"Akıllı kullanım","en":"Smart use"},"sorular":[{"id":"08-6-1","tur":"secmeli","soru":{"tr":"Bir sohbet robotuna hangisini yazmayız?","en":"Which one do we not write to a chatbot?"},"secenekler":[{"tr":"Fotosentezle ilgili bir soru","en":"A question about photosynthesis"},{"tr":"Ev adresimizi ve telefon numaramızı","en":"Our home address and phone number"},{"tr":"Bir bilmece isteği","en":"A request for a riddle"}],"dogru":1,"aciklama":{"tr":"Yazdıklarımız şirketin bilgisayarlarına gider ve orada saklanabilir.","en":"What we write goes to the company's computers and may be kept there."}},{"id":"08-6-2","tur":"dy","soru":{"tr":"Sohbet robotu çok emin konuşuyorsa söylediği kesinlikle doğrudur.","en":"If a chatbot sounds very sure, what it says is certainly true."},"dogru":false,"aciklama":{"tr":"Emin konuşmak doğru olmak demek değildir.","en":"Sounding sure is not the same as being right."}},{"id":"08-6-3","tur":"secmeli","soru":{"tr":"Sohbet robotu tarihî bir olayın tarihini yazdı. Ne yaparız?","en":"A chatbot wrote the date of a historical event. What do we do?"},"secenekler":[{"tr":"Güvenilir başka bir kaynaktan kontrol ederiz","en":"We check it in another reliable source"},{"tr":"Hemen ödevimize yazarız","en":"We write it in our homework at once"},{"tr":"Cevap uzunsa inanırız","en":"We believe it if the answer is long"}],"dogru":0,"aciklama":{"tr":"Model akıcı ama yanlış bir cümle yazabilir.","en":"A model can write a fluent sentence that is false."}},{"id":"08-6-4","tur":"secmeli","soru":{"tr":"Yazı ödevinde hangisi dürüst bir yoldur?","en":"Which way is honest for a writing task?"},"secenekler":[{"tr":"Robotun yazdığını kendi yazımız gibi vermek","en":"Handing in the chatbot's text as our own"},{"tr":"Birkaç kelimeyi değiştirip vermek","en":"Changing a few words and handing it in"},{"tr":"Fikir alıp kendimiz yazmak ve yardım aldığımızı söylemek","en":"Asking for ideas, writing it ourselves and saying that we got help"}],"dogru":2,"aciklama":{"tr":"Ödev bizim öğrenmemiz içindir.","en":"Homework is for our own learning."}},{"id":"08-6-5","tur":"dy","soru":{"tr":"Parolamızı bir sohbet robotuna yazmakta sakınca yoktur.","en":"It is fine to write our password to a chatbot."},"dogru":false,"aciklama":{"tr":"Adres, telefon numarası, parola ve kimlik numarası yazmıyoruz.","en":"We do not write an address, a phone number, a password or an ID number."}}]}]}</script><script>/* Bölüm sonu testi motoru (ACI dersleri). Yayın betiği bu dosyayı her dersin </head>'inden önce satır içine koyar.
@@ -630,7 +641,7 @@ function kapat() {
   kartlar(true);
   try { if (oncekiOdak && doc.contains(oncekiOdak)) oncekiOdak.focus(); } catch (e) {}
 }
-function baslik() { return T.b ? t("Part " + T.b.no + " quiz", "Bölüm " + T.b.no + " testi") : t("End-of-lesson quiz", "Ders sonu testi"); }
+function baslik() { return T.b ? t("Part " + T.b.no + " quiz", "Bölüm " + T.b.no + " testi") : T.canli ? t("Live lesson", "Canlı ders") : t("End-of-lesson quiz", "Ders sonu testi"); }
 function ustHTML() {
   return '<div class="bt-ust"><div class="bt-marka">' + esc(baslik()) + (T.b && L(T.b.ad) ? ' <span>· ' + esc(L(T.b.ad)) + '</span>' : '') + '</div>' +
     '<button type="button" class="bt-key" data-bt="kapat" aria-label="' + t("Close", "Kapat") + '">✕</button></div>';
@@ -750,11 +761,11 @@ function hazirHTML() {
 }
 function kimlikHTML() {
   var o = ogrenci() || {}, a = T.kAd != null ? T.kAd : (o.ad || ""), s = T.kSinif != null ? T.kSinif : (o.sinif || "");
-  return '<div class="bt-pan"><div class="bt-h">' + (T.askida ? t("One more step", "Bir adım kaldı") : t("Who is playing?", "Kim oynuyor?")) + '</div><p class="bt-p">' + (T.askida ? t("Let's write our class to send the result to our teacher.", "Öğretmenine göndermek için sınıfını yazalım.") : t("We write our name and class once. Our teacher sees the result with this name.", "Adımızı ve sınıfımızı bir kez yazıyoruz. Öğretmenimiz sonucu bu adla görür.")) + '</p>' +
+  return '<div class="bt-pan"><div class="bt-h">' + (T.canli ? t("The live lesson has started", "Canlı ders başladı") : T.askida ? t("One more step", "Bir adım kaldı") : t("Who is playing?", "Kim oynuyor?")) + '</div><p class="bt-p">' + (T.canli ? t("Live lesson has started: let's write our name and class. During the live lesson our teacher sees if this page is open in front.", "Canlı ders başladı: adımızı ve sınıfımızı yazalım. Canlı derste öğretmenimiz bu sayfanın önde açık olup olmadığını görür.") : T.askida ? t("Let's write our class to send the result to our teacher.", "Öğretmenine göndermek için sınıfını yazalım.") : t("We write our name and class once. Our teacher sees the result with this name.", "Adımızı ve sınıfımızı bir kez yazıyoruz. Öğretmenimiz sonucu bu adla görür.")) + '</p>' +
     '<div class="bt-form"><label class="bt-lab">' + t("Name and surname", "Ad Soyad") + '<input class="bt-in" data-bt-in="ad" type="text" maxlength="60" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="' + t("Ali Yılmaz", "Ali Yılmaz") + '" value="' + esc(a) + '"></label>' +
     '<label class="bt-lab">' + t("Class", "Sınıf") + '<input class="bt-in bt-kisa" data-bt-in="sinif" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="9-A" value="' + esc(s) + '"></label></div>' +
     '<div class="bt-uyari" role="alert">' + esc(T.uyari || "") + '</div>' +
-    '<div class="bt-satir"><button type="button" class="bt-key bt-go bt-big" data-bt="kimlik-tamam">' + t("Continue", "Devam") + '</button>' + (T.askida ? '<button type="button" class="bt-key" data-bt="kapat">' + t("Later", "Sonra") + '</button>' : ogrenci() ? '<button type="button" class="bt-key" data-bt="kimlik-vazgec">' + t("Cancel", "Vazgeç") + '</button>' : "") + '</div></div>';
+    '<div class="bt-satir"><button type="button" class="bt-key bt-go bt-big" data-bt="kimlik-tamam">' + t("Continue", "Devam") + '</button>' + (T.askida || T.canli ? '<button type="button" class="bt-key" data-bt="kapat">' + t("Later", "Sonra") + '</button>' : ogrenci() ? '<button type="button" class="bt-key" data-bt="kimlik-vazgec">' + t("Cancel", "Vazgeç") + '</button>' : "") + '</div></div>';
 }
 function durumHTML() {
   var s = T.sonuc;
@@ -825,7 +836,7 @@ function basSaat() {
 function duraklat() { if (T && T.faz === "soru" && !T.durdu) T.durdu = simdi(); }
 function surdur() {
   if (!T || !T.durdu) return;
-  if (T.cikSor || doc.hidden) return;
+  if (T.cikSor || doc.hidden || C.dinle) return;
   var f = simdi() - T.durdu; T.t0 += f; T.bitis += f; T.durdu = 0;
 }
 
@@ -899,6 +910,8 @@ function kimlikTamam() {
   yaz(K_OGR, { ad: ad, sinif: sinif });
   var giden = askidaGonder();
   T.uyari = ""; T.kAd = null; T.kSinif = null;
+  canliKimlik();
+  if (T.canli) return kapat();
   if (T.askida) {
     T.faz = "gitti"; T.sonuc = giden;
     dinleyen = function () { if (!T || T.faz !== "gitti" || !ortu) return; var k = ortu.querySelector("[data-bt-durumkutu]"); if (k) k.innerHTML = durumHTML(); };
@@ -967,21 +980,139 @@ function tus(e) {
   }
 }
 
+/* ---------- canlı ders: yalnız öğretmen kendi sınıfımız için canlı dersi başlattıysa durum bildirilir ----------
+   Yoklama (30 sn): rpc/canli_dersler → açık sınıf kodları; öğrenci bilgisi gitmez.
+   Bildirim: rpc/durum_bildir(cihaz, ad, sınıf, ders, bölüm, önde). Önde = sayfa görünür ve odakta.
+   Önde değilken kalp atışı gönderilmez (tarayıcı arka sekmenin zamanlayıcısını zaten yavaşlatır; aynı tarayıcıdaki iki ders sekmesi de birbirini ezmez). */
+var C = { acik: [], ben: false, son: null, bakis: 0, bakiyor: false, sorulan: 0, serit: null, kaydirma: 0, dinle: false, dinleOk: 0, perde: null, perdeOdak: null };
+function rpc(ad, govde, kapanis) {
+  var a = ayar(); if (!a) return Promise.resolve(undefined);
+  var h = { apikey: a.anahtar, "Content-Type": "application/json" };
+  if (/^eyJ/.test(a.anahtar)) h.Authorization = "Bearer " + a.anahtar;
+  var ac = !kapanis && typeof AbortController === "function" ? new AbortController() : null, z = ac ? setTimeout(function () { ac.abort(); }, 8000) : null;
+  var o = { method: "POST", headers: h, body: JSON.stringify(govde || {}), cache: "no-store" };
+  if (kapanis) o.keepalive = true;
+  if (ac) o.signal = ac.signal;
+  try {
+    return fetch(a.url + "/rest/v1/rpc/" + ad, o).then(function (y) { clearTimeout(z); return y.ok ? y.json().catch(function () { return undefined; }) : undefined; }, function () { clearTimeout(z); return undefined; });
+  } catch (e) { return Promise.resolve(undefined); }
+}
+function ondeMi() { return doc.visibilityState === "visible" && (typeof doc.hasFocus !== "function" || doc.hasFocus()); }
+/* hangi bölümdeyiz: henüz yukarıda kalmamış ilk görünür yer tutucunun numarası; hepsi yukarıdaysa bir sonraki; bilinmiyorsa 0 */
+function bolumSimdi() {
+  if (T && T.b) return Math.min(20, T.b.no);
+  var ks = doc.querySelectorAll(".bt-kutu[data-bolum]"), i, n, son = 0, gorunen = false, r;
+  for (i = 0; i < ks.length; i++) {
+    n = parseInt(ks[i].getAttribute("data-bolum"), 10); if (!(n >= 1)) continue;
+    r = ks[i].getBoundingClientRect(); if (!r.width && !r.height) continue;            /* gizli sayfadaki ya da boş kutu */
+    gorunen = true; if (n > son) son = n;
+    if (r.bottom >= 0) return Math.min(20, n);
+  }
+  return gorunen ? Math.min(20, son + 1) : 0;
+}
+function seritCiz() {
+  if (!doc.body) return;
+  if (!C.ben) { if (C.serit && C.serit.parentNode) C.serit.parentNode.removeChild(C.serit); kok.classList.remove("bt-canli"); return; }
+  if (!C.serit) { C.serit = doc.createElement("div"); C.serit.className = "bt-serit"; C.serit.setAttribute("role", "status"); }
+  var m = t("Live lesson: our teacher sees if this page is open", "Canlı ders: öğretmenimiz bu sayfanın açık olup olmadığını görür");
+  if (C.serit.getAttribute("data-m") !== m) { C.serit.setAttribute("data-m", m); C.serit.innerHTML = '<i></i><span>' + esc(m) + '</span>'; }
+  if (C.serit.parentNode !== doc.body) doc.body.appendChild(C.serit);
+  kok.classList.add("bt-canli");
+}
+function canliDur() { dinleAyarla(false); if (!C.ben) return; C.ben = false; C.son = null; seritCiz(); }
+/* "Dinleyelim": öğretmen açınca sayfanın üstüne sakin, koyu bir perde gelir. Kapatılamaz; sayfa silinmez, perde kalkınca kalınan yerden devam edilir. */
+function perdeCiz() {
+  if (!C.perde) return;
+  C.perde.innerHTML = '<div class="bt-dinle-ic"><div class="bt-dinle-b">' + t("Let's listen to our teacher", "Öğretmenimizi dinliyoruz") + '</div><div class="bt-dinle-k">' + t("The page opens when our teacher lets go.", "Öğretmenimiz bırakınca sayfa açılır.") + '</div></div>';
+}
+function perdeTus(e) { if (C.dinle) { e.stopPropagation(); if (!e.metaKey && !e.ctrlKey && !e.altKey) e.preventDefault(); } }
+function dinleAyarla(ac) {
+  ac = !!ac;
+  if (ac === C.dinle || !doc.body) return;
+  C.dinle = ac;
+  if (ac) {
+    duraklat();                                                   /* test ortasındaysak süre durur */
+    if (!C.perde) { C.perde = doc.createElement("div"); C.perde.className = "bt-dinle"; C.perde.setAttribute("role", "alertdialog"); C.perde.setAttribute("aria-live", "assertive"); C.perde.setAttribute("tabindex", "-1"); }
+    perdeCiz(); C.perdeOdak = doc.activeElement;
+    doc.body.appendChild(C.perde);
+    try { C.perde.focus({ preventScroll: true }); } catch (e) {}
+  } else {
+    if (C.perde && C.perde.parentNode) C.perde.parentNode.removeChild(C.perde);
+    try { if (C.perdeOdak && doc.contains(C.perdeOdak)) C.perdeOdak.focus({ preventScroll: true }); } catch (e2) {}
+    C.perdeOdak = null;
+    surdur();
+  }
+}
+function canliBildir(zorla, kapanis) {
+  if (!C.ben) return;
+  var o = ogrenci(), ders = dersNo(); if (!o || !ders) return canliDur();
+  var onde = kapanis ? false : ondeMi(), bolum = bolumSimdi();
+  if (!zorla && C.son && C.son.onde === onde && C.son.bolum === bolum) return;
+  C.son = { onde: onde, bolum: bolum };
+  rpc("durum_bildir", { p_cihaz: String(yer().cihaz).slice(0, 40), p_ad: o.ad, p_sinif: o.sinif, p_ders: ders, p_bolum: bolum, p_onde: onde }, kapanis).then(function (r) {
+    if (r === false) canliDur();                                  /* sınıfımızın canlı dersi bitmiş */
+  });
+}
+function canliSor() {
+  if (T || !doc.body) return;
+  oncekiOdak = doc.activeElement;
+  T = { b: null, faz: "kimlik", uyari: "", canli: true };
+  ortuKur(); ciz(true);
+}
+function canliBak() {
+  if (!ayar() || C.bakiyor) return;
+  C.bakis = simdi(); C.bakiyor = true;
+  rpc("canli_dersler", {}).then(function (liste) {
+    C.bakiyor = false;
+    if (!Array.isArray(liste)) {                                  /* ağ hatası: eldeki durum kalır; perde 20 sn'den uzun teyitsiz kalmaz */
+      if (C.dinle && simdi() - C.dinleOk > 20000) dinleAyarla(false);
+      return;
+    }
+    var o = ogrenci(), benim = null;
+    C.acik = [];
+    liste.forEach(function (x) { if (x && typeof x.sinif === "string") { C.acik.push(x.sinif); if (o && x.sinif === o.sinif) benim = x; } });
+    if (benim) {
+      if (!C.ben) { C.ben = true; C.son = null; seritCiz(); canliBildir(true); }
+      if (benim.dinle === true) C.dinleOk = simdi();
+      dinleAyarla(benim.dinle === true);
+      return;
+    }
+    canliDur();
+    if (!o && C.acik.length && !T && C.sorulan < 3) { C.sorulan++; canliSor(); }
+  });
+}
+function canliKimlik() { C.ben && canliDur(); canliBak(); }      /* kimlik girildi ya da değişti: sınıfımız açık mı, yeniden bak */
+function canliKur() {
+  if (!ayar()) return;
+  function degisti() { canliBildir(false); if (!doc.hidden && simdi() - C.bakis >= (C.ben ? 2500 : 30000)) canliBak(); }
+  doc.addEventListener("visibilitychange", degisti);
+  window.addEventListener("blur", degisti); window.addEventListener("focus", degisti);
+  window.addEventListener("pagehide", function () { canliBildir(true, true); });
+  window.addEventListener("scroll", function () { var z = simdi(); if (z - C.kaydirma < 1000) return; C.kaydirma = z; setTimeout(function () { canliBildir(false); }, 1050); }, { passive: true });
+  /* yoklama: sınıfımızın canlı dersi açıkken 3 sn'de bir ("Dinleyelim" gecikmesi kısa olsun), değilken 30 sn'de bir; gizli sekmede hiç */
+  setInterval(function () { if (!doc.hidden && (C.ben || simdi() - C.bakis >= 30000)) canliBak(); }, 3000);
+  doc.addEventListener("keydown", perdeTus, true); doc.addEventListener("keypress", perdeTus, true); doc.addEventListener("keyup", perdeTus, true);
+  setInterval(function () { if (C.ben && ondeMi()) canliBildir(true); }, 15000);
+  canliBak();
+}
+
 /* ---------- açılış ---------- */
 function kur() {
   BANKA = bankaOku();
   doc.addEventListener("click", function (e) {
     var el = e.target && e.target.closest ? e.target.closest('.bt-kutu [data-bt="ac"]') : null;
     if (el) ac(parseInt(el.getAttribute("data-bolum"), 10));
+    setTimeout(function () { canliBildir(false); }, 400);          /* sayfalı derslerde bölüm tıklamayla değişir */
   });
   doc.addEventListener("visibilitychange", function () { if (doc.hidden) duraklat(); else surdur(); });
   if (typeof MutationObserver === "function") {
-    new MutationObserver(function () { kartlar(true); if (T) ciz(); }).observe(kok, { attributes: true, attributeFilter: ["lang"] });
+    new MutationObserver(function () { kartlar(true); if (T) ciz(); seritCiz(); perdeCiz(); }).observe(kok, { attributes: true, attributeFilter: ["lang"] });
     if (BANKA) new MutationObserver(kartIste).observe(doc.body, { childList: true, subtree: true });
   }
   kartlar(false);
   window.addEventListener("online", gonder);
   gonder();
+  canliKur();
 }
 if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", kur); else kur();
 
@@ -1009,12 +1140,14 @@ window.BolumTesti = {
   sifirla: function () {
     try { localStorage.removeItem(K_OGR); } catch (e) {}
     var y = yer(); if (y.askida) { delete y.askida; yaz(K_YER, y); }
+    canliDur();
     if (T) kapat(); else kartlar(true);
   },
   ogrenci: function () { return ogrenci(); },
   bekleyen: function () { return kuyruk().length; },
   askida: function () { var a = yer().askida; return Array.isArray(a) ? a.length : 0; },
   gonder: gonder,
+  canli: function () { return { acik: C.acik.slice(), bildiriyor: C.ben, dinle: C.dinle }; },
   surum: 1
 };
 })();

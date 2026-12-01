@@ -436,6 +436,17 @@ div.bt-lamba{cursor:default}
   .bt-es{font-size:15px;padding:6px 7px;gap:6px}
   .bt-es .bt-esn{flex-basis:24px;width:24px;height:24px;font-size:13px}
 }
+/* canlı ders şeridi: köşede, kapatılamaz, dokunmayı engellemez */
+.bt-serit{position:fixed;left:8px;bottom:8px;z-index:2147483001;box-sizing:border-box;max-width:min(calc(100vw - 16px),440px);pointer-events:none;display:flex;align-items:center;gap:8px;background:rgba(18,14,36,.94);color:#f6f3ff;border:2px solid #ffc93c;border-radius:12px;padding:6px 10px;font:700 13px/1.3 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;text-align:left;letter-spacing:0;text-transform:none;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.bt-serit i{flex:0 0 10px;width:10px;height:10px;border-radius:50%;background:#ff6f61;box-shadow:0 0 8px #ff6f61}
+.bt-serit span{min-width:0;overflow-wrap:anywhere}
+html.bt-canli .bt-ic{padding-bottom:76px}
+html.bt-canli body{scroll-padding-bottom:60px}
+@media print{.bt-serit{display:none}}
+/* "Dinleyelim" perdesi: koyu, sakin, hareketsiz */
+.bt-dinle{position:fixed;inset:0;z-index:2147483000;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:24px 18px 84px;background:#0d0a1c;color:#f6f3ff;text-align:center;outline:0;overscroll-behavior:contain;touch-action:none;cursor:default}
+.bt-dinle-b{font:900 clamp(30px,7vw,64px)/1.1 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;letter-spacing:-.02em;color:#ffc93c;text-transform:none;overflow-wrap:anywhere}
+.bt-dinle-k{font:600 clamp(15px,2.6vw,20px)/1.4 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;color:#c4bde6;margin-top:14px;text-transform:none}
 @media (max-width:380px){.bt-pano{margin-left:-10px;margin-right:-10px;border-left:0;border-right:0;border-radius:0;padding-left:4px;padding-right:4px}}
 @media (prefers-reduced-motion:reduce){.bt-kart *,.bt-ortu,.bt-ortu *,.bt-ortu *::before,.bt-ortu *::after{animation:none!important;transition:none!important}}
 </style><script>window.BT_AYAR={"url":"","anahtar":""}</script><script type="application/json" id="bt-banka">{"ders":"05","bolumler":[{"no":1,"ad":{"tr":"Puan nasıl artar?","en":"How does the score go up?"},"sorular":[{"id":"05-1-1","tur":"secmeli","soru":{"tr":"İşlemci (CPU) nedir?","en":"What is the CPU?"},"secenekler":[{"tr":"Bir altın türü","en":"A kind of coin"},{"tr":"Bir kablo","en":"A cable"},{"tr":"Komutları tek tek yapan çip","en":"The chip that does the instructions one by one"},{"tr":"Oyunun ekranı","en":"The screen of the game"}],"dogru":2,"aciklama":{"tr":"İşlemci, komutları tek tek yapan çiptir.","en":"The CPU is the chip that does the instructions one by one."}},{"id":"05-1-2","tur":"secmeli","soru":{"tr":"Program nedir?","en":"What is a program?"},"secenekler":[{"tr":"Bir ekran rengi","en":"A screen colour"},{"tr":"Bir komut listesi","en":"A list of instructions"},{"tr":"Bir RAM kutusu","en":"A box in RAM"}],"dogru":1,"aciklama":{"tr":"Program bir komut listesidir; komut, işlemci için tek bir küçük iştir.","en":"A program is a list of instructions; an instruction is one small job for the CPU."}},{"id":"05-1-3","tur":"sayi","soru":{"tr":"Bir altın için kaç komut gerekiyor?","en":"How many instructions do we need for one coin?"},"dogru":5,"aciklama":{"tr":"Beş komut: getir, ekle, yaz, göster, dur.","en":"Five instructions: load, add, store, show, stop."}},{"id":"05-1-4","tur":"sayi","soru":{"tr":"Çalışma kutusunda 20 var. “EKLE 10” komutundan sonra kaç olur?","en":"The work box holds 20. What is in it after “ADD 10”?"},"dogru":30,"aciklama":{"tr":"EKLE, çalışma kutusundaki sayıya ekler: 20 + 10 = 30.","en":"ADD adds to the number in the work box: 20 + 10 = 30."}},{"id":"05-1-5","tur":"dy","soru":{"tr":"Komutlar da puan gibi RAM'de 8 bit olarak durur.","en":"Instructions are kept in RAM as 8 bits, just like the score."},"dogru":true,"aciklama":{"tr":"İşlemci için komut da bir sayıdır.","en":"For the CPU an instruction is also a number."}},{"id":"05-1-6","tur":"eslestir","soru":{"tr":"Her komutu yaptığı işle eşleştirelim.","en":"Let's match each instruction with its job."},"ciftler":[[{"tr":"GETİR","en":"LOAD"},{"tr":"puanı RAM'den çalışma kutusuna getirir","en":"brings the score from RAM into the work box"}],[{"tr":"EKLE","en":"ADD"},{"tr":"çalışma kutusundaki sayıya ekler","en":"adds to the number in the work box"}],[{"tr":"YAZ","en":"STORE"},{"tr":"yeni puanı RAM'deki kutuya geri yazar","en":"writes the new score back into the box in RAM"}],[{"tr":"GÖSTER","en":"SHOW"},{"tr":"kutudaki puanı ekrana gönderir","en":"sends the score in the box to the screen"}]],"aciklama":{"tr":"Bir altın için sırayla getir, ekle, yaz, göster ve dur çalışır.","en":"For one coin, load, add, store, show and stop run in order."}}]},{"no":2,"ad":{"tr":"Saati elle vuruyoruz","en":"We tick the clock by hand"},"sorular":[{"id":"05-2-1","tur":"secmeli","soru":{"tr":"Saat (clock) işlemciye ne der?","en":"What does the clock tell the CPU?"},"secenekler":[{"tr":"“Şimdi bir adım at”","en":"“Take one step now”"},{"tr":"“Şimdi kapan”","en":"“Switch off now”"},{"tr":"“Puanı sıfırla”","en":"“Make the score zero”"}],"dogru":0,"aciklama":{"tr":"Saat, işlemciye adım attıran parçadır; her vuruş bir adımdır.","en":"The clock is the part that makes the CPU take steps; each tick is one step."}},{"id":"05-2-2","tur":"secmeli","soru":{"tr":"ANLA adımında işlemci ne yapar?","en":"What does the CPU do in the UNDERSTAND step?"},"secenekler":[{"tr":"Ekranı boyar","en":"It paints the screen"},{"tr":"RAM'i siler","en":"It clears the RAM"},{"tr":"Bitlerin hangi komut olduğunu bulur","en":"It finds which instruction the bits are"}],"dogru":2,"aciklama":{"tr":"Önce okur, sonra bitlerin hangi komut olduğunu anlar, sonra yapar.","en":"First it reads, then it understands which instruction the bits are, then it does it."}},{"id":"05-2-3","tur":"secmeli","soru":{"tr":"İşaretçi (pointer) neyi tutar?","en":"What does the pointer keep?"},"secenekler":[{"tr":"Oyuncunun adını","en":"The name of the player"},{"tr":"Ekranın rengini","en":"The colour of the screen"},{"tr":"Sıradaki komutun kutu numarasını","en":"The number of the box with the next instruction"}],"dogru":2,"aciklama":{"tr":"İşaretçi, işlemcinin sırada hangi kutuyu okuyacağını gösterir.","en":"The pointer shows which box the CPU reads next."}},{"id":"05-2-4","tur":"sayi","soru":{"tr":"İşlemci bir komutu kaç vuruşta yapar?","en":"How many ticks does the CPU need for one instruction?"},"dogru":3,"aciklama":{"tr":"Üç adım, üç vuruş: oku, anla, yap.","en":"Three steps, three ticks: read, understand, do."}},{"id":"05-2-5","tur":"sayi","soru":{"tr":"Programda 5 komut var ve her komut 3 vuruş. Toplam kaç vuruş gerekir?","en":"The program has 5 instructions and each one takes 3 ticks. How many ticks in total?"},"dogru":15,"aciklama":{"tr":"5 × 3 = 15 vuruş.","en":"5 × 3 = 15 ticks."}},{"id":"05-2-6","tur":"eslestir","soru":{"tr":"Her adımı işiyle eşleştirelim.","en":"Let's match each step with its job."},"ciftler":[[{"tr":"OKU","en":"READ"},{"tr":"kutudaki 8 biti okur","en":"reads the 8 bits in the box"}],[{"tr":"ANLA","en":"UNDERSTAND"},{"tr":"bitlerin hangi komut olduğunu bulur","en":"finds which instruction the bits are"}],[{"tr":"YAP","en":"DO"},{"tr":"komutu yapar","en":"does the instruction"}]],"aciklama":{"tr":"İşlemci her komutu bu üç adımda yapar.","en":"The CPU does every instruction in these three steps."}}]},{"no":3,"ad":{"tr":"Komutları değiştiriyoruz","en":"We change the instructions"},"sorular":[{"id":"05-3-1","tur":"dy","soru":{"tr":"Bir oyun güncelleme aldığında telefonun çipi değişir.","en":"When a game gets an update, the chip in the phone changes."},"dogru":false,"aciklama":{"tr":"Çip aynı kalır; değişen komutlardır.","en":"The chip stays the same; the instructions change."}},{"id":"05-3-2","tur":"sayi","soru":{"tr":"Puan 40. “EKLE 10” komutunu “EKLE 25” yaptık. Ekranda kaç yazar?","en":"The score is 40. We change “ADD 10” to “ADD 25”. What does the screen show?"},"dogru":65,"aciklama":{"tr":"40 + 25 = 65.","en":"40 + 25 = 65."}},{"id":"05-3-3","tur":"secmeli","soru":{"tr":"Bozuk programda YAZ, EKLE'den önce geliyordu. Puan 40'tı. Ekranda ne yazdı?","en":"In the broken program STORE came before ADD. The score was 40. What did the screen show?"},"secenekler":[{"tr":"10","en":"10"},{"tr":"40","en":"40"},{"tr":"50","en":"50"}],"dogru":1,"aciklama":{"tr":"Kutuya eski 40 yazıldı; toplama geç kaldı.","en":"The old 40 was written into the box; the sum came too late."}},{"id":"05-3-4","tur":"secmeli","soru":{"tr":"Kendini durmadan tekrar eden program parçasına ne denir?","en":"What do we call a part of a program that repeats again and again?"},"secenekler":[{"tr":"Saat","en":"A clock"},{"tr":"Kutu","en":"A box"},{"tr":"Altın","en":"A coin"},{"tr":"Döngü (loop)","en":"A loop"}],"dogru":3,"aciklama":{"tr":"ATLA komutu programı başa döndürünce bir döngü oluşur.","en":"When JUMP sends the program back to the start, we get a loop."}},{"id":"05-3-5","tur":"secmeli","soru":{"tr":"Bir kutuda 8 bit var. Kutunun tutabileceği en büyük sayı kaçtır?","en":"A box has 8 bits. What is the biggest number it can hold?"},"secenekler":[{"tr":"100","en":"100"},{"tr":"999","en":"999"},{"tr":"255","en":"255"},{"tr":"8","en":"8"}],"dogru":2,"aciklama":{"tr":"8 bit ile en büyük sayı 255'tir (Ders 02).","en":"With 8 bits the biggest number is 255 (Lesson 02)."}},{"id":"05-3-6","tur":"secmeli","soru":{"tr":"Yazılım (software) nedir?","en":"What is software?"},"secenekler":[{"tr":"Telefonun çipi","en":"The chip of the phone"},{"tr":"Telefonun ekranı","en":"The screen of the phone"},{"tr":"İşlemcinin çalıştırdığı programlar","en":"The programs that the CPU runs"}],"dogru":2,"aciklama":{"tr":"Yeni bitler, yeni davranış: yazılım değişir, çip aynı kalır.","en":"New bits, new behaviour: the software changes and the chip stays the same."}}]},{"no":4,"ad":{"tr":"Gerçek saat ne kadar hızlı?","en":"How fast is a real clock?"},"sorular":[{"id":"05-4-1","tur":"secmeli","soru":{"tr":"İşlemcinin saat hızı hangi birimle yazılır?","en":"Which unit do we use for the clock speed of a CPU?"},"secenekler":[{"tr":"ms","en":"ms"},{"tr":"GHz","en":"GHz"},{"tr":"GB","en":"GB"},{"tr":"fps","en":"fps"}],"dogru":1,"aciklama":{"tr":"Saat hızı GHz ile yazılır; 1 GHz saniyede 1 milyar vuruştur.","en":"Clock speed is written in GHz; 1 GHz is 1 billion ticks per second."}},{"id":"05-4-2","tur":"secmeli","soru":{"tr":"GHz'deki G (giga) ne demektir?","en":"What does the G (giga) in GHz mean?"},"secenekler":[{"tr":"Milyar","en":"Billion"},{"tr":"Bin","en":"Thousand"},{"tr":"Yüz","en":"Hundred"}],"dogru":0,"aciklama":{"tr":"Giga milyar demektir; Hz ise “saniyede kaç kez” demektir.","en":"Giga means billion, and Hz means “how many times per second”."}},{"id":"05-4-3","tur":"secmeli","soru":{"tr":"Bugün tipik bir bilgisayar işlemcisinin hızı yaklaşık kaçtır?","en":"About how fast is a typical computer CPU today?"},"secenekler":[{"tr":"300 Hz","en":"300 Hz"},{"tr":"3 GHz","en":"3 GHz"},{"tr":"3 Hz","en":"3 Hz"}],"dogru":1,"aciklama":{"tr":"Tipik bir işlemci saniyede yaklaşık 3 milyar vuruş yapar.","en":"A typical CPU makes about 3 billion ticks per second."}},{"id":"05-4-4","tur":"secmeli","soru":{"tr":"3 GHz'lik işlemcinin bir saniyedeki vuruşlarını elle yapmak ne kadar sürer?","en":"How long do we need to make, by hand, the ticks a 3 GHz CPU makes in one second?"},"secenekler":[{"tr":"Yaklaşık 1 saat","en":"About 1 hour"},{"tr":"Yaklaşık 1 gün","en":"About 1 day"},{"tr":"Yıllarca","en":"Many years"}],"dogru":2,"aciklama":{"tr":"Gece gündüz dokunsak bile yıllar gerekir.","en":"Even if we tap day and night, we need years."}},{"id":"05-4-5","tur":"dy","soru":{"tr":"Gerçek çipte saat kendi kendine vurur.","en":"In a real chip the clock ticks by itself."},"dogru":true,"aciklama":{"tr":"Derste saati biz vurduk; gerçek çipte bunu küçük bir parça yapar.","en":"In the lesson we were the clock; in a real chip a small part does this."}}]},{"no":5,"ad":{"tr":"Sayıdan ışığa","en":"From a number to light"},"sorular":[{"id":"05-5-1","tur":"secmeli","soru":{"tr":"Her rakamın küçük resmini ne tutar?","en":"What keeps a small picture of every digit?"},"secenekler":[{"tr":"Saat","en":"The clock"},{"tr":"İşaretçi","en":"The pointer"},{"tr":"Kablo","en":"The cable"},{"tr":"Yazı tipi (font)","en":"The font"}],"dogru":3,"aciklama":{"tr":"Yazı tipini değiştirince rakamların şekli bu yüzden değişir.","en":"That is why the shape of the digits changes when we change the font."}},{"id":"05-5-2","tur":"secmeli","soru":{"tr":"Rakamın resminde 1 biti ne demektir?","en":"In the picture of a digit, what does a 1 bit mean?"},"secenekler":[{"tr":"Programı durdur","en":"Stop the program"},{"tr":"Bu pikseli boya","en":"Paint this pixel"},{"tr":"Bu pikseli karanlık bırak","en":"Leave this pixel dark"}],"dogru":1,"aciklama":{"tr":"Her satır 8 bittir: 1 boya, 0 karanlık bırak demektir.","en":"Each row is 8 bits: 1 means paint, 0 means leave it dark."}},{"id":"05-5-3","tur":"sayi","soru":{"tr":"Ekran kartının belleğinde her piksel kaç sayıdır?","en":"In the memory of the graphics card, how many numbers is each pixel?"},"dogru":3,"aciklama":{"tr":"Üç sayı: kırmızı, yeşil ve mavi.","en":"Three numbers: red, green and blue."}},{"id":"05-5-4","tur":"secmeli","soru":{"tr":"Kabloda 0 biti nasıl gider?","en":"How does a 0 bit travel on the cable?"},"secenekler":[{"tr":"Düşük gerilim olarak","en":"As low voltage"},{"tr":"Yüksek gerilim olarak","en":"As high voltage"},{"tr":"Küçük yazılmış bir sıfır olarak","en":"As a small written zero"}],"dogru":0,"aciklama":{"tr":"Kabloda sayı yoktur: 1 için yüksek, 0 için düşük gerilim vardır.","en":"There are no numbers on the cable: high voltage for 1 and low voltage for 0."}},{"id":"05-5-5","tur":"dy","soru":{"tr":"Monitörde sarı ışık için ayrı bir sarı lamba vardır.","en":"A monitor has a separate yellow lamp for yellow light."},"dogru":false,"aciklama":{"tr":"Her piksel üç küçük lambadır: kırmızı, yeşil, mavi.","en":"Each pixel is three small lamps: red, green, blue."}},{"id":"05-5-6","tur":"secmeli","soru":{"tr":"Ekran sayı bilmez. Peki ne yapar?","en":"A screen does not know numbers. What does it do?"},"secenekler":[{"tr":"Komutları okur","en":"It reads instructions"},{"tr":"Yalnız piksel yakar","en":"It only lights pixels"},{"tr":"Sayıları toplar","en":"It adds numbers"}],"dogru":1,"aciklama":{"tr":"Bu yüzden oyun sayıyı önce rakamlarının resmine çevirir.","en":"So the game first turns the number into pictures of its digits."}}]}]}</script><script>/* Bölüm sonu testi motoru (ACI dersleri). Yayın betiği bu dosyayı her dersin </head>'inden önce satır içine koyar.
@@ -710,7 +721,7 @@ function kapat() {
   kartlar(true);
   try { if (oncekiOdak && doc.contains(oncekiOdak)) oncekiOdak.focus(); } catch (e) {}
 }
-function baslik() { return T.b ? t("Part " + T.b.no + " quiz", "Bölüm " + T.b.no + " testi") : t("End-of-lesson quiz", "Ders sonu testi"); }
+function baslik() { return T.b ? t("Part " + T.b.no + " quiz", "Bölüm " + T.b.no + " testi") : T.canli ? t("Live lesson", "Canlı ders") : t("End-of-lesson quiz", "Ders sonu testi"); }
 function ustHTML() {
   return '<div class="bt-ust"><div class="bt-marka">' + esc(baslik()) + (T.b && L(T.b.ad) ? ' <span>· ' + esc(L(T.b.ad)) + '</span>' : '') + '</div>' +
     '<button type="button" class="bt-key" data-bt="kapat" aria-label="' + t("Close", "Kapat") + '">✕</button></div>';
@@ -830,11 +841,11 @@ function hazirHTML() {
 }
 function kimlikHTML() {
   var o = ogrenci() || {}, a = T.kAd != null ? T.kAd : (o.ad || ""), s = T.kSinif != null ? T.kSinif : (o.sinif || "");
-  return '<div class="bt-pan"><div class="bt-h">' + (T.askida ? t("One more step", "Bir adım kaldı") : t("Who is playing?", "Kim oynuyor?")) + '</div><p class="bt-p">' + (T.askida ? t("Let's write our class to send the result to our teacher.", "Öğretmenine göndermek için sınıfını yazalım.") : t("We write our name and class once. Our teacher sees the result with this name.", "Adımızı ve sınıfımızı bir kez yazıyoruz. Öğretmenimiz sonucu bu adla görür.")) + '</p>' +
+  return '<div class="bt-pan"><div class="bt-h">' + (T.canli ? t("The live lesson has started", "Canlı ders başladı") : T.askida ? t("One more step", "Bir adım kaldı") : t("Who is playing?", "Kim oynuyor?")) + '</div><p class="bt-p">' + (T.canli ? t("Live lesson has started: let's write our name and class. During the live lesson our teacher sees if this page is open in front.", "Canlı ders başladı: adımızı ve sınıfımızı yazalım. Canlı derste öğretmenimiz bu sayfanın önde açık olup olmadığını görür.") : T.askida ? t("Let's write our class to send the result to our teacher.", "Öğretmenine göndermek için sınıfını yazalım.") : t("We write our name and class once. Our teacher sees the result with this name.", "Adımızı ve sınıfımızı bir kez yazıyoruz. Öğretmenimiz sonucu bu adla görür.")) + '</p>' +
     '<div class="bt-form"><label class="bt-lab">' + t("Name and surname", "Ad Soyad") + '<input class="bt-in" data-bt-in="ad" type="text" maxlength="60" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="' + t("Ali Yılmaz", "Ali Yılmaz") + '" value="' + esc(a) + '"></label>' +
     '<label class="bt-lab">' + t("Class", "Sınıf") + '<input class="bt-in bt-kisa" data-bt-in="sinif" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="9-A" value="' + esc(s) + '"></label></div>' +
     '<div class="bt-uyari" role="alert">' + esc(T.uyari || "") + '</div>' +
-    '<div class="bt-satir"><button type="button" class="bt-key bt-go bt-big" data-bt="kimlik-tamam">' + t("Continue", "Devam") + '</button>' + (T.askida ? '<button type="button" class="bt-key" data-bt="kapat">' + t("Later", "Sonra") + '</button>' : ogrenci() ? '<button type="button" class="bt-key" data-bt="kimlik-vazgec">' + t("Cancel", "Vazgeç") + '</button>' : "") + '</div></div>';
+    '<div class="bt-satir"><button type="button" class="bt-key bt-go bt-big" data-bt="kimlik-tamam">' + t("Continue", "Devam") + '</button>' + (T.askida || T.canli ? '<button type="button" class="bt-key" data-bt="kapat">' + t("Later", "Sonra") + '</button>' : ogrenci() ? '<button type="button" class="bt-key" data-bt="kimlik-vazgec">' + t("Cancel", "Vazgeç") + '</button>' : "") + '</div></div>';
 }
 function durumHTML() {
   var s = T.sonuc;
@@ -905,7 +916,7 @@ function basSaat() {
 function duraklat() { if (T && T.faz === "soru" && !T.durdu) T.durdu = simdi(); }
 function surdur() {
   if (!T || !T.durdu) return;
-  if (T.cikSor || doc.hidden) return;
+  if (T.cikSor || doc.hidden || C.dinle) return;
   var f = simdi() - T.durdu; T.t0 += f; T.bitis += f; T.durdu = 0;
 }
 
@@ -979,6 +990,8 @@ function kimlikTamam() {
   yaz(K_OGR, { ad: ad, sinif: sinif });
   var giden = askidaGonder();
   T.uyari = ""; T.kAd = null; T.kSinif = null;
+  canliKimlik();
+  if (T.canli) return kapat();
   if (T.askida) {
     T.faz = "gitti"; T.sonuc = giden;
     dinleyen = function () { if (!T || T.faz !== "gitti" || !ortu) return; var k = ortu.querySelector("[data-bt-durumkutu]"); if (k) k.innerHTML = durumHTML(); };
@@ -1047,21 +1060,139 @@ function tus(e) {
   }
 }
 
+/* ---------- canlı ders: yalnız öğretmen kendi sınıfımız için canlı dersi başlattıysa durum bildirilir ----------
+   Yoklama (30 sn): rpc/canli_dersler → açık sınıf kodları; öğrenci bilgisi gitmez.
+   Bildirim: rpc/durum_bildir(cihaz, ad, sınıf, ders, bölüm, önde). Önde = sayfa görünür ve odakta.
+   Önde değilken kalp atışı gönderilmez (tarayıcı arka sekmenin zamanlayıcısını zaten yavaşlatır; aynı tarayıcıdaki iki ders sekmesi de birbirini ezmez). */
+var C = { acik: [], ben: false, son: null, bakis: 0, bakiyor: false, sorulan: 0, serit: null, kaydirma: 0, dinle: false, dinleOk: 0, perde: null, perdeOdak: null };
+function rpc(ad, govde, kapanis) {
+  var a = ayar(); if (!a) return Promise.resolve(undefined);
+  var h = { apikey: a.anahtar, "Content-Type": "application/json" };
+  if (/^eyJ/.test(a.anahtar)) h.Authorization = "Bearer " + a.anahtar;
+  var ac = !kapanis && typeof AbortController === "function" ? new AbortController() : null, z = ac ? setTimeout(function () { ac.abort(); }, 8000) : null;
+  var o = { method: "POST", headers: h, body: JSON.stringify(govde || {}), cache: "no-store" };
+  if (kapanis) o.keepalive = true;
+  if (ac) o.signal = ac.signal;
+  try {
+    return fetch(a.url + "/rest/v1/rpc/" + ad, o).then(function (y) { clearTimeout(z); return y.ok ? y.json().catch(function () { return undefined; }) : undefined; }, function () { clearTimeout(z); return undefined; });
+  } catch (e) { return Promise.resolve(undefined); }
+}
+function ondeMi() { return doc.visibilityState === "visible" && (typeof doc.hasFocus !== "function" || doc.hasFocus()); }
+/* hangi bölümdeyiz: henüz yukarıda kalmamış ilk görünür yer tutucunun numarası; hepsi yukarıdaysa bir sonraki; bilinmiyorsa 0 */
+function bolumSimdi() {
+  if (T && T.b) return Math.min(20, T.b.no);
+  var ks = doc.querySelectorAll(".bt-kutu[data-bolum]"), i, n, son = 0, gorunen = false, r;
+  for (i = 0; i < ks.length; i++) {
+    n = parseInt(ks[i].getAttribute("data-bolum"), 10); if (!(n >= 1)) continue;
+    r = ks[i].getBoundingClientRect(); if (!r.width && !r.height) continue;            /* gizli sayfadaki ya da boş kutu */
+    gorunen = true; if (n > son) son = n;
+    if (r.bottom >= 0) return Math.min(20, n);
+  }
+  return gorunen ? Math.min(20, son + 1) : 0;
+}
+function seritCiz() {
+  if (!doc.body) return;
+  if (!C.ben) { if (C.serit && C.serit.parentNode) C.serit.parentNode.removeChild(C.serit); kok.classList.remove("bt-canli"); return; }
+  if (!C.serit) { C.serit = doc.createElement("div"); C.serit.className = "bt-serit"; C.serit.setAttribute("role", "status"); }
+  var m = t("Live lesson: our teacher sees if this page is open", "Canlı ders: öğretmenimiz bu sayfanın açık olup olmadığını görür");
+  if (C.serit.getAttribute("data-m") !== m) { C.serit.setAttribute("data-m", m); C.serit.innerHTML = '<i></i><span>' + esc(m) + '</span>'; }
+  if (C.serit.parentNode !== doc.body) doc.body.appendChild(C.serit);
+  kok.classList.add("bt-canli");
+}
+function canliDur() { dinleAyarla(false); if (!C.ben) return; C.ben = false; C.son = null; seritCiz(); }
+/* "Dinleyelim": öğretmen açınca sayfanın üstüne sakin, koyu bir perde gelir. Kapatılamaz; sayfa silinmez, perde kalkınca kalınan yerden devam edilir. */
+function perdeCiz() {
+  if (!C.perde) return;
+  C.perde.innerHTML = '<div class="bt-dinle-ic"><div class="bt-dinle-b">' + t("Let's listen to our teacher", "Öğretmenimizi dinliyoruz") + '</div><div class="bt-dinle-k">' + t("The page opens when our teacher lets go.", "Öğretmenimiz bırakınca sayfa açılır.") + '</div></div>';
+}
+function perdeTus(e) { if (C.dinle) { e.stopPropagation(); if (!e.metaKey && !e.ctrlKey && !e.altKey) e.preventDefault(); } }
+function dinleAyarla(ac) {
+  ac = !!ac;
+  if (ac === C.dinle || !doc.body) return;
+  C.dinle = ac;
+  if (ac) {
+    duraklat();                                                   /* test ortasındaysak süre durur */
+    if (!C.perde) { C.perde = doc.createElement("div"); C.perde.className = "bt-dinle"; C.perde.setAttribute("role", "alertdialog"); C.perde.setAttribute("aria-live", "assertive"); C.perde.setAttribute("tabindex", "-1"); }
+    perdeCiz(); C.perdeOdak = doc.activeElement;
+    doc.body.appendChild(C.perde);
+    try { C.perde.focus({ preventScroll: true }); } catch (e) {}
+  } else {
+    if (C.perde && C.perde.parentNode) C.perde.parentNode.removeChild(C.perde);
+    try { if (C.perdeOdak && doc.contains(C.perdeOdak)) C.perdeOdak.focus({ preventScroll: true }); } catch (e2) {}
+    C.perdeOdak = null;
+    surdur();
+  }
+}
+function canliBildir(zorla, kapanis) {
+  if (!C.ben) return;
+  var o = ogrenci(), ders = dersNo(); if (!o || !ders) return canliDur();
+  var onde = kapanis ? false : ondeMi(), bolum = bolumSimdi();
+  if (!zorla && C.son && C.son.onde === onde && C.son.bolum === bolum) return;
+  C.son = { onde: onde, bolum: bolum };
+  rpc("durum_bildir", { p_cihaz: String(yer().cihaz).slice(0, 40), p_ad: o.ad, p_sinif: o.sinif, p_ders: ders, p_bolum: bolum, p_onde: onde }, kapanis).then(function (r) {
+    if (r === false) canliDur();                                  /* sınıfımızın canlı dersi bitmiş */
+  });
+}
+function canliSor() {
+  if (T || !doc.body) return;
+  oncekiOdak = doc.activeElement;
+  T = { b: null, faz: "kimlik", uyari: "", canli: true };
+  ortuKur(); ciz(true);
+}
+function canliBak() {
+  if (!ayar() || C.bakiyor) return;
+  C.bakis = simdi(); C.bakiyor = true;
+  rpc("canli_dersler", {}).then(function (liste) {
+    C.bakiyor = false;
+    if (!Array.isArray(liste)) {                                  /* ağ hatası: eldeki durum kalır; perde 20 sn'den uzun teyitsiz kalmaz */
+      if (C.dinle && simdi() - C.dinleOk > 20000) dinleAyarla(false);
+      return;
+    }
+    var o = ogrenci(), benim = null;
+    C.acik = [];
+    liste.forEach(function (x) { if (x && typeof x.sinif === "string") { C.acik.push(x.sinif); if (o && x.sinif === o.sinif) benim = x; } });
+    if (benim) {
+      if (!C.ben) { C.ben = true; C.son = null; seritCiz(); canliBildir(true); }
+      if (benim.dinle === true) C.dinleOk = simdi();
+      dinleAyarla(benim.dinle === true);
+      return;
+    }
+    canliDur();
+    if (!o && C.acik.length && !T && C.sorulan < 3) { C.sorulan++; canliSor(); }
+  });
+}
+function canliKimlik() { C.ben && canliDur(); canliBak(); }      /* kimlik girildi ya da değişti: sınıfımız açık mı, yeniden bak */
+function canliKur() {
+  if (!ayar()) return;
+  function degisti() { canliBildir(false); if (!doc.hidden && simdi() - C.bakis >= (C.ben ? 2500 : 30000)) canliBak(); }
+  doc.addEventListener("visibilitychange", degisti);
+  window.addEventListener("blur", degisti); window.addEventListener("focus", degisti);
+  window.addEventListener("pagehide", function () { canliBildir(true, true); });
+  window.addEventListener("scroll", function () { var z = simdi(); if (z - C.kaydirma < 1000) return; C.kaydirma = z; setTimeout(function () { canliBildir(false); }, 1050); }, { passive: true });
+  /* yoklama: sınıfımızın canlı dersi açıkken 3 sn'de bir ("Dinleyelim" gecikmesi kısa olsun), değilken 30 sn'de bir; gizli sekmede hiç */
+  setInterval(function () { if (!doc.hidden && (C.ben || simdi() - C.bakis >= 30000)) canliBak(); }, 3000);
+  doc.addEventListener("keydown", perdeTus, true); doc.addEventListener("keypress", perdeTus, true); doc.addEventListener("keyup", perdeTus, true);
+  setInterval(function () { if (C.ben && ondeMi()) canliBildir(true); }, 15000);
+  canliBak();
+}
+
 /* ---------- açılış ---------- */
 function kur() {
   BANKA = bankaOku();
   doc.addEventListener("click", function (e) {
     var el = e.target && e.target.closest ? e.target.closest('.bt-kutu [data-bt="ac"]') : null;
     if (el) ac(parseInt(el.getAttribute("data-bolum"), 10));
+    setTimeout(function () { canliBildir(false); }, 400);          /* sayfalı derslerde bölüm tıklamayla değişir */
   });
   doc.addEventListener("visibilitychange", function () { if (doc.hidden) duraklat(); else surdur(); });
   if (typeof MutationObserver === "function") {
-    new MutationObserver(function () { kartlar(true); if (T) ciz(); }).observe(kok, { attributes: true, attributeFilter: ["lang"] });
+    new MutationObserver(function () { kartlar(true); if (T) ciz(); seritCiz(); perdeCiz(); }).observe(kok, { attributes: true, attributeFilter: ["lang"] });
     if (BANKA) new MutationObserver(kartIste).observe(doc.body, { childList: true, subtree: true });
   }
   kartlar(false);
   window.addEventListener("online", gonder);
   gonder();
+  canliKur();
 }
 if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", kur); else kur();
 
@@ -1089,12 +1220,14 @@ window.BolumTesti = {
   sifirla: function () {
     try { localStorage.removeItem(K_OGR); } catch (e) {}
     var y = yer(); if (y.askida) { delete y.askida; yaz(K_YER, y); }
+    canliDur();
     if (T) kapat(); else kartlar(true);
   },
   ogrenci: function () { return ogrenci(); },
   bekleyen: function () { return kuyruk().length; },
   askida: function () { var a = yer().askida; return Array.isArray(a) ? a.length : 0; },
   gonder: gonder,
+  canli: function () { return { acik: C.acik.slice(), bildiriyor: C.ben, dinle: C.dinle }; },
   surum: 1
 };
 })();

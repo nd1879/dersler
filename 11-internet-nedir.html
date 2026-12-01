@@ -413,6 +413,17 @@ div.bt-lamba{cursor:default}
   .bt-es{font-size:15px;padding:6px 7px;gap:6px}
   .bt-es .bt-esn{flex-basis:24px;width:24px;height:24px;font-size:13px}
 }
+/* canlı ders şeridi: köşede, kapatılamaz, dokunmayı engellemez */
+.bt-serit{position:fixed;left:8px;bottom:8px;z-index:2147483001;box-sizing:border-box;max-width:min(calc(100vw - 16px),440px);pointer-events:none;display:flex;align-items:center;gap:8px;background:rgba(18,14,36,.94);color:#f6f3ff;border:2px solid #ffc93c;border-radius:12px;padding:6px 10px;font:700 13px/1.3 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;text-align:left;letter-spacing:0;text-transform:none;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.bt-serit i{flex:0 0 10px;width:10px;height:10px;border-radius:50%;background:#ff6f61;box-shadow:0 0 8px #ff6f61}
+.bt-serit span{min-width:0;overflow-wrap:anywhere}
+html.bt-canli .bt-ic{padding-bottom:76px}
+html.bt-canli body{scroll-padding-bottom:60px}
+@media print{.bt-serit{display:none}}
+/* "Dinleyelim" perdesi: koyu, sakin, hareketsiz */
+.bt-dinle{position:fixed;inset:0;z-index:2147483000;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:24px 18px 84px;background:#0d0a1c;color:#f6f3ff;text-align:center;outline:0;overscroll-behavior:contain;touch-action:none;cursor:default}
+.bt-dinle-b{font:900 clamp(30px,7vw,64px)/1.1 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;letter-spacing:-.02em;color:#ffc93c;text-transform:none;overflow-wrap:anywhere}
+.bt-dinle-k{font:600 clamp(15px,2.6vw,20px)/1.4 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;color:#c4bde6;margin-top:14px;text-transform:none}
 @media (max-width:380px){.bt-pano{margin-left:-10px;margin-right:-10px;border-left:0;border-right:0;border-radius:0;padding-left:4px;padding-right:4px}}
 @media (prefers-reduced-motion:reduce){.bt-kart *,.bt-ortu,.bt-ortu *,.bt-ortu *::before,.bt-ortu *::after{animation:none!important;transition:none!important}}
 </style><script>window.BT_AYAR={"url":"","anahtar":""}</script><script type="application/json" id="bt-banka">{"ders":"11","bolumler":[{"no":1,"ad":{"tr":"İnternet ve web","en":"The internet and the Web"},"sorular":[{"id":"11-1-1","tur":"secmeli","soru":{"tr":"Web nedir?","en":"What is the Web?"},"secenekler":[{"tr":"İnternetin kendisi","en":"The internet itself"},{"tr":"Bir kablo türü","en":"A kind of cable"},{"tr":"İnternetin hizmetlerinden biri","en":"One of the services on the internet"}],"dogru":2,"aciklama":{"tr":"Web, internetin üstünde çalışan hizmetlerden yalnız biridir.","en":"The Web is only one of the services that run on the internet."}},{"id":"11-1-2","tur":"dy","soru":{"tr":"İnternet ile web aynı şeydir.","en":"The internet and the Web are the same thing."},"dogru":false,"aciklama":{"tr":"İnternet ağın kendisidir; web onun üstündeki bir hizmettir.","en":"The internet is the network itself; the Web is a service on it."}},{"id":"11-1-3","tur":"secmeli","soru":{"tr":"Hangisi web'dir?","en":"Which one is the Web?"},"secenekler":[{"tr":"Tarayıcıda bir haber sitesi açmak","en":"Opening a news site in the browser"},{"tr":"Görüntülü görüşme yapmak","en":"Making a video call"},{"tr":"Arkadaşlarla çevrim içi maç yapmak","en":"Playing an online match with friends"},{"tr":"Posta uygulamasından e-posta göndermek","en":"Sending an e-mail from the mail app"}],"dogru":0,"aciklama":{"tr":"Tarayıcıda sayfa açıyorsak web'i kullanıyoruz.","en":"When we open a page in the browser, we use the Web."}},{"id":"11-1-4","tur":"secmeli","soru":{"tr":"Web sayfalarını açan programa ne denir?","en":"What do we call the program that opens web pages?"},"secenekler":[{"tr":"Sunucu","en":"Server"},{"tr":"Tarayıcı","en":"Browser"},{"tr":"Paket","en":"Packet"}],"dogru":1,"aciklama":{"tr":"Web sayfalarını tarayıcı (browser) ile açarız.","en":"We open web pages with a browser."}},{"id":"11-1-5","tur":"dy","soru":{"tr":"E-posta, web'den daha eski bir hizmettir.","en":"E-mail is an older service than the Web."},"dogru":true,"aciklama":{"tr":"E-posta web'den önce de vardı ve kendi kuralları vardır.","en":"E-mail existed before the Web and has its own rules."}}]},{"no":2,"ad":{"tr":"Adres","en":"The address"},"sorular":[{"id":"11-2-1","tur":"secmeli","soru":{"tr":"URL nedir?","en":"What is a URL?"},"secenekler":[{"tr":"Bir kablo türü","en":"A kind of cable"},{"tr":"Bir parola","en":"A password"},{"tr":"Web'deki bir sayfanın adresi","en":"The address of a page on the Web"}],"dogru":2,"aciklama":{"tr":"Web'deki her sayfanın bir adresi vardır; adı URL'dir.","en":"Every page on the Web has an address; its name is URL."}},{"id":"11-2-2","tur":"secmeli","soru":{"tr":"https://okul.example/yemek/menu.html · Alan adı hangisi?","en":"https://okul.example/yemek/menu.html · Which part is the domain name?"},"secenekler":[{"tr":"https://","en":"https://"},{"tr":"okul.example","en":"okul.example"},{"tr":"/yemek/menu.html","en":"/yemek/menu.html"}],"dogru":1,"aciklama":{"tr":"Alan adı sitenin adıdır: okul.example.","en":"The domain name is the name of the site: okul.example."}},{"id":"11-2-3","tur":"eslestir","soru":{"tr":"Adresin parçalarını adlarıyla eşleştirelim.","en":"Let's match the parts of the address with their names."},"ciftler":[["https://",{"tr":"protokol","en":"protocol"}],["okul.example",{"tr":"alan adı","en":"domain name"}],["/yemek/menu.html",{"tr":"yol","en":"path"}]],"aciklama":{"tr":"Protokol kuralları, alan adı siteyi, yol sayfayı gösterir.","en":"The protocol shows the rules, the domain name the site, the path the page."}},{"id":"11-2-4","tur":"secmeli","soru":{"tr":"Alan adı aynı kalıyor, yalnız yolu değiştiriyoruz. Ne olur?","en":"The domain name stays the same and we change only the path. What happens?"},"secenekler":[{"tr":"Aynı sitede başka bir sayfa açılır","en":"Another page of the same site opens"},{"tr":"Başka bir site açılır","en":"A different site opens"},{"tr":"İnternet kapanır","en":"The internet stops"}],"dogru":0,"aciklama":{"tr":"Tek alan adı, çok yol: tek site, çok sayfa.","en":"One domain name, many paths: one site, many pages."}},{"id":"11-2-5","tur":"dy","soru":{"tr":"Sonu .tr olan alan adları Türkiye'nindir.","en":"Domain names that end with .tr belong to Türkiye."},"dogru":true,"aciklama":{"tr":".tr, Türkiye'nin sonudur.","en":".tr is the ending of Türkiye."}},{"id":"11-2-6","tur":"secmeli","soru":{"tr":"Sitede olmayan bir yol yazıyoruz. Hangi sayı çıkar?","en":"We type a path that the site does not have. Which number do we see?"},"secenekler":[{"tr":"200","en":"200"},{"tr":"11","en":"11"},{"tr":"404","en":"404"}],"dogru":2,"aciklama":{"tr":"404: sunucu yerinde, ama bu yolda bir dosyası yok.","en":"404: the server is there, but it has no file with this path."}}]},{"no":3,"ad":{"tr":"DNS","en":"DNS"},"sorular":[{"id":"11-3-1","tur":"secmeli","soru":{"tr":"DNS ne yapar?","en":"What does DNS do?"},"secenekler":[{"tr":"Adı IP adresine çevirir","en":"It turns a name into an IP address"},{"tr":"Parolaları şifreler","en":"It encrypts passwords"},{"tr":"Resimleri saklar","en":"It keeps pictures"}],"dogru":0,"aciklama":{"tr":"Biz ad yazarız; DNS o adın IP adresini verir.","en":"We type a name; DNS gives the IP address of that name."}},{"id":"11-3-2","tur":"secmeli","soru":{"tr":"Tablomuzda yazıyor: okul.example → 192.0.2.10. Bir tarayıcı okul.example'ı soruyor. Cevabımız ne?","en":"Our table says: okul.example → 192.0.2.10. A browser asks for okul.example. What do we answer?"},"secenekler":[{"tr":"198.51.100.7","en":"198.51.100.7"},{"tr":"192.0.2.10","en":"192.0.2.10"},{"tr":"Bu ad tabloda yok","en":"This name is not in the table"}],"dogru":1,"aciklama":{"tr":"Adın karşısındaki IP adresini veririz.","en":"We give the IP address next to the name."}},{"id":"11-3-3","tur":"dy","soru":{"tr":"Bir site yeni bir sunucuya taşınırsa adı da değişmek zorundadır.","en":"When a site moves to a new server, its name must change too."},"dogru":false,"aciklama":{"tr":"Yalnız IP adresi değişir; DNS kaydı güncellenir, ad aynı kalır.","en":"Only the IP address changes; the DNS record is updated and the name stays."}},{"id":"11-3-4","tur":"secmeli","soru":{"tr":"Sorulan ad DNS tablosunda yok. Ne olur?","en":"The name is not in the DNS table. What happens?"},"secenekler":[{"tr":"Rastgele bir site açılır","en":"A random site opens"},{"tr":"Tarayıcı o siteyi açamaz","en":"The browser cannot open that site"},{"tr":"Bütün internet durur","en":"The whole internet stops"}],"dogru":1,"aciklama":{"tr":"IP adresi bulunamazsa tarayıcı paketlerini yollayacak yer bilemez.","en":"Without an IP address the browser does not know where to send its packets."}},{"id":"11-3-5","tur":"dy","soru":{"tr":"Tarayıcı, DNS'ten aldığı cevabı bir süre aklında tutar.","en":"The browser keeps the answer from DNS for a while."},"dogru":true,"aciklama":{"tr":"Böylece aynı adı tekrar tekrar sormaz.","en":"So it does not ask for the same name again and again."}}]},{"no":4,"ad":{"tr":"Sayfa açılıyor","en":"Opening a page"},"sorular":[{"id":"11-4-1","tur":"secmeli","soru":{"tr":"Tarayıcının sunucuya yolladığı “bana şu dosyayı ver” mesajına ne denir?","en":"The browser tells the server “please give me this file”. What is this message called?"},"secenekler":[{"tr":"Yanıt","en":"A response"},{"tr":"İstek","en":"A request"},{"tr":"Alan adı","en":"A domain name"}],"dogru":1,"aciklama":{"tr":"Tarayıcı istek yollar, sunucu yanıt verir.","en":"The browser sends a request, the server sends a response."}},{"id":"11-4-2","tur":"secmeli","soru":{"tr":"Sunucu 200 yanıtı veriyor. Bu ne demek?","en":"The server answers with 200. What does it mean?"},"secenekler":[{"tr":"Tamam, dosya geldi","en":"OK, here is the file"},{"tr":"Dosya bulunamadı","en":"The file was not found"},{"tr":"Parola yanlış","en":"The password is wrong"}],"dogru":0,"aciklama":{"tr":"200 “tamam” demektir; 404 “bulunamadı”.","en":"200 means OK; 404 means not found."}},{"id":"11-4-3","tur":"sayi","soru":{"tr":"Örnek okul sayfamız açılırken tarayıcı toplam kaç dosya istedi?","en":"How many files did the browser ask for when our example school page opened?"},"dogru":12,"aciklama":{"tr":"Tek sayfa için 4 sunucudan 12 dosya geldi.","en":"For one page, 12 files came from 4 servers."}},{"id":"11-4-4","tur":"eslestir","soru":{"tr":"Her birini anlamıyla eşleştirelim.","en":"Let's match each one with its meaning."},"ciftler":[["GET",{"tr":"bana şunu ver","en":"please give me this"}],["200",{"tr":"tamam, buyur","en":"OK, here it is"}],["404",{"tr":"dosya bulunamadı","en":"file not found"}],["HTTP",{"tr":"web'in protokolü","en":"the protocol of the Web"}]],"aciklama":{"tr":"GET bir istektir; 200 ve 404 yanıttır; hepsi HTTP kurallarıdır.","en":"GET is a request; 200 and 404 are responses; all are HTTP rules."}},{"id":"11-4-5","tur":"secmeli","soru":{"tr":"Tarayıcı, başka hangi dosyaları isteyeceğini nereden öğrenir?","en":"How does the browser learn which other files to ask for?"},"secenekler":[{"tr":"DNS sunucusundan","en":"From the DNS server"},{"tr":"Klavyeden","en":"From the keyboard"},{"tr":"İlk gelen HTML dosyasından","en":"From the HTML file that comes first"}],"dogru":2,"aciklama":{"tr":"HTML'in içinde öbür dosyaların adresleri yazar.","en":"The HTML has the addresses of the other files inside it."}},{"id":"11-4-6","tur":"dy","soru":{"tr":"Sayfadaki bir resim 404 verirse sayfanın hiçbir yeri açılmaz.","en":"If one picture on a page gives 404, nothing on the page opens."},"dogru":false,"aciklama":{"tr":"Sayfa yine açılır; yalnız o resim eksik kalır.","en":"The page still opens; only that picture is missing."}}]},{"no":5,"ad":{"tr":"HTTPS","en":"HTTPS"},"sorular":[{"id":"11-5-1","tur":"secmeli","soru":{"tr":"https'deki “s” ne demektir?","en":"What does the “s” in https mean?"},"secenekler":[{"tr":"hızlı","en":"speedy"},{"tr":"güvenli","en":"secure"},{"tr":"sunucu","en":"server"}],"dogru":1,"aciklama":{"tr":"s, “güvenli” (secure) demektir: gönderilenler şifrelenir.","en":"The s means secure: what we send is encrypted."}},{"id":"11-5-2","tur":"dy","soru":{"tr":"http ile gönderdiğimiz parolayı yoldakiler okuyabilir.","en":"People on the road can read a password that we send with http."},"dogru":true,"aciklama":{"tr":"http şifrelemez; yoldakiler her şeyi olduğu gibi görür.","en":"http does not encrypt; the road sees everything as it is."}},{"id":"11-5-3","tur":"secmeli","soru":{"tr":"https ile bir form gönderiyoruz. Yoldakiler ne görür?","en":"We send a form with https. What do the people on the road see?"},"secenekler":[{"tr":"Parolamızı","en":"Our password"},{"tr":"Yazdığımız her şeyi","en":"Everything that we typed"},{"tr":"Sitenin adını ve karışık karakterler","en":"The name of the site and mixed characters"}],"dogru":2,"aciklama":{"tr":"Alan adını görebilirler; sayfayı ve yazdıklarımızı göremezler.","en":"They can see the domain name, but not the page and not what we type."}},{"id":"11-5-4","tur":"dy","soru":{"tr":"https kullanırsak sunucu da parolamızı göremez.","en":"If we use https, the server cannot see our password either."},"dogru":false,"aciklama":{"tr":"Şifreyi sunucu çözer; sunucu her şeyi görür.","en":"The server opens the encryption; the server sees everything."}},{"id":"11-5-5","tur":"secmeli","soru":{"tr":"Kilit (https) neyi korur?","en":"What does the lock (https) protect?"},"secenekler":[{"tr":"Tarayıcı ile sunucu arasındaki yolu","en":"The road between the browser and the server"},{"tr":"Sitenin dürüst olmasını","en":"The honesty of the site"},{"tr":"Tabletimizi virüslerden","en":"Our tablet from viruses"}],"dogru":0,"aciklama":{"tr":"Kilit yolu korur, siteyi değil; sahte site de https kullanabilir.","en":"The lock protects the road, not the site; a fake site can use https too."}}]},{"no":6,"ad":{"tr":"Bulut","en":"The cloud"},"sorular":[{"id":"11-6-1","tur":"secmeli","soru":{"tr":"“Bulut” nedir?","en":"What is “the cloud”?"},"secenekler":[{"tr":"Havadaki bir sinyal","en":"A signal in the air"},{"tr":"Başka birinin bilgisayarları","en":"Someone else's computers"},{"tr":"Bir uydu","en":"A satellite"}],"dogru":1,"aciklama":{"tr":"Buluta kaydettiğimiz dosya, bir veri merkezindeki bilgisayarların diskinde durur.","en":"A file that we save to the cloud is on the disks of computers in a data centre."}},{"id":"11-6-2","tur":"eslestir","soru":{"tr":"Veri merkezindeki her parçayı işiyle eşleştirelim.","en":"Let's match each part of the data centre with its job."},"ciftler":[[{"tr":"Sunucu rafları","en":"Server racks"},{"tr":"dosyaları disklerinde saklar","en":"keep the files on their disks"}],[{"tr":"Soğutma","en":"Cooling"},{"tr":"salonu serin tutar","en":"keeps the hall cool"}],[{"tr":"Aküler ve jeneratörler","en":"Batteries and generators"},{"tr":"elektrik kesilince devreye girer","en":"take over when the power goes out"}],[{"tr":"Fiber kablolar","en":"Fibre cables"},{"tr":"binayı internete bağlar","en":"join the building to the internet"}]],"aciklama":{"tr":"Bir veri merkezinde dördü de vardır.","en":"A data centre has all four."}},{"id":"11-6-3","tur":"dy","soru":{"tr":"İnternetin tek bir sahibi vardır.","en":"The internet has one single owner."},"dogru":false,"aciklama":{"tr":"İnternet, sahipleri farklı binlerce ağın birleşmesidir.","en":"The internet is thousands of networks with different owners, joined together."}},{"id":"11-6-4","tur":"secmeli","soru":{"tr":"Ağların birbiriyle konuşmasını sağlayan ortak kurallara ne denir?","en":"What do we call the shared rules that let networks talk to each other?"},"secenekler":[{"tr":"Protokol","en":"Protocol"},{"tr":"Bulut","en":"Cloud"},{"tr":"Tarayıcı","en":"Browser"}],"dogru":0,"aciklama":{"tr":"IP, DNS ve HTTP birer protokoldür.","en":"IP, DNS and HTTP are protocols."}},{"id":"11-6-5","tur":"secmeli","soru":{"tr":"Sunucularla dolu büyük binaya ne denir?","en":"What do we call a big building full of servers?"},"secenekler":[{"tr":"Alan adı","en":"Domain name"},{"tr":"DNS","en":"DNS"},{"tr":"Veri merkezi","en":"Data centre"}],"dogru":2,"aciklama":{"tr":"Bulut hizmetlerinin bilgisayarları veri merkezlerinde durur.","en":"The computers of cloud services stand in data centres."}}]}]}</script><script>/* Bölüm sonu testi motoru (ACI dersleri). Yayın betiği bu dosyayı her dersin </head>'inden önce satır içine koyar.
@@ -687,7 +698,7 @@ function kapat() {
   kartlar(true);
   try { if (oncekiOdak && doc.contains(oncekiOdak)) oncekiOdak.focus(); } catch (e) {}
 }
-function baslik() { return T.b ? t("Part " + T.b.no + " quiz", "Bölüm " + T.b.no + " testi") : t("End-of-lesson quiz", "Ders sonu testi"); }
+function baslik() { return T.b ? t("Part " + T.b.no + " quiz", "Bölüm " + T.b.no + " testi") : T.canli ? t("Live lesson", "Canlı ders") : t("End-of-lesson quiz", "Ders sonu testi"); }
 function ustHTML() {
   return '<div class="bt-ust"><div class="bt-marka">' + esc(baslik()) + (T.b && L(T.b.ad) ? ' <span>· ' + esc(L(T.b.ad)) + '</span>' : '') + '</div>' +
     '<button type="button" class="bt-key" data-bt="kapat" aria-label="' + t("Close", "Kapat") + '">✕</button></div>';
@@ -807,11 +818,11 @@ function hazirHTML() {
 }
 function kimlikHTML() {
   var o = ogrenci() || {}, a = T.kAd != null ? T.kAd : (o.ad || ""), s = T.kSinif != null ? T.kSinif : (o.sinif || "");
-  return '<div class="bt-pan"><div class="bt-h">' + (T.askida ? t("One more step", "Bir adım kaldı") : t("Who is playing?", "Kim oynuyor?")) + '</div><p class="bt-p">' + (T.askida ? t("Let's write our class to send the result to our teacher.", "Öğretmenine göndermek için sınıfını yazalım.") : t("We write our name and class once. Our teacher sees the result with this name.", "Adımızı ve sınıfımızı bir kez yazıyoruz. Öğretmenimiz sonucu bu adla görür.")) + '</p>' +
+  return '<div class="bt-pan"><div class="bt-h">' + (T.canli ? t("The live lesson has started", "Canlı ders başladı") : T.askida ? t("One more step", "Bir adım kaldı") : t("Who is playing?", "Kim oynuyor?")) + '</div><p class="bt-p">' + (T.canli ? t("Live lesson has started: let's write our name and class. During the live lesson our teacher sees if this page is open in front.", "Canlı ders başladı: adımızı ve sınıfımızı yazalım. Canlı derste öğretmenimiz bu sayfanın önde açık olup olmadığını görür.") : T.askida ? t("Let's write our class to send the result to our teacher.", "Öğretmenine göndermek için sınıfını yazalım.") : t("We write our name and class once. Our teacher sees the result with this name.", "Adımızı ve sınıfımızı bir kez yazıyoruz. Öğretmenimiz sonucu bu adla görür.")) + '</p>' +
     '<div class="bt-form"><label class="bt-lab">' + t("Name and surname", "Ad Soyad") + '<input class="bt-in" data-bt-in="ad" type="text" maxlength="60" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="' + t("Ali Yılmaz", "Ali Yılmaz") + '" value="' + esc(a) + '"></label>' +
     '<label class="bt-lab">' + t("Class", "Sınıf") + '<input class="bt-in bt-kisa" data-bt-in="sinif" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="9-A" value="' + esc(s) + '"></label></div>' +
     '<div class="bt-uyari" role="alert">' + esc(T.uyari || "") + '</div>' +
-    '<div class="bt-satir"><button type="button" class="bt-key bt-go bt-big" data-bt="kimlik-tamam">' + t("Continue", "Devam") + '</button>' + (T.askida ? '<button type="button" class="bt-key" data-bt="kapat">' + t("Later", "Sonra") + '</button>' : ogrenci() ? '<button type="button" class="bt-key" data-bt="kimlik-vazgec">' + t("Cancel", "Vazgeç") + '</button>' : "") + '</div></div>';
+    '<div class="bt-satir"><button type="button" class="bt-key bt-go bt-big" data-bt="kimlik-tamam">' + t("Continue", "Devam") + '</button>' + (T.askida || T.canli ? '<button type="button" class="bt-key" data-bt="kapat">' + t("Later", "Sonra") + '</button>' : ogrenci() ? '<button type="button" class="bt-key" data-bt="kimlik-vazgec">' + t("Cancel", "Vazgeç") + '</button>' : "") + '</div></div>';
 }
 function durumHTML() {
   var s = T.sonuc;
@@ -882,7 +893,7 @@ function basSaat() {
 function duraklat() { if (T && T.faz === "soru" && !T.durdu) T.durdu = simdi(); }
 function surdur() {
   if (!T || !T.durdu) return;
-  if (T.cikSor || doc.hidden) return;
+  if (T.cikSor || doc.hidden || C.dinle) return;
   var f = simdi() - T.durdu; T.t0 += f; T.bitis += f; T.durdu = 0;
 }
 
@@ -956,6 +967,8 @@ function kimlikTamam() {
   yaz(K_OGR, { ad: ad, sinif: sinif });
   var giden = askidaGonder();
   T.uyari = ""; T.kAd = null; T.kSinif = null;
+  canliKimlik();
+  if (T.canli) return kapat();
   if (T.askida) {
     T.faz = "gitti"; T.sonuc = giden;
     dinleyen = function () { if (!T || T.faz !== "gitti" || !ortu) return; var k = ortu.querySelector("[data-bt-durumkutu]"); if (k) k.innerHTML = durumHTML(); };
@@ -1024,21 +1037,139 @@ function tus(e) {
   }
 }
 
+/* ---------- canlı ders: yalnız öğretmen kendi sınıfımız için canlı dersi başlattıysa durum bildirilir ----------
+   Yoklama (30 sn): rpc/canli_dersler → açık sınıf kodları; öğrenci bilgisi gitmez.
+   Bildirim: rpc/durum_bildir(cihaz, ad, sınıf, ders, bölüm, önde). Önde = sayfa görünür ve odakta.
+   Önde değilken kalp atışı gönderilmez (tarayıcı arka sekmenin zamanlayıcısını zaten yavaşlatır; aynı tarayıcıdaki iki ders sekmesi de birbirini ezmez). */
+var C = { acik: [], ben: false, son: null, bakis: 0, bakiyor: false, sorulan: 0, serit: null, kaydirma: 0, dinle: false, dinleOk: 0, perde: null, perdeOdak: null };
+function rpc(ad, govde, kapanis) {
+  var a = ayar(); if (!a) return Promise.resolve(undefined);
+  var h = { apikey: a.anahtar, "Content-Type": "application/json" };
+  if (/^eyJ/.test(a.anahtar)) h.Authorization = "Bearer " + a.anahtar;
+  var ac = !kapanis && typeof AbortController === "function" ? new AbortController() : null, z = ac ? setTimeout(function () { ac.abort(); }, 8000) : null;
+  var o = { method: "POST", headers: h, body: JSON.stringify(govde || {}), cache: "no-store" };
+  if (kapanis) o.keepalive = true;
+  if (ac) o.signal = ac.signal;
+  try {
+    return fetch(a.url + "/rest/v1/rpc/" + ad, o).then(function (y) { clearTimeout(z); return y.ok ? y.json().catch(function () { return undefined; }) : undefined; }, function () { clearTimeout(z); return undefined; });
+  } catch (e) { return Promise.resolve(undefined); }
+}
+function ondeMi() { return doc.visibilityState === "visible" && (typeof doc.hasFocus !== "function" || doc.hasFocus()); }
+/* hangi bölümdeyiz: henüz yukarıda kalmamış ilk görünür yer tutucunun numarası; hepsi yukarıdaysa bir sonraki; bilinmiyorsa 0 */
+function bolumSimdi() {
+  if (T && T.b) return Math.min(20, T.b.no);
+  var ks = doc.querySelectorAll(".bt-kutu[data-bolum]"), i, n, son = 0, gorunen = false, r;
+  for (i = 0; i < ks.length; i++) {
+    n = parseInt(ks[i].getAttribute("data-bolum"), 10); if (!(n >= 1)) continue;
+    r = ks[i].getBoundingClientRect(); if (!r.width && !r.height) continue;            /* gizli sayfadaki ya da boş kutu */
+    gorunen = true; if (n > son) son = n;
+    if (r.bottom >= 0) return Math.min(20, n);
+  }
+  return gorunen ? Math.min(20, son + 1) : 0;
+}
+function seritCiz() {
+  if (!doc.body) return;
+  if (!C.ben) { if (C.serit && C.serit.parentNode) C.serit.parentNode.removeChild(C.serit); kok.classList.remove("bt-canli"); return; }
+  if (!C.serit) { C.serit = doc.createElement("div"); C.serit.className = "bt-serit"; C.serit.setAttribute("role", "status"); }
+  var m = t("Live lesson: our teacher sees if this page is open", "Canlı ders: öğretmenimiz bu sayfanın açık olup olmadığını görür");
+  if (C.serit.getAttribute("data-m") !== m) { C.serit.setAttribute("data-m", m); C.serit.innerHTML = '<i></i><span>' + esc(m) + '</span>'; }
+  if (C.serit.parentNode !== doc.body) doc.body.appendChild(C.serit);
+  kok.classList.add("bt-canli");
+}
+function canliDur() { dinleAyarla(false); if (!C.ben) return; C.ben = false; C.son = null; seritCiz(); }
+/* "Dinleyelim": öğretmen açınca sayfanın üstüne sakin, koyu bir perde gelir. Kapatılamaz; sayfa silinmez, perde kalkınca kalınan yerden devam edilir. */
+function perdeCiz() {
+  if (!C.perde) return;
+  C.perde.innerHTML = '<div class="bt-dinle-ic"><div class="bt-dinle-b">' + t("Let's listen to our teacher", "Öğretmenimizi dinliyoruz") + '</div><div class="bt-dinle-k">' + t("The page opens when our teacher lets go.", "Öğretmenimiz bırakınca sayfa açılır.") + '</div></div>';
+}
+function perdeTus(e) { if (C.dinle) { e.stopPropagation(); if (!e.metaKey && !e.ctrlKey && !e.altKey) e.preventDefault(); } }
+function dinleAyarla(ac) {
+  ac = !!ac;
+  if (ac === C.dinle || !doc.body) return;
+  C.dinle = ac;
+  if (ac) {
+    duraklat();                                                   /* test ortasındaysak süre durur */
+    if (!C.perde) { C.perde = doc.createElement("div"); C.perde.className = "bt-dinle"; C.perde.setAttribute("role", "alertdialog"); C.perde.setAttribute("aria-live", "assertive"); C.perde.setAttribute("tabindex", "-1"); }
+    perdeCiz(); C.perdeOdak = doc.activeElement;
+    doc.body.appendChild(C.perde);
+    try { C.perde.focus({ preventScroll: true }); } catch (e) {}
+  } else {
+    if (C.perde && C.perde.parentNode) C.perde.parentNode.removeChild(C.perde);
+    try { if (C.perdeOdak && doc.contains(C.perdeOdak)) C.perdeOdak.focus({ preventScroll: true }); } catch (e2) {}
+    C.perdeOdak = null;
+    surdur();
+  }
+}
+function canliBildir(zorla, kapanis) {
+  if (!C.ben) return;
+  var o = ogrenci(), ders = dersNo(); if (!o || !ders) return canliDur();
+  var onde = kapanis ? false : ondeMi(), bolum = bolumSimdi();
+  if (!zorla && C.son && C.son.onde === onde && C.son.bolum === bolum) return;
+  C.son = { onde: onde, bolum: bolum };
+  rpc("durum_bildir", { p_cihaz: String(yer().cihaz).slice(0, 40), p_ad: o.ad, p_sinif: o.sinif, p_ders: ders, p_bolum: bolum, p_onde: onde }, kapanis).then(function (r) {
+    if (r === false) canliDur();                                  /* sınıfımızın canlı dersi bitmiş */
+  });
+}
+function canliSor() {
+  if (T || !doc.body) return;
+  oncekiOdak = doc.activeElement;
+  T = { b: null, faz: "kimlik", uyari: "", canli: true };
+  ortuKur(); ciz(true);
+}
+function canliBak() {
+  if (!ayar() || C.bakiyor) return;
+  C.bakis = simdi(); C.bakiyor = true;
+  rpc("canli_dersler", {}).then(function (liste) {
+    C.bakiyor = false;
+    if (!Array.isArray(liste)) {                                  /* ağ hatası: eldeki durum kalır; perde 20 sn'den uzun teyitsiz kalmaz */
+      if (C.dinle && simdi() - C.dinleOk > 20000) dinleAyarla(false);
+      return;
+    }
+    var o = ogrenci(), benim = null;
+    C.acik = [];
+    liste.forEach(function (x) { if (x && typeof x.sinif === "string") { C.acik.push(x.sinif); if (o && x.sinif === o.sinif) benim = x; } });
+    if (benim) {
+      if (!C.ben) { C.ben = true; C.son = null; seritCiz(); canliBildir(true); }
+      if (benim.dinle === true) C.dinleOk = simdi();
+      dinleAyarla(benim.dinle === true);
+      return;
+    }
+    canliDur();
+    if (!o && C.acik.length && !T && C.sorulan < 3) { C.sorulan++; canliSor(); }
+  });
+}
+function canliKimlik() { C.ben && canliDur(); canliBak(); }      /* kimlik girildi ya da değişti: sınıfımız açık mı, yeniden bak */
+function canliKur() {
+  if (!ayar()) return;
+  function degisti() { canliBildir(false); if (!doc.hidden && simdi() - C.bakis >= (C.ben ? 2500 : 30000)) canliBak(); }
+  doc.addEventListener("visibilitychange", degisti);
+  window.addEventListener("blur", degisti); window.addEventListener("focus", degisti);
+  window.addEventListener("pagehide", function () { canliBildir(true, true); });
+  window.addEventListener("scroll", function () { var z = simdi(); if (z - C.kaydirma < 1000) return; C.kaydirma = z; setTimeout(function () { canliBildir(false); }, 1050); }, { passive: true });
+  /* yoklama: sınıfımızın canlı dersi açıkken 3 sn'de bir ("Dinleyelim" gecikmesi kısa olsun), değilken 30 sn'de bir; gizli sekmede hiç */
+  setInterval(function () { if (!doc.hidden && (C.ben || simdi() - C.bakis >= 30000)) canliBak(); }, 3000);
+  doc.addEventListener("keydown", perdeTus, true); doc.addEventListener("keypress", perdeTus, true); doc.addEventListener("keyup", perdeTus, true);
+  setInterval(function () { if (C.ben && ondeMi()) canliBildir(true); }, 15000);
+  canliBak();
+}
+
 /* ---------- açılış ---------- */
 function kur() {
   BANKA = bankaOku();
   doc.addEventListener("click", function (e) {
     var el = e.target && e.target.closest ? e.target.closest('.bt-kutu [data-bt="ac"]') : null;
     if (el) ac(parseInt(el.getAttribute("data-bolum"), 10));
+    setTimeout(function () { canliBildir(false); }, 400);          /* sayfalı derslerde bölüm tıklamayla değişir */
   });
   doc.addEventListener("visibilitychange", function () { if (doc.hidden) duraklat(); else surdur(); });
   if (typeof MutationObserver === "function") {
-    new MutationObserver(function () { kartlar(true); if (T) ciz(); }).observe(kok, { attributes: true, attributeFilter: ["lang"] });
+    new MutationObserver(function () { kartlar(true); if (T) ciz(); seritCiz(); perdeCiz(); }).observe(kok, { attributes: true, attributeFilter: ["lang"] });
     if (BANKA) new MutationObserver(kartIste).observe(doc.body, { childList: true, subtree: true });
   }
   kartlar(false);
   window.addEventListener("online", gonder);
   gonder();
+  canliKur();
 }
 if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", kur); else kur();
 
@@ -1066,12 +1197,14 @@ window.BolumTesti = {
   sifirla: function () {
     try { localStorage.removeItem(K_OGR); } catch (e) {}
     var y = yer(); if (y.askida) { delete y.askida; yaz(K_YER, y); }
+    canliDur();
     if (T) kapat(); else kartlar(true);
   },
   ogrenci: function () { return ogrenci(); },
   bekleyen: function () { return kuyruk().length; },
   askida: function () { var a = yer().askida; return Array.isArray(a) ? a.length : 0; },
   gonder: gonder,
+  canli: function () { return { acik: C.acik.slice(), bildiriyor: C.ben, dinle: C.dinle }; },
   surum: 1
 };
 })();

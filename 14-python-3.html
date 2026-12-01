@@ -375,6 +375,17 @@ div.bt-lamba{cursor:default}
   .bt-es{font-size:15px;padding:6px 7px;gap:6px}
   .bt-es .bt-esn{flex-basis:24px;width:24px;height:24px;font-size:13px}
 }
+/* canlı ders şeridi: köşede, kapatılamaz, dokunmayı engellemez */
+.bt-serit{position:fixed;left:8px;bottom:8px;z-index:2147483001;box-sizing:border-box;max-width:min(calc(100vw - 16px),440px);pointer-events:none;display:flex;align-items:center;gap:8px;background:rgba(18,14,36,.94);color:#f6f3ff;border:2px solid #ffc93c;border-radius:12px;padding:6px 10px;font:700 13px/1.3 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;text-align:left;letter-spacing:0;text-transform:none;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.bt-serit i{flex:0 0 10px;width:10px;height:10px;border-radius:50%;background:#ff6f61;box-shadow:0 0 8px #ff6f61}
+.bt-serit span{min-width:0;overflow-wrap:anywhere}
+html.bt-canli .bt-ic{padding-bottom:76px}
+html.bt-canli body{scroll-padding-bottom:60px}
+@media print{.bt-serit{display:none}}
+/* "Dinleyelim" perdesi: koyu, sakin, hareketsiz */
+.bt-dinle{position:fixed;inset:0;z-index:2147483000;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:24px 18px 84px;background:#0d0a1c;color:#f6f3ff;text-align:center;outline:0;overscroll-behavior:contain;touch-action:none;cursor:default}
+.bt-dinle-b{font:900 clamp(30px,7vw,64px)/1.1 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;letter-spacing:-.02em;color:#ffc93c;text-transform:none;overflow-wrap:anywhere}
+.bt-dinle-k{font:600 clamp(15px,2.6vw,20px)/1.4 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;color:#c4bde6;margin-top:14px;text-transform:none}
 @media (max-width:380px){.bt-pano{margin-left:-10px;margin-right:-10px;border-left:0;border-right:0;border-radius:0;padding-left:4px;padding-right:4px}}
 @media (prefers-reduced-motion:reduce){.bt-kart *,.bt-ortu,.bt-ortu *,.bt-ortu *::before,.bt-ortu *::after{animation:none!important;transition:none!important}}
 </style><script>window.BT_AYAR={"url":"","anahtar":""}</script><script type="application/json" id="bt-banka">{"ders":"14","bolumler":[{"no":1,"ad":{"tr":"Liste: tek kutuda birçok değer","en":"A list: many values in one box"},"sorular":[{"id":"14-1-1","tur":"secmeli","soru":{"tr":"my_list=[10,\"Hello\",\"World\"] listesinde print(my_list[0]) ne yazar?","en":"In the list my_list=[10,\"Hello\",\"World\"], what does print(my_list[0]) write?"},"secenekler":[{"tr":"10","en":"10"},{"tr":"Hello","en":"Hello"},{"tr":"World","en":"World"}],"dogru":0,"aciklama":{"tr":"Saymaya 0'dan başlarız: my_list[0] ilk öğedir.","en":"Counting starts at 0: my_list[0] is the first item."}},{"id":"14-1-2","tur":"bosluk","soru":{"tr":"Ekranda World yazmalı. Boşluğa hangi sıra numarası gelmeli?","en":"The screen must show World. Which number goes in the blank?"},"kod":"my_list=[10,\"Hello\",\"World\",True]\nprint(my_list[___])","secenekler":["2","3","1"],"dogru":0,"aciklama":{"tr":"World üçüncü öğedir; 0, 1, 2 diye sayarız.","en":"World is the third item; we count 0, 1, 2."}},{"id":"14-1-3","tur":"sayi","soru":{"tr":"my_list=[10,\"Hello\",\"World\",True,3.14] listesi için print(len(my_list)) hangi sayıyı yazar?","en":"For the list my_list=[10,\"Hello\",\"World\",True,3.14], which number does print(len(my_list)) write?"},"dogru":5,"aciklama":{"tr":"len öğe sayısını verir: beş öğe var.","en":"len gives the number of items: there are five."}},{"id":"14-1-4","tur":"secmeli","soru":{"tr":"my_list=[10,\"Hello\",\"World\",True] listesinde print(my_list[:2]) ne yazar?","en":"In the list my_list=[10,\"Hello\",\"World\",True], what does print(my_list[:2]) write?"},"secenekler":[{"tr":"[10, 'Hello']","en":"[10, 'Hello']"},{"tr":"[10, 'Hello', 'World']","en":"[10, 'Hello', 'World']"},{"tr":"World","en":"World"}],"dogru":0,"aciklama":{"tr":"Dilim 2 numaralı öğeden önce durur: bitiş dahil değildir.","en":"The slice stops before item number 2: the end is not included."}},{"id":"14-1-5","tur":"eslestir","soru":{"tr":"my_list=[10,\"Hello\",\"World\",True,3.14,28,13,9] listesi var. Her satır ne yazar?","en":"We have my_list=[10,\"Hello\",\"World\",True,3.14,28,13,9]. What does each line write?"},"ciftler":[["print(my_list[1])","Hello"],["print(my_list[6:])","[13, 9]"],["print(len(my_list))","8"],["print(\"Hello\" in my_list)","True"]],"aciklama":{"tr":"Sıra numarası tek öğe, dilim küçük bir liste, len öğe sayısı verir; in \"var mı?\" diye sorar.","en":"A number gives one item, a slice gives a small list, len gives the count; in asks \"is it there?\"."}},{"id":"14-1-6","tur":"dy","soru":{"tr":"Bir listede sayılar ve yazılar yan yana durabilir.","en":"Numbers and text can stand side by side in one list."},"dogru":true,"aciklama":{"tr":"my_list=[10,\"Hello\",True] geçerli bir listedir.","en":"my_list=[10,\"Hello\",True] is a correct list."}}]},{"no":2,"ad":{"tr":"Listeyi değiştiriyoruz; demet değişmez","en":"We change a list; a tuple does not change"},"sorular":[{"id":"14-2-1","tur":"secmeli","soru":{"tr":"my_list=[10,20,30] listesinde my_list.append(40) çalıştı. print(my_list) ne yazar?","en":"In the list my_list=[10,20,30] we ran my_list.append(40). What does print(my_list) write?"},"secenekler":[{"tr":"[10, 20, 30, 40]","en":"[10, 20, 30, 40]"},{"tr":"[40, 10, 20, 30]","en":"[40, 10, 20, 30]"},{"tr":"[10, 20, 40]","en":"[10, 20, 40]"}],"dogru":0,"aciklama":{"tr":"append yeni öğeyi sona ekler.","en":"append adds the new item to the end."}},{"id":"14-2-2","tur":"bosluk","soru":{"tr":"İlk öğeyi (10) listeden çıkaralım: ekranda [20, 30] yazmalı.","en":"Let's take the first item (10) out of the list: the screen must show [20, 30]."},"kod":"my_list=[10,20,30]\nmy_list.___(0)\nprint(my_list)","secenekler":["pop","append","len"],"dogru":0,"aciklama":{"tr":"pop(0), 0 numaralı yerdeki öğeyi çıkarır.","en":"pop(0) takes out the item in place number 0."}},{"id":"14-2-3","tur":"secmeli","soru":{"tr":"my_tuple=(10,20,30) var. my_tuple[0]=99 satırı çalışınca ne olur?","en":"We have my_tuple=(10,20,30). What happens when the line my_tuple[0]=99 runs?"},"secenekler":[{"tr":"Hata verir: demet değiştirilemez","en":"An error: a tuple cannot be changed"},{"tr":"İlk öğe 99 olur","en":"The first item becomes 99"},{"tr":"99 sona eklenir","en":"99 is added to the end"}],"dogru":0,"aciklama":{"tr":"Yuvarlak parantezli sıra demettir; demet değiştirilemez (TypeError).","en":"A row in round brackets is a tuple; a tuple cannot be changed (TypeError)."}},{"id":"14-2-4","tur":"eslestir","soru":{"tr":"my_list=[10,20,30] ile başlıyoruz. Tek satır çalışıyor, sonra print(my_list). Ne yazar?","en":"We start with my_list=[10,20,30]. One line runs, then print(my_list). What is written?"},"ciftler":[["my_list.append(40)","[10, 20, 30, 40]"],["my_list.pop(0)","[20, 30]"],["my_list.insert(0,5)","[5, 10, 20, 30]"],["my_list[1]=99","[10, 99, 30]"]],"aciklama":{"tr":"append sona ekler, pop çıkarır, insert araya koyar, [1]= tek öğeyi değiştirir.","en":"append adds to the end, pop takes out, insert puts in between, [1]= changes one item."}},{"id":"14-2-5","tur":"dy","soru":{"tr":"Demetin (tuple) öğelerini sıra numarasıyla okuyabiliriz: my_tuple[0].","en":"We can read the items of a tuple with their numbers: my_tuple[0]."},"dogru":true,"aciklama":{"tr":"Demetten okumak serbesttir; yalnız değiştiremeyiz.","en":"Reading from a tuple is free; only changing it is not."}},{"id":"14-2-6","tur":"sayi","soru":{"tr":"my_list=[10,20,30] listesine iki kez append yaptık. len(my_list) kaç olur?","en":"We used append two times on the list my_list=[10,20,30]. What is len(my_list) now?"},"dogru":5,"aciklama":{"tr":"Her append bir öğe ekler: 3 + 2 = 5.","en":"Every append adds one item: 3 + 2 = 5."}}]},{"no":3,"ad":{"tr":"Sözlük: değeri anahtarıyla buluyoruz","en":"A dictionary: we find the value with its key"},"sorular":[{"id":"14-3-1","tur":"secmeli","soru":{"tr":"students={\"AAAAA\":\"1223\",\"BBBBB\":\"2222\"} sözlüğünde print(students[\"AAAAA\"]) ne yazar?","en":"In the dictionary students={\"AAAAA\":\"1223\",\"BBBBB\":\"2222\"}, what does print(students[\"AAAAA\"]) write?"},"secenekler":[{"tr":"1223","en":"1223"},{"tr":"2222","en":"2222"},{"tr":"AAAAA","en":"AAAAA"}],"dogru":0,"aciklama":{"tr":"AAAAA anahtarıyla sorarız, değerini alırız: 1223.","en":"We ask with the key AAAAA and get its value: 1223."}},{"id":"14-3-2","tur":"bosluk","soru":{"tr":"Ekranda 2222 yazmalı. Boşluğa ne gelmeli?","en":"The screen must show 2222. What goes in the blank?"},"kod":"students={\"AAAAA\":\"1223\",\"BBBBB\":\"2222\"}\nprint(students[___])","secenekler":["\"BBBBB\"","1","\"2222\""],"dogru":0,"aciklama":{"tr":"Sözlüğe anahtarla sorarız: \"BBBBB\". Sıra numarası ya da değerle sorulmaz.","en":"We ask a dictionary with the key: \"BBBBB\". Not with a place number and not with the value."}},{"id":"14-3-3","tur":"secmeli","soru":{"tr":"Sözlüğü hangi parantezle yazarız?","en":"Which brackets do we use to write a dictionary?"},"secenekler":[{"tr":"Süslü parantez { }","en":"Curly brackets { }"},{"tr":"Köşeli parantez [ ]","en":"Square brackets [ ]"},{"tr":"Yuvarlak parantez ( )","en":"Round brackets ( )"}],"dogru":0,"aciklama":{"tr":"Liste [ ], demet ( ), sözlük { } ile yazılır.","en":"A list uses [ ], a tuple ( ), a dictionary { }."}},{"id":"14-3-4","tur":"eslestir","soru":{"tr":"listx=[10,20,40,60], tuplex=(10,20,40,60), dictionaryx={\"number1\":10,\"number2\":20,\"number3\":40} var. Ne yazar?","en":"We have listx=[10,20,40,60], tuplex=(10,20,40,60), dictionaryx={\"number1\":10,\"number2\":20,\"number3\":40}. What is written?"},"ciftler":[["print(listx[1])","20"],["print(tuplex[0]+tuplex[3])","70"],["print(dictionaryx[\"number3\"])","40"],["print(dictionaryx[\"number1\"])","10"]],"aciklama":{"tr":"Listede ve demette sıra numarasıyla, sözlükte anahtarla okuruz.","en":"In a list and a tuple we read with the number, in a dictionary with the key."}},{"id":"14-3-5","tur":"dy","soru":{"tr":"students={\"AAAAA\":\"1223\"} sözlüğünde \"AAAAA\" anahtar, \"1223\" değerdir.","en":"In the dictionary students={\"AAAAA\":\"1223\"}, \"AAAAA\" is the key and \"1223\" is the value."},"dogru":true,"aciklama":{"tr":"İki noktanın solundaki anahtar, sağındaki değerdir.","en":"The key stands on the left of the colon, the value on the right."}},{"id":"14-3-6","tur":"secmeli","soru":{"tr":"for x,y in questions.items(): döngüsünde x ve y nedir?","en":"In the loop for x,y in questions.items(): what are x and y?"},"secenekler":[{"tr":"x anahtar, y değer","en":"x is the key, y is the value"},{"tr":"x değer, y anahtar","en":"x is the value, y is the key"},{"tr":"İkisi de sıra numarası","en":"Both are place numbers"}],"dogru":0,"aciklama":{"tr":"items() her turda bir çift verir: önce anahtar, sonra değer.","en":"items() gives one pair in every turn: first the key, then the value."}}]},{"no":4,"ad":{"tr":"random: bilgisayar zar atıyor","en":"random: the computer throws the dice"},"sorular":[{"id":"14-4-1","tur":"secmeli","soru":{"tr":"random.randint kullanmadan önce programın en üstüne hangi satır yazılır?","en":"Which line do we write at the top before we use random.randint?"},"secenekler":[{"tr":"import random","en":"import random"},{"tr":"print(random)","en":"print(random)"},{"tr":"def random():","en":"def random():"}],"dogru":0,"aciklama":{"tr":"import random, random modülünü programımıza alır.","en":"import random takes the random module into our program."}},{"id":"14-4-2","tur":"bosluk","soru":{"tr":"random modülünü programa alalım. (randint(6,6) hep 6 verir.)","en":"Let's take the random module into the program. (randint(6,6) always gives 6.)"},"kod":"___ random\nprint(random.randint(6,6))","secenekler":["import","print","def"],"dogru":0,"aciklama":{"tr":"Modül import kelimesiyle alınır: import random.","en":"A module comes in with the word import: import random."}},{"id":"14-4-3","tur":"secmeli","soru":{"tr":"random.randint(1,6) hangi sayıları verebilir?","en":"Which numbers can random.randint(1,6) give?"},"secenekler":[{"tr":"1, 2, 3, 4, 5 ya da 6","en":"1, 2, 3, 4, 5 or 6"},{"tr":"Yalnız 1, 2, 3, 4 ya da 5","en":"Only 1, 2, 3, 4 or 5"},{"tr":"Her zaman 6","en":"Always 6"}],"dogru":0,"aciklama":{"tr":"İki uç da dahildir: 1 de gelebilir, 6 da.","en":"Both ends are included: 1 can come, and 6 too."}},{"id":"14-4-4","tur":"sayi","soru":{"tr":"print(10%3) hangi sayıyı yazar?","en":"Which number does print(10%3) write?"},"dogru":1,"aciklama":{"tr":"% kalanı verir: 10 = 3+3+3 ve geriye 1 kalır.","en":"% gives what is left over: 10 = 3+3+3 and 1 is left."}},{"id":"14-4-5","tur":"eslestir","soru":{"tr":"% işareti bölmeden kalanı verir. Her satır ne yazar?","en":"The % sign gives what is left over after a division. What does each line write?"},"ciftler":[["print(9%3)","0"],["print(10%3)","1"],["print(8%3)","2"],["print(9%3==0)","True"]],"aciklama":{"tr":"Kalan 0 ise sayı tam bölünür; 9%3==0 bu yüzden True.","en":"When the remainder is 0 the number divides with nothing left; so 9%3==0 is True."}},{"id":"14-4-6","tur":"dy","soru":{"tr":"İçinde random.randint olan bir program her çalıştırmada aynı sayıyı yazar.","en":"A program with random.randint writes the same number in every run."},"dogru":false,"aciklama":{"tr":"Rastgele sayı her çalıştırmada değişebilir.","en":"A random number can change in every run."}}]},{"no":5,"ad":{"tr":"İki oyun: başkentler ve sayı tahmini","en":"Two games: capitals and guess the number"},"sorular":[{"id":"14-5-1","tur":"secmeli","soru":{"tr":"questions ve answers listelerinde dört öğe var. print(answers[3]) ne yazar? (ankara, londra, roma, paris)","en":"The lists questions and answers have four items. What does print(answers[3]) write? (ankara, londra, roma, paris)"},"secenekler":[{"tr":"paris","en":"paris"},{"tr":"roma","en":"roma"},{"tr":"Hata verir","en":"An error"}],"dogru":0,"aciklama":{"tr":"3 numara dördüncü öğedir: paris.","en":"Number 3 is the fourth item: paris."}},{"id":"14-5-2","tur":"bosluk","soru":{"tr":"Dört sorunun hepsi yazılsın. Boşluğa ne gelmeli?","en":"All four questions must be written. What goes in the blank?"},"kod":"questions=[\"Türkiye başkenti\",\"İngiltere başkenti\",\"İtalya başkenti\",\"Fransa başkenti\"]\nanswers=[\"ankara\",\"londra\",\"roma\",\"paris\"]\nfor x in range(___):\n    print(questions[x])","secenekler":["4","3","5"],"dogru":0,"aciklama":{"tr":"range(4) 0, 1, 2, 3 verir. range(5) IndexError verir: questions[4] yok.","en":"range(4) gives 0, 1, 2, 3. range(5) gives an IndexError: there is no questions[4]."}},{"id":"14-5-3","tur":"secmeli","soru":{"tr":"Başkentler oyununda while True içindeyiz ve yanlış cevap yazdık. Program ne yapar?","en":"In the capitals game we are inside while True and we typed a wrong answer. What does the program do?"},"secenekler":[{"tr":"Aynı soruyu yeniden sorar","en":"It asks the same question again"},{"tr":"Sıradaki soruya geçer","en":"It goes on with the next question"},{"tr":"Oyunu bitirir","en":"It ends the game"}],"dogru":0,"aciklama":{"tr":"while True, break gelene kadar döner; break yalnız doğru cevapta çalışır.","en":"while True goes round until break; break runs only with the right answer."}},{"id":"14-5-4","tur":"sayi","soru":{"tr":"Sayı oyununda 100 puanla başlıyoruz, her yanlış tahmin 10 puan götürüyor. Gizli sayı 42; 50, 30, 42 yazdık. Puan kaç?","en":"In the number game we start with 100 points and every wrong guess costs 10. The number is 42; we typed 50, 30, 42. What is the score?"},"dogru":80,"aciklama":{"tr":"İki yanlış tahmin: 100 - 10 - 10 = 80.","en":"Two wrong guesses: 100 - 10 - 10 = 80."}},{"id":"14-5-5","tur":"eslestir","soru":{"tr":"Sayı tahmin oyununun parçaları ne iş yapar?","en":"What do the pieces of the number guessing game do?"},"ciftler":[["random.randint(1,100)",{"tr":"Gizli sayıyı tutar","en":"Picks the secret number"}],["point=point-10",{"tr":"Yanlış tahminde 10 puan alır","en":"Takes 10 points for a wrong guess"}],["while point>0:",{"tr":"Puan oldukça oyunu sürdürür","en":"Keeps the game going while we have points"}],["break",{"tr":"Kazanınca döngüyü bitirir","en":"Ends the loop when we win"}]],"aciklama":{"tr":"Oyun: rastgele bir sayı, bir while döngüsü, bir puan kutusu ve break.","en":"The game: a random number, a while loop, a box for the points and break."}},{"id":"14-5-6","tur":"dy","soru":{"tr":"Gizli sayı 42 ve biz 50 yazdık. Oyun UP yazar.","en":"The secret number is 42 and we typed 50. The game writes UP."},"dogru":false,"aciklama":{"tr":"50, 42'den büyük: oyun DOWN yazar.","en":"50 is bigger than 42: the game writes DOWN."}}]}]}</script><script>/* Bölüm sonu testi motoru (ACI dersleri). Yayın betiği bu dosyayı her dersin </head>'inden önce satır içine koyar.
@@ -649,7 +660,7 @@ function kapat() {
   kartlar(true);
   try { if (oncekiOdak && doc.contains(oncekiOdak)) oncekiOdak.focus(); } catch (e) {}
 }
-function baslik() { return T.b ? t("Part " + T.b.no + " quiz", "Bölüm " + T.b.no + " testi") : t("End-of-lesson quiz", "Ders sonu testi"); }
+function baslik() { return T.b ? t("Part " + T.b.no + " quiz", "Bölüm " + T.b.no + " testi") : T.canli ? t("Live lesson", "Canlı ders") : t("End-of-lesson quiz", "Ders sonu testi"); }
 function ustHTML() {
   return '<div class="bt-ust"><div class="bt-marka">' + esc(baslik()) + (T.b && L(T.b.ad) ? ' <span>· ' + esc(L(T.b.ad)) + '</span>' : '') + '</div>' +
     '<button type="button" class="bt-key" data-bt="kapat" aria-label="' + t("Close", "Kapat") + '">✕</button></div>';
@@ -769,11 +780,11 @@ function hazirHTML() {
 }
 function kimlikHTML() {
   var o = ogrenci() || {}, a = T.kAd != null ? T.kAd : (o.ad || ""), s = T.kSinif != null ? T.kSinif : (o.sinif || "");
-  return '<div class="bt-pan"><div class="bt-h">' + (T.askida ? t("One more step", "Bir adım kaldı") : t("Who is playing?", "Kim oynuyor?")) + '</div><p class="bt-p">' + (T.askida ? t("Let's write our class to send the result to our teacher.", "Öğretmenine göndermek için sınıfını yazalım.") : t("We write our name and class once. Our teacher sees the result with this name.", "Adımızı ve sınıfımızı bir kez yazıyoruz. Öğretmenimiz sonucu bu adla görür.")) + '</p>' +
+  return '<div class="bt-pan"><div class="bt-h">' + (T.canli ? t("The live lesson has started", "Canlı ders başladı") : T.askida ? t("One more step", "Bir adım kaldı") : t("Who is playing?", "Kim oynuyor?")) + '</div><p class="bt-p">' + (T.canli ? t("Live lesson has started: let's write our name and class. During the live lesson our teacher sees if this page is open in front.", "Canlı ders başladı: adımızı ve sınıfımızı yazalım. Canlı derste öğretmenimiz bu sayfanın önde açık olup olmadığını görür.") : T.askida ? t("Let's write our class to send the result to our teacher.", "Öğretmenine göndermek için sınıfını yazalım.") : t("We write our name and class once. Our teacher sees the result with this name.", "Adımızı ve sınıfımızı bir kez yazıyoruz. Öğretmenimiz sonucu bu adla görür.")) + '</p>' +
     '<div class="bt-form"><label class="bt-lab">' + t("Name and surname", "Ad Soyad") + '<input class="bt-in" data-bt-in="ad" type="text" maxlength="60" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="' + t("Ali Yılmaz", "Ali Yılmaz") + '" value="' + esc(a) + '"></label>' +
     '<label class="bt-lab">' + t("Class", "Sınıf") + '<input class="bt-in bt-kisa" data-bt-in="sinif" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="9-A" value="' + esc(s) + '"></label></div>' +
     '<div class="bt-uyari" role="alert">' + esc(T.uyari || "") + '</div>' +
-    '<div class="bt-satir"><button type="button" class="bt-key bt-go bt-big" data-bt="kimlik-tamam">' + t("Continue", "Devam") + '</button>' + (T.askida ? '<button type="button" class="bt-key" data-bt="kapat">' + t("Later", "Sonra") + '</button>' : ogrenci() ? '<button type="button" class="bt-key" data-bt="kimlik-vazgec">' + t("Cancel", "Vazgeç") + '</button>' : "") + '</div></div>';
+    '<div class="bt-satir"><button type="button" class="bt-key bt-go bt-big" data-bt="kimlik-tamam">' + t("Continue", "Devam") + '</button>' + (T.askida || T.canli ? '<button type="button" class="bt-key" data-bt="kapat">' + t("Later", "Sonra") + '</button>' : ogrenci() ? '<button type="button" class="bt-key" data-bt="kimlik-vazgec">' + t("Cancel", "Vazgeç") + '</button>' : "") + '</div></div>';
 }
 function durumHTML() {
   var s = T.sonuc;
@@ -844,7 +855,7 @@ function basSaat() {
 function duraklat() { if (T && T.faz === "soru" && !T.durdu) T.durdu = simdi(); }
 function surdur() {
   if (!T || !T.durdu) return;
-  if (T.cikSor || doc.hidden) return;
+  if (T.cikSor || doc.hidden || C.dinle) return;
   var f = simdi() - T.durdu; T.t0 += f; T.bitis += f; T.durdu = 0;
 }
 
@@ -918,6 +929,8 @@ function kimlikTamam() {
   yaz(K_OGR, { ad: ad, sinif: sinif });
   var giden = askidaGonder();
   T.uyari = ""; T.kAd = null; T.kSinif = null;
+  canliKimlik();
+  if (T.canli) return kapat();
   if (T.askida) {
     T.faz = "gitti"; T.sonuc = giden;
     dinleyen = function () { if (!T || T.faz !== "gitti" || !ortu) return; var k = ortu.querySelector("[data-bt-durumkutu]"); if (k) k.innerHTML = durumHTML(); };
@@ -986,21 +999,139 @@ function tus(e) {
   }
 }
 
+/* ---------- canlı ders: yalnız öğretmen kendi sınıfımız için canlı dersi başlattıysa durum bildirilir ----------
+   Yoklama (30 sn): rpc/canli_dersler → açık sınıf kodları; öğrenci bilgisi gitmez.
+   Bildirim: rpc/durum_bildir(cihaz, ad, sınıf, ders, bölüm, önde). Önde = sayfa görünür ve odakta.
+   Önde değilken kalp atışı gönderilmez (tarayıcı arka sekmenin zamanlayıcısını zaten yavaşlatır; aynı tarayıcıdaki iki ders sekmesi de birbirini ezmez). */
+var C = { acik: [], ben: false, son: null, bakis: 0, bakiyor: false, sorulan: 0, serit: null, kaydirma: 0, dinle: false, dinleOk: 0, perde: null, perdeOdak: null };
+function rpc(ad, govde, kapanis) {
+  var a = ayar(); if (!a) return Promise.resolve(undefined);
+  var h = { apikey: a.anahtar, "Content-Type": "application/json" };
+  if (/^eyJ/.test(a.anahtar)) h.Authorization = "Bearer " + a.anahtar;
+  var ac = !kapanis && typeof AbortController === "function" ? new AbortController() : null, z = ac ? setTimeout(function () { ac.abort(); }, 8000) : null;
+  var o = { method: "POST", headers: h, body: JSON.stringify(govde || {}), cache: "no-store" };
+  if (kapanis) o.keepalive = true;
+  if (ac) o.signal = ac.signal;
+  try {
+    return fetch(a.url + "/rest/v1/rpc/" + ad, o).then(function (y) { clearTimeout(z); return y.ok ? y.json().catch(function () { return undefined; }) : undefined; }, function () { clearTimeout(z); return undefined; });
+  } catch (e) { return Promise.resolve(undefined); }
+}
+function ondeMi() { return doc.visibilityState === "visible" && (typeof doc.hasFocus !== "function" || doc.hasFocus()); }
+/* hangi bölümdeyiz: henüz yukarıda kalmamış ilk görünür yer tutucunun numarası; hepsi yukarıdaysa bir sonraki; bilinmiyorsa 0 */
+function bolumSimdi() {
+  if (T && T.b) return Math.min(20, T.b.no);
+  var ks = doc.querySelectorAll(".bt-kutu[data-bolum]"), i, n, son = 0, gorunen = false, r;
+  for (i = 0; i < ks.length; i++) {
+    n = parseInt(ks[i].getAttribute("data-bolum"), 10); if (!(n >= 1)) continue;
+    r = ks[i].getBoundingClientRect(); if (!r.width && !r.height) continue;            /* gizli sayfadaki ya da boş kutu */
+    gorunen = true; if (n > son) son = n;
+    if (r.bottom >= 0) return Math.min(20, n);
+  }
+  return gorunen ? Math.min(20, son + 1) : 0;
+}
+function seritCiz() {
+  if (!doc.body) return;
+  if (!C.ben) { if (C.serit && C.serit.parentNode) C.serit.parentNode.removeChild(C.serit); kok.classList.remove("bt-canli"); return; }
+  if (!C.serit) { C.serit = doc.createElement("div"); C.serit.className = "bt-serit"; C.serit.setAttribute("role", "status"); }
+  var m = t("Live lesson: our teacher sees if this page is open", "Canlı ders: öğretmenimiz bu sayfanın açık olup olmadığını görür");
+  if (C.serit.getAttribute("data-m") !== m) { C.serit.setAttribute("data-m", m); C.serit.innerHTML = '<i></i><span>' + esc(m) + '</span>'; }
+  if (C.serit.parentNode !== doc.body) doc.body.appendChild(C.serit);
+  kok.classList.add("bt-canli");
+}
+function canliDur() { dinleAyarla(false); if (!C.ben) return; C.ben = false; C.son = null; seritCiz(); }
+/* "Dinleyelim": öğretmen açınca sayfanın üstüne sakin, koyu bir perde gelir. Kapatılamaz; sayfa silinmez, perde kalkınca kalınan yerden devam edilir. */
+function perdeCiz() {
+  if (!C.perde) return;
+  C.perde.innerHTML = '<div class="bt-dinle-ic"><div class="bt-dinle-b">' + t("Let's listen to our teacher", "Öğretmenimizi dinliyoruz") + '</div><div class="bt-dinle-k">' + t("The page opens when our teacher lets go.", "Öğretmenimiz bırakınca sayfa açılır.") + '</div></div>';
+}
+function perdeTus(e) { if (C.dinle) { e.stopPropagation(); if (!e.metaKey && !e.ctrlKey && !e.altKey) e.preventDefault(); } }
+function dinleAyarla(ac) {
+  ac = !!ac;
+  if (ac === C.dinle || !doc.body) return;
+  C.dinle = ac;
+  if (ac) {
+    duraklat();                                                   /* test ortasındaysak süre durur */
+    if (!C.perde) { C.perde = doc.createElement("div"); C.perde.className = "bt-dinle"; C.perde.setAttribute("role", "alertdialog"); C.perde.setAttribute("aria-live", "assertive"); C.perde.setAttribute("tabindex", "-1"); }
+    perdeCiz(); C.perdeOdak = doc.activeElement;
+    doc.body.appendChild(C.perde);
+    try { C.perde.focus({ preventScroll: true }); } catch (e) {}
+  } else {
+    if (C.perde && C.perde.parentNode) C.perde.parentNode.removeChild(C.perde);
+    try { if (C.perdeOdak && doc.contains(C.perdeOdak)) C.perdeOdak.focus({ preventScroll: true }); } catch (e2) {}
+    C.perdeOdak = null;
+    surdur();
+  }
+}
+function canliBildir(zorla, kapanis) {
+  if (!C.ben) return;
+  var o = ogrenci(), ders = dersNo(); if (!o || !ders) return canliDur();
+  var onde = kapanis ? false : ondeMi(), bolum = bolumSimdi();
+  if (!zorla && C.son && C.son.onde === onde && C.son.bolum === bolum) return;
+  C.son = { onde: onde, bolum: bolum };
+  rpc("durum_bildir", { p_cihaz: String(yer().cihaz).slice(0, 40), p_ad: o.ad, p_sinif: o.sinif, p_ders: ders, p_bolum: bolum, p_onde: onde }, kapanis).then(function (r) {
+    if (r === false) canliDur();                                  /* sınıfımızın canlı dersi bitmiş */
+  });
+}
+function canliSor() {
+  if (T || !doc.body) return;
+  oncekiOdak = doc.activeElement;
+  T = { b: null, faz: "kimlik", uyari: "", canli: true };
+  ortuKur(); ciz(true);
+}
+function canliBak() {
+  if (!ayar() || C.bakiyor) return;
+  C.bakis = simdi(); C.bakiyor = true;
+  rpc("canli_dersler", {}).then(function (liste) {
+    C.bakiyor = false;
+    if (!Array.isArray(liste)) {                                  /* ağ hatası: eldeki durum kalır; perde 20 sn'den uzun teyitsiz kalmaz */
+      if (C.dinle && simdi() - C.dinleOk > 20000) dinleAyarla(false);
+      return;
+    }
+    var o = ogrenci(), benim = null;
+    C.acik = [];
+    liste.forEach(function (x) { if (x && typeof x.sinif === "string") { C.acik.push(x.sinif); if (o && x.sinif === o.sinif) benim = x; } });
+    if (benim) {
+      if (!C.ben) { C.ben = true; C.son = null; seritCiz(); canliBildir(true); }
+      if (benim.dinle === true) C.dinleOk = simdi();
+      dinleAyarla(benim.dinle === true);
+      return;
+    }
+    canliDur();
+    if (!o && C.acik.length && !T && C.sorulan < 3) { C.sorulan++; canliSor(); }
+  });
+}
+function canliKimlik() { C.ben && canliDur(); canliBak(); }      /* kimlik girildi ya da değişti: sınıfımız açık mı, yeniden bak */
+function canliKur() {
+  if (!ayar()) return;
+  function degisti() { canliBildir(false); if (!doc.hidden && simdi() - C.bakis >= (C.ben ? 2500 : 30000)) canliBak(); }
+  doc.addEventListener("visibilitychange", degisti);
+  window.addEventListener("blur", degisti); window.addEventListener("focus", degisti);
+  window.addEventListener("pagehide", function () { canliBildir(true, true); });
+  window.addEventListener("scroll", function () { var z = simdi(); if (z - C.kaydirma < 1000) return; C.kaydirma = z; setTimeout(function () { canliBildir(false); }, 1050); }, { passive: true });
+  /* yoklama: sınıfımızın canlı dersi açıkken 3 sn'de bir ("Dinleyelim" gecikmesi kısa olsun), değilken 30 sn'de bir; gizli sekmede hiç */
+  setInterval(function () { if (!doc.hidden && (C.ben || simdi() - C.bakis >= 30000)) canliBak(); }, 3000);
+  doc.addEventListener("keydown", perdeTus, true); doc.addEventListener("keypress", perdeTus, true); doc.addEventListener("keyup", perdeTus, true);
+  setInterval(function () { if (C.ben && ondeMi()) canliBildir(true); }, 15000);
+  canliBak();
+}
+
 /* ---------- açılış ---------- */
 function kur() {
   BANKA = bankaOku();
   doc.addEventListener("click", function (e) {
     var el = e.target && e.target.closest ? e.target.closest('.bt-kutu [data-bt="ac"]') : null;
     if (el) ac(parseInt(el.getAttribute("data-bolum"), 10));
+    setTimeout(function () { canliBildir(false); }, 400);          /* sayfalı derslerde bölüm tıklamayla değişir */
   });
   doc.addEventListener("visibilitychange", function () { if (doc.hidden) duraklat(); else surdur(); });
   if (typeof MutationObserver === "function") {
-    new MutationObserver(function () { kartlar(true); if (T) ciz(); }).observe(kok, { attributes: true, attributeFilter: ["lang"] });
+    new MutationObserver(function () { kartlar(true); if (T) ciz(); seritCiz(); perdeCiz(); }).observe(kok, { attributes: true, attributeFilter: ["lang"] });
     if (BANKA) new MutationObserver(kartIste).observe(doc.body, { childList: true, subtree: true });
   }
   kartlar(false);
   window.addEventListener("online", gonder);
   gonder();
+  canliKur();
 }
 if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", kur); else kur();
 
@@ -1028,12 +1159,14 @@ window.BolumTesti = {
   sifirla: function () {
     try { localStorage.removeItem(K_OGR); } catch (e) {}
     var y = yer(); if (y.askida) { delete y.askida; yaz(K_YER, y); }
+    canliDur();
     if (T) kapat(); else kartlar(true);
   },
   ogrenci: function () { return ogrenci(); },
   bekleyen: function () { return kuyruk().length; },
   askida: function () { var a = yer().askida; return Array.isArray(a) ? a.length : 0; },
   gonder: gonder,
+  canli: function () { return { acik: C.acik.slice(), bildiriyor: C.ben, dinle: C.dinle }; },
   surum: 1
 };
 })();

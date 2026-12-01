@@ -427,6 +427,17 @@ div.bt-lamba{cursor:default}
   .bt-es{font-size:15px;padding:6px 7px;gap:6px}
   .bt-es .bt-esn{flex-basis:24px;width:24px;height:24px;font-size:13px}
 }
+/* canlı ders şeridi: köşede, kapatılamaz, dokunmayı engellemez */
+.bt-serit{position:fixed;left:8px;bottom:8px;z-index:2147483001;box-sizing:border-box;max-width:min(calc(100vw - 16px),440px);pointer-events:none;display:flex;align-items:center;gap:8px;background:rgba(18,14,36,.94);color:#f6f3ff;border:2px solid #ffc93c;border-radius:12px;padding:6px 10px;font:700 13px/1.3 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;text-align:left;letter-spacing:0;text-transform:none;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.bt-serit i{flex:0 0 10px;width:10px;height:10px;border-radius:50%;background:#ff6f61;box-shadow:0 0 8px #ff6f61}
+.bt-serit span{min-width:0;overflow-wrap:anywhere}
+html.bt-canli .bt-ic{padding-bottom:76px}
+html.bt-canli body{scroll-padding-bottom:60px}
+@media print{.bt-serit{display:none}}
+/* "Dinleyelim" perdesi: koyu, sakin, hareketsiz */
+.bt-dinle{position:fixed;inset:0;z-index:2147483000;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:24px 18px 84px;background:#0d0a1c;color:#f6f3ff;text-align:center;outline:0;overscroll-behavior:contain;touch-action:none;cursor:default}
+.bt-dinle-b{font:900 clamp(30px,7vw,64px)/1.1 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;letter-spacing:-.02em;color:#ffc93c;text-transform:none;overflow-wrap:anywhere}
+.bt-dinle-k{font:600 clamp(15px,2.6vw,20px)/1.4 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;color:#c4bde6;margin-top:14px;text-transform:none}
 @media (max-width:380px){.bt-pano{margin-left:-10px;margin-right:-10px;border-left:0;border-right:0;border-radius:0;padding-left:4px;padding-right:4px}}
 @media (prefers-reduced-motion:reduce){.bt-kart *,.bt-ortu,.bt-ortu *,.bt-ortu *::before,.bt-ortu *::after{animation:none!important;transition:none!important}}
 </style><script>window.BT_AYAR={"url":"","anahtar":""}</script><script type="application/json" id="bt-banka">{"ders":"01","bolumler":[{"no":1,"ad":{"tr":"Donanım mı, yazılım mı?","en":"Hardware or software?"},"sorular":[{"id":"01-1-1","tur":"secmeli","soru":{"tr":"Hangisi donanımdır?","en":"Which one is hardware?"},"secenekler":[{"tr":"Minecraft","en":"Minecraft"},{"tr":"Python","en":"Python"},{"tr":"Klavye","en":"Klavye"},{"tr":"Windows","en":"Windows"}],"dogru":2,"aciklama":{"tr":"Klavyeye dokunabiliriz; dokunabildiğimiz her parça donanımdır.","en":"We can touch a keyboard; every part we can touch is hardware."}},{"id":"01-1-2","tur":"dy","soru":{"tr":"Yazılıma elimizle dokunabiliriz.","en":"We can touch software with our hands."},"dogru":false,"aciklama":{"tr":"Yazılım programlardır; programlara dokunamayız.","en":"Software is programs; we cannot touch programs."}},{"id":"01-1-3","tur":"secmeli","soru":{"tr":"Windows nedir?","en":"What is Windows?"},"secenekler":[{"tr":"Bir donanım parçası","en":"A hardware part"},{"tr":"Bir depolama aygıtı","en":"A storage device"},{"tr":"Bir işletim sistemi, yani yazılım","en":"An operating system, so it is software"}],"dogru":2,"aciklama":{"tr":"Windows bir işletim sistemidir; işletim sistemi bir programdır.","en":"Windows is an operating system, and an operating system is a program."}},{"id":"01-1-4","tur":"secmeli","soru":{"tr":"BIOS / UEFI nedir?","en":"What is BIOS / UEFI?"},"secenekler":[{"tr":"Bir donanım parçası","en":"A hardware part"},{"tr":"Bir oyun","en":"A game"},{"tr":"Bir web tarayıcısı","en":"A web browser"},{"tr":"Bir çipe kaydedilmiş yazılım (bellenim)","en":"Software saved on a chip (firmware)"}],"dogru":3,"aciklama":{"tr":"Çip donanımdır, ama içindeki BIOS bir yazılımdır; buna bellenim denir.","en":"The chip is hardware, but the BIOS on it is software; we call it firmware."}},{"id":"01-1-5","tur":"dy","soru":{"tr":"SSD bir donanımdır.","en":"An SSD is hardware."},"dogru":true,"aciklama":{"tr":"SSD bir depolama aygıtıdır; elimizde tutabiliriz.","en":"An SSD is a storage device; we can hold it."}},{"id":"01-1-6","tur":"secmeli","soru":{"tr":"Yazılım donanım için ne yapar?","en":"What does software do for hardware?"},"secenekler":[{"tr":"Onu soğutur","en":"It keeps it cool"},{"tr":"Ona ne yapacağını söyler","en":"It tells it what to do"},{"tr":"Ona elektrik verir","en":"It gives it electricity"}],"dogru":1,"aciklama":{"tr":"Programlar donanıma ne yapacağını söyler.","en":"Programs tell the hardware what to do."}}]},{"no":2,"ad":{"tr":"Giriş, çıkış, depolama","en":"Input, output, storage"},"sorular":[{"id":"01-2-1","tur":"secmeli","soru":{"tr":"Hangisi bir giriş aygıtıdır?","en":"Which one is an input device?"},"secenekler":[{"tr":"Mikrofon","en":"Microphone"},{"tr":"Hoparlör","en":"Speakers"},{"tr":"Monitör","en":"Monitor"},{"tr":"Yazıcı","en":"Printer"}],"dogru":0,"aciklama":{"tr":"Mikrofonla ses bilgisayara girer; bu bir giriştir.","en":"With a microphone, sound goes into the computer; that is input."}},{"id":"01-2-2","tur":"secmeli","soru":{"tr":"Hangisi bir çıkış aygıtıdır?","en":"Which one is an output device?"},"secenekler":[{"tr":"Web kamerası","en":"Webcam"},{"tr":"Klavye","en":"Keyboard"},{"tr":"Projeksiyon","en":"Projector"},{"tr":"Fare","en":"Mouse"}],"dogru":2,"aciklama":{"tr":"Projeksiyon sonucu duvarda gösterir; sonuç dışarı çıkar.","en":"A projector shows the result on the wall; the result comes out."}},{"id":"01-2-3","tur":"dy","soru":{"tr":"USB bellek bir depolama aygıtıdır.","en":"A USB flash drive is a storage device."},"dogru":true,"aciklama":{"tr":"USB bellek dosyalarımızı sonrası için saklar.","en":"A USB flash drive keeps our files for later."}},{"id":"01-2-4","tur":"dy","soru":{"tr":"Tarayıcı (scanner) bir çıkış aygıtıdır.","en":"A scanner is an output device."},"dogru":false,"aciklama":{"tr":"Tarayıcı kâğıdı dijital görüntüye çevirir; veri içeri girer, yani giriştir.","en":"A scanner turns paper into a digital picture; data goes in, so it is input."}},{"id":"01-2-5","tur":"secmeli","soru":{"tr":"Bir tuşa bastık. Tuşun sayısı kaç bit olarak saklanır?","en":"We press one key. How many bits store the number of the key?"},"secenekler":[{"tr":"1","en":"1"},{"tr":"2","en":"2"},{"tr":"100","en":"100"},{"tr":"8","en":"8"}],"dogru":3,"aciklama":{"tr":"Her tuşa basış bir sayıya dönüşür ve 8 bit (1 bayt) olarak saklanır.","en":"Every key press becomes a number, and it is stored as 8 bits (1 byte)."}},{"id":"01-2-6","tur":"eslestir","soru":{"tr":"Her aygıtı kutusuyla eşleştirelim.","en":"Let's match each device with its box."},"ciftler":[[{"tr":"Fare","en":"Mouse"},{"tr":"Giriş","en":"Input"}],[{"tr":"Hoparlör","en":"Speakers"},{"tr":"Çıkış","en":"Output"}],[{"tr":"Harici disk","en":"External hard drive"},{"tr":"Depolama","en":"Storage"}],[{"tr":"Dokunmatik ekran","en":"Touchscreen"},{"tr":"Giriş + çıkış","en":"Input + output"}]],"aciklama":{"tr":"Fare veri alır, hoparlör sonucu verir, harici disk saklar, dokunmatik ekran iki işi de yapar.","en":"A mouse takes data in, speakers give the result, an external drive stores, and a touchscreen does both jobs."}}]},{"no":3,"ad":{"tr":"Bilgisayarı topluyoruz","en":"We build the computer"},"sorular":[{"id":"01-3-1","tur":"secmeli","soru":{"tr":"İşlemci soğutucusu nereye takılır?","en":"Where does the CPU cooler go?"},"secenekler":[{"tr":"Monitörün arkasına","en":"Behind the monitor"},{"tr":"İşlemcinin üstüne","en":"On top of the CPU"},{"tr":"Güç kaynağının içine","en":"Inside the power supply"},{"tr":"Sabit diskin altına","en":"Under the hard disk"}],"dogru":1,"aciklama":{"tr":"Soğutucu işlemcinin üstüne oturur ve ısıyı uzaklaştırır.","en":"The cooler sits on top of the CPU and takes the heat away."}},{"id":"01-3-2","tur":"secmeli","soru":{"tr":"Güç düğmesine basıyoruz. Hiçbir şey olmuyor, fanlar bile dönmüyor. Hangi parça eksik?","en":"We press Power. Nothing happens, not even the fans. Which part is missing?"},"secenekler":[{"tr":"RAM","en":"RAM"},{"tr":"Ekran kartı","en":"Graphics card"},{"tr":"SSD","en":"SSD"},{"tr":"Güç kaynağı","en":"Power supply"}],"dogru":3,"aciklama":{"tr":"Güç kaynağı yoksa elektrik de yoktur; her parçanın elektriğe ihtiyacı var.","en":"With no power supply there is no electricity, and every part needs electricity."}},{"id":"01-3-3","tur":"secmeli","soru":{"tr":"Ekranda “No bootable device found” yazıyor. Ne eksik?","en":"The screen says “No bootable device found”. What is missing?"},"secenekler":[{"tr":"Ekran kartı","en":"The graphics card"},{"tr":"Güç kaynağı","en":"The power supply"},{"tr":"SSD ya da sabit disk","en":"An SSD or a hard disk"},{"tr":"Soğutucu","en":"The cooler"}],"dogru":2,"aciklama":{"tr":"Disk yoksa yüklenecek bir işletim sistemi de yoktur.","en":"With no disk there is no operating system to load."}},{"id":"01-3-4","tur":"dy","soru":{"tr":"Bir bilgisayar RAM olmadan da açılır.","en":"A computer can start without RAM."},"dogru":false,"aciklama":{"tr":"İşletim sistemi ve programlar RAM'e yüklenmeden çalışamaz.","en":"The operating system and programs cannot run before they are loaded into RAM."}},{"id":"01-3-5","tur":"secmeli","soru":{"tr":"Soğutucu olmadan işlemci neden kendini kapatır?","en":"Why does the CPU switch off without a cooler?"},"secenekler":[{"tr":"Çok ısınır ve kendini korur","en":"It gets too hot and protects itself"},{"tr":"Elektriği biter","en":"It has no more electricity"},{"tr":"RAM'i bulamaz","en":"It cannot find the RAM"}],"dogru":0,"aciklama":{"tr":"İşlemci çok ısı üretir; soğutucu olmadan saniyeler içinde aşırı ısınır.","en":"The CPU makes a lot of heat; without a cooler it gets too hot in seconds."}},{"id":"01-3-6","tur":"eslestir","soru":{"tr":"Her arızayı eksik parçayla eşleştirelim.","en":"Let's match each problem with the missing part."},"ciftler":[[{"tr":"Üç bip sesi, ekran siyah","en":"Three beeps, black screen"},"RAM"],[{"tr":"Çalışıyor ama monitörde “Sinyal yok”","en":"It runs, but the monitor says “No signal”"},{"tr":"Ekran kartı","en":"Graphics card"}],[{"tr":"Açılıyor, sonra kendi kendine kapanıyor","en":"It starts, then switches itself off"},{"tr":"İşlemci soğutucusu","en":"CPU cooler"}],[{"tr":"Düğmeye basınca hiçbir şey olmuyor","en":"Nothing happens when we press the button"},{"tr":"Güç kaynağı","en":"Power supply"}]],"aciklama":{"tr":"Tezgâhta her parçayı çıkarınca bu arızaları gördük.","en":"At the workbench we saw these problems when we took each part out."}}]},{"no":4,"ad":{"tr":"Açılış adımları","en":"Boot steps"},"sorular":[{"id":"01-4-1","tur":"secmeli","soru":{"tr":"Bilgisayarın açılmasına ne denir?","en":"What do we call the start of a computer?"},"secenekler":[{"tr":"Önyükleme (boot)","en":"Booting"},{"tr":"Depolama","en":"Storage"},{"tr":"Yazdırma","en":"Printing"},{"tr":"Kaydetme","en":"Saving"}],"dogru":0,"aciklama":{"tr":"Güç düğmesi ile giriş ekranı arasındaki adımlara önyükleme (boot) denir.","en":"The steps between the Power button and the login screen are called booting."}},{"id":"01-4-2","tur":"secmeli","soru":{"tr":"Güç düğmesine bastık. İlk olarak ne olur?","en":"We press Power. What happens first?"},"secenekler":[{"tr":"İşletim sistemi RAM'e kopyalanır","en":"The operating system is copied into RAM"},{"tr":"Güç kaynağı anakarta elektrik verir","en":"The power supply sends electricity to the motherboard"},{"tr":"Giriş ekranı gelir","en":"The login screen appears"}],"dogru":1,"aciklama":{"tr":"Elektrik olmadan öbür adımların hiçbiri başlayamaz.","en":"Without electricity none of the other steps can start."}},{"id":"01-4-3","tur":"secmeli","soru":{"tr":"POST sırasında ne olur?","en":"What happens during POST?"},"secenekler":[{"tr":"Ekran parlar","en":"The screen gets brighter"},{"tr":"Bellenim donanımı sınar","en":"The firmware tests the hardware"},{"tr":"Dosyalar yazdırılır","en":"Files are printed"},{"tr":"Oyun açılır","en":"A game opens"}],"dogru":1,"aciklama":{"tr":"POST, açılışta kendini sınamadır: işlemci, RAM ve ekran kartı sınanır.","en":"POST is the power-on self-test: the CPU, RAM and graphics are tested."}},{"id":"01-4-4","tur":"secmeli","soru":{"tr":"Açılışta işletim sistemi diskten nereye kopyalanır?","en":"At start-up, where is the operating system copied from the disk?"},"secenekler":[{"tr":"Klavyeye","en":"Into the keyboard"},{"tr":"RAM'e","en":"Into RAM"},{"tr":"Monitöre","en":"Into the monitor"},{"tr":"Güç kaynağına","en":"Into the power supply"}],"dogru":1,"aciklama":{"tr":"İşletim sistemi diskten RAM'e kopyalanır ve orada çalışır.","en":"The operating system is copied from the disk into RAM and runs there."}},{"id":"01-4-5","tur":"dy","soru":{"tr":"Bellenim, işletim sistemini SSD'de ya da sabit diskte arar.","en":"The firmware looks for the operating system on the SSD or the hard disk."},"dogru":true,"aciklama":{"tr":"Bellenim, içinde işletim sistemi olan diski arar.","en":"The firmware looks for a disk that has an operating system."}},{"id":"01-4-6","tur":"secmeli","soru":{"tr":"Açılışın son adımında ne görürüz?","en":"What do we see at the last step of booting?"},"secenekler":[{"tr":"“Sinyal yok” yazısını","en":"The words “No signal”"},{"tr":"Giriş ekranını","en":"The login screen"},{"tr":"Siyah bir ekran","en":"A black screen"}],"dogru":1,"aciklama":{"tr":"İşletim sistemi çalışınca giriş ekranı gelir.","en":"When the operating system starts, the login screen appears."}}]},{"no":5,"ad":{"tr":"HDD mi, SSD mi?","en":"HDD or SSD?"},"sorular":[{"id":"01-5-1","tur":"secmeli","soru":{"tr":"Okuma testinde hangisi en hızlıydı?","en":"Which one was the fastest in the read test?"},"secenekler":[{"tr":"SATA SSD","en":"SATA SSD"},{"tr":"Sabit disk (HDD)","en":"Hard disk (HDD)"},{"tr":"RAM","en":"RAM"},{"tr":"NVMe SSD","en":"NVMe SSD"}],"dogru":2,"aciklama":{"tr":"RAM açık ara en hızlısıdır: tipik olarak saniyede yaklaşık 25.000 MB.","en":"RAM is the fastest by far: typically about 25,000 MB per second."}},{"id":"01-5-2","tur":"secmeli","soru":{"tr":"Okuma testinde hangisi en yavaştı?","en":"Which one was the slowest in the read test?"},"secenekler":[{"tr":"SATA SSD","en":"SATA SSD"},{"tr":"NVMe SSD","en":"NVMe SSD"},{"tr":"RAM","en":"RAM"},{"tr":"Sabit disk (HDD)","en":"Hard disk (HDD)"}],"dogru":3,"aciklama":{"tr":"Sabit diskin dönen plakaları ve hareket eden kolu onu yavaşlatır.","en":"The spinning disks and the moving arm make a hard disk slow."}},{"id":"01-5-3","tur":"dy","soru":{"tr":"NVMe SSD, SATA SSD'den daha hızlıdır.","en":"An NVMe SSD is faster than a SATA SSD."},"dogru":true,"aciklama":{"tr":"NVMe daha yeni ve daha hızlı bir bağlanma biçimidir.","en":"NVMe is a newer and faster way to connect an SSD."}},{"id":"01-5-4","tur":"secmeli","soru":{"tr":"RAM çok hızlı. Bilgisayar neden yine de SSD'ye ya da sabit diske ihtiyaç duyar?","en":"RAM is very fast. Why does a computer still need an SSD or a hard disk?"},"secenekler":[{"tr":"Depolama RAM'den hızlıdır","en":"Storage is faster than RAM"},{"tr":"RAM çok ses çıkarır","en":"RAM is very loud"},{"tr":"Depolama, elektrik yokken de hatırlar","en":"Storage remembers when the power is off"}],"dogru":2,"aciklama":{"tr":"RAM elektrik kesilince unutur; depolama daha yavaştır ama hatırlar.","en":"RAM forgets when the power goes off; storage is slower but it remembers."}},{"id":"01-5-5","tur":"secmeli","soru":{"tr":"Sabit disk (HDD) veriyi nerede saklar?","en":"Where does a hard disk (HDD) store data?"},"secenekler":[{"tr":"Flaş bellek çiplerinde","en":"In flash memory chips"},{"tr":"Bir fanın içinde","en":"Inside a fan"},{"tr":"Dönen manyetik plakalarda","en":"On spinning magnetic disks"}],"dogru":2,"aciklama":{"tr":"HDD'de dönen plakalar vardır; SSD ise flaş bellek çipleri kullanır.","en":"An HDD has spinning disks; an SSD uses flash memory chips."}},{"id":"01-5-6","tur":"secmeli","soru":{"tr":"Hangisi sessiz çalışır ve düşünce daha dayanıklıdır?","en":"Which one is silent and stronger when we drop it?"},"secenekler":[{"tr":"SSD","en":"SSD"},{"tr":"Sabit disk (HDD)","en":"Hard disk (HDD)"},{"tr":"İkisi de aynı","en":"They are the same"}],"dogru":0,"aciklama":{"tr":"SSD'de hareketli parça yoktur; bu yüzden sessiz ve daha dayanıklıdır.","en":"An SSD has no moving parts, so it is silent and stronger."}}]},{"no":6,"ad":{"tr":"Daha az israf","en":"Less waste"},"sorular":[{"id":"01-6-1","tur":"secmeli","soru":{"tr":"Yeşil bilişim ne demektir?","en":"What does green computing mean?"},"secenekler":[{"tr":"Her şeyi yazdırmak","en":"Printing everything"},{"tr":"Bilgisayarı hiç kapatmamak","en":"Never switching the computer off"},{"tr":"Bilgisayarları israf etmeden kullanmak","en":"Using computers without waste"},{"tr":"Yeşil renkli bilgisayar almak","en":"Buying a green computer"}],"dogru":2,"aciklama":{"tr":"Bilgisayarlar enerji ve malzeme harcar; yeşil bilişim bunları israf etmemektir.","en":"Computers use energy and materials; green computing means we do not waste them."}},{"id":"01-6-2","tur":"dy","soru":{"tr":"Ekran koruyucu enerji tasarrufu sağlar.","en":"A screensaver saves energy."},"dogru":false,"aciklama":{"tr":"Ekran koruyucu tasarruf sağlamaz; uyku modu sağlar.","en":"A screensaver does not save energy; sleep mode does."}},{"id":"01-6-3","tur":"dy","soru":{"tr":"Eski piller normal çöpe atılabilir.","en":"Old batteries can go in the normal rubbish."},"dogru":false,"aciklama":{"tr":"Piller asla normal çöpe atılmaz; geri dönüşüme verilir.","en":"Batteries must never go in normal rubbish; they go to recycling."}},{"id":"01-6-4","tur":"secmeli","soru":{"tr":"Eski elektronik cihazları neden geri dönüşüme veririz?","en":"Why do we take old electronics to recycling?"},"secenekler":[{"tr":"Ekranları parlasın diye","en":"So that their screens get brighter"},{"tr":"İçlerindeki metaller yeniden kullanılabilir","en":"The metals inside can be used again"},{"tr":"Daha hızlı çalışsınlar diye","en":"So that they work faster"}],"dogru":1,"aciklama":{"tr":"Elektronik cihazlardaki metaller yeniden kullanılabilir.","en":"Electronics contain metals that can be used again."}},{"id":"01-6-5","tur":"secmeli","soru":{"tr":"Ödevimizi öğretmenimize ulaştırmanın en az malzeme harcayan yolu hangisi?","en":"Which way to give homework to our teacher uses the least material?"},"secenekler":[{"tr":"DVD'ye yazmak","en":"Burning it to a DVD"},{"tr":"Dosyayı göndermek","en":"Sending the file"},{"tr":"Kâğıda yazdırmak","en":"Printing it on paper"}],"dogru":1,"aciklama":{"tr":"Bir dosya, kâğıttan ya da diskten çok daha az malzeme harcar.","en":"A file uses far less material than paper or a disc."}}]}]}</script><script>/* Bölüm sonu testi motoru (ACI dersleri). Yayın betiği bu dosyayı her dersin </head>'inden önce satır içine koyar.
@@ -701,7 +712,7 @@ function kapat() {
   kartlar(true);
   try { if (oncekiOdak && doc.contains(oncekiOdak)) oncekiOdak.focus(); } catch (e) {}
 }
-function baslik() { return T.b ? t("Part " + T.b.no + " quiz", "Bölüm " + T.b.no + " testi") : t("End-of-lesson quiz", "Ders sonu testi"); }
+function baslik() { return T.b ? t("Part " + T.b.no + " quiz", "Bölüm " + T.b.no + " testi") : T.canli ? t("Live lesson", "Canlı ders") : t("End-of-lesson quiz", "Ders sonu testi"); }
 function ustHTML() {
   return '<div class="bt-ust"><div class="bt-marka">' + esc(baslik()) + (T.b && L(T.b.ad) ? ' <span>· ' + esc(L(T.b.ad)) + '</span>' : '') + '</div>' +
     '<button type="button" class="bt-key" data-bt="kapat" aria-label="' + t("Close", "Kapat") + '">✕</button></div>';
@@ -821,11 +832,11 @@ function hazirHTML() {
 }
 function kimlikHTML() {
   var o = ogrenci() || {}, a = T.kAd != null ? T.kAd : (o.ad || ""), s = T.kSinif != null ? T.kSinif : (o.sinif || "");
-  return '<div class="bt-pan"><div class="bt-h">' + (T.askida ? t("One more step", "Bir adım kaldı") : t("Who is playing?", "Kim oynuyor?")) + '</div><p class="bt-p">' + (T.askida ? t("Let's write our class to send the result to our teacher.", "Öğretmenine göndermek için sınıfını yazalım.") : t("We write our name and class once. Our teacher sees the result with this name.", "Adımızı ve sınıfımızı bir kez yazıyoruz. Öğretmenimiz sonucu bu adla görür.")) + '</p>' +
+  return '<div class="bt-pan"><div class="bt-h">' + (T.canli ? t("The live lesson has started", "Canlı ders başladı") : T.askida ? t("One more step", "Bir adım kaldı") : t("Who is playing?", "Kim oynuyor?")) + '</div><p class="bt-p">' + (T.canli ? t("Live lesson has started: let's write our name and class. During the live lesson our teacher sees if this page is open in front.", "Canlı ders başladı: adımızı ve sınıfımızı yazalım. Canlı derste öğretmenimiz bu sayfanın önde açık olup olmadığını görür.") : T.askida ? t("Let's write our class to send the result to our teacher.", "Öğretmenine göndermek için sınıfını yazalım.") : t("We write our name and class once. Our teacher sees the result with this name.", "Adımızı ve sınıfımızı bir kez yazıyoruz. Öğretmenimiz sonucu bu adla görür.")) + '</p>' +
     '<div class="bt-form"><label class="bt-lab">' + t("Name and surname", "Ad Soyad") + '<input class="bt-in" data-bt-in="ad" type="text" maxlength="60" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="' + t("Ali Yılmaz", "Ali Yılmaz") + '" value="' + esc(a) + '"></label>' +
     '<label class="bt-lab">' + t("Class", "Sınıf") + '<input class="bt-in bt-kisa" data-bt-in="sinif" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="9-A" value="' + esc(s) + '"></label></div>' +
     '<div class="bt-uyari" role="alert">' + esc(T.uyari || "") + '</div>' +
-    '<div class="bt-satir"><button type="button" class="bt-key bt-go bt-big" data-bt="kimlik-tamam">' + t("Continue", "Devam") + '</button>' + (T.askida ? '<button type="button" class="bt-key" data-bt="kapat">' + t("Later", "Sonra") + '</button>' : ogrenci() ? '<button type="button" class="bt-key" data-bt="kimlik-vazgec">' + t("Cancel", "Vazgeç") + '</button>' : "") + '</div></div>';
+    '<div class="bt-satir"><button type="button" class="bt-key bt-go bt-big" data-bt="kimlik-tamam">' + t("Continue", "Devam") + '</button>' + (T.askida || T.canli ? '<button type="button" class="bt-key" data-bt="kapat">' + t("Later", "Sonra") + '</button>' : ogrenci() ? '<button type="button" class="bt-key" data-bt="kimlik-vazgec">' + t("Cancel", "Vazgeç") + '</button>' : "") + '</div></div>';
 }
 function durumHTML() {
   var s = T.sonuc;
@@ -896,7 +907,7 @@ function basSaat() {
 function duraklat() { if (T && T.faz === "soru" && !T.durdu) T.durdu = simdi(); }
 function surdur() {
   if (!T || !T.durdu) return;
-  if (T.cikSor || doc.hidden) return;
+  if (T.cikSor || doc.hidden || C.dinle) return;
   var f = simdi() - T.durdu; T.t0 += f; T.bitis += f; T.durdu = 0;
 }
 
@@ -970,6 +981,8 @@ function kimlikTamam() {
   yaz(K_OGR, { ad: ad, sinif: sinif });
   var giden = askidaGonder();
   T.uyari = ""; T.kAd = null; T.kSinif = null;
+  canliKimlik();
+  if (T.canli) return kapat();
   if (T.askida) {
     T.faz = "gitti"; T.sonuc = giden;
     dinleyen = function () { if (!T || T.faz !== "gitti" || !ortu) return; var k = ortu.querySelector("[data-bt-durumkutu]"); if (k) k.innerHTML = durumHTML(); };
@@ -1038,21 +1051,139 @@ function tus(e) {
   }
 }
 
+/* ---------- canlı ders: yalnız öğretmen kendi sınıfımız için canlı dersi başlattıysa durum bildirilir ----------
+   Yoklama (30 sn): rpc/canli_dersler → açık sınıf kodları; öğrenci bilgisi gitmez.
+   Bildirim: rpc/durum_bildir(cihaz, ad, sınıf, ders, bölüm, önde). Önde = sayfa görünür ve odakta.
+   Önde değilken kalp atışı gönderilmez (tarayıcı arka sekmenin zamanlayıcısını zaten yavaşlatır; aynı tarayıcıdaki iki ders sekmesi de birbirini ezmez). */
+var C = { acik: [], ben: false, son: null, bakis: 0, bakiyor: false, sorulan: 0, serit: null, kaydirma: 0, dinle: false, dinleOk: 0, perde: null, perdeOdak: null };
+function rpc(ad, govde, kapanis) {
+  var a = ayar(); if (!a) return Promise.resolve(undefined);
+  var h = { apikey: a.anahtar, "Content-Type": "application/json" };
+  if (/^eyJ/.test(a.anahtar)) h.Authorization = "Bearer " + a.anahtar;
+  var ac = !kapanis && typeof AbortController === "function" ? new AbortController() : null, z = ac ? setTimeout(function () { ac.abort(); }, 8000) : null;
+  var o = { method: "POST", headers: h, body: JSON.stringify(govde || {}), cache: "no-store" };
+  if (kapanis) o.keepalive = true;
+  if (ac) o.signal = ac.signal;
+  try {
+    return fetch(a.url + "/rest/v1/rpc/" + ad, o).then(function (y) { clearTimeout(z); return y.ok ? y.json().catch(function () { return undefined; }) : undefined; }, function () { clearTimeout(z); return undefined; });
+  } catch (e) { return Promise.resolve(undefined); }
+}
+function ondeMi() { return doc.visibilityState === "visible" && (typeof doc.hasFocus !== "function" || doc.hasFocus()); }
+/* hangi bölümdeyiz: henüz yukarıda kalmamış ilk görünür yer tutucunun numarası; hepsi yukarıdaysa bir sonraki; bilinmiyorsa 0 */
+function bolumSimdi() {
+  if (T && T.b) return Math.min(20, T.b.no);
+  var ks = doc.querySelectorAll(".bt-kutu[data-bolum]"), i, n, son = 0, gorunen = false, r;
+  for (i = 0; i < ks.length; i++) {
+    n = parseInt(ks[i].getAttribute("data-bolum"), 10); if (!(n >= 1)) continue;
+    r = ks[i].getBoundingClientRect(); if (!r.width && !r.height) continue;            /* gizli sayfadaki ya da boş kutu */
+    gorunen = true; if (n > son) son = n;
+    if (r.bottom >= 0) return Math.min(20, n);
+  }
+  return gorunen ? Math.min(20, son + 1) : 0;
+}
+function seritCiz() {
+  if (!doc.body) return;
+  if (!C.ben) { if (C.serit && C.serit.parentNode) C.serit.parentNode.removeChild(C.serit); kok.classList.remove("bt-canli"); return; }
+  if (!C.serit) { C.serit = doc.createElement("div"); C.serit.className = "bt-serit"; C.serit.setAttribute("role", "status"); }
+  var m = t("Live lesson: our teacher sees if this page is open", "Canlı ders: öğretmenimiz bu sayfanın açık olup olmadığını görür");
+  if (C.serit.getAttribute("data-m") !== m) { C.serit.setAttribute("data-m", m); C.serit.innerHTML = '<i></i><span>' + esc(m) + '</span>'; }
+  if (C.serit.parentNode !== doc.body) doc.body.appendChild(C.serit);
+  kok.classList.add("bt-canli");
+}
+function canliDur() { dinleAyarla(false); if (!C.ben) return; C.ben = false; C.son = null; seritCiz(); }
+/* "Dinleyelim": öğretmen açınca sayfanın üstüne sakin, koyu bir perde gelir. Kapatılamaz; sayfa silinmez, perde kalkınca kalınan yerden devam edilir. */
+function perdeCiz() {
+  if (!C.perde) return;
+  C.perde.innerHTML = '<div class="bt-dinle-ic"><div class="bt-dinle-b">' + t("Let's listen to our teacher", "Öğretmenimizi dinliyoruz") + '</div><div class="bt-dinle-k">' + t("The page opens when our teacher lets go.", "Öğretmenimiz bırakınca sayfa açılır.") + '</div></div>';
+}
+function perdeTus(e) { if (C.dinle) { e.stopPropagation(); if (!e.metaKey && !e.ctrlKey && !e.altKey) e.preventDefault(); } }
+function dinleAyarla(ac) {
+  ac = !!ac;
+  if (ac === C.dinle || !doc.body) return;
+  C.dinle = ac;
+  if (ac) {
+    duraklat();                                                   /* test ortasındaysak süre durur */
+    if (!C.perde) { C.perde = doc.createElement("div"); C.perde.className = "bt-dinle"; C.perde.setAttribute("role", "alertdialog"); C.perde.setAttribute("aria-live", "assertive"); C.perde.setAttribute("tabindex", "-1"); }
+    perdeCiz(); C.perdeOdak = doc.activeElement;
+    doc.body.appendChild(C.perde);
+    try { C.perde.focus({ preventScroll: true }); } catch (e) {}
+  } else {
+    if (C.perde && C.perde.parentNode) C.perde.parentNode.removeChild(C.perde);
+    try { if (C.perdeOdak && doc.contains(C.perdeOdak)) C.perdeOdak.focus({ preventScroll: true }); } catch (e2) {}
+    C.perdeOdak = null;
+    surdur();
+  }
+}
+function canliBildir(zorla, kapanis) {
+  if (!C.ben) return;
+  var o = ogrenci(), ders = dersNo(); if (!o || !ders) return canliDur();
+  var onde = kapanis ? false : ondeMi(), bolum = bolumSimdi();
+  if (!zorla && C.son && C.son.onde === onde && C.son.bolum === bolum) return;
+  C.son = { onde: onde, bolum: bolum };
+  rpc("durum_bildir", { p_cihaz: String(yer().cihaz).slice(0, 40), p_ad: o.ad, p_sinif: o.sinif, p_ders: ders, p_bolum: bolum, p_onde: onde }, kapanis).then(function (r) {
+    if (r === false) canliDur();                                  /* sınıfımızın canlı dersi bitmiş */
+  });
+}
+function canliSor() {
+  if (T || !doc.body) return;
+  oncekiOdak = doc.activeElement;
+  T = { b: null, faz: "kimlik", uyari: "", canli: true };
+  ortuKur(); ciz(true);
+}
+function canliBak() {
+  if (!ayar() || C.bakiyor) return;
+  C.bakis = simdi(); C.bakiyor = true;
+  rpc("canli_dersler", {}).then(function (liste) {
+    C.bakiyor = false;
+    if (!Array.isArray(liste)) {                                  /* ağ hatası: eldeki durum kalır; perde 20 sn'den uzun teyitsiz kalmaz */
+      if (C.dinle && simdi() - C.dinleOk > 20000) dinleAyarla(false);
+      return;
+    }
+    var o = ogrenci(), benim = null;
+    C.acik = [];
+    liste.forEach(function (x) { if (x && typeof x.sinif === "string") { C.acik.push(x.sinif); if (o && x.sinif === o.sinif) benim = x; } });
+    if (benim) {
+      if (!C.ben) { C.ben = true; C.son = null; seritCiz(); canliBildir(true); }
+      if (benim.dinle === true) C.dinleOk = simdi();
+      dinleAyarla(benim.dinle === true);
+      return;
+    }
+    canliDur();
+    if (!o && C.acik.length && !T && C.sorulan < 3) { C.sorulan++; canliSor(); }
+  });
+}
+function canliKimlik() { C.ben && canliDur(); canliBak(); }      /* kimlik girildi ya da değişti: sınıfımız açık mı, yeniden bak */
+function canliKur() {
+  if (!ayar()) return;
+  function degisti() { canliBildir(false); if (!doc.hidden && simdi() - C.bakis >= (C.ben ? 2500 : 30000)) canliBak(); }
+  doc.addEventListener("visibilitychange", degisti);
+  window.addEventListener("blur", degisti); window.addEventListener("focus", degisti);
+  window.addEventListener("pagehide", function () { canliBildir(true, true); });
+  window.addEventListener("scroll", function () { var z = simdi(); if (z - C.kaydirma < 1000) return; C.kaydirma = z; setTimeout(function () { canliBildir(false); }, 1050); }, { passive: true });
+  /* yoklama: sınıfımızın canlı dersi açıkken 3 sn'de bir ("Dinleyelim" gecikmesi kısa olsun), değilken 30 sn'de bir; gizli sekmede hiç */
+  setInterval(function () { if (!doc.hidden && (C.ben || simdi() - C.bakis >= 30000)) canliBak(); }, 3000);
+  doc.addEventListener("keydown", perdeTus, true); doc.addEventListener("keypress", perdeTus, true); doc.addEventListener("keyup", perdeTus, true);
+  setInterval(function () { if (C.ben && ondeMi()) canliBildir(true); }, 15000);
+  canliBak();
+}
+
 /* ---------- açılış ---------- */
 function kur() {
   BANKA = bankaOku();
   doc.addEventListener("click", function (e) {
     var el = e.target && e.target.closest ? e.target.closest('.bt-kutu [data-bt="ac"]') : null;
     if (el) ac(parseInt(el.getAttribute("data-bolum"), 10));
+    setTimeout(function () { canliBildir(false); }, 400);          /* sayfalı derslerde bölüm tıklamayla değişir */
   });
   doc.addEventListener("visibilitychange", function () { if (doc.hidden) duraklat(); else surdur(); });
   if (typeof MutationObserver === "function") {
-    new MutationObserver(function () { kartlar(true); if (T) ciz(); }).observe(kok, { attributes: true, attributeFilter: ["lang"] });
+    new MutationObserver(function () { kartlar(true); if (T) ciz(); seritCiz(); perdeCiz(); }).observe(kok, { attributes: true, attributeFilter: ["lang"] });
     if (BANKA) new MutationObserver(kartIste).observe(doc.body, { childList: true, subtree: true });
   }
   kartlar(false);
   window.addEventListener("online", gonder);
   gonder();
+  canliKur();
 }
 if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", kur); else kur();
 
@@ -1080,12 +1211,14 @@ window.BolumTesti = {
   sifirla: function () {
     try { localStorage.removeItem(K_OGR); } catch (e) {}
     var y = yer(); if (y.askida) { delete y.askida; yaz(K_YER, y); }
+    canliDur();
     if (T) kapat(); else kartlar(true);
   },
   ogrenci: function () { return ogrenci(); },
   bekleyen: function () { return kuyruk().length; },
   askida: function () { var a = yer().askida; return Array.isArray(a) ? a.length : 0; },
   gonder: gonder,
+  canli: function () { return { acik: C.acik.slice(), bildiriyor: C.ben, dinle: C.dinle }; },
   surum: 1
 };
 })();
