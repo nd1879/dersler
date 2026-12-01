@@ -209,13 +209,14 @@ details li b{font-weight:800}
 @media (max-width:420px){.syms{grid-template-columns:1fr}.top{padding:8px 10px;gap:6px}.btn{padding:8px 10px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script></head>
+<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}html:not(.ogretmen) .yeni-sinif{display:none!important}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script></head>
 <body>
 <header class="top">
   <div class="brand" id="brand"></div>
   <span class="sp"></span>
   <span class="timer" id="tm" aria-label="timer">00:00 / 40:00</span>
   <button class="btn go" id="startb" data-act="start"></button>
+  <button class="btn yeni-sinif" id="newb" data-act="reset"></button>
   <div class="lang" role="group" aria-label="Language">
     <button class="btn" data-act="lang" data-l="en" id="len">EN</button>
     <button class="btn" data-act="lang" data-l="tr" id="ltr">TR</button>
@@ -337,7 +338,7 @@ function rTop(){
   $("brand").innerHTML = t("Rover Workshop <i>· Lesson 04</i>", "Keşif Aracı Atölyesi <i>· Ders 04</i>");
   document.title = t("Rover Workshop: Algorithms and software · Lesson 04", "Keşif Aracı Atölyesi: Algoritmalar ve yazılım · Ders 04");
   $("route").setAttribute("aria-label", t("Parts", "Bölümler"));
-  var sb = $("startb"); sb.textContent = S.start ? t("Lesson running", "Ders sürüyor") : t("Start lesson", "Derse başla"); sb.disabled = !!S.start;
+  var sb = $("startb"); sb.textContent = S.start ? t("Lesson running", "Ders sürüyor") : t("Start lesson", "Derse başla"); sb.disabled = !!S.start; $("newb").textContent = t("New class", "Yeni sınıf");
   tick();
   var h = "", names = [t("Rover","Araç"), t("Email","E-posta"), t("Flowchart","Akış şeması"), t("Software","Yazılım"), t("Layers","Katmanlar"), t("Languages","Diller"), t("Quiz","Test")];
   for (var i = 1; i <= 7; i++) h += '<button class="wp' + (isDone(i) ? " dn" : "") + '" data-act="go" data-n="' + i + '" aria-label="' + t("Part", "Bölüm") + ' ' + i + ': ' + names[i - 1] + (isDone(i) ? ", " + t("done", "tamam") : "") + '"><b><span>' + (isDone(i) ? ico("ok", 14) : i) + '</span></b></button>';

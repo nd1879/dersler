@@ -251,13 +251,14 @@ details li{margin:.3em 0;font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script></head>
+<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}html:not(.ogretmen) .yeni-sinif{display:none!important}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script></head>
 <body>
 <header class="top">
   <div class="brand" id="brand"></div>
   <span class="sp"></span>
   <span class="timer" id="tm" aria-label="timer">00:00 / 40:00</span>
   <button class="btn go" id="startb" data-act="start"></button>
+  <button class="btn yeni-sinif" id="newb" data-act="reset"></button>
   <div class="lang" role="group" aria-label="Language">
     <button class="btn" data-act="lang" data-l="en" id="len">EN</button>
     <button class="btn" data-act="lang" data-l="tr" id="ltr">TR</button>
@@ -380,7 +381,7 @@ function rTop(){
   $("brand").innerHTML = t("Computer Networks <i>· Lesson 06</i>", "Bilgisayar Ağları <i>· Ders 06</i>");
   document.title = t("Computer Networks · Lesson 06", "Bilgisayar Ağları · Ders 06");
   $("route").setAttribute("aria-label", t("Parts", "Bölümler"));
-  var sb = $("startb"); sb.textContent = S.start ? t("Lesson running", "Ders sürüyor") : t("Start lesson", "Derse başla"); sb.disabled = !!S.start;
+  var sb = $("startb"); sb.textContent = S.start ? t("Lesson running", "Ders sürüyor") : t("Start lesson", "Derse başla"); sb.disabled = !!S.start; $("newb").textContent = t("New class", "Yeni sınıf");
   tick();
   var h = "";
   for (var i = 1; i <= 6; i++) h += '<button class="pt' + (isDone(i) ? " dn" : "") + '" data-act="go" data-n="' + i + '" aria-label="' + t("Part", "Bölüm") + ' ' + i + ': ' + L(NAMES[i-1]) + (isDone(i) ? ", " + t("done", "tamam") : "") + '"><span class="jk" aria-hidden="true"><i></i><b>' + i + '</b></span><span class="nm">' + L(NAMES[i-1]) + '</span></button>';

@@ -239,13 +239,14 @@ footer details[open] summary::before{content:"\2212"}
 @media (max-width:440px){body{font-size:16px}.inst.full{margin-left:-16px;margin-right:-16px;border-radius:0;padding-left:4px;padding-right:4px;border-left:0;border-right:0}.inst.full .pad{padding:0 10px}.bitc .bd{font-size:21px}.seg b{font-size:46px}.obtn{grid-template-columns:28px 1fr}.obtn .sz{grid-column:2}.fader{grid-template-columns:18px 1fr 34px auto;gap:6px}.pxt td,.pxt th{padding:3px 2px}details.extra{padding:0 10px}.inst details.extra{padding:0 8px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
-<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script></head>
+<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}html:not(.ogretmen) .yeni-sinif{display:none!important}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script></head>
 <body>
 <header class="top">
   <div class="brand" id="brand"></div>
   <div class="sp"></div>
   <div class="timer" id="timer">00:00 / 40:00</div>
   <button class="key" id="startBtn" type="button"></button>
+  <button class="key yeni-sinif" id="newBtn" type="button"></button>
   <div class="lang"><button class="key" type="button" data-lang="en">EN</button><button class="key" type="button" data-lang="tr">TR</button></div>
 </header>
 <nav class="rail" id="rail"></nav>
@@ -959,7 +960,7 @@ function renderHeader(){
   document.documentElement.lang = S.lang;
   document.title = t("Digital Information · Lesson 02","Dijital Bilgi · Ders 02");
   $("brand").innerHTML = esc(t("Digital Information","Dijital Bilgi")) + ' <span>/ ' + t("Lesson 02","Ders 02") + '</span>';
-  $("startBtn").textContent = S.start ? t("Start over","Baştan başla") : t("Start lesson","Derse başla");
+  $("startBtn").textContent = S.start ? t("Start over","Baştan başla") : t("Start lesson","Derse başla"); $("startBtn").style.display = S.start ? "none" : ""; $("newBtn").textContent = t("New class","Yeni sınıf");
   [].forEach.call(document.querySelectorAll("[data-lang]"), function(b){ b.setAttribute("aria-pressed", String(b.dataset.lang === S.lang)); });
   var n = SECS.filter(function(s){ return S.done[s.id]; }).length, p = $("prog");
   if (p) p.textContent = n + " / " + SECS.length + " " + t("parts done","bölüm tamamlandı") + " · " + t("extra tasks ","ek görev ") + xcount() + " / 3";
@@ -1029,11 +1030,11 @@ function setPx(j, v){
 function newTarget(){ var v; do { v = 1 + Math.floor(Math.random() * 255); } while (v === binVal() || v === RUN.target); RUN.target = v; }
 
 document.addEventListener("click", function(ev){
-  var el = ev.target.closest("[data-act],[data-lang],#startBtn");
+  var el = ev.target.closest("[data-act],[data-lang],#startBtn,#newBtn");
   if (!el) return;
   if (el.dataset.lang) { S.lang = el.dataset.lang; FB = {}; QFB = ""; save(); renderAll(); return; }
-  if (el.id === "startBtn") {
-    if (!S.start) { S.start = Date.now(); STARTED = true; save(); renderHeader(); var sm = $("startmsg"); if (sm) sm.hidden = false; see("#st-0", "start"); track(); return; }
+  if (el.id === "startBtn" || el.id === "newBtn") {
+    if (!S.start && el.id === "startBtn") { S.start = Date.now(); STARTED = true; save(); renderHeader(); var sm = $("startmsg"); if (sm) sm.hidden = false; see("#st-0", "start"); track(); return; }
     if (confirm(t("Clear all answers and start over?","Tüm cevaplar silinsin ve baştan başlansın mı?"))) { localStorage.setItem(KEY, JSON.stringify({lang:S.lang})); location.reload(); }
     return;
   }

@@ -239,13 +239,14 @@ summary{cursor:pointer;font-size:16px;font-weight:800;color:var(--ink);min-heigh
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
-<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script></head>
+<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}html:not(.ogretmen) .yeni-sinif{display:none!important}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script></head>
 <body>
 <header class="hud">
   <div class="brand" id="brand"></div>
   <div class="sp"></div>
   <div class="timer" id="timer">00:00 / 40:00</div>
   <button class="tbtn" id="startBtn" type="button"></button>
+  <button class="tbtn yeni-sinif" id="newBtn" type="button"></button>
   <div class="lang"><button class="tbtn" type="button" data-lang="en">EN</button><button class="tbtn" type="button" data-lang="tr">TR</button></div>
 </header>
 <div class="wrap">
@@ -871,7 +872,7 @@ function renderHeader(){
   document.documentElement.lang = S.lang;
   document.title = t("How a game runs · Lesson 03","Bir oyun nasıl çalışır? · Ders 03");
   $("brand").innerHTML = '<span>' + t("Lesson 03","Ders 03") + '</span> · ' + esc(t("How a game runs on your computer","Bir oyun bilgisayarında nasıl çalışır?"));
-  $("startBtn").textContent = S.start ? t("Restart","Baştan") : t("Start lesson","Derse başla");
+  $("startBtn").textContent = S.start ? t("Restart","Baştan") : t("Start lesson","Derse başla"); $("startBtn").style.display = S.start ? "none" : ""; $("newBtn").textContent = t("New class","Yeni sınıf");
   [].forEach.call(document.querySelectorAll("[data-lang]"), function(b){ b.setAttribute("aria-pressed", String(b.dataset.lang === S.lang)); });
   var n = SECS.filter(function(s){ return S.done[s.id]; }).length;
   $("menuT").textContent = t("Parts","Bölümler");
@@ -944,11 +945,11 @@ function after(){ checkDone(); save(); renderSection(S.tab); renderTabs(); rende
 function first(k, ok){ if (!(k in S.first)) S.first[k] = ok; }
 
 document.addEventListener("click", function(ev){
-  var el = ev.target.closest("[data-act],[data-lang],#startBtn");
+  var el = ev.target.closest("[data-act],[data-lang],#startBtn,#newBtn");
   if (!el || el.disabled) return;
   if (el.dataset.lang) { S.lang = el.dataset.lang; save(); renderAll(); return; }
-  if (el.id === "startBtn") {
-    if (!S.start) {
+  if (el.id === "startBtn" || el.id === "newBtn") {
+    if (!S.start && el.id === "startBtn") {
       /* starts the timer, goes to the first task of Part 1 and says so */
       S.start = Date.now(); STARTMSG = true; save(); renderHeader();
       if (S.tab !== 0) gotoTab(0); else renderSection(0);

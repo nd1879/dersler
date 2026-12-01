@@ -241,13 +241,14 @@ h1{color:#f4f6f5}
 .panel .lead{color:var(--mute)}
 footer{color:#aab4af}
 </style>
-<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script></head>
+<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}html:not(.ogretmen) .yeni-sinif{display:none!important}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script></head>
 <body>
 <header class="top">
   <div class="brand" id="brand"></div>
   <div class="sp"></div>
   <div class="timer" id="timer">00:00 / 40:00</div>
   <button class="tbtn" id="startBtn" type="button"></button>
+  <button class="tbtn yeni-sinif" id="newBtn" type="button"></button>
   <button class="tbtn" id="sndBtn" type="button"></button>
   <div class="lang"><button class="tbtn" type="button" data-lang="en">EN</button><button class="tbtn" type="button" data-lang="tr">TR</button></div>
 </header>
@@ -862,7 +863,7 @@ function renderHeader(){
   document.documentElement.lang = S.lang;
   document.title = t("Computer Hardware · Lesson 01","Bilgisayar Donanımı · Ders 01");
   $("brand").innerHTML = esc(t("Computer Hardware","Bilgisayar Donanımı")) + ' <span>/ L01</span>';
-  $("startBtn").textContent = S.start ? t("Start over","Baştan başla") : t("Start lesson","Derse başla");
+  $("startBtn").textContent = S.start ? t("Start over","Baştan başla") : t("Start lesson","Derse başla"); $("startBtn").style.display = S.start ? "none" : ""; $("newBtn").textContent = t("New class","Yeni sınıf");
   $("sndBtn").textContent = t("Sound: ","Ses: ") + (S.snd ? t("on","açık") : t("off","kapalı"));
   $("sndBtn").setAttribute("aria-pressed", String(!!S.snd));
   [].forEach.call(document.querySelectorAll("[data-lang]"), function(b){ b.setAttribute("aria-pressed", String(b.dataset.lang === S.lang)); });
@@ -993,14 +994,14 @@ function after(){ save(); renderSection(S.tab); renderTabs(); renderHeader(); }
 function checkFinal(){ if (S.quizSent && S.vocab.length === VOCAB.length) S.done.final = true; }
 
 document.addEventListener("click", function(ev){
-  var el = ev.target.closest("[data-act],[data-lang],#startBtn,#sndBtn");
+  var el = ev.target.closest("[data-act],[data-lang],#startBtn,#newBtn,#sndBtn");
   if (!el || busy) return;
   if (Date.now() - dragJust < 350) return;
   if (S.snd && !AC) mkAC();
   if (el.dataset.lang) { S.lang = el.dataset.lang; save(); renderAll(); return; }
   if (el.id === "sndBtn") { S.snd = !S.snd; if (S.snd) { mkAC(); sClick(); } save(); renderHeader(); return; }
-  if (el.id === "startBtn") {
-    if (!S.start) { S.start = Date.now(); S.tab = 0; STARTMSG = true; save(); renderAll(); var sm = $("smsg"); if (sm) sm.scrollIntoView({block:"start"}); return; }
+  if (el.id === "startBtn" || el.id === "newBtn") {
+    if (!S.start && el.id === "startBtn") { S.start = Date.now(); S.tab = 0; STARTMSG = true; save(); renderAll(); var sm = $("smsg"); if (sm) sm.scrollIntoView({block:"start"}); return; }
     if (confirm(t("Clear all answers and start over?","Tüm cevaplar silinsin ve baştan başlansın mı?"))) { localStorage.setItem(KEY, JSON.stringify({lang:S.lang})); location.reload(); }
     return;
   }

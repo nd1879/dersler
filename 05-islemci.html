@@ -250,7 +250,7 @@ details.why summary b{color:var(--cu)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.wave path.go{stroke-dashoffset:0}}
 </style>
-<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script></head>
+<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}html:not(.ogretmen) .yeni-sinif{display:none!important}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script></head>
 <body>
 <div class="top" id="top"></div>
 <nav class="rail" id="rail" aria-label="Bölümler"></nav>
@@ -376,7 +376,7 @@ function zdone(i){
 function renderTop(){
   $("top").innerHTML = '<div class="brand"><span>05</span> ' + t("Inside the chip","Çipin içinde") + '</div><div class="sp"></div>' +
     '<div class="timer" id="tm">' + mmss(elapsed()) + ' / 40:00</div>' +
-    (S.t0 ? '' : '<button class="k go" data-a="start">' + t("Start lesson","Derse başla") + '</button>') +
+    (S.t0 ? '' : '<button class="k go" data-a="start">' + t("Start lesson","Derse başla") + '</button>') + '<button class="k yeni-sinif" data-a="wipe">' + t("New class","Yeni sınıf") + '</button>' +
     '<button class="k" data-a="lang" data-v="tr" aria-pressed="' + (S.lang === "tr") + '">TR</button><button class="k" data-a="lang" data-v="en" aria-pressed="' + (S.lang === "en") + '">EN</button>';
   var names = [t("Steps","Adımlar"), t("Tick","Vuruş"), t("Change","Değiştir"), t("Speed","Hız"), t("Screen","Ekran"), t("Quiz","Test")];
   var h = ""; for (var i = 1; i <= 6; i++) h += '<button data-a="go" data-v="' + i + '" aria-label="' + t("Section","Bölüm") + ' ' + i + ': ' + names[i - 1] + '"><span class="pin' + (zdone(i) ? " on" : "") + '"></span>' + i + '<span class="rl">' + names[i - 1] + '</span></button>';
