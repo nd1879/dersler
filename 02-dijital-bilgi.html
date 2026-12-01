@@ -1469,6 +1469,30 @@ function extra(id, title, body){
     (xdone(id) ? '<span class="xd">' + IC.ok + ' ' + t("done","tamam") + '</span>' : '') + '</summary><div class="xb">' + body + '</div></details>';
 }
 function note(label, body){ return '<div class="note"><b>' + label + '</b>' + body + '</div>'; }
+/* Transistör (2 Ara, kurucu: "transistör sormuşsun ama transistör anlatmıyoruz. Kısaca transistörden de değinir misin"): kapıya elektrik ver → yol açılır, lamba yanar. */
+function trHTML(){
+  var on = !!S.trg, yol = on ? "#58f29b" : "#5d6a79", kapi = on ? "#ffc247" : "#5d6a79";
+  var svg = '<svg viewBox="0 0 280 132" width="100%" style="max-width:420px;display:block" role="img" aria-label="' + t("Transistor: gate ","Transistör: kapı ") + (on ? t("on, path open, lamp on","açık, yol açık, lamba yanıyor") : t("off, path closed, lamp off","kapalı, yol kapalı, lamba sönük")) + '">' +
+    '<rect x="0" y="0" width="280" height="132" rx="8" fill="#1a2028"/>' +
+    '<path d="M18 84h82" stroke="' + yol + '" stroke-width="5" stroke-linecap="round"/>' +
+    '<text x="18" y="108" fill="#aeb9c5" font-size="12" font-family="ui-monospace,Menlo,monospace">' + t("in","giriş") + '</text>' +
+    '<rect x="100" y="66" width="74" height="36" rx="6" fill="#262e38" stroke="#4b5766" stroke-width="2"/>' +
+    (on ? '<path d="M108 84h58" stroke="#58f29b" stroke-width="5" stroke-linecap="round"/>' : '<path d="M108 84h20M146 84h20" stroke="#5d6a79" stroke-width="5" stroke-linecap="round"/>') +
+    '<text x="137" y="122" text-anchor="middle" fill="#aeb9c5" font-size="12" font-family="ui-monospace,Menlo,monospace">' + t("transistor","transistör") + '</text>' +
+    '<path d="M137 18v48" stroke="' + kapi + '" stroke-width="5" stroke-linecap="round"/><circle cx="137" cy="16" r="6" fill="' + kapi + '"/>' +
+    '<text x="149" y="22" fill="#aeb9c5" font-size="12" font-family="ui-monospace,Menlo,monospace">' + t("gate","kapı") + '</text>' +
+    '<path d="M174 84h52" stroke="' + yol + '" stroke-width="5" stroke-linecap="round"/>' +
+    '<circle cx="246" cy="84" r="17" fill="' + (on ? "#ffc247" : "#2c3440") + '" stroke="#4b5766" stroke-width="2"/>' +
+    '<text x="246" y="90" text-anchor="middle" fill="' + (on ? "#141920" : "#aeb9c5") + '" font-size="17" font-weight="700" font-family="ui-monospace,Menlo,monospace">' + (on ? "1" : "0") + '</text>' +
+    '<text x="222" y="122" fill="#aeb9c5" font-size="12" font-family="ui-monospace,Menlo,monospace">' + t("out","çıkış") + '</text></svg>';
+  return '<div class="note" id="trk"><b>' + t("Who flips the switch in a chip? The transistor","Çipte anahtarı kim çeviriyor? Transistör") + '</b>' +
+    '<p>' + t("We flipped the switch with a finger. In a chip a transistor (transistör) does this job: a very small switch with no moving parts.","Biz anahtarı parmağımızla çevirdik. Çipte bu işi transistör (transistor) yapar: hareketli parçası olmayan, çok küçük bir anahtar.") + '</p>' +
+    '<p>' + t("It has three ends: where electricity comes in, where it goes out, and the gate. A little electricity on the gate opens the path and the lamp lights: 1. No electricity on the gate, the path is closed: 0.","Üç ucu var: elektriğin girdiği uç, çıktığı uç ve kapı. Kapıya biraz elektrik verince yol açılır, lamba yanar: 1. Kapıda elektrik yokken yol kapalıdır: 0.") + '</p>' +
+    svg +
+    '<div class="ctl" style="margin-top:8px"><button class="lever' + (on ? ' on' : '') + '" data-act="trg" aria-pressed="' + on + '"><span class="slot"><i></i></span><span>' + t("Gate","Kapı") + '<br><span class="a">' + (on ? t("ELECTRICITY ON","ELEKTRİK VAR") : t("NO ELECTRICITY","ELEKTRİK YOK")) + '</span></span></button></div>' +
+    (S.trn ? '<p>' + t("One transistor only opens or closes. Billions of them working together let a computer calculate. A modern phone chip has more than 10 billion transistors.","Bir transistör tek başına yalnız açar ya da kapatır. Milyarlarcası birlikte çalışınca bilgisayar hesap yapar. Güncel bir telefon çipinde 10 milyardan fazla transistör var.") + '</p>' : '<p class="a" style="color:var(--pmute)">' + t("Let's try: we give the gate electricity, then take it away.","Deneyelim: kapıya elektrik verip sonra kesiyoruz.") + '</p>') +
+    '</div>';
+}
 function fb(k, en, tr){ var f = FB[k] || {c:"", m:t(en, tr)}; return '<div class="fb ' + f.c + '" data-fb="' + k + '" aria-live="polite">' + f.m + '</div>'; }
 function see(sel, block){ var e = typeof sel === "string" ? document.querySelector(sel) : sel; if (e && e.scrollIntoView) e.scrollIntoView({block:block || "nearest", behavior:"auto"}); return e; }
 function keypad(act, nums){ var s = "", c; for (c = 65; c <= 90; c++) s += '<button class="key" data-act="' + act + '" data-c="' + String.fromCharCode(c) + '">' + String.fromCharCode(c) + (nums ? '<small>' + c + '</small>' : '') + '</button>'; return s; }
@@ -1534,7 +1558,7 @@ function st1(i){
     '<p>' + t("The white dots are clock ticks (saat vuruşu). The receiver reads the wire only at each tick. So a signal is a row of bits in time.","Beyaz noktalar saat vuruşlarıdır (clock tick). Alıcı kabloyu yalnız her vuruşta okur. Yani sinyal, zaman içinde sıralanmış bitlerdir.") + '</p>' +
     '</div><div>' +
     whyn("two", t("Only two levels","Yalnız iki seviye"), t("Voltage is never perfectly steady. Two levels are easy to tell apart, even with some noise. Ten levels would be too close to each other, and the computer would make mistakes.","Gerilim hiçbir zaman tam sabit değildir. İki seviye, biraz gürültü olsa da kolayca ayırt edilir. On seviye birbirine çok yakın olurdu ve bilgisayar hata yapardı.")) +
-    note(t("Who flips the switch in a chip?","Çipte anahtarı kim çeviriyor?"), t("We used a finger. A chip uses transistors (transistör). A transistor is a very small switch with no moving parts. Electricity turns it on and off. A modern phone chip has more than 10 billion of them.","Biz parmağımızı kullandık. Çip ise transistör (transistor) kullanır. Transistör, hareketli parçası olmayan çok küçük bir anahtardır. Onu elektrik açıp kapatır. Güncel bir telefon çipinde 10 milyardan fazla transistör vardır.")) + '</div></div>' +
+    trHTML() + '</div></div>' +
     extra("ser", t("We send a letter down one wire","Tek kablodan bir harf gönderiyoruz"),
       '<p>' + t("A keyboard cable has no special wire for each letter. It sends the 8 bits of a key one after another on the same wire. This is called serial (seri) communication. Let's press a key and watch.","Klavye kablosunda her harf için ayrı kablo yoktur. Bir tuşun 8 bitini aynı kablodan art arda gönderir. Buna seri (serial) iletişim denir. Bir tuşa basalım ve izleyelim.") + '</p>' +
       '<div class="inst"><div class="inst-h"><span>' + t("Scope 2 · serial line","Osiloskop 2 · seri hat") + '</span><span>' + t("8 bits = 1 byte","8 bit = 1 bayt") + '</span></div>' +
@@ -2121,6 +2145,9 @@ document.addEventListener("click", function(ev){
       var lv = $("lever"); lv.classList.toggle("on", S.sw); lv.setAttribute("aria-pressed", String(S.sw));
       $("swtxt").textContent = S.sw ? t("HIGH = 1","YÜKSEK = 1") : t("LOW = 0","DÜŞÜK = 0");
       upd1(); soft(); return;
+    case "trg":
+      S.trg = !S.trg; S.trc = (S.trc || 0) + 1; if (S.trc >= 2) S.trn = true; save();
+      var tk = $("trk"); if (tk) tk.outerHTML = trHTML(); soft(); return;
     case "tx":
       transmit(el.dataset.c); return;
     case "bit":
