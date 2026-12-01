@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bit Ülkesi · Baytlarla kurulan ülke</title>
+<style>
+:root{--paper:#f3eedd;--paper2:#e7dfc8;--ink:#17233f;--ink2:#46526e;--line:#b7c2d4;--amb:#f2a81d;--ambd:#a86a00;--red:#d6453d;--grn:#2f9e63;--blu:#2f6fd0;--ok:#16794f;--bad:#b3261e;--sans:"Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--paper)}
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.5 var(--sans);background:var(--paper);background-image:linear-gradient(rgba(47,111,208,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(47,111,208,.09) 1px,transparent 1px);background-size:24px 24px}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+.top{display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--ink);color:var(--paper);min-height:58px}
+.brand{display:flex;align-items:center;gap:10px;font:800 20px var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.brand b{color:var(--amb)}
+.sp{flex:1}
+.key{background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-bottom-width:5px;border-radius:5px;min-height:46px;min-width:46px;padding:5px 13px;font:800 16px var(--sans);display:inline-flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.key:active{transform:translateY(3px);border-bottom-width:2px}
+.top .key{border-color:#8a96b3;background:#243357;color:var(--paper)}
+.key.go{background:var(--amb);border-color:var(--ink)}
+.key.big{min-height:58px;font-size:19px;padding:8px 26px}
+.key[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.top .key[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.key[disabled]{opacity:.45;cursor:default;transform:none;border-bottom-width:5px}
+.key:focus-visible,.lamp:focus-visible,.hole:focus-visible,.rb:focus-visible,.tin:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+.lang{display:flex;gap:4px}
+.lbl{font:700 12.5px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink2)}
+
+/* ---------- home ---------- */
+main{max-width:1060px;margin:0 auto;padding:20px 16px 26px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px 30px;align-items:center}
+.hero h1{font:800 clamp(44px,8vw,86px)/.95 var(--mono);letter-spacing:-.03em;margin:0;text-transform:uppercase}
+.hero h1 span{display:block;color:var(--ambd)}
+.rule{display:flex;gap:6px;margin:14px 0 12px}
+.rule i{width:14px;height:20px;border:2px solid var(--ink);border-radius:2px}
+.rule i.f{background:var(--ink)}
+.hero .lead{font-size:19px;margin:0 0 14px;max-width:30em}
+.plate{background:#fff;border:2px solid var(--ink);padding:8px;clip-path:polygon(26px 0,100% 0,100% 100%,0 100%,0 26px)}
+.plate canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background:var(--paper2)}
+.plate p{margin:6px 2px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0 0}
+.how div{border-top:3px solid var(--ink);padding:10px 2px 0}
+.how svg{display:block;width:52px;height:40px;margin:0 0 6px}
+.how b{display:block;font:800 18px var(--sans)}
+.how span{font-size:15.5px;line-height:1.4;display:block;color:#2a3654}
+
+/* ---------- play layout ---------- */
+body.inplay{height:100vh;height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column;background-image:none}
+body.inplay .top{min-height:54px;padding:3px 10px;flex:0 0 auto}
+body.inplay #home,body.inplay #notes{display:none}
+#play{flex:1 1 auto;min-height:0;display:flex;flex-direction:row}
+#view{position:relative;flex:1 1 auto;min-width:0;min-height:0;overflow:hidden;background:var(--paper);touch-action:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#rail{flex:0 0 96px;order:2;background:var(--paper2);border-left:2px solid var(--ink);display:flex;flex-direction:column;gap:6px;padding:8px 6px;overflow:auto}
+.rb{background:var(--paper);border:2px solid var(--ink);border-radius:5px;min-height:58px;min-width:44px;padding:4px 2px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:800 13.5px/1.1 var(--sans);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.rb svg{width:28px;height:28px;flex:0 0 auto}
+.rb[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.rb.hi{box-shadow:0 0 0 4px var(--amb);animation:hi 1s ease-in-out infinite alternate}
+@keyframes hi{to{box-shadow:0 0 0 7px rgba(242,168,29,.4)}}
+.rsep{height:2px;background:var(--line);margin:2px 4px;flex:0 0 auto}
+.hud{position:absolute;left:8px;top:8px;pointer-events:none;background:rgba(243,238,221,.92);border:2px solid var(--ink);padding:4px 10px 4px 16px;clip-path:polygon(12px 0,100% 0,100% 100%,0 100%,0 12px);font:800 15px/1.35 var(--sans);font-variant-numeric:tabular-nums}
+.hud span{font:700 12px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);margin-right:6px}
+.coach{position:absolute;left:50%;top:70px;transform:translateX(-50%);pointer-events:none;background:var(--ink);color:var(--paper);font:800 16px/1.3 var(--sans);padding:7px 14px;border-radius:3px;max-width:92%;text-align:center;border-left:8px solid var(--amb)}
+.toast{position:absolute;left:50%;top:118px;transform:translateX(-50%);pointer-events:none;background:#fff;border:2px solid var(--ink);font:800 16px/1.3 var(--sans);padding:6px 14px;max-width:92%;text-align:center;border-radius:3px}
+.toast.ok{border-color:var(--ok);color:var(--ok)}.toast.bad{border-color:var(--bad);color:var(--bad)}
+#strip{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#strip.bag{pointer-events:none;background:rgba(243,238,221,.92);border:2px solid var(--ink);padding:5px 8px;gap:4px 12px;font:800 15px var(--sans);font-variant-numeric:tabular-nums}
+#strip.tip{pointer-events:none;background:rgba(243,238,221,.92);border:2px solid var(--ink);padding:6px 10px;font:700 15px var(--sans)}
+.ch{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.ch i{width:15px;height:15px;border:1.5px solid var(--ink);background:var(--c);display:inline-block}
+.ch.z{opacity:.45}
+.ch.lt{font-family:var(--mono);letter-spacing:.08em}
+.mat{min-width:62px;flex-direction:column;gap:0;padding:3px 8px;font-size:13.5px;line-height:1.15;min-height:50px}
+.mat i{width:20px;height:14px;border:1.5px solid var(--ink);background:var(--c);display:block}
+.mat b{font:800 15px var(--mono)}
+.mat[aria-pressed=true] i{border-color:var(--paper)}
+.bsw{width:46px;height:46px;border:2px solid var(--ink);background:var(--c)}
+
+/* ---------- sheets ---------- */
+.sheet{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,680px);background:var(--paper);border:2px solid var(--ink);border-bottom:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));clip-path:polygon(22px 0,100% 0,100% 100%,0 100%,0 22px);max-height:100%;overflow:auto}
+.sheet.full{inset:0;transform:none;width:auto;clip-path:none;border:0;padding:14px 16px 20px}
+.qh{display:flex;align-items:center;gap:10px;min-height:46px;padding-left:16px}
+.qh .qp{flex:1;font:800 18px/1.2 var(--sans)}
+.qh small{display:block;font:600 14px var(--sans);color:var(--ink2)}
+.qh .x{padding:5px;min-width:46px}
+.chip{display:inline-flex;align-items:center;gap:6px;font:700 12.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;border:2px solid var(--ink);padding:2px 8px 2px 4px;background:#fff;white-space:nowrap}
+.chip i{width:16px;height:16px;background:var(--c);border:1.5px solid var(--ink)}
+.qt{font:800 54px/1 var(--mono);text-align:center;margin:0 0 4px;font-variant-numeric:tabular-nums}
+.qt small{font:700 15px var(--sans);color:var(--ink2);margin-left:10px}
+.board{--lamp:52px;position:relative;background:linear-gradient(#22315a,#17233f);border:2px solid var(--ink);border-radius:6px;padding:5px 6px 3px}
+.board.n4{--lamp:64px}.board.n5,.board.n6{--lamp:58px}
+.lamps{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));max-width:calc(var(--n,8) * 96px);margin:0 auto}
+.lamp{background:none;border:0;border-radius:8px;padding:0 0 2px;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;gap:0;color:#c9d2ea;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.lamp .pv{font:800 16px/1.25 var(--sans);color:#8f9cc0;font-variant-numeric:tabular-nums}
+.board.nopv .pv{visibility:hidden}
+.lamp .bulb{display:block;width:var(--lamp);max-width:100%;height:auto;aspect-ratio:1;overflow:visible}
+.bulb .halo{opacity:0;transition:opacity .15s}
+.bulb .lon{opacity:0;transition:opacity .1s}
+.bulb .bez{fill:#2c3c68;stroke:#7183b8;stroke-width:2}
+.bulb .loff{fill:#0e162b}
+.bulb .rg{fill:none;stroke:rgba(255,255,255,.1);stroke-width:1.4}
+.bulb .hl{fill:#fff;opacity:.16}
+.lamp.on .halo,.lamp.on .lon{opacity:1}
+.lamp.on .bulb .rg{stroke:rgba(255,255,255,.5)}
+.lamp.on .bulb .hl{opacity:.7}
+.lamp .bd{font:800 19px/1.1 var(--mono);color:#6d7ba6}
+.lamp.on .bd,.lamp.on .pv{color:#ffc93c}
+.board.win{box-shadow:0 0 0 4px rgba(22,121,79,.5)}
+.board.miss{box-shadow:0 0 0 4px rgba(179,38,30,.55)}
+.shake{animation:sh .38s}
+@keyframes sh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.sheet.shake{animation:sh2 .38s}
+@keyframes sh2{20%,60%{transform:translateX(calc(-50% - 7px))}40%,80%{transform:translateX(calc(-50% + 7px))}}
+.qs{min-height:24px;font:700 16px/1.45 var(--mono);text-align:center;margin:3px 0 0;font-variant-numeric:tabular-nums}
+.qs em{font-style:normal;color:var(--ink2);font-weight:600}
+.qin{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0}
+.qd{min-width:118px;min-height:46px;border:2px solid var(--ink);background:#fff;font:800 30px/42px var(--mono);text-align:center;padding:0 10px}
+.qd:empty::before{content:"?";color:#aab3c6}
+.pad{display:grid;gap:5px;margin:4px 0 0}
+.pad.num{grid-template-columns:repeat(6,minmax(0,1fr))}
+.pad.let{grid-template-columns:repeat(13,minmax(0,1fr))}
+.pad .key{min-width:0;padding:4px 2px;font:800 19px var(--mono)}
+.pad .key.w{font:800 15px var(--sans)}
+.qa{display:flex;gap:8px;justify-content:center;margin:6px 0 0}
+.qa .key.go{min-width:150px}
+.qm{min-height:24px;font:700 15.5px/1.4 var(--sans);text-align:center;margin:4px 0 0}
+.qm.bad{color:var(--bad)}.qm.ok{color:var(--ok)}
+.lock{height:5px;background:transparent;margin-top:3px;overflow:hidden}
+.lock i{display:block;height:100%;width:0;background:var(--bad)}
+.lock.on i{width:100%;animation:lk var(--lk,2s) linear forwards}
+@keyframes lk{to{width:0}}
+/* paint machine */
+.mix{display:flex;gap:12px;align-items:center;padding:2px 0 4px 16px;flex-wrap:wrap}
+.sw{width:64px;height:48px;border:2px solid var(--ink);background:#000;flex:0 0 auto}
+.mix p{margin:0;font:700 15px/1.35 var(--sans);flex:1;min-width:150px}
+.chn{margin:3px 0}
+.chn .cl{display:flex;gap:10px;align-items:baseline;font:800 15px var(--sans);padding-left:4px}
+.chn .cl b{font:800 17px var(--mono)}
+.chn .cl span{margin-left:auto;font:700 13.5px var(--sans);color:var(--ink2)}
+.holes{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;background:var(--ink);border:2px solid var(--ink);border-radius:4px}
+.hole{min-height:46px;min-width:0;border:1px solid #33426b;background:#0e162b;color:#8f9cc0;font:800 14px var(--mono);padding:0;touch-action:manipulation}
+.hole.on{background:var(--hc);color:#fff;border-color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.chn.r{--hc:#e0352b}.chn.g{--hc:#17a35b}.chn.b{--hc:#2b6de0}
+/* bench */
+.recs{display:flex;gap:8px;margin:2px 0 6px}
+.recs .key{flex:1;flex-direction:column;gap:0;font:800 19px var(--mono);letter-spacing:.12em}
+.recs .key small{font:600 13px var(--sans);letter-spacing:0}
+.slots{display:flex;gap:5px;justify-content:center;margin:4px 0}
+.slot{flex:1 1 0;max-width:86px;min-width:0;border:2px solid var(--ink);background:#fff;text-align:center;padding:3px 0 2px;font:800 26px/1.1 var(--mono)}
+.slot small{display:block;font:700 11.5px/1.2 var(--sans);color:var(--ink2);min-height:14px}
+.slot.done{background:var(--ink);color:var(--amb)}.slot.done small{color:var(--paper)}
+.slot.next{box-shadow:0 0 0 3px var(--amb)}
+.slot.no{border-style:dashed;color:#8a93a8}
+/* card */
+.card{max-width:860px;margin:0 auto}
+.card h2{font:800 30px/1.1 var(--mono);text-transform:uppercase;margin:0 0 8px}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px 22px;align-items:start}
+.card .plate{clip-path:none}
+.st{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.st li{border-left:6px solid var(--ink);background:#fff;padding:5px 10px;font:700 16px/1.35 var(--sans)}
+.st li b{font:800 22px var(--mono)}
+.st li.y{border-color:var(--amb)}.st li.g{border-color:var(--grn)}.st li.b{border-color:var(--blu)}
+.line{font:600 14.5px/1.4 var(--mono);background:#fff;border:1.5px solid var(--ink);padding:8px 10px;word-break:break-word;margin:8px 0}
+.tin{min-height:48px;width:240px;max-width:100%;border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);font:700 18px var(--sans);padding:8px 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:8px 0}
+.row label{display:grid;gap:3px}
+.ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(23,35,63,.72);padding:12px}
+.ov div{background:var(--paper);border:2px solid var(--ink);padding:16px 22px;text-align:center;clip-path:polygon(22px 0,100% 0,100% 100%,0 100%,0 22px)}
+.ov h2{font:800 28px var(--mono);text-transform:uppercase;margin:0 0 12px}
+.ov .row{justify-content:center}
+
+#notes{max-width:1060px;margin:0 auto;padding:0 16px 30px;font-size:16px}
+#notes h2{font:800 21px var(--mono);text-transform:uppercase;border-top:3px solid var(--ink);padding-top:14px}
+#notes li{margin:3px 0}
+#notes code{font:600 14.5px var(--mono);background:#fff;padding:1px 5px;border:1px solid var(--line)}
+
+html.proj body{font-size:20px}
+html.proj .hud{font-size:20px}html.proj .coach,html.proj .toast{font-size:22px}
+html.proj .qh .qp{font-size:24px}html.proj .qt{font-size:72px}html.proj .lamp .pv{font-size:21px}html.proj .qs,html.proj .qm{font-size:20px}
+html.proj .rb{font-size:16px}html.proj #rail{flex-basis:112px}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr}
+  .how{grid-template-columns:1fr 1fr}
+  .cgrid{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .brand span,#projBtn{display:none}
+  .top{gap:6px;padding:4px 8px}
+  .key{padding:5px 9px}
+  main{padding:14px 12px 22px}
+  #play{flex-direction:column}
+  #rail{order:0;flex:0 0 auto;flex-direction:row;border-left:0;border-bottom:2px solid var(--ink);padding:4px 4px;gap:3px;overflow:visible}
+  .rb{flex:1 1 0;min-height:50px;font-size:11.5px;padding:3px 0 2px}
+  .rb svg{width:24px;height:24px}
+  .rsep{display:none}
+  .hud{font-size:13.5px;padding:3px 8px 3px 13px}
+  .hud span{font-size:11px;margin-right:4px}
+  .coach{top:62px;font-size:15px;width:92%}
+  .toast{top:112px;font-size:15px}
+  .sheet{padding:6px 0 calc(6px + env(safe-area-inset-bottom));border-left:0;border-right:0}
+  .sheet.full{padding:10px 10px 16px}
+  .qh,.qa,.qin,.qm,.recs,.slots,.mix{padding-left:10px;padding-right:10px}
+  .qh{padding-left:20px}
+  .qh .qp{font-size:16px}
+  .board,.board.n5,.board.n6{--lamp:40px;padding:4px 0 2px;border-left:0;border-right:0;border-radius:0}
+  .board.n4{--lamp:54px}
+  .lamp .pv{font-size:14.5px}.lamp .bd{font-size:17px}
+  .qt{font-size:44px}
+  .qs{font-size:14px}
+  .pad{padding:0 2px;gap:3px}
+  .pad.let{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .holes{border-left:0;border-right:0;border-radius:0}
+  .hole{font-size:12.5px}
+  .mat{min-width:56px;padding:3px 4px}
+  #strip.bag{font-size:13.5px;gap:3px 9px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}html:not(.ogretmen) .yeni-sinif{display:none!important}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="gLens" cx="44%" cy="40%" r="66%"><stop offset="0" stop-color="#fffef2"/><stop offset=".33" stop-color="#ffe36b"/><stop offset=".78" stop-color="#ffae22"/><stop offset="1" stop-color="#ee7a00"/></radialGradient>
+<radialGradient id="gHalo"><stop offset="0" stop-color="#ffd23f" stop-opacity=".8"/><stop offset=".5" stop-color="#ffb020" stop-opacity=".28"/><stop offset="1" stop-color="#ffb020" stop-opacity="0"/></radialGradient>
+</defs></svg>
+<header class="top">
+  <div class="brand"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><path d="M8 1h31v26H1V8z" fill="#f3eedd"/><path d="M7 7h4v5H7zM21 7h4v5h-4zM28 7h4v5h-4zM14 16h4v5h-4zM21 16h4v5h-4z" fill="#17233f"/><path d="M14 7h4v5h-4zM7 16h4v5H7zM28 16h4v5h-4z" fill="none" stroke="#17233f" stroke-width="1.2"/></svg><span>Bit <b id="brandB"></b></span></div>
+  <span class="sp"></span>
+  <button class="key" id="pauseBtn" type="button" hidden></button>
+  <button class="key" id="soundBtn" type="button" aria-pressed="false"></button>
+  <button class="key" id="projBtn" type="button" aria-pressed="false"></button>
+  <div class="lang"><button class="key" id="lTR" type="button">TR</button><button class="key" id="lEN" type="button">EN</button></div>
+</header>
+<main id="home"></main>
+<div id="play" hidden>
+  <nav id="rail"></nav>
+  <div id="view">
+    <canvas id="cv"></canvas>
+    <div class="hud" id="hud"></div>
+    <div class="coach" id="coach" hidden></div>
+    <div class="toast" id="toast" hidden></div>
+    <div id="strip"></div>
+    <div class="sheet" id="sheet" hidden></div>
+    <div class="ov" id="ov" hidden></div>
+  </div>
+</div>
+<section id="notes"></section>
+<script>
+(function(){
+"use strict";
+/* ================= sabitler ve kayıt ================= */
+var KEY = "bit-ulkesi-v1", W = 160, H = 96, N = W * H, MX = 64;      /* x < MX maden, gerisi ülke */
+var T_EMPTY = 0, T_SAND = 1, T_ROCK = 2, T_STEEL = 3, T_RED = 4, T_GRN = 5, T_BLU = 6, T_LET = 7, T_WATER = 8, T_BED = 9, T_LAMP = 10, T_BRIDGE = 11;
+var C = {LOCK:2000, FAST:8000, SPEED:9, CHARGE:2, MIX:8};
+var NAT = {1:[227,201,138], 2:[154,163,173], 3:[84,112,146], 4:[214,69,61], 5:[47,158,99], 6:[47,111,208], 7:[250,244,226], 10:[255,196,60], 11:[176,128,80]};
+var MATS = [["kum",T_SAND],["kaya",T_ROCK],["celik",T_STEEL],["lamp",T_LAMP],["bridge",T_BRIDGE]];
+var POOL = "LAMPLAMPLAMPBRIDGEBRIDGE";
+var REC = {LAMP:{out:"lamp", n:2}, BRIDGE:{out:"bridge", n:3}};
+var $ = function(id){ return document.getElementById(id); };
+function defaults(){ return {v:1, tohum:2026, gun:0, d:"", lang:"tr", sound:false, proj:false, name:"",
+  inv:{kum:0, kaya:0, celik:0, kr:0, ky:0, km:0, lamp:0, bridge:0}, harf:{}, brush:{r:0, g:0, b:0, n:0}, mix:{r:0, g:0, b:0},
+  lvl:{oku:0, yaz:0, harf:0, renk:0}, pos:{x:65, y:48}, days:{}, toplam:0, coach:0, renkN:0, prog:{LAMP:0, BRIDGE:0}, mat:"kum", rec:"LAMP"}; }
+var P = defaults(), HADSAVE = false;
+try { var raw = localStorage.getItem(KEY); if (raw) { var sv = JSON.parse(raw); if (sv && sv.v === 1) { HADSAVE = true;
+  for (var k0 in P) if (Object.prototype.hasOwnProperty.call(sv, k0)) {
+    if (P[k0] && typeof P[k0] === "object" && sv[k0] && typeof sv[k0] === "object") { for (var k1 in sv[k0]) P[k0][k1] = sv[k0][k1]; }
+    else if (typeof sv[k0] === typeof P[k0]) P[k0] = sv[k0]; } } } } catch (e) {}
+try { var mt = /[?&]tohum=(\d{1,9})/.exec(location.search); if (mt && !HADSAVE) P.tohum = parseInt(mt[1], 10) >>> 0; } catch (e) {}
+function t(en, tr){ return P.lang === "en" ? en : tr; }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"}[c]; }); }
+function clamp(v, a, b){ return v < a ? a : v > b ? b : v; }
+function fnum(n, d){ var s = n.toFixed(d || 0); if (P.lang !== "en") s = s.replace(".", ","); return s; }
+function fint(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, P.lang === "en" ? "," : "."); }
+function fbytes(b){ return b < 1024 ? fint(b) + " " + t(b === 1 ? "byte" : "bytes", "bayt") : fnum(b / 1024, 1) + " KB"; }
+var REDUCED = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches);
+var dayFn = function(){ var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); };
+
+/* ================= ses (kapalı başlar) ================= */
+var AC = null, GESTURE = false;
+function audio(){ if (!P.sound || !GESTURE) return null; try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch (e) { AC = null; } return AC; }
+function beep(f, d, type, vol, at){ var a = audio(); if (!a) return; try { var t0 = a.currentTime + (at || 0), o = a.createOscillator(), g = a.createGain(); o.type = type || "sine"; o.frequency.setValueAtTime(f, t0); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol || 0.06, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d); o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0 + d + 0.02); } catch (e) {} }
+function sfx(k){ if (k === "ok") { beep(660, .09, "triangle"); beep(990, .14, "triangle", .06, .08); } else if (k === "bad") beep(150, .22, "sawtooth", .05); else if (k === "tap") beep(520, .04, "square", .03); else if (k === "put") beep(330, .07, "triangle", .05); else if (k === "make") { beep(523, .1, "triangle"); beep(659, .1, "triangle", .06, .1); beep(784, .2, "triangle", .06, .2); } }
+
+/* ================= dünya üretimi (tohumlu) ================= */
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var x = Math.imul(a ^ a >>> 15, 1 | a); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; }; }
+function hash2(s, x, y){ var h = Math.imul((s ^ Math.imul(x + 1, 374761393) ^ Math.imul(y + 1, 668265263)) | 0, 1274126177); h ^= h >>> 13; h = Math.imul(h, 1274126177); h ^= h >>> 16; return h >>> 0; }
+function mkGrid(seed){ var r = mulberry32(seed), g = new Float32Array(48 * 48); for (var i = 0; i < g.length; i++) g[i] = r(); return g; }
+function vn(g, u, v){ var x0 = Math.floor(u), y0 = Math.floor(v), fx = u - x0, fy = v - y0; fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+  var a = g[(y0 & 47) * 48 + (x0 & 47)], b = g[(y0 & 47) * 48 + ((x0 + 1) & 47)], c = g[((y0 + 1) & 47) * 48 + (x0 & 47)], d = g[((y0 + 1) & 47) * 48 + ((x0 + 1) & 47)];
+  return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy; }
+var base = new Uint8Array(N), typ = new Uint8Array(N), col = new Uint8Array(N * 3), chg = new Uint8Array(N), mseed = 0;
+var qv = new Uint8Array(N), qb = new Uint8Array(N), qm = new Uint8Array(N), qok = new Uint8Array(N), qkey = "";
+function genLand(seed){ var g = mkGrid(seed ^ 0x1A2B3C), g2 = mkGrid(seed ^ 0x77AA11);
+  for (var y = 0; y < H; y++) for (var x = MX; x < W; x++) { var n = 0.85 * vn(g, x / 17, y / 17) + 0.15 * vn(g2, x / 6, y / 6);
+    base[y * W + x] = (x >= 70 && Math.abs(n - 0.5) < 0.014) ? T_WATER : T_EMPTY; } }
+function genMine(seed, day){ mseed = (seed + Math.imul(day, 7919)) >>> 0;
+  var g1 = mkGrid(mseed ^ 0x9E37), g2 = mkGrid(mseed ^ 0x51F1), gw = mkGrid(mseed ^ 0xBEEF), gc = mkGrid(mseed ^ 0xC0DE);
+  for (var y = 0; y < H; y++) for (var x = 0; x < MX; x++) { var tp, depth = (63 - x) / 63;
+    if (x === 0 || y === 0 || y === H - 1) tp = T_BED;
+    else if (x >= 61 && Math.abs(y - 48) <= 2) tp = T_SAND;                 /* giriş: ilk bloklar kolay olsun */
+    else if (x < 58 && vn(gw, x / 7, y / 7) < 0.2) tp = T_WATER;
+    else if (hash2(mseed ^ 0xABCD, x, y) % 100 < 6) tp = T_LET;
+    else if (vn(gc, x / 3.5, y / 3.5) > 0.74) tp = T_RED + hash2(mseed ^ 77, (x / 7) | 0, (y / 7) | 0) % 3;
+    else { var m = (0.6 * vn(g1, x / 10, y / 10) + 0.4 * vn(g2, x / 4, y / 4)) * 0.7 + depth * 0.4; tp = m < 0.43 ? T_SAND : m < 0.63 ? T_ROCK : T_STEEL; }
+    base[y * W + x] = tp; } }
+function b64enc(u8){ var s = ""; for (var i = 0; i < u8.length; i += 6000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 6000)); return btoa(s); }
+function b64dec(s){ var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+function encodeD(){ var n = 0, i; for (i = 0; i < N; i++) if (chg[i]) n++; var u = new Uint8Array(n * 6), o = 0;
+  for (i = 0; i < N; i++) if (chg[i]) { u[o++] = i >> 8; u[o++] = i & 255; u[o++] = typ[i]; u[o++] = col[i * 3]; u[o++] = col[i * 3 + 1]; u[o++] = col[i * 3 + 2]; }
+  return b64enc(u); }
+function buildWorld(){ var today = dayFn(), fresh = P.gun !== today;
+  genLand(P.tohum); genMine(P.tohum, today); typ.set(base); chg.fill(0); col.fill(0); qok.fill(0);
+  var u = new Uint8Array(0); try { if (P.d) u = b64dec(P.d); } catch (e) {}
+  for (var o = 0; o + 5 < u.length; o += 6) { var i = u[o] << 8 | u[o + 1]; if (i >= N) continue; if (fresh && i % W < MX) continue;
+    typ[i] = u[o + 2]; col[i * 3] = u[o + 3]; col[i * 3 + 1] = u[o + 4]; col[i * 3 + 2] = u[o + 5]; chg[i] = 1; }
+  if (fresh) { if (P.pos.x < MX) P.pos = {x:65, y:48}; P.gun = today; }
+  if (!walk(P.pos.y * W + P.pos.x)) P.pos = {x:65, y:48};
+  atlasDirty = true; return fresh; }
+function ozet(){ var h = 0x811c9dc5; for (var i = 0; i < N; i++) { h ^= base[i]; h = Math.imul(h, 16777619); } return ("0000000" + (h >>> 0).toString(16)).slice(-8); }
+function landCount(){ var n = 0; for (var i = 0; i < N; i++) if (chg[i] && i % W >= MX) n++; return n; }
+var saveT = 0, DEAD = false;
+function save(){ if (DEAD) return; try { P.d = encodeD(); localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
+function saveSoon(){ if (saveT) return; saveT = setTimeout(function(){ saveT = 0; save(); }, 300); }
+function saveSize(){ try { return (localStorage.getItem(KEY) || "").length; } catch (e) { return 0; } }
+
+/* ================= kare kuralları ================= */
+function isBlock(i){ var tp = typ[i]; return i % W < MX && tp >= T_SAND && tp <= T_LET; }
+function walk(i){ var tp = typ[i]; if (tp === T_WATER || tp === T_BED) return false; if (i % W < MX) return tp === T_EMPTY || tp === T_BRIDGE; return true; }
+function openAt(x, y){ if (x >= MX) return true; if (x < 0 || y < 0 || y >= H) return false; var tp = typ[y * W + x]; return tp === T_EMPTY || tp === T_BRIDGE; }
+function vis(i){ var x = i % W, y = (i / W) | 0; if (x >= MX) return true;
+  return openAt(x - 1, y) || openAt(x + 1, y) || openAt(x, y - 1) || openAt(x, y + 1) || openAt(x - 1, y - 1) || openAt(x + 1, y - 1) || openAt(x - 1, y + 1) || openAt(x + 1, y + 1); }
+function tileQ(i){ var key = (P.lvl.oku < 2 ? "a" : "b") + (P.lvl.yaz < 1.5 ? "a" : P.lvl.yaz < 3 ? "b" : "c") + (P.lvl.harf < 3 ? "a" : "b");
+  if (key !== qkey) { qkey = key; qok.fill(0); }
+  if (qok[i]) return; qok[i] = 1; var tp = typ[i], x = i % W, y = (i / W) | 0, h = hash2(mseed ^ 0x51ED, x, y), v = 0, b = 8, m = 0;
+  if (tp === T_SAND) { if (P.lvl.oku < 2) { b = 4; v = 1 + h % 15; } else { b = 5; v = 16 + h % 16; } }
+  else if (tp === T_ROCK) { m = 1; if (P.lvl.yaz < 1.5) { b = 5; v = 1 + h % 31; } else if (P.lvl.yaz < 3) { b = 6; v = 32 + h % 32; } else { v = 64 + h % 192; } }
+  else if (tp === T_STEEL) { v = 128 + h % 128; m = (h >>> 8) & 1; }
+  else if (tp >= T_RED && tp <= T_BLU) { m = 1; v = 1 + h % 255; }
+  else if (tp === T_LET) { m = 2; v = POOL.charCodeAt(h % POOL.length); if (P.lvl.harf >= 3 && ((h >>> 9) & 1)) v += 32; }
+  qv[i] = v; qb[i] = b; qm[i] = m; }
+function tname(tp){ return [t("Empty","Boş"), t("Sand","Kum"), t("Rock","Kaya"), t("Steel vein","Çelik damar"), t("Red crystal","Kızıl kristal"), t("Green crystal","Yeşil kristal"), t("Blue crystal","Mavi kristal"), t("Letter stone","Harf taşı"), t("Water","Su"), t("Bedrock","Ana kaya"), "LAMP", "BRIDGE"][tp]; }
+function css3(a){ return "rgb(" + a[0] + "," + a[1] + "," + a[2] + ")"; }
+
+/* ================= günlük ölçümler ================= */
+function D(){ var d = P.days[P.gun]; if (!d) { d = P.days[P.gun] = {n:0, first:0, hint:0, yanlis:0, ms:{}, sn:0, kur:0};
+    var ks = Object.keys(P.days).map(Number).sort(function(a, b){ return a - b; }); while (ks.length > 14) delete P.days[ks.shift()]; } return d; }
+function med(a){ if (!a || !a.length) return 0; var s = a.slice().sort(function(x, y){ return x - y; }), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+function allMs(d){ var o = []; for (var k in d.ms) o = o.concat(d.ms[k]); return o; }
+function addLvl(sk, dv){ P.lvl[sk] = Math.round(clamp(P.lvl[sk] + dv, 0, 4) * 100) / 100; }
+function logQ(q, first){ var d = D(), k = q.skill + q.bits; d.n++; if (first) d.first++; if (q.hint > 0 || q.tries >= 2) d.hint++; (d.ms[k] = d.ms[k] || []).push(Math.round(q.ms / 100)); if (d.ms[k].length > 30) d.ms[k].shift(); P.toplam++; }
+
+/* ================= durum ================= */
+var cv = $("cv"), ctx = cv.getContext("2d"), VW = 300, VH = 300, RS = 1, TS = 56, QSC = 2;
+var pl = {x:65, y:48, fx:65, fy:48, dir:3, path:[]}, camx = 65, camy = 48, sheetH = 0;
+var mode = "gez", todo = [], cur = null, Q = null, sheetKind = null, paused = false, atlasOn = false, inPlay = false;
+var dirty = true, atlasDirty = true, floats = [], frags = [], held = {}, lastInput = 0, toastT = 0, coachTile = -1;
+var perf = {on:false, iv:[], work:[]};
+
+/* ================= yol bulma ve eylem sırası ================= */
+var bq = new Int32Array(N), bprev = new Int32Array(N);
+function findPath(from, goal){ bprev.fill(-2); var h = 0, tl = 0; bq[tl++] = from; bprev[from] = -1;
+  while (h < tl) { var c = bq[h++]; if (goal(c)) { var p = []; while (c !== from) { p.push(c); c = bprev[c]; } return p.reverse(); }
+    var x = c % W, y = (c / W) | 0, n;
+    if (x > 0) { n = c - 1; if (bprev[n] === -2 && walk(n)) { bprev[n] = c; bq[tl++] = n; } }
+    if (x < W - 1) { n = c + 1; if (bprev[n] === -2 && walk(n)) { bprev[n] = c; bq[tl++] = n; } }
+    if (y > 0) { n = c - W; if (bprev[n] === -2 && walk(n)) { bprev[n] = c; bq[tl++] = n; } }
+    if (y < H - 1) { n = c + W; if (bprev[n] === -2 && walk(n)) { bprev[n] = c; bq[tl++] = n; } } }
+  return null; }
+function adj(a, b){ var ax = a % W, ay = (a / W) | 0, bx = b % W, by = (b / W) | 0; return Math.abs(ax - bx) + Math.abs(ay - by) === 1; }
+function face(i){ var dx = i % W - pl.x, dy = ((i / W) | 0) - pl.y; if (dx > 0) pl.dir = 1; else if (dx < 0) pl.dir = 3; else if (dy > 0) pl.dir = 2; else if (dy < 0) pl.dir = 0; }
+function enqueue(i, act){ for (var k = 0; k < todo.length; k++) if (todo[k].i === i && todo[k].act === act) return; if (cur && cur.i === i && cur.act === act) return; if (todo.length < 60) todo.push({i:i, act:act}); dirty = true; }
+function nextTodo(){ if (cur || !todo.length || Q || paused) return; cur = todo.shift(); var here = pl.y * W + pl.x, tg = cur.i, act = cur.act;
+  var p = findPath(here, act === "go" ? function(c){ return c === tg; } : function(c){ return (c === tg && act !== "dig") || adj(c, tg); });
+  if (!p) { toast(t("No way there. Water needs a BRIDGE.", "Oraya yol yok. Suyu BRIDGE ile geçiyoruz."), "bad"); cur = null; todo.length = 0; return; }
+  pl.path = p; }
+function doAct(a){ var i = a.i; if (i !== pl.y * W + pl.x) face(i);
+  if (a.act === "dig") { if (isBlock(i) && vis(i)) openQ(qForTile(i)); }
+  else if (a.act === "put") place(i); else if (a.act === "paint") paintAt(i); else if (a.act === "del") removeAt(i); }
+
+/* ================= sorular ================= */
+function bulbSVG(){ return '<svg class="bulb" viewBox="0 0 60 60" aria-hidden="true"><circle class="halo" cx="30" cy="30" r="30" fill="url(#gHalo)"/><circle class="bez" cx="30" cy="30" r="21"/><circle class="loff" cx="30" cy="30" r="15"/><circle class="lon" cx="30" cy="30" r="15" fill="url(#gLens)"/><circle class="rg" cx="30" cy="30" r="10.5"/><circle class="rg" cx="30" cy="30" r="5.5"/><ellipse class="hl" cx="24.5" cy="23.5" rx="4.5" ry="2.6"/></svg>'; }
+function qForTile(i){ tileQ(i); var m = qm[i]; return {src:"dig", i:i, type:typ[i], val:qv[i], bits:qb[i], mode:m === 0 ? "num" : m === 1 ? "lamps" : "letter", skill:m === 0 ? "oku" : m === 1 ? "yaz" : "harf"}; }
+function openQ(q){ q.tries = 0; q.hint = 0; q.ms = 0; q.lock = 0; q.input = ""; q.lamps = 0; q.shift = false; q.msg = ""; q.mc = ""; Q = q; todo.length = 0;
+  sheetKind = q.src === "bench" ? "tezgah" : "q"; renderSheet(); }
+function hintStage(q){ return Math.max(q.hint, q.tries >= 3 ? 2 : q.tries >= 2 ? 1 : 0); }
+function sumStr(v, bits){ var p = []; for (var b = 1 << (bits - 1); b; b >>= 1) if (v & b) p.push(b); return p.length ? p.join(" + ") : "0"; }
+function stripStr(low){ var s = [], a = low ? 97 : 65; for (var k = 0; k < 26; k += 5) s.push(String.fromCharCode(a + k) + "=" + (a + k)); return s.join(" · "); }
+function nearStr(code){ var a = code >= 97 ? 97 : 65, off = (code - a) % 5, bc = code - off, ch = String.fromCharCode(code), bch = String.fromCharCode(bc);
+  return off === 0 ? ch + " = " + bc : t(ch + " comes " + off + " after " + bch + ": " + bc + " + " + off, ch + ", " + bch + " harfinden " + off + " sonra: " + bc + " + " + off); }
+function qPrompt(q){
+  if (q.src === "bench") return q.mode === "num" ? t("Which number is the letter " + q.ch + "?", q.ch + " harfi hangi sayı?") : t("We cast the letter " + q.ch + ": we write its code with the lamps.", q.ch + " harfini döküyoruz: kodunu lambalarla yazıyoruz.");
+  if (q.mode === "num") return t("Which number is this pattern?", "Bu desen hangi sayı?");
+  if (q.mode === "lamps") return t("We light the lamps to make this number.", "Lambaları yakıp bu sayıyı yazıyoruz.");
+  return t("Which letter is this byte?", "Bu bayt hangi harf?"); }
+function qBody(q){ var h = "", b, on, st = hintStage(q);
+  if (q.mode === "lamps") h += '<div class="qt" id="qT">' + (q.src === "bench" ? esc(q.ch) : q.val) + '</div>';
+  h += '<div class="board n' + q.bits + '" id="qB"><div class="lamps" style="--n:' + q.bits + '">';
+  for (b = 1 << (q.bits - 1); b; b >>= 1) {
+    if (q.mode === "lamps") h += '<button type="button" class="lamp" data-a="lamp" data-v="' + b + '" aria-pressed="false" aria-label="' + b + '"><span class="pv">' + b + '</span>' + bulbSVG() + '<span class="bd">0</span></button>';
+    else if (q.src === "bench") { h = ""; break; }
+    else { on = (q.val & b) ? 1 : 0; h += '<div class="lamp' + (on ? " on" : "") + '"><span class="pv">' + b + '</span>' + bulbSVG() + '<span class="bd">' + on + '</span></div>'; } }
+  if (h) h += '</div></div>';
+  if (q.src === "bench" && q.mode === "num") h += '<div class="qt">' + esc(q.ch) + '<small>= ?</small></div>';
+  h += '<div class="qs" id="qS"></div>';
+  if (q.mode === "num") { h += '<div class="qin"><span class="qd" id="qD"></span><button type="button" class="key" data-a="hint">' + t("Hint", "İpucu") + '</button></div><div class="pad num">';
+    "12345<67890>".split("").forEach(function(c){ h += c === "<" ? '<button type="button" class="key w" data-a="bs" aria-label="' + t("Delete", "Sil") + '"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M9 2h15v16H9L2 10z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 7l6 6M19 7l-6 6" stroke="currentColor" stroke-width="2.2"/></svg></button>' : c === ">" ? '<button type="button" class="key go w" data-a="ok">' + okLabel(q) + '</button>' : '<button type="button" class="key" data-a="dg" data-v="' + c + '">' + c + '</button>'; });
+    h += '</div>'; }
+  else if (q.mode === "lamps") h += '<div class="qa"><button type="button" class="key" data-a="hint">' + t("Hint", "İpucu") + '</button><button type="button" class="key go" data-a="ok">' + okLabel(q) + '</button></div>';
+  else { h += '<div class="pad let" id="qK">' + letKeys(q) + '</div>'; }
+  h += '<div class="qm" id="qM"></div><div class="lock" id="qL"><i></i></div>'; return h; }
+function okLabel(q){ return q.src === "bench" ? t("Stamp", "Bas") : t("Dig", "Kaz"); }
+function letKeys(q){ var h = "", a = q.shift ? 97 : 65; for (var k = 0; k < 26; k++) { var ch = String.fromCharCode(a + k); h += '<button type="button" class="key" data-a="lt" data-v="' + ch + '">' + ch + '</button>'; }
+  if (P.lvl.harf >= 3 || q.val >= 97) h += '<button type="button" class="key w" data-a="shift" aria-pressed="' + (q.shift ? "true" : "false") + '">Aa</button>';
+  return h; }
+function closeBtn(){ return '<button type="button" class="key x" data-a="close" aria-label="' + t("Close", "Kapat") + '"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 4l14 14M18 4L4 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>'; }
+function qHTML(){ var q = Q; return '<div class="qh"><span class="chip" style="--c:' + css3(NAT[q.type]) + '"><i></i>' + tname(q.type) + '</span><b class="qp">' + qPrompt(q) + '</b>' + (q.mode === "letter" ? '<button type="button" class="key" data-a="hint">' + t("Hint", "İpucu") + '</button>' : "") + closeBtn() + '</div>' + qBody(q); }
+function updQ(){ var q = Q; if (!q) return; var st = hintStage(q), lv = P.lvl[q.skill], B = $("qB"), s = "", cur2;
+  if (B) { B.classList.toggle("nopv", !(st >= 1 || lv < 1));
+    if (q.mode === "lamps") Array.prototype.forEach.call(B.querySelectorAll(".lamp"), function(el){ var v = +el.getAttribute("data-v"), on = !!(q.lamps & v); el.classList.toggle("on", on); el.setAttribute("aria-pressed", on ? "true" : "false"); el.querySelector(".bd").textContent = on ? "1" : "0"; }); }
+  if (q.mode === "lamps") { if (st >= 2 || lv < 1) { cur2 = q.lamps; s = sumStr(cur2, q.bits) + " = " + cur2; if (q.src === "bench" && cur2 >= 33 && cur2 < 127) s += " → " + esc(String.fromCharCode(cur2));
+      if (st >= 2 && cur2 !== q.val && q.src !== "bench") s += " <em>· " + (cur2 < q.val ? t((q.val - cur2) + " short", (q.val - cur2) + " eksik") : t((cur2 - q.val) + " over", (cur2 - q.val) + " fazla")) + "</em>"; }
+    if (q.src === "bench" && (st >= 1 || lv < 1)) s += (s ? "<br>" : "") + "<em>" + stripStr(false) + "</em>"; }
+  else if (q.mode === "num" && q.src === "bench") { if (st >= 2) s = nearStr(q.val); else if (st >= 1 || lv < 1) s = "<em>" + stripStr(false) + "</em>"; }
+  else if (q.mode === "num") { if (st >= 2) s = sumStr(q.val, q.bits) + " = ?"; }
+  else { if (st >= 2) s = sumStr(q.val, 8) + " = " + q.val + "<br>"; if (st >= 1 || lv < 1) s += "<em>" + stripStr(q.val >= 97) + "</em>"; }
+  $("qS").innerHTML = s;
+  if ($("qD")) $("qD").textContent = q.input;
+  var M = $("qM"); M.className = "qm " + q.mc; M.innerHTML = q.msg;
+  var locked = performance.now() < q.lock, L = $("qL"); L.classList.toggle("on", locked); L.style.setProperty("--lk", C.LOCK + "ms");
+  Array.prototype.forEach.call($("sheet").querySelectorAll("[data-a=ok],[data-a=dg],[data-a=lt],[data-a=bs]"), function(el){ el.disabled = locked; });
+  var nh = sheetKind === "kart" ? 0 : $("sheet").offsetHeight; if (nh !== sheetH) { sheetH = nh; dirty = true; } }
+function answer(q, given){ if (performance.now() < q.lock || paused) return;
+  var ok = q.mode === "num" ? parseInt(given, 10) === q.val : q.mode === "lamps" ? given === q.val : given === String.fromCharCode(q.val);
+  if (q.mode === "num" && given === "") return;
+  if (ok) return right(q);
+  q.tries++; addLvl(q.skill, -0.5); D().yanlis++; q.lock = performance.now() + C.LOCK; q.input = ""; sfx("bad");
+  var why = "";
+  if (q.mode === "num" && q.src !== "bench") { var g = parseInt(given, 10), rev = 0, pc = 0, b; for (b = 0; b < q.bits; b++) if (q.val >> b & 1) { rev |= 1 << (q.bits - 1 - b); pc++; }
+    if (g === rev && rev !== q.val) why = t("We read it from the wrong side. ", "Ters taraftan okuduk. "); else if (g === pc) why = t("We counted the lit ones; we add their values. ", "Yananları saydık; değerlerini topluyoruz. "); }
+  else if (q.mode === "letter" && given.toLowerCase() === String.fromCharCode(q.val).toLowerCase()) why = t("Right letter, wrong case: a and A differ by 32. ", "Harf doğru, boyu yanlış: a ile A arasında 32 fark var. ");
+  q.msg = why + (q.tries === 2 ? t("Place values are on.", "Basamak değerlerini açtık.") : q.tries >= 3 ? t("The sum is on the screen.", "Toplam ekranda.") : t("Not yet. We try again in " + Math.round(C.LOCK / 1000) + " s.", "Olmadı. " + Math.round(C.LOCK / 1000) + " sn sonra yeniden deniyoruz.")); q.mc = "bad";
+  var S = $("sheet"), Bd = $("qB"); if (Bd) Bd.classList.add("miss"); if (!REDUCED) { S.classList.remove("shake"); void S.offsetWidth; S.classList.add("shake"); }
+  updQ(); setTimeout(function(){ if (Q === q) { if ($("qB")) $("qB").classList.remove("miss"); updQ(); } }, C.LOCK + 30); saveSoon(); }
+function right(q){ var first = q.tries === 0, fast = first && q.hint === 0 && q.ms <= C.FAST; addLvl(q.skill, fast ? 0.34 : 0.1); logQ(q, first); sfx("ok");
+  if (q.src === "bench") return benchRight(q);
+  var got = [q.type], i = q.i; Q = null; sheetKind = null; digTile(i);
+  if (fast && q.type !== T_LET) { var extra = 0, nb = [i - 1, i + 1, i - W, i + W]; for (var k = 0; k < nb.length && extra < C.CHARGE; k++) { var j = nb[k]; if (j >= 0 && j < N && adj(i, j) && typ[j] === q.type && isBlock(j)) { digTile(j); extra++; } }
+    if (extra) q.extra = extra; }
+  var nm = tname(q.type), ch = q.type === T_LET ? String.fromCharCode(q.val).toUpperCase() : "";
+  toast((q.type === T_LET ? t("Letter " + ch, ch + " harfi") : "+" + (1 + (q.extra || 0)) + " " + nm) + " · " + fnum(q.ms / 1000, 1) + " " + t("s", "sn") + (q.extra ? " · " + t("vein charge", "damar şarjı") : ""), "ok");
+  if (P.coach === 0) P.coach = 1; if (P.coach === 1 && P.inv.kum + P.inv.kaya + P.inv.celik >= 3) P.coach = 2;
+  if (D().n === 60) toast(t("60 bytes today. Our card is ready.", "Bugün 60 bayt çözdük. Kartımız hazır."), "ok");
+  renderSheet(); renderAll(); saveSoon(); }
+function digTile(i){ var tp = typ[i], x = i % W, y = (i / W) | 0; tileQ(i);
+  if (tp === T_SAND) P.inv.kum++; else if (tp === T_ROCK) P.inv.kaya++; else if (tp === T_STEEL) P.inv.celik++; else if (tp === T_RED) P.inv.kr++; else if (tp === T_GRN) P.inv.ky++; else if (tp === T_BLU) P.inv.km++;
+  else if (tp === T_LET) { var ch = String.fromCharCode(qv[i]).toUpperCase(); P.harf[ch] = (P.harf[ch] || 0) + 1; }
+  if (!REDUCED) for (var k = 0; k < 6; k++) frags.push({x:x + .5, y:y + .5, vx:(Math.random() - .5) * 5, vy:(Math.random() - .5) * 5, t:0, c:css3(NAT[tp])});
+  typ[i] = T_EMPTY; chg[i] = 1; atlasDirty = true; dirty = true; }
+
+/* ================= kurma, boyama, sökme ================= */
+function place(i){ var x = i % W, m = P.mat, tp = MATS.filter(function(a){ return a[0] === m; })[0][1];
+  if (P.inv[m] <= 0) return toast(t("None left. We dig more or use the word bench.", "Kalmadı. Biraz daha kazıyoruz ya da tezgâhta üretiyoruz."), "bad");
+  if (tp === T_BRIDGE) { if (typ[i] !== T_WATER) return toast(t("A BRIDGE goes on water.", "BRIDGE suya kurulur."), "bad"); }
+  else { if (x < MX) return toast(t("The mine is for digging. We build in the country, on the right.", "Maden kazmak için. Sağdaki ülkede kuruyoruz."), "bad");
+    if (typ[i] !== T_EMPTY) return toast(t("This square is taken. Remove first.", "Bu kare dolu. Önce söküyoruz."), "bad"); }
+  P.inv[m]--; typ[i] = tp; col[i * 3] = NAT[tp][0]; col[i * 3 + 1] = NAT[tp][1]; col[i * 3 + 2] = NAT[tp][2]; chg[i] = 1; D().kur++; sfx("put");
+  if (x >= MX) floats.push({x:x + .5, y:(i / W | 0) + .2, s:"+6 " + t("bytes", "bayt"), t:0});
+  if (P.coach === 2) P.coach = 3; atlasDirty = true; renderAll(); saveSoon(); }
+function built(i){ var tp = typ[i]; return chg[i] && (tp === T_SAND || tp === T_ROCK || tp === T_STEEL || tp === T_LAMP || tp === T_BRIDGE) && (i % W >= MX || tp === T_BRIDGE); }
+function paintAt(i){ if (!built(i)) return toast(t("We paint what we have built.", "Kurduğumuz bloğu boyuyoruz."), "bad");
+  if (P.brush.n <= 0) { toast(t("No paint. We mix a colour in the machine.", "Boya bitti. Makinede renk karıştırıyoruz."), "bad"); return openSheet("boya"); }
+  if (col[i * 3] === P.brush.r && col[i * 3 + 1] === P.brush.g && col[i * 3 + 2] === P.brush.b) return;
+  col[i * 3] = P.brush.r; col[i * 3 + 1] = P.brush.g; col[i * 3 + 2] = P.brush.b; P.brush.n--; sfx("put"); if (P.coach === 3) P.coach = 4; atlasDirty = true; renderAll(); saveSoon(); }
+function removeAt(i){ if (!built(i)) return toast(t("Nothing of ours here.", "Burada bizim kurduğumuz bir şey yok."), "bad");
+  var tp = typ[i], m = MATS.filter(function(a){ return a[1] === tp; })[0][0]; P.inv[m]++; typ[i] = base[i]; chg[i] = 0; col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = 0;
+  if (!walk(pl.y * W + pl.x)) { pl.x = 65; pl.y = 48; pl.fx = 65; pl.fy = 48; pl.path = []; }
+  sfx("tap"); atlasDirty = true; renderAll(); saveSoon(); }
+
+/* ================= boya makinesi ================= */
+function target(){ var h = hash2(P.tohum ^ 0xC0105, P.renkN, P.gun), lv = P.lvl.renk < 2, st = lv ? [0, 128, 255] : [0, 64, 128, 192, 255], n = st.length;
+  var r = st[h % n], g = st[(h >>> 4) % n], b = st[(h >>> 8) % n]; if (r + g + b === 0) r = 255; return {r:r, g:g, b:b, num:lv}; }
+function boyaHTML(){ var h = '<div class="qh"><b class="qp">' + t("Paint machine", "Boya makinesi") + '<small>' + t("Every colour is three bytes: R, G, B.", "Her renk üç bayttır: R, G, B.") + '</small></b>' + closeBtn() + '</div>';
+  h += '<div class="mix"><div class="sw" id="mSw"></div><p id="mP"></p><div class="sw" id="mTg"></div></div>';
+  [["r", t("red", "kızıl"), "kr"], ["g", t("green", "yeşil"), "ky"], ["b", t("blue", "mavi"), "km"]].forEach(function(c){
+    h += '<div class="chn ' + c[0] + '"><div class="cl"><b>' + c[0].toUpperCase() + ' = <i id="mV' + c[0] + '" style="font-style:normal">0</i></b>' + c[1] + '<span>' + t("crystals", "kristal") + ': ' + P.inv[c[2]] + '</span></div><div class="holes">';
+    for (var b = 128; b; b >>= 1) h += '<button type="button" class="hole" data-a="mx" data-c="' + c[0] + '" data-v="' + b + '" aria-pressed="false" aria-label="' + c[0].toUpperCase() + " " + b + '">' + b + '</button>';
+    h += '</div></div>'; });
+  h += '<div class="qm" id="mM"></div><div class="qa"><button type="button" class="key go" data-a="mixgo">' + t("Mix", "Karıştır") + '</button></div>'; return h; }
+function mixCost(){ var m = P.mix, need = []; if (m.r) need.push("kr"); if (m.g) need.push("ky"); if (m.b) need.push("km"); return need; }
+function updMix(){ var m = P.mix, tg = target(); $("mSw").style.background = "rgb(" + m.r + "," + m.g + "," + m.b + ")"; $("mTg").style.background = "rgb(" + tg.r + "," + tg.g + "," + tg.b + ")";
+  ["r", "g", "b"].forEach(function(c){ $("mV" + c).textContent = m[c]; });
+  Array.prototype.forEach.call($("sheet").querySelectorAll(".hole"), function(el){ var on = !!(m[el.getAttribute("data-c")] & +el.getAttribute("data-v")); el.classList.toggle("on", on); el.setAttribute("aria-pressed", on ? "true" : "false"); });
+  $("mP").innerHTML = t("Left: our mix. Right: colour of the day", "Solda bizim karışım. Sağda günün rengi") + (tg.num ? " (" + tg.r + ", " + tg.g + ", " + tg.b + ")" : "") + ". " + t("Within ±16 on each channel: double paint.", "Her kanalda ±16 içinde tutturursak iki kat boya.");
+  var need = mixCost(), nm = {kr:t("red", "kızıl"), ky:t("green", "yeşil"), km:t("blue", "mavi")}, lack = need.filter(function(k){ return P.inv[k] < 1; });
+  $("mM").className = "qm" + (lack.length ? " bad" : "");
+  $("mM").innerHTML = lack.length ? t("No " + nm[lack[0]] + " crystal. We look for that vein in the mine.", nm[lack[0]].charAt(0).toUpperCase() + nm[lack[0]].slice(1) + " kristalimiz yok. Madende o damarı arıyoruz.")
+    : need.length ? t("Uses 1 crystal for each channel that is not 0: ", "Sıfır olmayan her kanal 1 kristal harcar: ") + need.map(function(k){ return nm[k]; }).join(" + ") + " → " + C.MIX + " " + t("paint", "boya")
+    : t("0, 0, 0 is black: no light, no crystal.", "0, 0, 0 siyahtır: ışık yok, kristal harcanmaz."); }
+function mixGo(){ var need = mixCost(), m = P.mix; if (need.some(function(k){ return P.inv[k] < 1; })) { sfx("bad"); return; }
+  need.forEach(function(k){ P.inv[k]--; }); var tg = target(), hit = Math.abs(m.r - tg.r) <= 16 && Math.abs(m.g - tg.g) <= 16 && Math.abs(m.b - tg.b) <= 16;
+  P.brush = {r:m.r, g:m.g, b:m.b, n:C.MIX * (hit ? 2 : 1)}; if (hit) { P.renkN++; addLvl("renk", 0.34); P.toplam++; D().n++; D().first++; }
+  sfx(hit ? "make" : "ok"); setMode("boya"); sheetKind = null; renderSheet(); renderAll(); saveSoon();
+  toast(hit ? t("Colour of the day matched: " + P.brush.n + " paint.", "Günün rengini tutturduk: " + P.brush.n + " boya.") : t(P.brush.n + " paint ready. We tap the blocks we built.", P.brush.n + " boya hazır. Kurduğumuz bloklara dokunuyoruz."), "ok"); }
+
+/* ================= kelime tezgâhı ================= */
+function tezgahHTML(){ var w = P.rec, r = REC[w], done = P.prog[w] || 0, h = '<div class="qh"><b class="qp">' + t("Word bench", "Kelime tezgâhı") + '<small>' + t("A recipe is a word. Every letter is one byte.", "Tarif bir kelimedir. Her harf bir bayttır.") + '</small></b>' + closeBtn() + '</div>';
+  h += '<div class="recs">'; Object.keys(REC).forEach(function(k){ h += '<button type="button" class="key" data-a="rec" data-v="' + k + '" aria-pressed="' + (k === w ? "true" : "false") + '">' + k + '<small>' + (k === "LAMP" ? t("gives 2 lamps", "lamba · 2 tane verir") : t("gives 3 bridge pieces", "köprü · 3 parça verir")) + '</small></button>'; }); h += '</div><div class="slots">';
+  for (var k = 0; k < w.length; k++) { var ch = w.charAt(k), have = (P.harf[ch] || 0) > 0, cls = k < done ? "done" : k === done ? "next" : "", sub = k < done ? String(ch.charCodeAt(0)) : have ? t("have", "var") : P.inv.celik >= 2 ? t("cast", "dök") : t("none", "yok");
+    if (k >= done && !have) cls += " no"; h += '<div class="slot ' + cls + '">' + ch + '<small>' + sub + '</small></div>'; }
+  h += '</div>';
+  if (Q && Q.src === "bench") h += '<div class="qh" style="min-height:0"><b class="qp">' + qPrompt(Q) + '</b></div>' + qBody(Q);
+  else { var nx = w.charAt(done), hv = (P.harf[nx] || 0) > 0, can = hv || P.inv.celik >= 2, ls = Object.keys(P.harf).filter(function(c){ return P.harf[c] > 0; }).sort().map(function(c){ return c + (P.harf[c] > 1 ? "×" + P.harf[c] : ""); }).join(" ");
+    h += '<div class="qm' + (can ? "" : " bad") + '" id="tM">' + (can ? (hv ? t("Next letter: " + nx + ". We give its code.", "Sıradaki harf: " + nx + ". Kodunu yazıyoruz.") : t("No " + nx + " yet: we cast it from 2 steel.", nx + " harfimiz yok: 2 çelikten döküyoruz.")) : t("No " + nx + ": we dig a letter stone, or cast one from 2 steel.", nx + " harfi yok: harf taşı kazıyoruz ya da 2 çelikle döküyoruz.")) + '</div>';
+    h += '<div class="qs"><em>' + t("Our letters", "Harflerimiz") + ': ' + (ls || "–") + ' · ' + t("steel", "çelik") + ': ' + P.inv.celik + '</em></div>';
+    h += '<div class="qa"><button type="button" class="key go" data-a="benchgo"' + (can ? "" : " disabled") + '>' + t("Letter", "Harf") + ' ' + nx + '</button></div>'; }
+  return h; }
+function benchGo(){ var w = P.rec, done = P.prog[w] || 0, ch = w.charAt(done), have = (P.harf[ch] || 0) > 0; if (!have && P.inv.celik < 2) return;
+  openQ({src:"bench", type:T_LET, ch:ch, val:ch.charCodeAt(0), bits:8, mode:have ? "num" : "lamps", skill:"harf", cast:!have}); }
+function benchRight(q){ var w = P.rec; if (q.cast) P.inv.celik -= 2; else P.harf[q.ch]--; P.prog[w] = (P.prog[w] || 0) + 1; Q = null;
+  if (P.prog[w] >= w.length) { P.prog[w] = 0; P.inv[REC[w].out] += REC[w].n; P.mat = REC[w].out; sfx("make"); toast(t(w + " made: +" + REC[w].n + ". We place it with Build.", w + " ürettik: +" + REC[w].n + ". Kur ile yerleştiriyoruz."), "ok"); }
+  else toast(q.ch + " = " + q.val, "ok");
+  renderSheet(); renderAll(); saveSoon(); }
+
+/* ================= dünya kartı ================= */
+var ATL = document.createElement("canvas"); ATL.width = W; ATL.height = H; var actx = ATL.getContext("2d"), aimg = actx.createImageData(W, H);
+function buildAtlas(){ var d = aimg.data, i, o, c, tp;
+  for (i = 0; i < N; i++) { o = i * 4; tp = typ[i];
+    if (i % W < MX && !vis(i)) c = [38, 50, 74]; else if (tp === T_EMPTY) c = i % W < MX ? [214, 205, 178] : [243, 238, 221]; else if (tp === T_WATER) c = [150, 205, 228]; else if (tp === T_BED) c = [24, 31, 46];
+    else if (chg[i]) c = [col[i * 3], col[i * 3 + 1], col[i * 3 + 2]]; else c = NAT[tp];
+    d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255; }
+  actx.putImageData(aimg, 0, 0); atlasDirty = false; }
+function dateStr(){ var d = new Date(), mo = P.lang === "en" ? ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"] : ["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"]; return d.getDate() + " " + mo[d.getMonth()] + " " + d.getFullYear(); }
+function prevDay(){ var ks = Object.keys(P.days).map(Number).filter(function(k){ return k < P.gun && P.days[k].n > 0; }).sort(function(a, b){ return b - a; }); return ks.length ? P.days[ks[0]] : null; }
+function skName(k){ var m = /^([a-z]+)(\d)$/.exec(k), nm = {oku:t("read", "okuma"), yaz:t("write", "yazma"), harf:t("letter", "harf")}[m[1]]; return t(m[2] + "-bit " + nm, m[2] + " bitlik " + nm); }
+function cardLine(){ var d = D(), m = med(allMs(d)) / 10; return "Bit Ülkesi · " + (P.name ? P.name + " · " : "") + dateStr() + " · " + d.n + " " + t("bytes solved", "bayt çözdük") + " · " + t("median", "ortanca") + " " + fnum(m, 1) + " " + t("s", "sn") + " · " + t("country", "ülke") + " " + fbytes(landCount() * 6) + " · " + t("seed", "tohum") + " " + P.tohum; }
+function kartHTML(){ var d = D(), y = prevDay(), all = allMs(d), m = med(all) / 10, lc = landCount(), h = '<div class="card"><div class="qh" style="padding-left:0"><h2 style="flex:1;margin:0">' + t("Our country card", "Ülke kartımız") + '</h2>' + closeBtn() + '</div><div class="cgrid"><div><div class="plate"><canvas id="kCv" width="' + W * 4 + '" height="' + H * 4 + '"></canvas><p class="lbl"><span>' + t("Mine", "Maden") + ' · ' + t("Country", "Ülke") + '</span><span>' + t("seed", "tohum") + ' ' + P.tohum + '</span></p></div>';
+  h += '<p class="line" id="kLine">' + esc(cardLine()) + '</p><div class="row"><label><span class="lbl">' + t("Name (optional, stays on this device)", "Ad (isteğe bağlı, bu cihazda kalır)") + '</span><input class="tin" id="kName" maxlength="24" autocomplete="off" value="' + esc(P.name) + '"></label></div>';
+  h += '<div class="row"><button type="button" class="key go" data-a="png">' + t("Save card (PNG)", "Kartı indir (PNG)") + '</button><button type="button" class="key" data-a="copy">' + t("Copy line", "Satırı kopyala") + '</button><button type="button" class="key" data-a="close">' + t("Back to the country", "Ülkeye dön") + '</button></div></div><ul class="st">';
+  h += '<li class="y"><span class="lbl">' + t("Today", "Bugün") + '</span><br><b>' + d.n + '</b> ' + t("bytes solved", "bayt çözdük") + (d.n ? ' · ' + t("first try", "ilk denemede") + ' %' + Math.round(100 * d.first / d.n) + ' · ' + t("median", "ortanca") + ' ' + fnum(m, 1) + ' ' + t("s", "sn") : "") + ' · ' + Math.max(1, Math.round(d.sn / 60)) + ' ' + t("min", "dk") + '</li>';
+  var cmp = ""; if (y && y.n) { var best = "", bn = 0; for (var k in d.ms) if (y.ms[k]) { var c = Math.min(d.ms[k].length, y.ms[k].length); if (c > bn) { bn = c; best = k; } }
+    cmp = t("Last time: ", "Geçen sefer: ") + y.n + " " + t("bytes", "bayt") + "."; if (best) { var a = med(y.ms[best]) / 10, b = med(d.ms[best]) / 10; cmp += " " + skName(best) + ": " + fnum(a, 1) + " → " + fnum(b, 1) + " " + t("s", "sn") + (b < a ? t(". We are faster.", ". Hızlandık.") : "."); } }
+  else cmp = t("First day here. Tomorrow we compare with today.", "Buradaki ilk günümüz. Yarın bugünle karşılaştırıyoruz.");
+  h += '<li><span class="lbl">' + t("Ourselves, before", "Önceki biz") + '</span><br>' + cmp + '</li>';
+  h += '<li class="g"><span class="lbl">' + t("Level (0 to 4)", "Seviye (0–4)") + '</span><br>' + t("read", "okuma") + ' ' + fnum(P.lvl.oku, 1) + ' · ' + t("write", "yazma") + ' ' + fnum(P.lvl.yaz, 1) + ' · ' + t("letter", "harf") + ' ' + fnum(P.lvl.harf, 1) + ' · ' + t("colour", "renk") + ' ' + fnum(P.lvl.renk, 1) + '</li>';
+  h += '<li class="b"><span class="lbl">' + t("Size of our country", "Ülkemizin boyutu") + '</span><br><b>' + fbytes(lc * 6) + '</b><br>' + fint(lc) + ' ' + t("squares", "kare") + ' × 6 ' + t("bytes", "bayt") + ' (' + t("place 2, type 1, colour 3", "konum 2, tür 1, renk 3") + '). ' + t("Whole save on this device: ", "Bu cihazdaki kaydın tamamı: ") + fbytes(saveSize()) + '.</li>';
+  h += '<li><span class="lbl">' + t("All time", "Bugüne kadar") + '</span><br>' + fint(P.toplam) + ' ' + t("bytes solved", "bayt çözdük") + '</li></ul></div></div>'; return h; }
+function drawPlate(c){ if (atlasDirty) buildAtlas(); var x = c.getContext("2d"); x.imageSmoothingEnabled = false; x.drawImage(ATL, 0, 0, c.width, c.height); }
+function cardPNG(){ if (atlasDirty) buildAtlas(); var c = document.createElement("canvas"), s = 5; c.width = W * s + 40; c.height = H * s + 150; var x = c.getContext("2d"), d = D();
+  x.fillStyle = "#f3eedd"; x.fillRect(0, 0, c.width, c.height); x.fillStyle = "#17233f"; x.fillRect(0, 0, c.width, 58); x.fillStyle = "#f3eedd"; x.font = "800 28px ui-monospace,Menlo,Consolas,monospace"; x.textBaseline = "middle"; x.fillText("BİT ÜLKESİ", 20, 30);
+  x.textAlign = "right"; x.font = "700 18px ui-monospace,Menlo,Consolas,monospace"; x.fillText((P.name ? P.name + " · " : "") + dateStr(), c.width - 20, 30); x.textAlign = "left";
+  x.imageSmoothingEnabled = false; x.drawImage(ATL, 20, 74, W * s, H * s); x.strokeStyle = "#17233f"; x.lineWidth = 2; x.strokeRect(20, 74, W * s, H * s);
+  x.fillStyle = "#17233f"; x.font = "700 18px ui-monospace,Menlo,Consolas,monospace"; var lc = landCount();
+  x.fillText(fint(lc) + " " + t("squares", "kare") + " × 6 " + t("bytes", "bayt") + " = " + fbytes(lc * 6), 20, H * s + 100);
+  x.fillText(t("today ", "bugün ") + d.n + " " + t("bytes solved", "bayt çözdük") + " · " + t("median", "ortanca") + " " + fnum(med(allMs(d)) / 10, 1) + " " + t("s", "sn") + " · " + t("seed", "tohum") + " " + P.tohum, 20, H * s + 128); return c; }
+
+/* ================= sayfa parçaları ================= */
+var IC = {
+  gez:'<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3l8 21-8-5-8 5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>',
+  kur:'<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 4h20v20H4z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M14 9v10M9 14h10" stroke="currentColor" stroke-width="2.6"/></svg>',
+  boya:'<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="10" cy="11" r="6.5" fill="#d6453d"/><circle cx="18" cy="11" r="6.5" fill="#2f9e63" fill-opacity=".85"/><circle cx="14" cy="18" r="6.5" fill="#2f6fd0" fill-opacity=".85"/></svg>',
+  sok:'<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 4h20v20H4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="4 3"/><path d="M9 14h10" stroke="currentColor" stroke-width="2.6"/></svg>',
+  tezgah:'<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 7h11v14H2zM15 7h11v14H15z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M5 18l2.5-8 2.5 8M6 15.5h3M18.5 10v8M18.5 10h2.6a2 2 0 010 4h-2.6h3a2 2 0 010 4h-3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+  atlas:'<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 6l7-2 8 3 7-2v17l-7 2-8-3-7 2z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M10 4v17M18 7v17" stroke="currentColor" stroke-width="1.8"/></svg>',
+  kart:'<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M9 4h16v20H3V10z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 14h3v4H8zM13 14h3v4h-3zM18 14h3v4h-3z" fill="currentColor"/></svg>'};
+function renderRail(){ var items = [["gez", t("Dig", "Kaz")], ["kur", t("Build", "Kur")], ["boya", t("Paint", "Boya")], ["sok", t("Remove", "Sök")], ["-"], ["tezgah", t("Bench", "Tezgâh")], ["atlas", "Atlas"], ["kart", t("Card", "Kart")]], h = "";
+  items.forEach(function(it){ if (it[0] === "-") { h += '<span class="rsep"></span>'; return; }
+    var on = sheetKind ? it[0] === sheetKind : atlasOn ? it[0] === "atlas" : it[0] === mode;
+    h += '<button type="button" class="rb' + (P.coach === 2 && it[0] === "kur" && mode !== "kur" ? " hi" : "") + '" data-m="' + it[0] + '" aria-pressed="' + (on ? "true" : "false") + '">' + IC[it[0]] + '<span>' + it[1] + '</span></button>'; });
+  $("rail").innerHTML = h; }
+function chipH(c, n, lab){ return '<span class="ch' + (n ? "" : " z") + '" style="--c:' + c + '"><i></i>' + lab + " " + n + '</span>'; }
+function renderStrip(){ var s = $("strip"), h = "", I = P.inv; s.hidden = !!sheetKind || atlasOn; s.className = "";
+  if (mode === "gez") { s.className = "bag"; h = chipH(css3(NAT[1]), I.kum, t("sand", "kum")) + chipH(css3(NAT[2]), I.kaya, t("rock", "kaya")) + chipH(css3(NAT[3]), I.celik, t("steel", "çelik")) + chipH(css3(NAT[4]), I.kr, "R") + chipH(css3(NAT[5]), I.ky, "G") + chipH(css3(NAT[6]), I.km, "B");
+    var ls = Object.keys(P.harf).filter(function(c){ return P.harf[c] > 0; }).sort().map(function(c){ return c + (P.harf[c] > 1 ? P.harf[c] : ""); }).join(" "); if (ls) h += '<span class="ch lt">' + ls + '</span>'; }
+  else if (mode === "kur") MATS.forEach(function(m){ var lab = {kum:t("sand", "kum"), kaya:t("rock", "kaya"), celik:t("steel", "çelik"), lamp:"LAMP", bridge:"BRIDGE"}[m[0]];
+    h += '<button type="button" class="key mat" data-mat="' + m[0] + '" aria-pressed="' + (P.mat === m[0] ? "true" : "false") + '" style="--c:' + css3(NAT[m[1]]) + '"><i></i>' + lab + '<b>' + I[m[0]] + '</b></button>'; });
+  else if (mode === "boya") h = '<span class="bsw" style="--c:rgb(' + P.brush.r + ',' + P.brush.g + ',' + P.brush.b + ')"></span><button type="button" class="key" data-a="machine">' + P.brush.n + ' ' + t("paint · Machine", "boya · Makine") + '</button>';
+  else { s.className = "tip"; h = t("We tap a block we built; it goes back to the bag.", "Kurduğumuz bloğa dokunuyoruz; çantaya geri döner."); }
+  s.innerHTML = h; }
+function renderHud(){ $("hud").hidden = atlasOn || sheetKind === "kart"; $("hud").innerHTML = '<div><span>' + t("Today", "Bugün") + '</span>' + D().n + ' ' + t("bytes", "bayt") + '</div><div><span>' + t("Country", "Ülke") + '</span>' + fbytes(landCount() * 6) + '</div>'; }
+function renderCoach(){ var c = $("coach"), s = ["", "", "", ""]; coachTile = -1;
+  if (P.coach === 0) { s = t("We tap a square on the edge of the mine.", "Madenin kenarındaki bir kareye dokunuyoruz."); for (var dy = 0; dy < 20 && coachTile < 0; dy++) for (var sg = -1; sg <= 1; sg += 2) { var i = (48 + sg * dy) * W + 63; if (typ[i] === T_SAND) { coachTile = i; break; } } }
+  else if (P.coach === 1) s = t("Every square is one byte. We collect 3 blocks.", "Her kare bir bayt. 3 blok topluyoruz.");
+  else if (P.coach === 2) s = mode === "kur" ? t("Now we tap the empty land on the right.", "Şimdi sağdaki boş araziye dokunuyoruz.") : t("We choose Build, then tap the land on the right.", "Kur'u seçip sağdaki araziye dokunuyoruz.");
+  else if (P.coach === 3) s = t("Crystals make paint. Letter stones make LAMP and BRIDGE.", "Kristalden boya çıkar. Harf taşlarıyla LAMP ve BRIDGE üretiyoruz.");
+  else s = "";
+  c.hidden = !s || !!sheetKind || atlasOn; c.textContent = s; }
+function renderAll(){ if (!inPlay) return; renderRail(); renderStrip(); renderHud(); renderCoach(); dirty = true; }
+function renderSheet(){ var s = $("sheet");
+  if (!sheetKind) { s.hidden = true; s.innerHTML = ""; sheetH = 0; renderAll(); return; }
+  s.className = "sheet " + sheetKind + (sheetKind === "kart" ? " full" : "");
+  s.innerHTML = sheetKind === "q" ? qHTML() : sheetKind === "boya" ? boyaHTML() : sheetKind === "tezgah" ? tezgahHTML() : kartHTML();
+  s.hidden = false; s.scrollTop = 0; sheetH = sheetKind === "kart" ? 0 : s.offsetHeight;
+  if (Q) updQ(); if (sheetKind === "boya") updMix(); if (sheetKind === "kart") { drawPlate($("kCv")); $("kName").oninput = function(){ P.name = this.value.trim().slice(0, 24); $("kLine").textContent = cardLine(); saveSoon(); }; }
+  renderAll(); }
+function openSheet(k){ if (Q) return; atlasOn = false; todo.length = 0; sheetKind = k; if (k === "kart") save(); renderSheet(); }
+function closeSheet(){ Q = null; sheetKind = null; renderSheet(); }
+function setMode(m){ mode = m; atlasOn = false; todo.length = 0; }
+function toast(s, cls){ var e = $("toast"); if (atlasOn) return; e.className = "toast " + (cls || ""); e.textContent = s; e.hidden = false; clearTimeout(toastT); toastT = setTimeout(function(){ e.hidden = true; }, 2600); }
+
+/* ================= çizim ================= */
+var hatch = null;
+function mkHatch(){ var c = document.createElement("canvas"); c.width = c.height = 8; var x = c.getContext("2d"); x.fillStyle = "#26324a"; x.fillRect(0, 0, 8, 8); x.strokeStyle = "#33426b"; x.lineWidth = 1; x.beginPath(); x.moveTo(0, 8); x.lineTo(8, 0); x.moveTo(-2, 2); x.lineTo(2, -2); x.moveTo(6, 10); x.lineTo(10, 6); x.stroke(); hatch = ctx.createPattern(c, "repeat"); }
+function resize(){ var r = $("view").getBoundingClientRect(); VW = Math.max(120, r.width); VH = Math.max(120, r.height); RS = Math.min(window.devicePixelRatio || 1, QSC);
+  cv.width = Math.round(VW * RS); cv.height = Math.round(VH * RS); TS = document.documentElement.classList.contains("proj") ? 68 : VW < 600 ? 48 : 56; mkHatch(); dirty = true; }
+function holes(sx, sy, v, fill, dark){ var w = Math.max(3, TS * .13), hh = Math.max(4, TS * .17), k, b = 128, on;
+  for (k = 0; k < 8; k++, b >>= 1) { var hx = sx + TS * (.15 + (k & 3) * .19), hy = sy + TS * (k < 4 ? .13 : .37); on = fill && (v & b);
+    if (on) { ctx.fillStyle = dark ? "#ffffff" : "#17233f"; ctx.fillRect(hx, hy, w, hh); } else { ctx.fillStyle = dark ? "rgba(255,255,255,.28)" : "rgba(23,35,63,.2)"; ctx.fillRect(hx, hy, w, hh); ctx.fillStyle = dark ? "rgba(0,0,0,.25)" : "rgba(255,255,255,.55)"; ctx.fillRect(hx + 1, hy + 1, w - 2, hh - 2); } } }
+function draw(now){ var c = ctx; c.setTransform(RS, 0, 0, RS, 0, 0);
+  if (atlasOn) return drawAtlas(now);
+  c.fillStyle = "#f3eedd"; c.fillRect(0, 0, VW, VH);
+  var ox = VW / 2 - camx * TS, oy = (VH - sheetH) / 2 - camy * TS, x0 = Math.max(0, Math.floor(-ox / TS)), x1 = Math.min(W - 1, Math.floor((VW - ox) / TS)), y0 = Math.max(0, Math.floor(-oy / TS)), y1 = Math.min(H - 1, Math.floor((VH - oy) / TS)), x, y, i, tp, sx, sy, lamps = [];
+  c.font = "700 " + Math.round(TS * .27) + "px ui-monospace,Menlo,Consolas,monospace"; c.textAlign = "center"; c.textBaseline = "middle";
+  for (y = y0; y <= y1; y++) for (x = x0; x <= x1; x++) { i = y * W + x; tp = typ[i]; sx = ox + x * TS; sy = oy + y * TS;
+    if (x < MX) {
+      if (!vis(i)) { c.fillStyle = hatch; c.fillRect(sx, sy, TS, TS); continue; }
+      if (tp === T_EMPTY) { c.fillStyle = "#ddd4ba"; c.fillRect(sx, sy, TS, TS); continue; }
+      if (tp === T_BED) { c.fillStyle = "#181f2e"; c.fillRect(sx, sy, TS, TS); c.strokeStyle = "#3a465f"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(sx + 6, sy + 6); c.lineTo(sx + TS - 6, sy + TS - 6); c.moveTo(sx + TS - 6, sy + 6); c.lineTo(sx + 6, sy + TS - 6); c.stroke(); continue; }
+      if (tp >= T_SAND && tp <= T_LET) { tileQ(i); var dark = tp >= T_STEEL && tp <= T_BLU; c.fillStyle = css3(NAT[tp]); c.fillRect(sx + 1, sy + 1, TS - 2, TS - 2);
+        if (tp === T_LET) { c.strokeStyle = "#17233f"; c.lineWidth = 2; c.strokeRect(sx + 3, sy + 3, TS - 6, TS - 6); }
+        holes(sx, sy, qv[i], qm[i] !== 1, dark); c.fillStyle = dark ? "#fff" : "#17233f";
+        if (qm[i] === 1) c.fillText(qv[i], sx + TS / 2, sy + TS * .78); else if (tp === T_LET) c.fillText("A?", sx + TS / 2, sy + TS * .78); continue; } }
+    if (tp === T_WATER || tp === T_BRIDGE) { c.fillStyle = "#a6d5e9"; c.fillRect(sx, sy, TS, TS); c.strokeStyle = "#5fa6c8"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(sx + TS * .15, sy + TS * .35); c.lineTo(sx + TS * .45, sy + TS * .35); c.moveTo(sx + TS * .5, sy + TS * .68); c.lineTo(sx + TS * .85, sy + TS * .68); c.stroke();
+      if (tp === T_BRIDGE) { c.fillStyle = "rgb(" + col[i * 3] + "," + col[i * 3 + 1] + "," + col[i * 3 + 2] + ")"; c.fillRect(sx + TS * .1, sy, TS * .8, TS); c.strokeStyle = "rgba(23,35,63,.55)"; c.lineWidth = 1.5; c.beginPath(); for (var k = 1; k < 4; k++) { c.moveTo(sx + TS * .1, sy + TS * k / 4); c.lineTo(sx + TS * .9, sy + TS * k / 4); } c.stroke(); c.strokeRect(sx + TS * .1, sy, TS * .8, TS); } continue; }
+    if (tp === T_EMPTY) continue;
+    if (tp === T_LAMP) { c.fillStyle = "#17233f"; c.fillRect(sx, sy, TS, TS); lamps.push(i); continue; }
+    c.fillStyle = "rgb(" + col[i * 3] + "," + col[i * 3 + 1] + "," + col[i * 3 + 2] + ")"; c.fillRect(sx, sy, TS, TS); }
+  /* ızgara ve bölge çizgileri */
+  c.strokeStyle = "rgba(23,35,63,.11)"; c.lineWidth = 1; c.beginPath();
+  for (x = x0; x <= x1 + 1; x++) { c.moveTo(Math.round(ox + x * TS) + .5, oy + y0 * TS); c.lineTo(Math.round(ox + x * TS) + .5, oy + (y1 + 1) * TS); }
+  for (y = y0; y <= y1 + 1; y++) { c.moveTo(ox + x0 * TS, Math.round(oy + y * TS) + .5); c.lineTo(ox + (x1 + 1) * TS, Math.round(oy + y * TS) + .5); } c.stroke();
+  c.strokeStyle = "rgba(23,35,63,.45)"; c.lineWidth = 1.5; c.beginPath();
+  for (x = Math.ceil(x0 / 16) * 16; x <= x1 + 1; x += 16) { c.moveTo(ox + x * TS, oy + y0 * TS); c.lineTo(ox + x * TS, oy + (y1 + 1) * TS); }
+  for (y = Math.ceil(y0 / 16) * 16; y <= y1 + 1; y += 16) { c.moveTo(ox + x0 * TS, oy + y * TS); c.lineTo(ox + (x1 + 1) * TS, oy + y * TS); } c.stroke();
+  c.font = "700 12px ui-monospace,Menlo,Consolas,monospace"; c.textAlign = "left"; c.textBaseline = "top";
+  for (y = Math.floor(y0 / 16) * 16; y <= y1; y += 16) for (x = Math.floor(x0 / 16) * 16; x <= x1; x += 16) if (x >= MX) { c.fillStyle = "rgba(23,35,63,.55)"; c.fillText("ABCDEFGHIJ".charAt(x / 16) + (y / 16 + 1), ox + x * TS + 5, oy + y * TS + 4); }
+  c.strokeStyle = "#a86a00"; c.lineWidth = 4; c.beginPath(); c.moveTo(ox + MX * TS, oy + y0 * TS); c.lineTo(ox + MX * TS, oy + (y1 + 1) * TS); c.stroke();
+  /* lambalar */
+  for (var li = 0; li < lamps.length; li++) { i = lamps[li]; sx = ox + (i % W + .5) * TS; sy = oy + ((i / W | 0) + .5) * TS; var rc = col[i * 3] + "," + col[i * 3 + 1] + "," + col[i * 3 + 2], gr = c.createRadialGradient(sx, sy, TS * .1, sx, sy, TS * 1.5);
+    gr.addColorStop(0, "rgba(" + rc + ",.55)"); gr.addColorStop(1, "rgba(" + rc + ",0)"); c.fillStyle = gr; c.fillRect(sx - TS * 1.5, sy - TS * 1.5, TS * 3, TS * 3);
+    c.fillStyle = "rgb(" + rc + ")"; c.beginPath(); c.arc(sx, sy, TS * .3, 0, 6.2832); c.fill(); c.strokeStyle = "#fff"; c.lineWidth = 2; c.stroke(); }
+  /* hedefler */
+  c.lineWidth = 3; c.strokeStyle = "#17233f";
+  var marks = todo.slice(); if (cur) marks.push(cur);
+  for (var q = 0; q < marks.length; q++) { i = marks[q].i; sx = ox + (i % W) * TS; sy = oy + (i / W | 0) * TS; var a = TS * .28; c.beginPath(); c.moveTo(sx + 3, sy + 3 + a); c.lineTo(sx + 3, sy + 3); c.lineTo(sx + 3 + a, sy + 3); c.moveTo(sx + TS - 3 - a, sy + TS - 3); c.lineTo(sx + TS - 3, sy + TS - 3); c.lineTo(sx + TS - 3, sy + TS - 3 - a); c.stroke(); }
+  if (Q && Q.src === "dig") { sx = ox + (Q.i % W) * TS; sy = oy + (Q.i / W | 0) * TS; c.strokeStyle = "#f2a81d"; c.lineWidth = 5; c.strokeRect(sx + 1, sy + 1, TS - 2, TS - 2); c.strokeStyle = "#17233f"; c.lineWidth = 1.5; c.strokeRect(sx - 2, sy - 2, TS + 4, TS + 4); }
+  if (coachTile >= 0 && !Q) { sx = ox + (coachTile % W) * TS; sy = oy + (coachTile / W | 0) * TS; var pu = REDUCED ? 0 : (Math.sin(now / 260) + 1) * 3; c.strokeStyle = "#f2a81d"; c.lineWidth = 5; c.strokeRect(sx - pu, sy - pu, TS + 2 * pu, TS + 2 * pu); c.strokeStyle = "#17233f"; c.lineWidth = 1.5; c.strokeRect(sx - pu - 3, sy - pu - 3, TS + 2 * pu + 6, TS + 2 * pu + 6); }
+  /* parçacıklar */
+  for (q = 0; q < frags.length; q++) { var f = frags[q]; c.globalAlpha = Math.max(0, 1 - f.t / .45); c.fillStyle = f.c; c.fillRect(ox + (f.x + f.vx * f.t) * TS - 4, oy + (f.y + f.vy * f.t) * TS - 4, 8, 8); } c.globalAlpha = 1;
+  /* gezgin: ok biçimli imleç */
+  sx = ox + (pl.fx + .5) * TS; sy = oy + (pl.fy + .5) * TS; c.save(); c.translate(sx, sy); c.rotate(pl.dir * Math.PI / 2); var u = TS;
+  c.beginPath(); c.moveTo(0, -.38 * u); c.lineTo(.28 * u, .32 * u); c.lineTo(0, .17 * u); c.lineTo(-.28 * u, .32 * u); c.closePath(); c.fillStyle = "rgba(23,35,63,.25)"; c.translate(2, 3); c.fill(); c.translate(-2, -3); c.fillStyle = "#f2a81d"; c.fill(); c.strokeStyle = "#17233f"; c.lineWidth = 3; c.lineJoin = "round"; c.stroke(); c.restore();
+  c.font = "800 15px " + "system-ui,sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+  for (q = 0; q < floats.length; q++) { var fl = floats[q]; c.globalAlpha = Math.max(0, 1 - fl.t / 1); c.fillStyle = "#17233f"; c.fillText(fl.s, ox + fl.x * TS, oy + (fl.y - (REDUCED ? 0 : fl.t * .8)) * TS); } c.globalAlpha = 1; }
+function atlasGeom(){ var s = Math.min((VW - 16) / W, (VH - 70) / H); return {s:s, x:(VW - W * s) / 2, y:Math.max(44, (VH - H * s) / 2)}; }
+function drawAtlas(){ var c = ctx; if (atlasDirty) buildAtlas(); c.fillStyle = "#e7dfc8"; c.fillRect(0, 0, VW, VH); var g = atlasGeom(); c.imageSmoothingEnabled = false; c.drawImage(ATL, g.x, g.y, W * g.s, H * g.s);
+  c.strokeStyle = "#17233f"; c.lineWidth = 2; c.strokeRect(g.x, g.y, W * g.s, H * g.s); c.strokeStyle = "#a86a00"; c.beginPath(); c.moveTo(g.x + MX * g.s, g.y); c.lineTo(g.x + MX * g.s, g.y + H * g.s); c.stroke();
+  c.fillStyle = "#17233f"; c.font = "700 13px ui-monospace,Menlo,Consolas,monospace"; c.textBaseline = "bottom"; c.textAlign = "left"; c.fillText(t("MINE (new every day)", "MADEN (her gün yeni)"), g.x + 2, g.y - 4); c.textAlign = "right"; c.fillText(t("COUNTRY", "ÜLKE") + " · " + fbytes(landCount() * 6), g.x + W * g.s - 2, g.y - 4);
+  c.textAlign = "center"; c.textBaseline = "top"; c.fillText(t("Every square is one pixel. Tap to walk there.", "Her kare bir piksel. Dokununca oraya yürüyoruz."), VW / 2, g.y + H * g.s + 8);
+  var px = g.x + (pl.x + .5) * g.s, py = g.y + (pl.y + .5) * g.s; c.fillStyle = "#f2a81d"; c.strokeStyle = "#17233f"; c.lineWidth = 2; c.beginPath(); c.arc(px, py, 6, 0, 6.2832); c.fill(); c.stroke(); }
+
+/* ================= döngü ================= */
+var lastT = 0, dayCheck = 0, workAvg = 0, workN = 0;
+function loop(now){ requestAnimationFrame(loop); if (!inPlay) { lastT = now; return; } var dt = Math.min(.1, (now - lastT) / 1000); if (perf.on && lastT) perf.iv.push(now - lastT); lastT = now;
+  if (paused || document.hidden) return;
+  if (Q) Q.ms += dt * 1000;
+  if (now - lastInput < 30000) D().sn += dt;
+  if (now - dayCheck > 30000) { dayCheck = now; if (dayFn() !== P.gun && !Q) { save(); buildWorld(); pl.x = pl.fx = P.pos.x; pl.y = pl.fy = P.pos.y; pl.path = []; cur = null; todo.length = 0; toast(t("A new day: the mine is new.", "Yeni gün: maden yenilendi.")); renderAll(); save(); } }
+  /* klavyeyle yürüme */
+  if (!pl.path.length && !cur && !Q && !sheetKind && !atlasOn) { var dx = (held.ArrowRight || held.d ? 1 : 0) - (held.ArrowLeft || held.a ? 1 : 0), dy = dx ? 0 : (held.ArrowDown || held.s ? 1 : 0) - (held.ArrowUp || held.w ? 1 : 0);
+    if (dx || dy) { var nx = pl.x + dx, ny = pl.y + dy; pl.dir = dx > 0 ? 1 : dx < 0 ? 3 : dy > 0 ? 2 : 0; dirty = true; if (nx >= 0 && nx < W && ny >= 0 && ny < H && walk(ny * W + nx)) pl.path = [ny * W + nx]; } }
+  nextTodo();
+  if (pl.path.length) { var tg = pl.path[0], tx = tg % W, ty = (tg / W) | 0, st = C.SPEED * dt, ddx = tx - pl.fx, ddy = ty - pl.fy, dist = Math.abs(ddx) + Math.abs(ddy);
+    if (ddx > 0) pl.dir = 1; else if (ddx < 0) pl.dir = 3; else if (ddy > 0) pl.dir = 2; else if (ddy < 0) pl.dir = 0;
+    if (dist <= st) { pl.fx = pl.x = tx; pl.fy = pl.y = ty; pl.path.shift(); P.pos.x = tx; P.pos.y = ty; if (!pl.path.length) saveSoon(); } else { pl.fx += Math.sign(ddx) * st; pl.fy += Math.sign(ddy) * st; } dirty = true; }
+  if (!pl.path.length && cur) { var a = cur; cur = null; doAct(a); dirty = true; }
+  /* kamera */
+  var hw = VW / 2 / TS, hh = (VH - sheetH) / 2 / TS, gx = clamp(pl.fx + .5, Math.min(hw - 1, W / 2), Math.max(W - hw + 1, W / 2)), gy = clamp(pl.fy + .5, Math.min(hh - 1, H / 2), Math.max(H - hh + 1 + sheetH / TS, H / 2));
+  if (Q && Q.src === "dig") { gx = clamp((pl.fx + Q.i % W) / 2 + .5, gx - 2, gx + 2); gy = ((pl.fy + (Q.i / W | 0)) / 2 + .5); }
+  var k = REDUCED ? 1 : Math.min(1, dt * 9); if (Math.abs(gx - camx) > .002 || Math.abs(gy - camy) > .002) { camx += (gx - camx) * k; camy += (gy - camy) * k; dirty = true; }
+  var q; for (q = frags.length - 1; q >= 0; q--) { frags[q].t += dt; if (frags[q].t > .45) frags.splice(q, 1); dirty = true; }
+  for (q = floats.length - 1; q >= 0; q--) { floats[q].t += dt; if (floats[q].t > 1) floats.splice(q, 1); dirty = true; }
+  if (coachTile >= 0 && !REDUCED) dirty = true;
+  if (dirty || perf.on) { dirty = false; var w0 = performance.now(); draw(now); var wk = performance.now() - w0; if (perf.on) perf.work.push(wk);
+    workAvg += wk; if (++workN >= 90) { if (workAvg / workN > 13 && QSC > 1) { QSC = QSC > 1.5 ? 1.5 : 1; resize(); } workAvg = 0; workN = 0; } } }
+
+/* ================= girdi ================= */
+function tileAt(e){ var r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+  if (atlasOn) { var g = atlasGeom(), ax = Math.floor((mx - g.x) / g.s), ay = Math.floor((my - g.y) / g.s); return ax < 0 || ay < 0 || ax >= W || ay >= H ? -1 : ay * W + ax; }
+  var x = Math.floor((mx - VW / 2) / TS + camx), y = Math.floor((my - (VH - sheetH) / 2) / TS + camy); return x < 0 || y < 0 || x >= W || y >= H ? -1 : y * W + x; }
+var dragging = false, lastDrag = -1;
+function tapTile(i, drag){ if (i < 0) return; var tp = typ[i], x = i % W;
+  if (atlasOn) { atlasOn = false; $("toast").hidden = true; if (walk(i)) { todo.length = 0; enqueue(i, "go"); } else toast(t("We cannot stand there.", "Orada duramıyoruz."), "bad"); renderAll(); return; }
+  if (mode === "kur") { if (!drag) sfx("tap"); enqueue(i, "put"); return; }
+  if (mode === "boya") { enqueue(i, "paint"); return; }
+  if (mode === "sok") { enqueue(i, "del"); return; }
+  if (drag) return; sfx("tap");
+  if (x < MX && !vis(i)) return toast(t("Not opened yet. We dig our way there.", "Burası henüz kapalı. Kazarak ilerliyoruz."));
+  if (tp === T_WATER) return toast(t("Water: we cross it with a BRIDGE.", "Su: BRIDGE ile geçiyoruz."));
+  if (tp === T_BED) return toast(t("Bedrock: the edge of the world.", "Ana kaya: dünyanın sınırı."));
+  todo.length = 0; enqueue(i, isBlock(i) ? "dig" : "go"); }
+cv.addEventListener("pointerdown", function(e){ GESTURE = true; lastInput = performance.now(); if (paused) return; e.preventDefault();
+  if (Q) return; if (sheetKind) { closeSheet(); return; }
+  var i = tileAt(e); dragging = mode !== "gez" && !atlasOn; lastDrag = i; try { cv.setPointerCapture(e.pointerId); } catch (er) {} tapTile(i, false); });
+cv.addEventListener("pointermove", function(e){ if (!dragging || paused || Q || sheetKind) return; var i = tileAt(e); if (i !== lastDrag) { lastDrag = i; lastInput = performance.now(); tapTile(i, true); } });
+cv.addEventListener("pointerup", function(){ dragging = false; }); cv.addEventListener("pointercancel", function(){ dragging = false; });
+$("rail").addEventListener("click", function(e){ var b = e.target.closest("[data-m]"); if (!b || paused) return; GESTURE = true; lastInput = performance.now(); sfx("tap"); var m = b.getAttribute("data-m");
+  if (Q) { if (Q.src === "dig" || m !== "tezgah") closeSheet(); }
+  if (m === "atlas") { sheetKind = null; atlasOn = !atlasOn; $("toast").hidden = true; todo.length = 0; renderSheet(); }
+  else if (m === "tezgah" || m === "kart") { if (sheetKind === m) closeSheet(); else openSheet(m); }
+  else { setMode(m); if (m === "boya" && P.brush.n <= 0) openSheet("boya"); else { sheetKind = null; renderSheet(); } } });
+$("strip").addEventListener("click", function(e){ var b = e.target.closest("[data-mat]"); lastInput = performance.now(); if (b) { P.mat = b.getAttribute("data-mat"); sfx("tap"); renderAll(); saveSoon(); return; } if (e.target.closest("[data-a=machine]")) openSheet("boya"); });
+$("sheet").addEventListener("click", function(e){ var b = e.target.closest("[data-a]"); if (!b || paused) return; GESTURE = true; lastInput = performance.now(); var a = b.getAttribute("data-a"), v = b.getAttribute("data-v"), q = Q;
+  if (a === "close") return closeSheet();
+  if (a === "lamp" && q) { if (performance.now() < q.lock) return; q.lamps ^= +v; sfx("tap"); return updQ(); }
+  if (a === "dg" && q) { if (q.input.length < 3) q.input += v; sfx("tap"); return updQ(); }
+  if (a === "bs" && q) { q.input = q.input.slice(0, -1); return updQ(); }
+  if (a === "ok" && q) return answer(q, q.mode === "num" ? q.input : q.lamps);
+  if (a === "lt" && q) return answer(q, v);
+  if (a === "shift" && q) { q.shift = !q.shift; $("qK").innerHTML = letKeys(q); return updQ(); }
+  if (a === "hint" && q) { q.hint = Math.min(2, Math.max(q.hint, hintStage(q)) + 1); q.msg = ""; return updQ(); }
+  if (a === "mx") { P.mix[b.getAttribute("data-c")] ^= +v; sfx("tap"); return updMix(); }
+  if (a === "mixgo") return mixGo();
+  if (a === "rec") { P.rec = v; return renderSheet(); }
+  if (a === "benchgo") return benchGo();
+  if (a === "png") { try { var c = cardPNG(), l = document.createElement("a"); l.download = "bit-ulkesi-" + P.gun + ".png"; l.href = c.toDataURL("image/png"); document.body.appendChild(l); l.click(); l.remove(); } catch (er) {} return; }
+  if (a === "copy") { var s = cardLine(); try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).catch(function(){}); } catch (er) {} b.textContent = t("Copied", "Kopyalandı"); return; } });
+window.addEventListener("keydown", function(e){ if (!inPlay || e.metaKey || e.ctrlKey || e.altKey) return; var k = e.key, tg = e.target; if (tg && tg.tagName === "INPUT") return; GESTURE = true; lastInput = performance.now();
+  if (k === "Escape") { if (paused) return togglePause(false); if (sheetKind) return closeSheet(); if (atlasOn) { atlasOn = false; return renderAll(); } return togglePause(true); }
+  if (paused) return;
+  if (Q) { var q = Q; if (k === "Enter") { e.preventDefault(); if (q.mode !== "letter") answer(q, q.mode === "num" ? q.input : q.lamps); return; }
+    if (q.mode === "num") { if (/^\d$/.test(k)) { if (q.input.length < 3) q.input += k; updQ(); } else if (k === "Backspace") { q.input = q.input.slice(0, -1); updQ(); } }
+    else if (q.mode === "lamps") { if (/^[1-8]$/.test(k) && performance.now() >= q.lock) { var idx = +k; if (idx <= q.bits) { q.lamps ^= 1 << (q.bits - idx); updQ(); } } }
+    else if (/^[a-zA-Z]$/.test(k)) answer(q, (P.lvl.harf >= 3 || q.val >= 97) ? k : k.toUpperCase());
+    return; }
+  if (k.indexOf("Arrow") === 0 || k === " ") e.preventDefault();
+  if (sheetKind) return;
+  if (k === "p" || k === "P") return togglePause(true);
+  var kk = k.length === 1 ? k.toLowerCase() : k; if (!e.repeat && !held[kk] && !atlasOn) { var d = {ArrowUp:[0, -1, 0], w:[0, -1, 0], ArrowRight:[1, 0, 1], d:[1, 0, 1], ArrowDown:[0, 1, 2], s:[0, 1, 2], ArrowLeft:[-1, 0, 3], a:[-1, 0, 3]}[kk];
+    if (d && !pl.path.length && !cur) { var nx = pl.x + d[0], ny = pl.y + d[1]; if (nx >= 0 && ny >= 0 && nx < W && ny < H) { var ni = ny * W + nx; if (mode === "gez" && isBlock(ni) && vis(ni)) { pl.dir = d[2]; enqueue(ni, "dig"); } } }
+    if (k === " " || k === "Enter") { var fx = pl.x + [0, 1, 0, -1][pl.dir], fy = pl.y + [-1, 0, 1, 0][pl.dir]; if (fx >= 0 && fy >= 0 && fx < W && fy < H) tapTile(fy * W + fx, false); } }
+  held[kk] = true; });
+window.addEventListener("keyup", function(e){ var k = e.key.length === 1 ? e.key.toLowerCase() : e.key; held[k] = false; });
+window.addEventListener("blur", function(){ held = {}; });
+function togglePause(on){ if (!inPlay) return; paused = on; held = {}; var o = $("ov");
+  if (on) { save(); o.innerHTML = '<div><h2>' + t("Paused", "Duraklatıldı") + '</h2><p style="margin:0 0 6px">' + t("Our country is saved on this device.", "Ülkemiz bu cihazda kayıtlı.") + '</p><p class="row"><button type="button" class="key go big" id="resBtn">' + t("Continue", "Devam") + '</button><button type="button" class="key big" id="homeBtn">' + t("Home", "Ana sayfa") + '</button></p></div>';
+    $("resBtn").onclick = function(){ togglePause(false); }; $("homeBtn").onclick = function(){ leavePlay(); }; }
+  o.hidden = !on; labels(); dirty = true; }
+document.addEventListener("visibilitychange", function(){ if (document.hidden) { save(); if (inPlay && Q && !paused) togglePause(true); } });
+window.addEventListener("pagehide", save);
+window.addEventListener("resize", function(){ if (inPlay) { resize(); if (sheetKind && sheetKind !== "kart") sheetH = $("sheet").offsetHeight; } });
+
+/* ================= ana sayfa, notlar, etiketler ================= */
+function enterPlay(){ GESTURE = true; inPlay = true; document.body.classList.add("inplay"); $("play").hidden = false; pl.x = pl.fx = P.pos.x; pl.y = pl.fy = P.pos.y; pl.path = []; camx = pl.x + .5; camy = pl.y + .5; mode = "gez"; atlasOn = false; paused = false; lastInput = performance.now(); labels(); resize(); renderSheet(); window.scrollTo(0, 0); }
+function leavePlay(){ save(); inPlay = false; paused = false; Q = null; sheetKind = null; $("ov").hidden = true; $("play").hidden = true; document.body.classList.remove("inplay"); renderHome(); labels(); }
+function renderHome(){ var started = P.toplam > 0 || landCount() > 0;
+  $("home").innerHTML = '<div class="hero"><div><h1>Bit <span>' + t("Country", "Ülkesi") + '</span></h1><div class="rule"><i></i><i class="f"></i><i></i><i></i><i></i><i></i><i class="f"></i><i></i></div>' +
+    '<p class="lead">' + t("We dig by reading bytes, paint with three bytes and make things with letter codes. Square by square, we build our own country.", "Baytları okuyarak kazıyoruz, üç baytla boyuyoruz, harf kodlarıyla eşya üretiyoruz. Kare kare kendi ülkemizi kuruyoruz.") + '</p>' +
+    '<p><button type="button" class="key go big" id="goBtn">' + (started ? t("Back to our country", "Ülkemize dönüyoruz") : t("Enter the country", "Ülkeye giriyoruz")) + '</button></p>' +
+    '<p class="lbl">' + t("No internet needed. Everything stays on this device.", "İnternet gerekmez. Her şey bu cihazda kalır.") + '</p></div>' +
+    '<div class="plate"><canvas id="hCv" width="' + W * 4 + '" height="' + H * 4 + '"></canvas><p class="lbl"><span>' + t("Mine of the day", "Günün madeni") + ' · ' + t("our country", "ülkemiz") + '</span><span>' + fbytes(landCount() * 6) + '</span></p></div></div>' +
+    '<div class="how">' +
+    '<div><svg viewBox="0 0 52 40" aria-hidden="true"><path d="M2 2h36v36H2z" fill="#e3c98a" stroke="#17233f" stroke-width="2"/><path d="M8 8h5v7H8zM16 8h5v7h-5zM24 22h5v7h-5z" fill="none" stroke="#17233f" stroke-width="1.3"/><path d="M24 8h5v7h-5zM8 22h5v7H8zM16 22h5v7h-5z" fill="#17233f"/><path d="M43 10v22M43 32l-5-6M43 32l5-6" stroke="#a86a00" stroke-width="3" fill="none"/></svg><b>' + t("Dig", "Kaz") + '</b><span>' + t("Each block carries one byte. We read the pattern or light the lamps, and the block is ours.", "Her blok bir bayt taşır. Deseni okuyoruz ya da lambaları yakıyoruz, blok bizim oluyor.") + '</span></div>' +
+    '<div><svg viewBox="0 0 52 40" aria-hidden="true"><circle cx="16" cy="15" r="12" fill="#d6453d"/><circle cx="32" cy="15" r="12" fill="#2f9e63" fill-opacity=".85"/><circle cx="24" cy="26" r="12" fill="#2f6fd0" fill-opacity=".85"/></svg><b>' + t("Paint", "Boya") + '</b><span>' + t("Crystals feed the paint machine. We set R, G and B: one colour, three bytes.", "Kristaller boya makinesine girer. R, G ve B'yi ayarlıyoruz: bir renk, üç bayt.") + '</span></div>' +
+    '<div><svg viewBox="0 0 52 40" aria-hidden="true"><path d="M1 8h11v24H1zM14 8h11v24H14zM27 8h11v24H27zM40 8h11v24H40z" fill="#fff" stroke="#17233f" stroke-width="2"/><text x="6.5" y="25" font-size="11" font-weight="800" text-anchor="middle" font-family="monospace" fill="#17233f">L</text><text x="19.5" y="25" font-size="11" font-weight="800" text-anchor="middle" font-family="monospace" fill="#17233f">A</text><text x="32.5" y="25" font-size="11" font-weight="800" text-anchor="middle" font-family="monospace" fill="#17233f">M</text><text x="45.5" y="25" font-size="11" font-weight="800" text-anchor="middle" font-family="monospace" fill="#17233f">P</text></svg><b>' + t("Make", "Üret") + '</b><span>' + t("A recipe is a word. L is 76, A is 65: we spell LAMP with numbers.", "Tarif bir kelimedir. L 76, A 65: LAMP kelimesini sayılarla yazıyoruz.") + '</span></div>' +
+    '<div><svg viewBox="0 0 52 40" aria-hidden="true"><path d="M2 2h48v36H2z" fill="#f3eedd" stroke="#17233f" stroke-width="2"/><path d="M10 10h8v8h-8zM18 18h8v8h-8zM26 10h8v8h-8z" fill="#2f6fd0"/><path d="M34 18h8v8h-8zM18 10h8v8h-8z" fill="#f2a81d"/><path d="M26 18h8v8h-8z" fill="#d6453d"/></svg><b>' + t("Build", "Kur") + '</b><span>' + t("From far away our country is a pixel picture. Every square we place adds 6 bytes.", "Uzaktan bakınca ülkemiz bir piksel resmi. Koyduğumuz her kare 6 bayt ekliyor.") + '</span></div></div>';
+  $("goBtn").onclick = enterPlay; drawPlate($("hCv")); renderNotes(); }
+function renderNotes(){ $("notes").innerHTML = '<h2>' + t("Teacher notes", "Öğretmen notları") + '</h2><ul>' +
+  '<li>' + t("One session takes 5 to 10 minutes: dig about 20 blocks, mix one colour, build something small, open the Card. There is no daily limit in this single-player version.", "Bir oturum 5–10 dakika sürer: yaklaşık 20 blok kazılır, bir renk karıştırılır, küçük bir şey kurulur, Kart açılır. Bu tek kişilik sürümde günlük sınır yoktur.") + '</li>' +
+  '<li>' + t("What it practises (Lesson 02): reading a byte (sand), writing a byte with lamps (rock, crystals), 128 to 255 (steel), ASCII codes (letter stones and the word bench), RGB as three bytes (paint machine), file size (6 bytes per square).", "Çalıştırdıkları (Ders 02): baytı okuma (kum), lambalarla bayt yazma (kaya, kristal), 128–255 (çelik), ASCII kodları (harf taşı ve kelime tezgâhı), üç baytla RGB (boya makinesi), dosya boyutu (kare başına 6 bayt).") + '</li>' +
+  '<li>' + t("A wrong answer costs nothing but 2 seconds. After the 2nd wrong answer the place values appear, after the 3rd the sum. Nobody gets stuck on one block. The Hint button does the same on request.", "Yanlış cevap yalnız 2 saniye kaybettirir. 2. yanlışta basamak değerleri, 3. yanlışta toplam görünür. Kimse bir blokta takılı kalmaz. İpucu düğmesi aynısını istekle yapar.") + '</li>' +
+  '<li>' + t("Difficulty adapts per skill (0 to 4): sand goes from 4 to 5 bits, rock from 5 to 6 to 8 bits, letters add lower case. Beginners see the place values from the start.", "Zorluk beceriye göre uyarlanır (0–4): kum 4 bitten 5 bite, kaya 5, 6, sonra 8 bite çıkar; harflere küçük harf eklenir. Yeni başlayan basamak değerlerini baştan görür.") + '</li>' +
+  '<li>' + t("The mine is new every day and is the same on every device with the same seed. The country (right side) is permanent.", "Maden her gün yenilenir ve aynı tohumla her cihazda aynıdır. Ülke (sağ taraf) kalıcıdır.") + ' <code>' + t("seed", "tohum") + ' ' + P.tohum + ' · ' + t("day", "gün") + ' ' + P.gun + ' · ' + t("world digest", "dünya özeti") + ' ' + ozet() + '</code> ' + t("A different seed for a new world: add ?tohum=1234 to the address after New class.", "Başka bir dünya için: Yeni sınıf'tan sonra adrese ?tohum=1234 ekliyoruz.") + '</li>' +
+  '<li>' + t("Controls: tap a square. Keyboard: arrows or WASD to walk, Space to act, digits and letters to answer, 1 to 8 for the lamps, Enter to confirm, P or Esc to pause.", "Denetim: kareye dokunulur. Klavye: yürümek için oklar ya da WASD, eylem için Boşluk, cevap için rakam ve harf tuşları, lambalar için 1–8, onay için Enter, duraklatmak için P ya da Esc.") + '</li>' +
+  '<li>' + t("Sound starts off. The Projector button enlarges the texts. Nothing leaves this device; the save holds only changed squares.", "Ses kapalı başlar. Projeksiyon düğmesi yazıları büyütür. Bu cihazdan hiçbir şey çıkmaz; kayıt yalnız değişen kareleri tutar.") + '</li></ul>' +
+  '<p><button type="button" class="key yeni-sinif" id="newBtn">' + t("New class: delete the country on this device", "Yeni sınıf: bu cihazdaki ülkeyi sil") + '</button></p>';
+  $("newBtn").onclick = function(){ if (!window.confirm(t("Delete the country, the bag, the levels and the results on this device?", "Bu cihazdaki ülke, çanta, seviyeler ve sonuçlar silinsin mi?"))) return; try { localStorage.removeItem(KEY); } catch (e) {} DEAD = true; location.reload(); }; }
+function labels(){ document.documentElement.lang = P.lang; $("brandB").textContent = t("Country", "Ülkesi");
+  $("soundBtn").textContent = t("Sound", "Ses"); $("soundBtn").setAttribute("aria-pressed", P.sound ? "true" : "false");
+  $("projBtn").textContent = t("Projector", "Projeksiyon"); $("projBtn").setAttribute("aria-pressed", P.proj ? "true" : "false");
+  $("pauseBtn").textContent = paused ? t("Continue", "Devam") : t("Pause", "Duraklat"); $("pauseBtn").hidden = !inPlay;
+  $("lTR").setAttribute("aria-pressed", P.lang === "tr" ? "true" : "false"); $("lEN").setAttribute("aria-pressed", P.lang === "en" ? "true" : "false");
+  document.documentElement.classList.toggle("proj", !!P.proj); document.documentElement.classList.toggle("rm", REDUCED); }
+function setLang(l){ P.lang = l; save(); labels(); if (inPlay) { if (paused) togglePause(true); renderSheet(); } else renderHome(); }
+$("lTR").onclick = function(){ setLang("tr"); }; $("lEN").onclick = function(){ setLang("en"); };
+$("soundBtn").onclick = function(){ GESTURE = true; P.sound = !P.sound; save(); labels(); sfx("ok"); };
+$("projBtn").onclick = function(){ P.proj = !P.proj; save(); labels(); if (inPlay) { resize(); renderSheet(); } };
+$("pauseBtn").onclick = function(){ togglePause(!paused); };
+
+var FRESH = buildWorld(); D(); labels(); renderHome(); requestAnimationFrame(loop);
+window.BU = {P:function(){ return P; }, C:C, W:W, H:H, MX:MX, typ:typ, base:base, chg:chg, col:col, pl:pl, perf:perf, ozet:ozet, vis:vis, walk:walk, isBlock:isBlock, save:save, landCount:landCount, encodeD:encodeD,
+  q:function(){ return Q; }, state:function(){ return {mode:mode, sheet:sheetKind, atlas:atlasOn, paused:paused, todo:todo.length, busy:!!cur || pl.path.length > 0, ts:TS, qsc:QSC}; },
+  scr:function(i){ var r = cv.getBoundingClientRect(); return {x:r.left + VW / 2 + (i % W + .5 - camx) * TS, y:r.top + (VH - sheetH) / 2 + ((i / W | 0) + .5 - camy) * TS, w:VW, h:VH - sheetH, top:r.top, left:r.left}; },
+  ascr:function(i){ var r = cv.getBoundingClientRect(), g = atlasGeom(); return {x:r.left + g.x + (i % W + .5) * g.s, y:r.top + g.y + ((i / W | 0) + .5) * g.s}; },
+  tq:function(i){ var q = qForTile(i); return {val:q.val, bits:q.bits, mode:q.mode, skill:q.skill}; }, setDay:function(f){ dayFn = f; }, rebuild:function(){ var f = buildWorld(); pl.x = pl.fx = P.pos.x; pl.y = pl.fy = P.pos.y; renderAll(); return f; }, render:function(){ renderSheet(); }};
+})();
+</script>
+</body>
+</html>
