@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Yapay Zekâyı Anlamak · Ders 08</title>
+<style>
+:root{--bg:#f3efe4;--dot:#d9d2bf;--ink:#1b1a22;--mute:#5a5766;--line:#cfc8b6;--wh:#fffdf7;--ye:#f7c81e;--yed:#7a5c00;--re:#d3273e;--red:#a3182c;--bl:#2146d8;--bld:#1936a6;--gr:#147a50;--grd:#0f5e3d;--pu:#6b3fc4;--sans:"Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:17px/1.5 var(--sans);background:var(--bg) radial-gradient(var(--dot) 1.3px,transparent 1.4px) 0 0/18px 18px}
+button{font:inherit;color:inherit;cursor:pointer}
+svg{display:block}
+.top{background:var(--ink);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px;flex-wrap:wrap}
+.brand{font:700 15px var(--mono);letter-spacing:.04em}
+.brand i{font-style:normal;color:var(--ye)}
+.sp{flex:1}
+.timer{font:600 15px var(--mono);background:#000;color:#fff;padding:6px 9px;border:1px solid #55525f}
+.timer.late{color:var(--ye)}
+.btn{background:var(--wh);color:var(--ink);border:2px solid var(--ink);border-radius:3px;min-height:44px;min-width:44px;padding:8px 14px;font:700 15px var(--sans);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.btn:active{background:var(--ye)}
+.btn.go{background:var(--ink);color:#fff}
+.btn.go:active{background:#000}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn[aria-pressed=true]{background:var(--ye);color:var(--ink)}
+.top .btn{border-color:#77748a;background:#2c2b36;color:#fff}
+.top .btn.go{background:var(--ye);color:var(--ink);border-color:var(--ye)}
+.top .btn.go[disabled]{background:#2c2b36;color:#d8d5e2;border-color:#77748a;opacity:1}
+.top .btn[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.lang{display:flex;gap:4px}
+.route{position:sticky;top:0;z-index:30;background:var(--wh);border-bottom:2px solid var(--ink);display:flex;justify-content:center;gap:4px;padding:4px 6px;flex-wrap:wrap}
+.pt{background:none;border:0;min-width:44px;min-height:44px;display:flex;align-items:center;gap:5px;padding:2px 4px;font:700 13px var(--sans);color:var(--mute)}
+.pt b{display:inline-block;min-width:30px;padding:3px 0;text-align:center;font:700 15px var(--mono);background:var(--ink);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.35)}
+.pt.dn b{background:var(--gr)}
+.pt .nm{white-space:nowrap}
+main{max-width:1000px;margin:0 auto;padding:18px 14px 8px}
+h1{font-size:clamp(27px,4.2vw,44px);line-height:1.1;margin:.3em 0 .3em;letter-spacing:-.015em}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.15;margin:.35em 0 .1em}
+h3{font-size:19px;margin:1.2em 0 .3em}
+p{margin:.3em 0 .75em}
+.lead{font-size:18px;max-width:46em}
+.gl{color:var(--mute);font-style:italic}
+.term{background:linear-gradient(transparent 62%,#fbe08a 62%)}
+.tape{display:inline-block;font:700 14px var(--mono);letter-spacing:.07em;color:#fff;background:var(--ink);padding:5px 12px 6px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.28),inset 0 2px 0 rgba(255,255,255,.16);clip-path:polygon(0 0,100% 0,calc(100% - 4px) 25%,100% 50%,calc(100% - 4px) 75%,100% 100%,0 100%,4px 75%,0 50%,4px 25%)}
+.tape.ye{background:var(--ye);color:var(--ink)}
+.tape.bl{background:var(--bl)}
+.tape.gr{background:var(--gr)}
+.tape.re{background:var(--re)}
+.tape.pu{background:var(--pu)}
+.tape.dn{background:var(--gr)}
+.intro{display:grid;grid-template-columns:1.25fr .75fr;gap:10px 26px;align-items:center;padding-bottom:16px;border-bottom:2px solid var(--ink)}
+.intro ul{margin:.2em 0;padding-left:1.2em}
+.intro li{margin:.15em 0}
+.hero{width:100%;max-width:330px;height:auto;margin:0 auto}
+.prog{font:600 15px var(--sans);color:var(--mute);margin:8px 0 0}
+section{padding:30px 0 8px;scroll-margin-top:58px}
+.sh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bx{position:relative;border:2px solid var(--ink);background:var(--wh);margin:22px 0 12px;padding:18px 14px 10px;max-width:54em}
+.bx>.tape{position:absolute;left:10px;top:-14px}
+.bx p:last-child{margin-bottom:.2em}
+.bx.note{border-style:dashed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.fb{min-height:1.5em;font-weight:700;margin:.5em 0;max-width:52em}
+.fb.ok{color:var(--grd)}
+.fb.no{color:var(--red)}
+.small{font-size:15px;color:var(--mute)}
+.lab{font:700 15px var(--sans);color:var(--mute);margin:14px 0 6px}
+/* piksel ızgaraları */
+.pg{display:grid;grid-template-columns:repeat(6,44px);gap:3px;touch-action:none;user-select:none;-webkit-user-select:none;width:max-content;padding:5px;background:var(--ink)}
+.px{width:44px;height:44px;min-width:0;padding:0;border:0;border-radius:2px;background:var(--wh)}
+.px.on{background:var(--ye)}
+.px:focus-visible{outline:3px solid var(--bl);outline-offset:-3px}
+.th{background:var(--ink);padding:2px}
+.draw{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.shelf{display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-height:62px;padding:6px;border:2px dashed var(--line);background:rgba(255,255,255,.5);margin:4px 0 10px}
+.shelf .emp{width:54px;height:54px;border:2px dashed var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin:10px 0;max-width:54em}
+.cd{background:var(--wh);border:2px solid var(--ink);padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px;font:700 14px var(--sans);text-align:center}
+.cd.good{border-color:var(--gr);box-shadow:inset 0 0 0 2px var(--gr)}
+.cd.bad{border-color:var(--re);box-shadow:inset 0 0 0 2px var(--re)}
+.cd .v{display:flex;gap:4px;align-items:center;justify-content:center;min-height:22px}
+.cd .v.good{color:var(--grd)}
+.cd .v.bad{color:var(--red)}
+.cd .nn{display:flex;gap:4px;align-items:center;font:600 12px var(--sans);color:var(--mute)}
+button.cd{min-height:44px}
+button.cd[aria-pressed=true]{background:#fff3c4}
+.rules{display:grid;gap:6px;max-width:54em}
+.rules .btn{justify-content:flex-start;text-align:left}
+.rules .btn b{font-family:var(--mono)}
+.res2{display:flex;gap:12px;flex-wrap:wrap;align-items:center;border:2px solid var(--ink);background:var(--wh);padding:10px;max-width:54em;margin:10px 0}
+.res2 .pair{display:flex;gap:10px;align-items:flex-end}
+.res2 figure{margin:0;font:600 13px var(--sans);color:var(--mute);text-align:center}
+.big{font:800 22px var(--sans)}
+/* kelime modeli */
+.corp{list-style:none;padding:0;margin:8px 0;max-width:54em}
+.corp li{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px}
+.wd{min-height:44px;min-width:44px;padding:6px 9px;background:var(--wh);border:2px solid var(--ink);border-radius:2px;font:600 16px var(--mono)}
+.wd[aria-pressed=true]{background:var(--ye)}
+.tbl{border:2px solid var(--ink);background:var(--wh);padding:10px;max-width:34em;margin:8px 0}
+.bar{display:grid;grid-template-columns:minmax(92px,auto) 1fr auto;gap:8px;align-items:center;margin:5px 0;font:600 16px var(--mono)}
+.bar i{display:block;height:18px;background:#e7e1d0;position:relative}
+.bar i u{position:absolute;left:0;top:0;bottom:0;background:var(--bl)}
+.bar.pk{color:var(--bld)}
+.bar.pk i u{background:var(--re)}
+.bar.pk span:first-child::before{content:"▸ "}
+.sent{font:700 20px var(--mono);background:var(--wh);border:2px solid var(--ink);padding:10px 12px;min-height:52px;max-width:34em;margin:8px 0;word-break:break-word}
+.sent em{font-style:normal;color:var(--mute)}
+.slist{list-style:none;padding:0;margin:8px 0;max-width:40em}
+.slist li{overflow-wrap:anywhere;min-width:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0;font:600 16px var(--mono)}
+.cmp{border-collapse:collapse;max-width:54em;width:100%;background:var(--wh);margin:10px 0}
+.cmp th,.cmp td{border:2px solid var(--ink);padding:7px 9px;text-align:left;vertical-align:top;font-size:16px}
+.cmp th{background:var(--ink);color:#fff}
+.tin{font:inherit;min-height:44px;border:2px solid var(--ink);border-radius:2px;padding:6px 10px;background:#fff;width:100%;max-width:26em}
+/* ayırma kartları */
+.bins{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;max-width:54em;margin:10px 0}
+.bin{background:var(--wh);border:2px solid var(--ink);padding:8px;min-height:120px;position:relative;text-align:left;display:block;width:100%;font:inherit}
+.bin>.tape{display:inline-block;margin:0 0 4px}
+.bin ul{margin:6px 0 0;padding-left:1.1em;font-size:15px}
+.bin li{margin:3px 0}
+.bin.aim{background:#fff3c4}
+.pool{display:flex;gap:6px;flex-wrap:wrap;max-width:54em;margin:10px 0}
+.opts{display:grid;gap:6px;max-width:44em}
+.opt{min-height:44px;text-align:left;background:var(--wh);border:2px solid var(--ink);border-radius:2px;padding:8px 12px;font:600 16px var(--sans)}
+.opt[aria-pressed=true]{background:var(--ye)}
+.opt.good{background:#d7f0e2;border-color:var(--gr)}
+.opt.bad{background:#fadfe2;border-color:var(--re)}
+.opt.lock{opacity:.45}
+.q{margin:14px 0}
+.q h4{margin:0 0 6px;font-size:17px}
+.q h4 span{font-family:var(--mono);margin-right:6px}
+.why{font-size:15px;margin:.3em 0;color:var(--mute);font-weight:600}
+.quiz{border:2px solid var(--ink);background:rgba(255,253,247,.9);padding:12px;margin:18px 0;max-width:54em}
+.quiz-h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font:700 17px var(--mono)}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.who label{font:700 15px var(--sans);display:grid;gap:4px}
+.lockl{font-weight:700;color:var(--red)}
+.vdef{border:2px solid var(--ink);background:var(--wh);padding:10px 12px;font-size:18px;font-weight:600;max-width:44em;min-height:3.2em}
+.vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:54em;margin:8px 0}
+.vgrid .btn{flex-direction:column;gap:0;padding:6px 4px}
+.vgrid small{font-weight:600;color:var(--mute)}
+.pass{display:grid;grid-template-columns:1fr auto;gap:12px;border:2px solid var(--ink);background:var(--wh);padding:12px;max-width:44em;margin:14px 0}
+.pass .pn{font:800 22px var(--sans);margin:4px 0;overflow-wrap:anywhere}.pass>div{min-width:0}
+.pass dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0;font-size:15px}
+.pass dt{color:var(--mute)}
+.pass dd{margin:0;font-weight:700}
+.pass .ps{background:var(--ye);padding:10px 14px;text-align:center;align-self:center}
+.pass .ps b{display:block;font:800 30px var(--mono)}
+.linebox{width:100%;max-width:54em;min-height:74px;font:14px var(--mono);border:2px solid var(--ink);padding:8px;background:#fff}
+footer{border-top:2px solid var(--ink);margin-top:34px;padding:16px 0 40px}
+footer details{background:var(--wh);border:2px solid var(--ink);margin:8px 0;padding:0 12px}
+footer summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+footer li{margin:.3em 0}
+details.ek{border:2px dashed var(--ink);background:var(--wh);padding:0 12px;margin:16px 0;max-width:54em}
+details.ek>summary{min-height:48px;display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer}
+.bt-kutu{margin:18px 0 0}
+.bt-kutu:empty{display:none}
+@media (max-width:700px){
+  .intro{grid-template-columns:1fr}
+  .hero{max-width:230px}
+  .pt .nm{display:none}
+  .who{grid-template-columns:1fr}
+  .vgrid{grid-template-columns:repeat(2,1fr)}
+  .bins{grid-template-columns:minmax(0,1fr)}
+  .cmp th,.cmp td{font-size:14px;padding:6px}
+  .pass{grid-template-columns:1fr}
+  .brand{flex-basis:100%}
+}
+@media (prefers-reduced-motion:no-preference){
+  .pop{animation:pop .25s ease-out}
+  @keyframes pop{from{transform:scale(.92);opacity:.4}to{transform:none;opacity:1}}
+}
+</style>
+<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}html:not(.ogretmen) .yeni-sinif{display:none!important}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script><style id="bt-stil">/* Bölüm sonu testi: Bit Ustası görünümü. Bütün sınıflar bt- ile başlar; dersin kendi stiliyle çakışmaz. */
+.bt-kutu:empty{display:none}
+.bt-kutu{margin:22px 0 6px}
+.bt-kart,.bt-ortu{--bt-ink:#f6f3ff;--bt-mute:#c4bde6;--bt-dim:#958cc6;--bt-line:#3d3570;--bt-amb:#ffc93c;--bt-mint:#3ff0a8;--bt-coral:#ff6f61;--bt-sky:#5cc8ff;--bt-sans:"Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;--bt-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font:17px/1.5 var(--bt-sans);color:var(--bt-ink);text-align:left;letter-spacing:0;text-transform:none}
+.bt-kart *,.bt-ortu *{box-sizing:border-box}
+.bt-kart{box-sizing:border-box;display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(165deg,#4a3713 0,#2a2148 46%,#1f1940 100%);border:2px solid #a07a1c;border-bottom-width:6px;border-radius:18px;padding:14px 16px;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.bt-kart-l{display:flex;gap:5px;flex:0 0 auto}
+.bt-kart-l i{width:15px;height:15px;border-radius:50%;background:#16112d;border:2px solid #6f64ad}
+.bt-kart-l i.on{background:radial-gradient(circle at 42% 38%,#fffef2 0,#ffe36b 35%,#ffae22 80%);border-color:#fff1b8;box-shadow:0 0 10px rgba(255,201,60,.9)}
+.bt-kart-m{flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:1px}
+.bt-kart-b{font:900 21px/1.2 var(--bt-sans);color:#fff}
+.bt-kart-a{font:700 16px/1.35 var(--bt-sans);color:#efeaff}
+.bt-kart-k{font:700 15px/1.35 var(--bt-sans);color:var(--bt-mute)}
+.bt-kart-k .bt-iyi{color:var(--bt-mint)}
+
+.bt-key{-webkit-appearance:none;appearance:none;margin:0;background:#2d2659;color:var(--bt-ink);border:2px solid #5a4fa0;border-bottom-width:5px;border-radius:10px;min-height:48px;min-width:48px;padding:6px 14px;font:800 16px/1.2 var(--bt-sans);display:inline-flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation;cursor:pointer;text-transform:none;letter-spacing:0;text-decoration:none;box-shadow:none;width:auto}
+.bt-key:active{transform:translateY(3px);border-bottom-width:2px}
+.bt-key.bt-go{background:var(--bt-amb);color:#1f1638;border-color:#b98309}
+.bt-key.bt-big{min-height:58px;font-size:19px;padding:8px 26px}
+.bt-key[aria-pressed=true]{background:var(--bt-ink);color:#1f1638;border-color:#a99fe0}
+.bt-key[disabled]{opacity:.55;cursor:default;transform:none;border-bottom-width:5px}
+.bt-link{-webkit-appearance:none;appearance:none;background:none;border:0;margin:0;padding:0 6px;min-height:44px;min-width:44px;font:800 16px/1.2 var(--bt-sans);color:var(--bt-sky);text-decoration:underline;cursor:pointer;text-transform:none;letter-spacing:0}
+.bt-key:focus-visible,.bt-link:focus-visible,.bt-lamba:focus-visible,.bt-sec:focus-visible,.bt-in:focus-visible{outline:3px solid var(--bt-sky);outline-offset:2px}
+
+html.bt-acik,html.bt-acik body{overflow:hidden!important}
+.bt-ortu{position:fixed;inset:0;z-index:2147483000;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#120e24 radial-gradient(ellipse 110% 620px at 50% -180px,#47398a 0,#241c4a 46%,#120e24 100%) no-repeat}
+.bt-ic{max-width:860px;margin:0 auto;padding:10px 14px 28px;min-height:100%}
+.bt-ust{display:flex;align-items:center;gap:8px;min-height:52px;margin-bottom:8px}
+.bt-marka{font:900 20px/1.15 var(--bt-sans);color:#fff;min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
+.bt-marka span{color:var(--bt-amb)}
+.bt-kim{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font:800 16px/1.3 var(--bt-sans);color:var(--bt-mute);background:#19142f;border:2px solid var(--bt-line);border-radius:12px;padding:2px 12px;margin:0 0 12px;min-height:48px}
+.bt-kim .bt-kimad{color:#fff;overflow-wrap:anywhere}
+.bt-pan{background:linear-gradient(#2c2558,#1a1536);border:2px solid #4b418a;border-radius:20px;padding:18px 16px;box-shadow:0 22px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+.bt-h{font:900 clamp(28px,6vw,44px)/1.05 var(--bt-sans);color:var(--bt-amb);text-shadow:0 0 30px rgba(255,201,60,.35);margin:0 0 4px;letter-spacing:-.02em}
+.bt-h2{font:900 22px/1.2 var(--bt-sans);color:#fff;margin:0 0 8px}
+.bt-p{font:500 17px/1.5 var(--bt-sans);color:#e3def8;margin:0 0 10px}
+.bt-p.bt-kucuk{font-size:15px;color:var(--bt-mute)}
+.bt-satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bt-orta{justify-content:center}
+.bt-form{display:grid;gap:12px;margin:12px 0 14px}
+.bt-lab{display:grid;gap:4px;font:800 15px/1.3 var(--bt-sans);color:var(--bt-mute)}
+.bt-in{-webkit-appearance:none;appearance:none;display:block;margin:0;min-height:50px;width:100%;max-width:420px;border:2px solid #5a4fa0;border-radius:10px;background:#0f0b21;color:#fff;font:700 18px/1.2 var(--bt-sans);padding:8px 12px;text-transform:none;letter-spacing:0;box-shadow:none}
+.bt-in::placeholder{color:#8a81bb;opacity:1}
+.bt-in.bt-kisa{max-width:160px}
+.bt-uyari{font:800 16px/1.4 var(--bt-sans);color:#ffd5cf;min-height:22px;margin:0 0 8px}
+.bt-ayarlar{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 16px}
+
+.bt-hud{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px 16px}
+.bt-hm .bt-hb{display:block;font:900 20px/1.15 var(--bt-sans);color:#fff;overflow-wrap:anywhere}
+.bt-hm .bt-hs{font:700 15px/1.3 var(--bt-sans);color:var(--bt-mute)}
+.bt-alev{display:flex;align-items:center;gap:6px;min-width:84px}
+.bt-alev svg{width:30px;height:38px;overflow:visible;transition:transform .2s}
+.bt-alev .bt-an{font:900 26px/1 var(--bt-sans);color:#fff;font-variant-numeric:tabular-nums;display:block}
+.bt-alev .bt-ak,.bt-skor .bt-ak{display:block;font:700 13px/1.2 var(--bt-sans);color:var(--bt-mute)}
+.bt-alev .bt-fo{fill:none;stroke:#5a4fa0;stroke-width:2}
+.bt-alev .bt-fi{fill:none}
+.bt-alev.s1 .bt-fo{fill:#ff9a3d;stroke:#ffbf7a}
+.bt-alev.s1 .bt-fi{fill:#ffdf5a}
+.bt-alev.s3 svg{transform:scale(1.14)}
+.bt-alev.s3 .bt-fo{fill:#ff5f2b;stroke:#ff9a6b}
+.bt-alev.s3 .bt-fi{fill:#ffe98a}
+.bt-alev.s6 svg{transform:scale(1.3)}
+.bt-alev.s6 .bt-fo{fill:#ff2f6d;stroke:#ff8fb0}
+.bt-alev.s6 .bt-fi{fill:#fff6c4}
+.bt-alev .bt-fl{transform-box:view-box;transform-origin:20px 46px}
+.bt-alev.s1 .bt-fl{animation:bt-flk .55s ease-in-out infinite alternate}
+@keyframes bt-flk{from{transform:scale(1,1)}to{transform:scale(.93,1.07)}}
+.bt-mx{font:900 14px/1.3 var(--bt-sans);background:var(--bt-coral);color:#fff;border-radius:6px;padding:1px 6px}
+.bt-mx:empty{display:none}
+.bt-skor{text-align:right}
+.bt-skor .bt-sn{font:900 30px/1 var(--bt-sans);color:#fff;font-variant-numeric:tabular-nums;display:block}
+.bt-cubuk{position:relative;height:16px;border-radius:8px;background:#0e0a1f;border:2px solid var(--bt-line);overflow:hidden;margin-top:8px}
+.bt-cubuk i{position:absolute;inset:0;background:linear-gradient(90deg,#3ff0a8,#ffc93c);transform-origin:0 50%}
+.bt-cubuk.bt-az i{background:var(--bt-coral)}
+.bt-cubuk.bt-kapali i{background:#2c2558}
+.bt-cizgi{display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 15px/1.3 var(--bt-sans);color:var(--bt-mute);margin:5px 2px 10px;min-height:22px}
+.bt-nokta{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.bt-nokta i{width:13px;height:13px;border-radius:50%;border:2px solid #5a4fa0;background:#16112d}
+.bt-nokta i.ok{background:var(--bt-mint);border-color:#b8ffe0}
+.bt-nokta i.bad{background:var(--bt-coral);border-color:#ffc2bb}
+.bt-nokta i.cur{border-color:var(--bt-amb);box-shadow:0 0 0 2px rgba(255,201,60,.35)}
+
+.bt-sahne{display:grid;gap:12px}
+.bt-soru{background:#19142f;border:2px solid var(--bt-line);border-radius:18px;padding:14px 16px;text-align:center}
+.bt-soru .bt-st{font:800 15px/1.3 var(--bt-sans);color:var(--bt-mute);display:block;margin-bottom:4px}
+.bt-soru .bt-sm{font:800 clamp(20px,3.6vw,26px)/1.3 var(--bt-sans);color:#fff;display:block;overflow-wrap:anywhere}
+.bt-secenek{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bt-secenek.bt-dy{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bt-sec{-webkit-appearance:none;appearance:none;margin:0;min-height:68px;border-radius:16px;border:2px solid #5a4fa0;border-bottom-width:7px;background:#2d2659;color:var(--bt-ink);font:800 19px/1.25 var(--bt-sans);padding:10px 12px;touch-action:manipulation;cursor:pointer;text-align:center;overflow-wrap:anywhere;text-transform:none;letter-spacing:0;width:auto}
+.bt-sec:active{transform:translateY(3px);border-bottom-width:4px}
+.bt-sec.ok{background:var(--bt-mint);color:#082418;border-color:#1c9e68}
+.bt-sec.bad{background:var(--bt-coral);color:#2b0d09;border-color:#b9473c}
+.bt-sec[disabled]{cursor:default;transform:none;border-bottom-width:7px}
+.bt-sec[disabled]:not(.ok):not(.bad){opacity:.6}
+
+.bt-pano{position:relative;background:linear-gradient(#2c2558,#1a1536);border:2px solid #4b418a;border-radius:20px;padding:12px 6px 10px;box-shadow:0 22px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);transition:border-color .2s,box-shadow .2s}
+.bt-pano.win{border-color:var(--bt-mint);box-shadow:0 0 0 3px rgba(63,240,168,.28),0 22px 50px rgba(0,0,0,.45)}
+.bt-pano.miss{border-color:var(--bt-coral)}
+.bt-lambalar{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));max-width:720px;margin:0 auto}
+.bt-lamba{-webkit-appearance:none;appearance:none;background:none;border:0;border-radius:12px;margin:0;padding:2px 0 4px;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;gap:3px;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer;width:auto}
+div.bt-lamba{cursor:default}
+.bt-lamba .bt-pv{font:900 clamp(13px,3.4vw,19px)/1.35 var(--bt-sans);color:var(--bt-dim);font-variant-numeric:tabular-nums}
+.bt-lamba .bt-amp{display:block;width:clamp(26px,8.4vw,58px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 42% 38%,#2a2250 0,#16112d 60%);border:clamp(3px,.9vw,6px) solid #3a3168;outline:2px solid #6f64ad;outline-offset:-2px;transition:box-shadow .18s}
+.bt-lamba.on .bt-amp{background:radial-gradient(circle at 44% 40%,#fffef2 0,#ffe36b 33%,#ffae22 78%,#ee7a00 100%);box-shadow:0 0 18px 4px rgba(255,201,60,.6)}
+.bt-lamba .bt-tel{display:block;width:4px;height:10px;background:#3d3570;border-radius:2px}
+.bt-lamba.on .bt-tel{background:var(--bt-amb);box-shadow:0 0 8px rgba(255,201,60,.85)}
+.bt-lamba .bt-anah{display:block;position:relative;width:clamp(22px,6vw,38px);height:clamp(26px,7vw,44px);border-radius:8px;background:#110d25;border:2px solid #4f4590}
+.bt-lamba .bt-anah i{position:absolute;left:50%;bottom:22%;width:38%;height:38%;margin-left:-19%;border-radius:50%;background:#d2cbf2;transition:bottom .12s}
+.bt-lamba.on .bt-anah i{bottom:50%;background:var(--bt-amb)}
+.bt-lamba .bt-bd{font:800 clamp(18px,4.6vw,26px)/1.25 var(--bt-mono);color:#6f66a3}
+.bt-lamba.on .bt-bd,.bt-lamba.on .bt-pv{color:var(--bt-amb)}
+.bt-lamba.fix{background:rgba(255,111,97,.13);box-shadow:inset 0 0 0 2px rgba(255,111,97,.75)}
+.bt-sars{animation:bt-sh .38s}
+@keyframes bt-sh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.bt-toplam{text-align:center;font:800 18px/1.35 var(--bt-sans);color:var(--bt-mute);font-variant-numeric:tabular-nums;margin-top:8px;min-height:26px;overflow-wrap:anywhere}
+.bt-toplam b{font:900 26px/1 var(--bt-sans);color:#fff}
+.bt-sayi{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.bt-sayi .bt-in{max-width:220px;text-align:center;font:900 28px/1.1 var(--bt-sans);min-height:58px;font-variant-numeric:tabular-nums}
+
+.bt-kod{margin:0;background:#0b0818;border:2px solid var(--bt-line);border-radius:16px;padding:14px 16px;overflow-x:auto;text-align:left;font:700 clamp(15px,3.6vw,20px)/1.7 var(--bt-mono);color:#e9e4ff;white-space:pre;tab-size:4}
+.bt-kod code{font:inherit;color:inherit;background:none;padding:0;border:0}
+.bt-bosluk{display:inline-block;min-width:4.5em;text-align:center;border:2px dashed var(--bt-amb);border-radius:8px;padding:0 8px;margin:0 2px;color:var(--bt-amb);background:rgba(255,201,60,.1);line-height:1.45}
+.bt-bosluk.bos{color:transparent}
+.bt-bosluk.ok{border-style:solid;border-color:var(--bt-mint);color:var(--bt-mint);background:rgba(63,240,168,.12)}
+.bt-bosluk.bad{border-style:solid;border-color:var(--bt-coral);color:var(--bt-coral);background:rgba(255,111,97,.12)}
+.bt-sec.bt-mono{font:800 19px/1.25 var(--bt-mono);min-height:56px}
+.bt-secenek.bt-kodsec{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bt-sec[aria-pressed=true]{background:var(--bt-ink);color:#1f1638;border-color:#a99fe0}
+.bt-esle{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 14px}
+.bt-esk{display:grid;gap:10px;align-content:start}
+.bt-es{-webkit-appearance:none;appearance:none;margin:0;width:100%;min-height:60px;display:flex;align-items:center;gap:8px;text-align:left;border-radius:14px;border:2px solid #5a4fa0;border-bottom-width:6px;background:#2d2659;color:var(--bt-ink);font:800 17px/1.25 var(--bt-sans);padding:8px 10px;touch-action:manipulation;cursor:pointer;text-transform:none;letter-spacing:0;--bt-r:#5a4fa0}
+.bt-es:active{transform:translateY(3px);border-bottom-width:3px}
+.bt-es .bt-esn{flex:0 0 28px;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:900 15px/1 var(--bt-sans);background:#16112d;border:2px solid var(--bt-r);color:#fff}
+.bt-es .bt-esm{min-width:0;overflow-wrap:anywhere}
+.bt-es .bt-esm[lang=en]{font-family:var(--bt-mono)}
+.bt-es .bt-esd{color:#2b0d09;font-weight:900;white-space:nowrap}
+.bt-r0{--bt-r:#ffc93c}.bt-r1{--bt-r:#5cc8ff}.bt-r2{--bt-r:#ff5fa2}.bt-r3{--bt-r:#3ff0a8}.bt-r4{--bt-r:#c9a2ff}.bt-r5{--bt-r:#ff9a3d}
+.bt-es.bagli{border-color:var(--bt-r)}
+.bt-es.bagli .bt-esn{background:var(--bt-r);color:#16112d}
+.bt-es.secili{background:var(--bt-ink);color:#1f1638;border-color:#a99fe0}
+.bt-es.ok{background:var(--bt-mint);color:#082418;border-color:#1c9e68}
+.bt-es.bad{background:var(--bt-coral);color:#2b0d09;border-color:#b9473c}
+.bt-es[disabled]{cursor:default;transform:none;border-bottom-width:6px}
+
+.bt-geri{position:relative;min-height:96px;background:#0f0b21;border:2px solid var(--bt-line);border-radius:16px;padding:10px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.bt-geri:empty{display:none}
+.bt-gt{font:900 22px/1.25 var(--bt-sans)}
+.bt-geri.ok .bt-gt{color:var(--bt-mint)}
+.bt-geri.bad .bt-gt{color:var(--bt-coral)}
+.bt-gt .bt-pts{color:#fff;background:rgba(63,240,168,.22);border-radius:7px;padding:0 7px}
+.bt-gd{font:800 18px/1.35 var(--bt-sans);color:#fff;overflow-wrap:anywhere}
+.bt-gd b{color:var(--bt-amb)}
+.bt-ga{font:700 16px/1.4 var(--bt-sans);color:#ffd5cf;overflow-wrap:anywhere}
+.bt-kontrol{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:58px;align-items:center}
+.bt-cik{background:#19142f;border:2px solid var(--bt-coral);border-radius:14px;padding:10px 14px;margin:0 0 12px;font:800 16px/1.4 var(--bt-sans);color:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+
+.bt-sonuc{text-align:center}
+.bt-sonuc .bt-kisi{font:900 24px/1.2 var(--bt-sans);color:#fff;overflow-wrap:anywhere}
+.bt-sonuc .bt-kisi span{color:var(--bt-mute);font-weight:800}
+.bt-rak{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.bt-rak div{background:#0f0b21;border:2px solid var(--bt-line);border-radius:14px;padding:10px 6px}
+.bt-rak .bt-rn{display:block;font:900 clamp(26px,6vw,38px)/1.1 var(--bt-sans);color:var(--bt-amb);font-variant-numeric:tabular-nums}
+.bt-rak .bt-rk{display:block;font:700 14px/1.3 var(--bt-sans);color:var(--bt-mute)}
+.bt-durum{display:inline-flex;align-items:center;gap:8px;font:800 16px/1.35 var(--bt-sans);border-radius:999px;padding:6px 14px;margin:2px 0 12px;background:#19142f;border:2px solid var(--bt-line);color:var(--bt-mute)}
+.bt-durum::before{content:"";flex:0 0 10px;width:10px;height:10px;border-radius:50%;background:var(--bt-dim)}
+.bt-durum.ok{color:var(--bt-mint);border-color:#1c9e68}
+.bt-durum.ok::before{background:var(--bt-mint);box-shadow:0 0 8px var(--bt-mint)}
+.bt-durum.bek{color:var(--bt-amb);border-color:#b98309}
+.bt-durum.bek::before{background:var(--bt-amb)}
+.bt-tarih{font:700 14px/1.3 var(--bt-sans);color:var(--bt-dim);margin:0 0 10px}
+
+@media (max-width:560px){
+  .bt-secenek{grid-template-columns:1fr}
+  .bt-secenek.bt-dy{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bt-ic{padding:8px 10px 24px}
+  .bt-pan{padding:14px 12px}
+  .bt-hud{gap:6px 10px}
+  .bt-alev{min-width:0}
+  .bt-skor .bt-sn{font-size:26px}
+  .bt-kart .bt-key{flex:1 1 100%}
+  .bt-secenek.bt-kodsec{grid-template-columns:1fr}
+  .bt-esle{gap:8px}
+  .bt-es{font-size:15px;padding:6px 7px;gap:6px}
+  .bt-es .bt-esn{flex-basis:24px;width:24px;height:24px;font-size:13px}
+}
+@media (max-width:380px){.bt-pano{margin-left:-10px;margin-right:-10px;border-left:0;border-right:0;border-radius:0;padding-left:4px;padding-right:4px}}
+@media (prefers-reduced-motion:reduce){.bt-kart *,.bt-ortu,.bt-ortu *,.bt-ortu *::before,.bt-ortu *::after{animation:none!important;transition:none!important}}
+</style><script>window.BT_AYAR={"url":"","anahtar":""}</script><script type="application/json" id="bt-banka">{"ders":"08","bolumler":[{"no":1,"ad":{"tr":"Kural mı, örnek mi?","en":"Rule or example?"},"sorular":[{"id":"08-1-1","tur":"secmeli","soru":{"tr":"Hesap makinesi 2 + 3 işlemini nasıl yapar?","en":"How does a calculator do 2 + 3?"},"secenekler":[{"tr":"Yazılmış kuralı uygular","en":"It follows a written rule"},{"tr":"Cevabı tahmin eder","en":"It guesses the answer"},{"tr":"Eski örneklere bakar","en":"It looks at old examples"}],"dogru":0,"aciklama":{"tr":"Kuralı programcı yazar, bilgisayar uygular; 2 + 3 her zaman 5 eder.","en":"A programmer writes the rule and the computer follows it; 2 + 3 is always 5."}},{"id":"08-1-2","tur":"dy","soru":{"tr":"“3. sütun baştan sona dolu” kuralı bütün 1'leri doğru tanıdı.","en":"The rule “column 3 is full from top to bottom” recognised every 1."},"dogru":false,"aciklama":{"tr":"Eğik ya da yana kaymış 1'lerde yanıldı.","en":"It was wrong for a slanted 1 and for a 1 in another column."}},{"id":"08-1-3","tur":"secmeli","soru":{"tr":"Dört kuralı denedik. Kaç tanesi dokuz çizimin hepsini doğru ayırdı?","en":"We tried four rules. How many of them sorted all nine drawings correctly?"},"secenekler":[{"tr":"Dördü de","en":"All four"},{"tr":"Yalnız biri","en":"Only one"},{"tr":"Hiçbiri","en":"None"}],"dogru":2,"aciklama":{"tr":"Her kural bazı çizimlerde yanıldı.","en":"Every rule was wrong for some drawings."}},{"id":"08-1-4","tur":"secmeli","soru":{"tr":"Kural yazmak yerine programa ne gösteririz?","en":"We do not write rules. What do we show the program?"},"secenekler":[{"tr":"Çok sayıda örnek","en":"Many examples"},{"tr":"Daha uzun bir kural","en":"A longer rule"},{"tr":"Boş bir ekran","en":"An empty screen"}],"dogru":0,"aciklama":{"tr":"Program kalıbı örneklerden kendisi bulur.","en":"The program finds the pattern in the examples itself."}},{"id":"08-1-5","tur":"dy","soru":{"tr":"Programın örneklerden kalıp bulmasına makine öğrenmesi denir.","en":"When a program finds patterns in examples, this is called machine learning."},"dogru":true,"aciklama":{"tr":"Bugün yapay zekâ dediğimiz programların çoğu böyle çalışır.","en":"Most of the programs we call AI today work this way."}}]},{"no":2,"ad":{"tr":"Makineye öğretiyoruz","en":"We teach the machine"},"sorular":[{"id":"08-2-1","tur":"secmeli","soru":{"tr":"Etiket nedir?","en":"What is a label?"},"secenekler":[{"tr":"Çizimin rengi","en":"The colour of the drawing"},{"tr":"Örneğin üstüne yazdığımız ad","en":"The name we write on an example"},{"tr":"Modelin parolası","en":"The model's password"}],"dogru":1,"aciklama":{"tr":"“Bu bir 1” ya da “bu bir 0” birer etikettir.","en":"“This is a 1” and “this is a 0” are labels."}},{"id":"08-2-2","tur":"eslestir","soru":{"tr":"Her kelimeyi anlamıyla eşleştirelim.","en":"Let's match each word with its meaning."},"ciftler":[[{"tr":"veri","en":"data"},{"tr":"etiketli örneklerin hepsi","en":"all the examples with labels"}],[{"tr":"model","en":"model"},{"tr":"kalıbı bulan program","en":"the program that finds the pattern"}],[{"tr":"eğitim","en":"training"},{"tr":"modele örnek gösterme işi","en":"showing examples to the model"}],[{"tr":"etiket","en":"label"},{"tr":"örneğin üstündeki ad","en":"the name on an example"}]],"aciklama":{"tr":"Etiketli örnekler veridir; modeli bu veriyle eğitiriz.","en":"Examples with labels are data; we train the model with this data."}},{"id":"08-2-3","tur":"secmeli","soru":{"tr":"Modelimiz iki çizimi nasıl karşılaştırdı?","en":"How did our model compare two drawings?"},"secenekler":[{"tr":"Çizimlere bir insan gibi baktı","en":"It looked at them like a person"},{"tr":"Kareleri tek tek karşılaştırıp farklı olanları saydı","en":"It compared the squares one by one and counted the different ones"},{"tr":"İnternetten baktı","en":"It looked on the internet"}],"dogru":1,"aciklama":{"tr":"Farkı en az olan örnek, en çok benzeyen örnektir.","en":"The example with the fewest different squares is the most similar one."}},{"id":"08-2-4","tur":"secmeli","soru":{"tr":"Yeni çizime en çok benzeyen örneğin etiketi 0. Model ne der?","en":"The example closest to the new drawing has the label 0. What does the model say?"},"secenekler":[{"tr":"0","en":"0"},{"tr":"1","en":"1"},{"tr":"Hiçbir şey demez","en":"It says nothing"}],"dogru":0,"aciklama":{"tr":"Model en çok benzeyen örneğin etiketini söyler.","en":"The model says the label of the most similar example."}},{"id":"08-2-5","tur":"dy","soru":{"tr":"Model çizimimizi bir insan gibi anladı.","en":"The model understood our drawing like a person."},"dogru":false,"aciklama":{"tr":"Yalnız kareleri karşılaştırdı ve en çok benzeyen örneği buldu.","en":"It only compared squares and found the most similar example."}},{"id":"08-2-6","tur":"dy","soru":{"tr":"Çizimlerimiz internete gönderildi.","en":"Our drawings were sent to the internet."},"dogru":false,"aciklama":{"tr":"Model tarayıcının içinde çalıştı; çizimler hiçbir yere gitmedi.","en":"The model worked inside the browser; the drawings were not sent anywhere."}}]},{"no":3,"ad":{"tr":"Veri kötüyse model de kötüdür","en":"Bad data, bad model"},"sorular":[{"id":"08-3-1","tur":"secmeli","soru":{"tr":"Modelin verisindeki 0 örnekleri nasıldı?","en":"What were the 0 examples in the model's data like?"},"secenekler":[{"tr":"Hepsi kocamandı","en":"They were all very big"},{"tr":"Hepsi küçücüktü","en":"They were all very small"},{"tr":"Her boydan vardı","en":"There were all sizes"}],"dogru":0,"aciklama":{"tr":"Veride yalnız tek tür 0 vardı: büyük 0.","en":"The data had only one kind of 0: a big 0."}},{"id":"08-3-2","tur":"secmeli","soru":{"tr":"Model küçük bir 0 için ne dedi?","en":"What did the model say for a small 0?"},"secenekler":[{"tr":"0","en":"0"},{"tr":"1","en":"1"},{"tr":"Cevap vermedi","en":"It did not answer"}],"dogru":1,"aciklama":{"tr":"Hiç küçük 0 görmemişti; en çok benzeyen örnek ince bir 1 oldu.","en":"It had never seen a small 0; the closest example was a thin 1."}},{"id":"08-3-3","tur":"sayi","soru":{"tr":"Model ilk denemede altı çizimin kaçını doğru bildi?","en":"In the first test, how many of the six drawings did the model get right?"},"dogru":3,"aciklama":{"tr":"6 çizimin 3'ünü bildi; küçük ve ince 0'larda yanıldı.","en":"It got 3 of 6; it was wrong for the small and thin 0s."}},{"id":"08-3-4","tur":"secmeli","soru":{"tr":"Veriye hangi örneği eklemek sonucu değiştirmedi?","en":"Which example did not change the score when we added it?"},"secenekler":[{"tr":"Küçük bir 0","en":"A small 0"},{"tr":"İnce bir 0","en":"A thin 0"},{"tr":"Bir büyük 0 daha","en":"One more big 0"}],"dogru":2,"aciklama":{"tr":"Büyük 0 zaten veride vardı; aynı türden bir örnek daha işe yaramadı.","en":"The data already had big 0s; one more of the same kind did not help."}},{"id":"08-3-5","tur":"dy","soru":{"tr":"Modeli düzeltmek için programı baştan yazdık.","en":"To fix the model, we rewrote the program."},"dogru":false,"aciklama":{"tr":"Program aynı kaldı; yalnız veriye farklı örnekler ekledik.","en":"The program stayed the same; we only added different examples to the data."}},{"id":"08-3-6","tur":"secmeli","soru":{"tr":"Veride tek tür örnek var ve model öbür türlerde yanılıyor. Buna ne denir?","en":"The data has only one kind of example and the model is wrong about other kinds. What is this called?"},"secenekler":[{"tr":"Etiket","en":"Label"},{"tr":"Önyargı","en":"Bias"},{"tr":"Eğitim","en":"Training"}],"dogru":1,"aciklama":{"tr":"Modelin hatası çoğu zaman verinin hatasıdır.","en":"A model's mistake is very often the data's mistake."}}]},{"no":4,"ad":{"tr":"Sıradaki kelime","en":"The next word"},"sorular":[{"id":"08-4-1","tur":"secmeli","soru":{"tr":"Bir sohbet robotu yazarken temel olarak ne yapar?","en":"What is the main thing a chatbot does when it writes?"},"secenekler":[{"tr":"Sıradaki kelimeyi tahmin eder","en":"It guesses the next word"},{"tr":"Hazır cevabı bir kitaptan kopyalar","en":"It copies a ready answer from a book"},{"tr":"İnsan gibi düşünür","en":"It thinks like a person"}],"dogru":0,"aciklama":{"tr":"Şimdiye kadarki yazıya bakar ve sıradakini tahmin eder; bunu tekrar tekrar yapar.","en":"It looks at the text so far and guesses what comes next, again and again."}},{"id":"08-4-2","tur":"secmeli","soru":{"tr":"Küçük modelimiz sıradaki kelimeyi seçerken neye baktı?","en":"What did our small model look at when it picked the next word?"},"secenekler":[{"tr":"Cümlenin tamamına","en":"The whole sentence"},{"tr":"Yalnız son kelimeye","en":"Only the last word"},{"tr":"Ders kitabına","en":"The course book"}],"dogru":1,"aciklama":{"tr":"Bu yüzden iki farklı soruda tablosu tıpatıp aynıydı.","en":"That is why its table was exactly the same in two different questions."}},{"id":"08-4-3","tur":"dy","soru":{"tr":"Küçük modelimiz yazdığı cümlenin doğru olup olmadığını bilir.","en":"Our small model knows if the sentence it writes is true."},"dogru":false,"aciklama":{"tr":"Elinde yalnız sayılar var: hangi kelimeden sonra hangisi gelmiş.","en":"It only has numbers: which word came after which word."}},{"id":"08-4-4","tur":"secmeli","soru":{"tr":"Kulağa doğru gelen ama yanlış olan cümleye ne denir?","en":"What do we call a sentence that sounds right but is false?"},"secenekler":[{"tr":"Etiket","en":"A label"},{"tr":"Eğitim","en":"Training"},{"tr":"Uydurma","en":"A hallucination"}],"dogru":2,"aciklama":{"tr":"Model akıcı ama yanlış bir cümle yazabilir.","en":"A model can write a fluent sentence that is false."}},{"id":"08-4-5","tur":"eslestir","soru":{"tr":"Küçük modelimizi ve gerçek sohbet robotunu eşleştirelim.","en":"Let's match our small model and a real chatbot."},"ciftler":[[{"tr":"Küçük modelin okuduğu","en":"Our small model read"},{"tr":"8 kısa cümle","en":"8 short sentences"}],[{"tr":"Gerçek robotun okuduğu","en":"A real chatbot read"},{"tr":"çok büyük miktarda yazı","en":"a very large amount of text"}],[{"tr":"Küçük model bakar","en":"Our small model looks at"},{"tr":"yalnız son kelimeye","en":"only the last word"}],[{"tr":"Gerçek robot bakar","en":"A real chatbot looks at"},{"tr":"yazının uzun bir bölümüne","en":"a long part of the text"}]],"aciklama":{"tr":"İkisi de sıradakini tahmin eder; ama aradaki fark çok büyüktür.","en":"Both guess what comes next, but the difference between them is very big."}},{"id":"08-4-6","tur":"dy","soru":{"tr":"Gerçek bir sohbet robotu hiç yanılmaz.","en":"A real chatbot is never wrong."},"dogru":false,"aciklama":{"tr":"Bizim modelden çok daha seyrek yanılır, ama yanılabilir; bu yüzden kontrol ederiz.","en":"It is wrong much less often than our model, but it can be wrong; that is why we check."}}]},{"no":5,"ad":{"tr":"Hayatımızda nerede?","en":"Where is it in our day?"},"sorular":[{"id":"08-5-1","tur":"secmeli","soru":{"tr":"Hangisinin içinde yapay zekâ vardır?","en":"Which one has AI inside?"},"secenekler":[{"tr":"Hesap makinesi","en":"A calculator"},{"tr":"Çeviri uygulaması","en":"A translation app"},{"tr":"Telefon alarmı","en":"A phone alarm"}],"dogru":1,"aciklama":{"tr":"Çeviri uygulaması çok sayıda çevrilmiş cümleden öğrenmiştir.","en":"A translation app learned from a very large number of translated sentences."}},{"id":"08-5-2","tur":"secmeli","soru":{"tr":"Hangisi yazılmış bir kuralla çalışır?","en":"Which one works with a written rule?"},"secenekler":[{"tr":"Asansör düğmesi","en":"A lift button"},{"tr":"Video önerileri","en":"Video suggestions"},{"tr":"Telefonu yüzle açma","en":"Unlocking a phone with a face"}],"dogru":0,"aciklama":{"tr":"3'e basarız, 3. kata gider: düz bir kural.","en":"We press 3 and it goes to floor 3: a plain rule."}},{"id":"08-5-3","tur":"dy","soru":{"tr":"Üstünde “akıllı” yazan her ürünün içinde yapay zekâ vardır.","en":"Every product with the word “smart” on it has AI inside."},"dogru":false,"aciklama":{"tr":"“Akıllı” yazması bunu göstermez; kural mı, örnek mi diye sorarız.","en":"The word “smart” does not show this; we ask: rules or examples?"}},{"id":"08-5-4","tur":"eslestir","soru":{"tr":"Her şeyi nasıl çalıştığıyla eşleştirelim.","en":"Let's match each thing with how it works."},"ciftler":[[{"tr":"Video önerileri","en":"Video suggestions"},{"tr":"izlediklerimizden kalıp bulur","en":"finds patterns in what we watched"}],[{"tr":"Hesap makinesi","en":"Calculator"},{"tr":"2 + 3 her zaman 5 eder","en":"2 + 3 is always 5"}],[{"tr":"Telefon alarmı","en":"Phone alarm"},{"tr":"saat 07.00 olunca çalar","en":"rings when it is 07.00"}],[{"tr":"Telefonu yüzle açma","en":"Face unlock"},{"tr":"yüz örnekleriyle eğitilmiştir","en":"was trained with examples of faces"}]],"aciklama":{"tr":"İkisi yazılmış kuralla çalışır, ikisi örneklerden öğrenmiştir.","en":"Two follow written rules and two learned from examples."}},{"id":"08-5-5","tur":"secmeli","soru":{"tr":"Bir şeyin içinde yapay zekâ var mı diye hangi soruyu sorduk?","en":"Which question did we ask to find out if something has AI inside?"},"secenekler":[{"tr":"Pahalı mı, ucuz mu?","en":"Is it expensive or cheap?"},{"tr":"Ekranı var mı?","en":"Does it have a screen?"},{"tr":"Kural mı yazılmış, örneklerden mi öğrenmiş?","en":"Written rules, or learned from examples?"}],"dogru":2,"aciklama":{"tr":"Yazılmış kural varsa yapay zekâ yok; örneklerden öğrenmişse var.","en":"Written rules mean no AI; learning from examples means AI."}}]},{"no":6,"ad":{"tr":"Akıllı kullanım","en":"Smart use"},"sorular":[{"id":"08-6-1","tur":"secmeli","soru":{"tr":"Bir sohbet robotuna hangisini yazmayız?","en":"Which one do we not write to a chatbot?"},"secenekler":[{"tr":"Fotosentezle ilgili bir soru","en":"A question about photosynthesis"},{"tr":"Ev adresimizi ve telefon numaramızı","en":"Our home address and phone number"},{"tr":"Bir bilmece isteği","en":"A request for a riddle"}],"dogru":1,"aciklama":{"tr":"Yazdıklarımız şirketin bilgisayarlarına gider ve orada saklanabilir.","en":"What we write goes to the company's computers and may be kept there."}},{"id":"08-6-2","tur":"dy","soru":{"tr":"Sohbet robotu çok emin konuşuyorsa söylediği kesinlikle doğrudur.","en":"If a chatbot sounds very sure, what it says is certainly true."},"dogru":false,"aciklama":{"tr":"Emin konuşmak doğru olmak demek değildir.","en":"Sounding sure is not the same as being right."}},{"id":"08-6-3","tur":"secmeli","soru":{"tr":"Sohbet robotu tarihî bir olayın tarihini yazdı. Ne yaparız?","en":"A chatbot wrote the date of a historical event. What do we do?"},"secenekler":[{"tr":"Güvenilir başka bir kaynaktan kontrol ederiz","en":"We check it in another reliable source"},{"tr":"Hemen ödevimize yazarız","en":"We write it in our homework at once"},{"tr":"Cevap uzunsa inanırız","en":"We believe it if the answer is long"}],"dogru":0,"aciklama":{"tr":"Model akıcı ama yanlış bir cümle yazabilir.","en":"A model can write a fluent sentence that is false."}},{"id":"08-6-4","tur":"secmeli","soru":{"tr":"Yazı ödevinde hangisi dürüst bir yoldur?","en":"Which way is honest for a writing task?"},"secenekler":[{"tr":"Robotun yazdığını kendi yazımız gibi vermek","en":"Handing in the chatbot's text as our own"},{"tr":"Birkaç kelimeyi değiştirip vermek","en":"Changing a few words and handing it in"},{"tr":"Fikir alıp kendimiz yazmak ve yardım aldığımızı söylemek","en":"Asking for ideas, writing it ourselves and saying that we got help"}],"dogru":2,"aciklama":{"tr":"Ödev bizim öğrenmemiz içindir.","en":"Homework is for our own learning."}},{"id":"08-6-5","tur":"dy","soru":{"tr":"Parolamızı bir sohbet robotuna yazmakta sakınca yoktur.","en":"It is fine to write our password to a chatbot."},"dogru":false,"aciklama":{"tr":"Adres, telefon numarası, parola ve kimlik numarası yazmıyoruz.","en":"We do not write an address, a phone number, a password or an ID number."}}]}]}</script><script>/* Bölüm sonu testi motoru (ACI dersleri). Yayın betiği bu dosyayı her dersin </head>'inden önce satır içine koyar.
+   Dersin kendi kodu bu motoru beklemez. Dışarıya yalnız window.BolumTesti açılır.
+   Veri: window.BT_AYAR = {url, anahtar} (boşsa gönderim kapalı) ve id'si bt-banka olan JSON öğesi. */
+(function () {
+"use strict";
+if (window.BolumTesti) return;
+var K_OGR = "aci-ogrenci-v1", K_KUY = "aci-gonderilecek-v1", K_YER = "aci-bt-v1";
+var SURE = { secmeli: 20, dy: 20, bit: 20, sayi: 20, bosluk: 30, eslestir: 40 };
+var doc = document, kok = doc.documentElement;
+var AZ = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches);
+
+/* ---------- küçük yardımcılar ---------- */
+function dil() { return /^en/i.test(kok.getAttribute("lang") || "") ? "en" : "tr"; }
+function t(en, tr) { return dil() === "en" ? en : tr; }
+function L(o) {
+  if (o == null) return "";
+  if (typeof o !== "object") return String(o);
+  var d = dil(); return String(o[d] != null ? o[d] : (o.tr != null ? o.tr : (o.en != null ? o.en : "")));
+}
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function oku(k, v) { try { var x = JSON.parse(localStorage.getItem(k)); return x == null ? v : x; } catch (e) { return v; } }
+function yaz(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+function simdi() { return Date.now(); }
+function uuid() {
+  try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
+  var b = new Array(16), i;
+  try { var u = new Uint8Array(16); crypto.getRandomValues(u); for (i = 0; i < 16; i++) b[i] = u[i]; } catch (e2) { for (i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256); }
+  b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+  var h = ""; for (i = 0; i < 16; i++) { h += (b[i] < 16 ? "0" : "") + b[i].toString(16); if (i === 3 || i === 5 || i === 7 || i === 9) h += "-"; }
+  return h;
+}
+function karistir(n) { var a = [], i, j, x; for (i = 0; i < n; i++) a.push(i); for (i = n - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+function sayiYaz(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, dil() === "en" ? "," : "."); }
+function carpanYaz(m) { return m === 2 ? "×2" : m === 1.5 ? (dil() === "en" ? "×1.5" : "×1,5") : ""; }
+
+/* ---------- kimlik: ad düzeltme (Türkçe büyük-küçük harf) ---------- */
+function adDuzelt(s) {
+  s = String(s == null ? "" : s).replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
+  return s.split(" ").map(function (w) {
+    return w.split(/([-'’])/).map(function (p) { return p ? p.charAt(0).toLocaleUpperCase("tr") + p.slice(1).toLocaleLowerCase("tr") : p; }).join("");
+  }).join(" ").trim();
+}
+function sinifDuzelt(s) {
+  s = String(s == null ? "" : s).replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().toLocaleUpperCase("tr");
+  var m = /^(\d{1,2})\s*[-\/.]?\s*([A-ZÇĞİÖŞÜ])$/.exec(s);
+  if (m) s = m[1] + "-" + m[2];
+  return s.slice(0, 12);
+}
+function ogrenci() {
+  var o = oku(K_OGR, null);
+  if (!o || typeof o !== "object") return null;
+  var ad = adDuzelt(o.ad), sinif = sinifDuzelt(o.sinif);
+  return ad.length >= 3 && sinif.length >= 1 ? { ad: ad, sinif: sinif } : null;
+}
+function yer() {
+  var y = oku(K_YER, null);
+  if (!y || typeof y !== "object") y = {};
+  if (typeof y.cihaz !== "string" || !y.cihaz) { y.cihaz = uuid().slice(0, 8); yaz(K_YER, y); }
+  if (!y.k || typeof y.k !== "object") y.k = {};
+  if (typeof y.sure !== "boolean") y.sure = true;
+  if (typeof y.ses !== "boolean") y.ses = false;
+  return y;
+}
+function kAnahtar(o, ders, bolum) { return o.ad + "|" + o.sinif + "|" + ders + "|" + bolum; }
+
+/* ---------- banka ---------- */
+var BANKA = null;
+function soruGecerli(q) {
+  if (!q || typeof q !== "object" || typeof q.id !== "string" || !q.id || q.soru == null) return false;
+  if (q.tur === "secmeli") return Array.isArray(q.secenekler) && q.secenekler.length >= 2 && q.secenekler.length <= 6 && q.dogru === Math.floor(q.dogru) && q.dogru >= 0 && q.dogru < q.secenekler.length;
+  if (q.tur === "dy") return typeof q.dogru === "boolean";
+  if (q.tur === "bit") return q.hedef === Math.floor(q.hedef) && q.hedef >= 0 && q.hedef <= 255;
+  if (q.tur === "sayi") return typeof q.dogru === "number" && isFinite(q.dogru);
+  if (q.tur === "bosluk") return typeof q.kod === "string" && q.kod.indexOf("___") >= 0 && Array.isArray(q.secenekler) && q.secenekler.length >= 2 && q.secenekler.length <= 6 && q.dogru === Math.floor(q.dogru) && q.dogru >= 0 && q.dogru < q.secenekler.length;
+  if (q.tur === "eslestir") return Array.isArray(q.ciftler) && q.ciftler.length >= 2 && q.ciftler.length <= 6 && q.ciftler.every(function (c) { return Array.isArray(c) && c.length === 2 && c[0] != null && c[1] != null; });
+  return false;
+}
+function bankaOku() {
+  var el = doc.getElementById("bt-banka"), b = null;
+  if (el) { try { b = JSON.parse(el.textContent); } catch (e) { b = null; } }
+  if (!b || typeof b !== "object" || !/^[0-9]{2}$/.test(String(b.ders)) || !Array.isArray(b.bolumler)) return null;
+  var o = { ders: String(b.ders), bolumler: [] };
+  b.bolumler.forEach(function (x) {
+    if (!x || x.no !== Math.floor(x.no) || x.no < 1 || x.no > 20 || !Array.isArray(x.sorular)) return;
+    var s = x.sorular.filter(soruGecerli).slice(0, 50);
+    if (s.length) o.bolumler.push({ no: x.no, ad: x.ad, sorular: s });
+  });
+  return o;
+}
+function dersNo() {
+  if (BANKA) return BANKA.ders;
+  var m = /(?:^|\/)([0-9]{2})-[^\/]*$/.exec(location.pathname || "");
+  return m ? m[1] : null;
+}
+function bolumBul(no) { if (!BANKA) return null; for (var i = 0; i < BANKA.bolumler.length; i++) if (BANKA.bolumler[i].no === no) return BANKA.bolumler[i]; return null; }
+
+/* ---------- gönderim: kuyruk, 8 sn zaman aşımı, çift kayıt yok (aynı id ikinci kez 409 döner) ---------- */
+function ayar() {
+  var a = window.BT_AYAR;
+  if (!a || typeof a !== "object") return null;
+  var u = String(a.url || "").trim().replace(/\/+$/, ""), k = String(a.anahtar || "").trim();
+  return /^https?:\/\//.test(u) && k ? { url: u, anahtar: k } : null;
+}
+var GONDERIYOR = false, TEKRAR = false, dinleyen = null;
+function kuyruk() { var q = oku(K_KUY, []); return Array.isArray(q) ? q.filter(function (x) { return x && typeof x === "object" && x.s && typeof x.s.id === "string"; }) : []; }
+function kuyrukCikar(id) { yaz(K_KUY, kuyruk().filter(function (x) { return x.s.id !== id; })); }
+function kuyrukKalici(id) { yaz(K_KUY, kuyruk().map(function (x) { if (x.s.id === id) x.kalici = 1; return x; })); }
+function kuyrugaEkle(satir) {
+  var q = kuyruk(); q.push({ s: satir, z: simdi() });
+  while (q.length > 300) q.shift();
+  return yaz(K_KUY, q);
+}
+function postla(a, satir) {
+  var h = { apikey: a.anahtar, "Content-Type": "application/json", Prefer: "return=minimal" };
+  if (/^eyJ/.test(a.anahtar)) h.Authorization = "Bearer " + a.anahtar;
+  var ac = typeof AbortController === "function" ? new AbortController() : null;
+  var z = ac ? setTimeout(function () { ac.abort(); }, 8000) : null;
+  var o = { method: "POST", headers: h, body: JSON.stringify(satir), cache: "no-store" };
+  if (ac) o.signal = ac.signal;
+  return fetch(a.url + "/rest/v1/sonuclar", o).then(function (y) {
+    clearTimeout(z);
+    if (y.status >= 200 && y.status < 300) return "ok";
+    if (y.status === 409) return "ok";                      /* bu id zaten kayıtlı: daha önce ulaşmış */
+    if (y.status === 400 || y.status === 422) return "red"; /* satır kurala uymuyor: yeniden denemek işe yaramaz */
+    return "sonra";
+  }, function () { clearTimeout(z); return "sonra"; });
+}
+function gonder() {
+  var a = ayar();
+  if (!a) return;
+  if (GONDERIYOR) { TEKRAR = true; return; }
+  GONDERIYOR = true; TEKRAR = false;
+  var liste = kuyruk().filter(function (x) { return !x.kalici; }), i = 0;
+  function bitir() { GONDERIYOR = false; if (dinleyen) dinleyen(); if (TEKRAR) gonder(); }
+  function sonraki() {
+    if (i >= liste.length) return bitir();
+    var x = liste[i++];
+    postla(a, x.s).then(function (r) {
+      if (r === "ok") { kuyrukCikar(x.s.id); if (dinleyen) dinleyen(); return sonraki(); }
+      if (r === "red") { kuyrukKalici(x.s.id); return sonraki(); }
+      bitir();                                               /* ağ ya da sunucu hatası: sıra bozulmasın, sonra denenir */
+    });
+  }
+  sonraki();
+}
+function kuyruktaMi(id) { return kuyruk().some(function (x) { return x.s.id === id; }); }
+
+function cevapTemiz(c) {
+  if (!Array.isArray(c)) return [];
+  return c.slice(0, 50).map(function (x) {
+    x = x && typeof x === "object" ? x : {};
+    var s = x.secilen;
+    if (Array.isArray(s)) s = s.slice(0, 8).map(function (v) { return typeof v === "number" && isFinite(v) ? v : null; });
+    else if (typeof s === "string") s = s.slice(0, 40);
+    else if (typeof s !== "number" && typeof s !== "boolean") s = null;
+    else if (typeof s === "number" && !isFinite(s)) s = null;
+    return { id: String(x.id == null ? "" : x.id).slice(0, 24), secilen: s, dogru: !!x.dogru, sure_ms: Math.max(0, Math.min(3600000, Math.round(Number(x.sure_ms) || 0))) };
+  });
+}
+/* bir sonucu kaydeder: cihazdaki deneme sayacı, en iyi sonuç, kuyruk, gönderim */
+function kaydet(o, ders, bolum, r) {
+  var y = yer(), k = kAnahtar(o, ders, bolum), e = y.k[k] && typeof y.k[k] === "object" ? y.k[k] : { d: 0 };
+  e.d = (Number(e.d) || 0) + 1;
+  if (e.p == null || r.dogru > e.dg || (r.dogru === e.dg && r.puan > e.p)) { e.p = r.puan; e.dg = r.dogru; e.t = r.toplam; }
+  e.z = simdi(); y.k[k] = e;
+  var ad = Object.keys(y.k);
+  if (ad.length > 400) { ad.sort(function (a, b) { return (y.k[a].z || 0) - (y.k[b].z || 0); }); for (var i = 0; i < ad.length - 400; i++) delete y.k[ad[i]]; }
+  yaz(K_YER, y);
+  var satir = { id: uuid(), ad_soyad: o.ad, sinif: o.sinif, ders: ders, bolum: bolum, deneme: Math.min(999, e.d), puan: Math.max(0, Math.min(100000, Math.round(r.puan))),
+    dogru: r.dogru, toplam: r.toplam, sure_ms: Math.max(0, Math.min(36000000, Math.round(r.sure_ms || 0))), cevaplar: cevapTemiz(r.cevaplar), cihaz: String(y.cihaz).slice(0, 40) };
+  if (ayar()) { kuyrugaEkle(satir); gonder(); }
+  return satir;
+}
+
+/* ---------- askıda: sınıfı (ya da adı) eksik ders sonu sonuçları. Kimlik girilince gönderilir. ----------
+   Başka bir öğrencinin sonucu yanlış ada gitmesin: dersten ad geldiyse yalnız aynı adla girilen kimlikle gönderilir. */
+function adSade(s) { return adDuzelt(s).toLocaleLowerCase("tr"); }
+function askiyaAl(ders, r, ad) {
+  var y = yer(), a = Array.isArray(y.askida) ? y.askida : [];
+  a.push({ ders: ders, ad: ad || "", z: simdi(), r: { puan: Math.max(0, Number(r.puan) || 0), dogru: Math.round(Number(r.dogru)), toplam: Math.round(Number(r.toplam)), sure_ms: Number(r.sure_ms) || 0, cevaplar: cevapTemiz(r.cevaplar) } });
+  while (a.length > 20) a.shift();
+  y.askida = a; yaz(K_YER, y);
+}
+function askidaGonder() {
+  var o = ogrenci(), y = yer(), a = Array.isArray(y.askida) ? y.askida : [], kalan = [], gidecek = [], son = null;
+  if (!o || !a.length) return null;
+  a.forEach(function (x) {
+    if (!x || !x.r || simdi() - (x.z || 0) > 7 * 864e5) return;                      /* bir haftadan eski: bırakılır */
+    if (x.ad && adSade(x.ad) !== adSade(o.ad)) kalan.push(x); else gidecek.push(x);
+  });
+  y.askida = kalan; yaz(K_YER, y);
+  gidecek.forEach(function (x) { son = kaydet(o, x.ders, 0, x.r); });
+  return son;
+}
+function sinifSor(ad) {
+  if (T || !doc.body) return;
+  oncekiOdak = doc.activeElement;
+  T = { b: null, faz: "kimlik", uyari: "", askida: true, kAd: ad || "", kSinif: "" };
+  ortuKur(); ciz(true);
+  var s = ortu.querySelector(ad ? '[data-bt-in="sinif"]' : '[data-bt-in="ad"]'); if (s) { try { s.focus(); } catch (e) {} }
+}
+
+/* ---------- ses: kapalı başlar, yalnız düğmeyle açılır ---------- */
+var AC = null;
+function bip(f, d, tur, at) {
+  if (!yer().ses) return;
+  try {
+    if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === "suspended") AC.resume();
+    var t0 = AC.currentTime + (at || 0), o = AC.createOscillator(), g = AC.createGain();
+    o.type = tur || "sine"; o.frequency.setValueAtTime(f, t0);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.07, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+    o.connect(g); g.connect(AC.destination); o.start(t0); o.stop(t0 + d + 0.03);
+  } catch (e) {}
+}
+
+/* ---------- sayfadaki kart ---------- */
+function kartHTML(b) {
+  var o = ogrenci(), e = o ? yer().k[kAnahtar(o, BANKA.ders, b.no)] : null, lamba = "", i;
+  var bitler = ("00000000" + (b.no * 37 % 256).toString(2)).slice(-5);
+  for (i = 0; i < 5; i++) lamba += '<i' + (bitler.charAt(i) === "1" || i === 0 ? ' class="on"' : '') + '></i>';
+  var ad = L(b.ad), n = b.sorular.length;
+  return '<div class="bt-kart"><span class="bt-kart-l" aria-hidden="true">' + lamba + '</span><span class="bt-kart-m"><span class="bt-kart-b">' + t("Part " + b.no + " quiz", "Bölüm " + b.no + " testi") + '</span>' +
+    (ad ? '<span class="bt-kart-a">' + esc(ad) + '</span>' : '') +
+    '<span class="bt-kart-k">' + n + (dil() === "en" ? (n === 1 ? " question" : " questions") : " soru") +
+    (e && e.p != null ? ' · <span class="bt-iyi">' + t("Best: ", "En iyi: ") + e.dg + '/' + e.t + ' · ' + sayiYaz(e.p) + t(" points", " puan") + '</span>' : '') + '</span></span>' +
+    '<button type="button" class="bt-key bt-go bt-big" data-bt="ac" data-bolum="' + b.no + '">' + (e && e.d ? t("Try again", "Yeniden dene") : t("Start", "Başla")) + '</button></div>';
+}
+var kartSirada = false;
+function kartlar(zorla) {
+  kartSirada = false;
+  if (!BANKA || !doc.body) return;
+  var ks = doc.querySelectorAll(".bt-kutu[data-bolum]"), d = dil(), i, k, b;
+  for (i = 0; i < ks.length; i++) {
+    k = ks[i];
+    if (!zorla && k.firstElementChild && k.getAttribute("data-bt-dil") === d) continue;
+    b = bolumBul(parseInt(k.getAttribute("data-bolum"), 10));
+    if (!b) continue;
+    k.setAttribute("data-bt-dil", d);
+    k.innerHTML = kartHTML(b);
+  }
+}
+function kartIste() { if (kartSirada) return; kartSirada = true; (window.requestAnimationFrame || setTimeout)(function () { kartlar(false); }, 16); }
+
+/* ---------- pano (tam ekran) ---------- */
+var T = null, ortu = null, saat = null, oncekiOdak = null, ileriZ = null;
+function ac(no) {
+  var b = bolumBul(no);
+  if (!b || T) return;
+  oncekiOdak = doc.activeElement;
+  T = { b: b, faz: ogrenci() ? "hazir" : "kimlik", uyari: "" };
+  ortuKur(); ciz(true);
+}
+function ortuKur() {
+  if (!ortu) {
+    ortu = doc.createElement("div"); ortu.className = "bt-ortu"; ortu.setAttribute("role", "dialog"); ortu.setAttribute("aria-modal", "true");
+    ortu.addEventListener("click", tik);
+    ortu.addEventListener("input", function (e) { if (T && e.target && e.target.getAttribute("data-bt-in") === "sayi") T.girdi = e.target.value; e.stopPropagation(); });
+    ortu.addEventListener("keydown", tus);
+    ortu.addEventListener("keyup", function (e) { e.stopPropagation(); });
+    ortu.addEventListener("keypress", function (e) { e.stopPropagation(); });
+  }
+  doc.body.appendChild(ortu); kok.classList.add("bt-acik");
+}
+function kapat() {
+  durSaat(); clearTimeout(ileriZ);
+  T = null; dinleyen = null;
+  if (ortu && ortu.parentNode) ortu.parentNode.removeChild(ortu);
+  kok.classList.remove("bt-acik");
+  kartlar(true);
+  try { if (oncekiOdak && doc.contains(oncekiOdak)) oncekiOdak.focus(); } catch (e) {}
+}
+function baslik() { return T.b ? t("Part " + T.b.no + " quiz", "Bölüm " + T.b.no + " testi") : t("End-of-lesson quiz", "Ders sonu testi"); }
+function ustHTML() {
+  return '<div class="bt-ust"><div class="bt-marka">' + esc(baslik()) + (T.b && L(T.b.ad) ? ' <span>· ' + esc(L(T.b.ad)) + '</span>' : '') + '</div>' +
+    '<button type="button" class="bt-key" data-bt="kapat" aria-label="' + t("Close", "Kapat") + '">✕</button></div>';
+}
+function kimHTML(degistir) {
+  var o = ogrenci(); if (!o) return "";
+  return '<div class="bt-kim"><span class="bt-kimad">' + esc(o.ad) + '</span><span>· ' + esc(o.sinif) + '</span>' + (degistir ? '<button type="button" class="bt-link" data-bt="degistir">' + t("Change", "Değiştir") + '</button>' : '') + '</div>';
+}
+function alevHTML() {
+  var s = T.seri, c = s >= 6 ? " s1 s3 s6" : s >= 3 ? " s1 s3" : s >= 1 ? " s1" : "";
+  return '<div class="bt-alev' + c + '" title="' + t("Right answers in a row", "Üst üste doğru") + '"><svg viewBox="0 0 40 48" aria-hidden="true"><g class="bt-fl"><path class="bt-fo" d="M20 2C27 12 36 19 35 32C34 42 27 47 20 47C12 47 5 42 5 32C5 24 11 20 12 11C15 15 17 19 17 23C20 16 22 9 20 2Z"/><path class="bt-fi" d="M20 21C24 27 28 31 27 37C26.5 42 23.5 45 20 45C16 45 13 42 13 37C13 32 17 29 20 21Z"/></g></svg>' +
+    '<div><span class="bt-an" data-bt-seri>' + s + '</span><span class="bt-ak">' + t("streak", "seri") + '</span></div><span class="bt-mx" data-bt-carpan>' + carpanYaz(carpan(s)) + '</span></div>';
+}
+function carpan(s) { return s >= 6 ? 2 : s >= 3 ? 1.5 : 1; }
+function noktaHTML() {
+  var h = "", i;
+  for (i = 0; i < T.b.sorular.length; i++) h += '<i class="' + (i < T.cevaplar.length ? (T.cevaplar[i].dogru ? "ok" : "bad") : (i === T.i ? "cur" : "")) + '"></i>';
+  return '<span class="bt-nokta" aria-hidden="true">' + h + '</span>';
+}
+function lambaHTML(i, on, canli, fix) {
+  var v = 128 >> i, tag = canli ? "button" : "div";
+  var a = canli ? ' type="button" data-bt="lamba" data-i="' + i + '" aria-pressed="' + !!on + '" aria-label="' + t("Lamp ", "Lamba ") + v + '"' : ' role="img" aria-label="' + v + ': ' + (on ? t("on", "yanık") : t("off", "sönük")) + '"';
+  return '<' + tag + ' class="bt-lamba' + (on ? " on" : "") + (fix ? " fix" : "") + '"' + a + '><span class="bt-pv">' + v + '</span><span class="bt-amp"></span><span class="bt-tel"></span><span class="bt-anah"><i></i></span><span class="bt-bd">' + (on ? 1 : 0) + '</span></' + tag + '>';
+}
+function bitToplam(b) { var s = 0, i; for (i = 0; i < 8; i++) if (b[i]) s += 128 >> i; return s; }
+function toplamYazi(b) {
+  var p = [], i; for (i = 0; i < 8; i++) if (b[i]) p.push(128 >> i);
+  return (p.length > 1 ? p.join(" + ") + " = " : "") + '<b>' + bitToplam(b) + '</b>';
+}
+function ikili(n) { return ("00000000" + n.toString(2)).slice(-8); }
+function kodHTML(q, dolgu, sinif) {
+  var kutu = '<span class="bt-bosluk' + (sinif ? " " + sinif : "") + (dolgu == null ? " bos" : "") + '">' + (dolgu == null ? "&nbsp;" : esc(dolgu)) + '</span>';
+  return '<pre class="bt-kod" lang="en"><code>' + q.kod.split("___").map(esc).join(kutu) + '</code></pre>';
+}
+
+function soruHTML() {
+  var q = T.b.sorular[T.i], g = T.faz === "geri", c = g ? T.cevaplar[T.i] : null, h = "", i, j, n, cls, y = yer();
+  h += '<div class="bt-hud"><div class="bt-hm"><span class="bt-hb">' + esc(baslik()) + '</span><span class="bt-hs">' + t("Question ", "Soru ") + (T.i + 1) + ' / ' + T.b.sorular.length + '</span></div>' + alevHTML() +
+    '<div class="bt-skor"><span class="bt-ak">' + t("points", "puan") + '</span><span class="bt-sn" data-bt-puan>' + sayiYaz(T.puan) + '</span></div></div>';
+  h += '<div class="bt-cubuk' + (y.sure ? "" : " bt-kapali") + '" data-bt-cubuk><i></i></div><div class="bt-cizgi"><span data-bt-kalan></span>' + noktaHTML() + '</div>';
+  if (T.cikSor) h += '<div class="bt-cik" role="alert"><span>' + t("Leave the quiz? This try will not be saved.", "Testten çıkalım mı? Bu deneme kaydedilmez.") + '</span><span class="bt-satir"><button type="button" class="bt-key" data-bt="cik-evet">' + t("Leave", "Çık") + '</button><button type="button" class="bt-key bt-go" data-bt="cik-hayir">' + t("Keep going", "Devam et") + '</button></span></div>';
+  h += '<div class="bt-sahne"><div class="bt-soru"><span class="bt-sm" id="bt-sm">' + esc(L(q.soru)) + '</span></div>';
+  if (q.tur === "secmeli") {
+    h += '<div class="bt-secenek" role="group" aria-labelledby="bt-sm">';
+    for (j = 0; j < T.sira.length; j++) {
+      i = T.sira[j]; cls = g ? (i === q.dogru ? " ok" : (c.secilen === i ? " bad" : "")) : "";
+      h += '<button type="button" class="bt-sec' + cls + '" data-bt="sec" data-i="' + i + '"' + (g ? " disabled" : "") + '>' + esc(L(q.secenekler[i])) + '</button>';
+    }
+    h += '</div>';
+  } else if (q.tur === "dy") {
+    h += '<div class="bt-secenek bt-dy" role="group" aria-labelledby="bt-sm">';
+    [true, false].forEach(function (v) {
+      cls = g ? (v === q.dogru ? " ok" : (c.secilen === v ? " bad" : "")) : "";
+      h += '<button type="button" class="bt-sec' + cls + '" data-bt="dy" data-v="' + (v ? 1 : 0) + '"' + (g ? " disabled" : "") + '>' + (v ? t("True", "Doğru") : t("False", "Yanlış")) + '</button>';
+    });
+    h += '</div>';
+  } else if (q.tur === "bit") {
+    var hedef = ikili(q.hedef), goster = g ? hedef.split("").map(function (x) { return x === "1"; }) : T.bits;
+    h += '<div class="bt-pano' + (g ? (c.dogru ? " win" : " miss") : "") + '" data-bt-pano><div class="bt-lambalar">';
+    for (i = 0; i < 8; i++) h += lambaHTML(i, goster[i], !g, g && !c.dogru && T.bits[i] !== goster[i]);
+    h += '</div><div class="bt-toplam" data-bt-toplam aria-live="polite">' + (g ? '<span lang="en">' + hedef + '</span> = <b>' + q.hedef + '</b>' : toplamYazi(T.bits)) + '</div></div>';
+    if (!g) h += '<div class="bt-kontrol"><button type="button" class="bt-key bt-go bt-big" data-bt="bit-tamam">' + t("Check", "Kontrol et") + '</button></div>';
+  } else if (q.tur === "sayi") {
+    if (!g) h += '<div class="bt-sayi"><input class="bt-in" data-bt-in="sayi" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="14" aria-labelledby="bt-sm" value="' + esc(T.girdi || "") + '"><button type="button" class="bt-key bt-go bt-big" data-bt="sayi-tamam">' + t("Check", "Kontrol et") + '</button></div>';
+  } else if (q.tur === "bosluk") {
+    h += kodHTML(q, T.sec == null ? null : L(q.secenekler[T.sec]), g ? (c.dogru ? "ok" : "bad") : "");
+    h += '<div class="bt-secenek bt-kodsec" role="group" aria-labelledby="bt-sm">';
+    for (j = 0; j < T.sira.length; j++) {
+      i = T.sira[j]; cls = g ? (i === q.dogru ? " ok" : (c.secilen === i ? " bad" : "")) : "";
+      h += '<button type="button" class="bt-sec bt-mono' + cls + '" lang="en" data-bt="bosluk" data-i="' + i + '" aria-pressed="' + (T.sec === i) + '"' + (g ? " disabled" : "") + '>' + esc(L(q.secenekler[i])) + '</button>';
+    }
+    h += '</div>';
+    if (!g) h += '<div class="bt-kontrol"><button type="button" class="bt-key bt-go bt-big" data-bt="bosluk-tamam"' + (T.sec == null ? " disabled" : "") + '>' + t("OK", "Tamam") + '</button></div>';
+  } else if (q.tur === "eslestir") {
+    n = q.ciftler.length;
+    h += '<div class="bt-esle" role="group" aria-labelledby="bt-sm"><div class="bt-esk">';
+    for (i = 0; i < n; i++) {
+      cls = g ? (T.es[i] === i ? " ok" : " bad") : (T.sol === i ? " secili" : "");
+      h += '<button type="button" class="bt-es bt-r' + i + (T.es[i] != null ? " bagli" : "") + cls + '" data-bt="es-sol" data-i="' + i + '"' + (g ? " disabled" : "") + ' aria-pressed="' + (T.sol === i) + '"><span class="bt-esn">' + (i + 1) + '</span><span class="bt-esm"' + (typeof q.ciftler[i][0] === "string" ? ' lang="en"' : "") + '>' + esc(L(q.ciftler[i][0])) + '</span></button>';
+    }
+    h += '</div><div class="bt-esk">';
+    for (j = 0; j < n; j++) {
+      i = T.sira[j]; var kim = T.es.indexOf(i);
+      cls = g ? (kim === i ? " ok" : " bad") : (T.sag === i ? " secili" : "");
+      h += '<button type="button" class="bt-es' + (kim >= 0 ? " bagli bt-r" + kim : "") + cls + '" data-bt="es-sag" data-i="' + i + '"' + (g ? " disabled" : "") + ' aria-pressed="' + (T.sag === i) + '"><span class="bt-esn">' + (kim >= 0 ? kim + 1 : "?") + '</span><span class="bt-esm"' + (typeof q.ciftler[i][1] === "string" ? ' lang="en"' : "") + '>' + esc(L(q.ciftler[i][1])) + (g && kim !== i ? '<span class="bt-esd"> → ' + (i + 1) + '</span>' : "") + '</span></button>';
+    }
+    h += '</div></div>';
+    if (!g) h += '<div class="bt-kontrol"><button type="button" class="bt-key bt-go bt-big" data-bt="es-tamam"' + (T.es.indexOf(null) >= 0 ? " disabled" : "") + '>' + t("OK", "Tamam") + '</button></div>';
+  }
+  h += '<div class="bt-geri' + (g ? (c.dogru ? " ok" : " bad") : "") + '" aria-live="polite">' + (g ? geriHTML(q, c) : "") + '</div>';
+  if (g) h += '<div class="bt-kontrol"><button type="button" class="bt-key bt-go bt-big" data-bt="ileri">' + (T.i + 1 < T.b.sorular.length ? t("Next", "Devam") : t("See the result", "Sonucu gör")) + '</button></div>';
+  return h + '</div>';
+}
+function dogruYazi(q) {
+  if (q.tur === "secmeli" || q.tur === "bosluk") return L(q.secenekler[q.dogru]);
+  if (q.tur === "dy") return q.dogru ? t("True", "Doğru") : t("False", "Yanlış");
+  if (q.tur === "bit") return ikili(q.hedef) + " = " + q.hedef;
+  if (q.tur === "sayi") return String(q.dogru).replace(".", dil() === "en" ? "." : ",");
+  return "";
+}
+function geriHTML(q, c) {
+  if (c.dogru) return '<div class="bt-gt">' + [t("Right!", "Doğru!"), t("Spot on!", "Tam isabet!"), t("Great!", "Harika!")][T.dogru % 3] + ' <span class="bt-pts">+' + c.kazanc + '</span></div>';
+  var h = '<div class="bt-gt">' + (c.sureBitti ? t("Time is up.", "Süre doldu.") : t("Not this one.", "Bu değil.")) + '</div>';
+  if (q.tur === "eslestir") { var n = 0, i; for (i = 0; i < q.ciftler.length; i++) if (T.es[i] === i) n++; h += '<div class="bt-gd">' + t("Right pairs: ", "Doğru çift: ") + '<b>' + n + ' / ' + q.ciftler.length + '</b></div>'; }
+  else h += '<div class="bt-gd">' + t("Right answer: ", "Doğru cevap: ") + '<b' + (q.tur === "bosluk" || q.tur === "bit" ? ' lang="en"' : "") + '>' + esc(dogruYazi(q)) + '</b></div>';
+  if (L(q.aciklama)) h += '<div class="bt-ga">' + esc(L(q.aciklama)) + '</div>';
+  return h;
+}
+function hazirHTML() {
+  var y = yer(), n = T.b.sorular.length;
+  return '<div class="bt-pan"><div class="bt-h">' + esc(baslik()) + '</div>' + (L(T.b.ad) ? '<div class="bt-h2">' + esc(L(T.b.ad)) + '</div>' : '') +
+    '<p class="bt-p">' + n + (dil() === "en" ? (n === 1 ? " question. " : " questions. ") : " soru. ") + t("Right answer: 100 points, plus up to 50 for speed. 3 in a row: ×1.5, 6 in a row: ×2.", "Doğru cevap 100 puan, hız için en çok 50 puan daha. Üst üste 3 doğru: ×1,5; 6 doğru: ×2.") + '</p>' +
+    '<div class="bt-ayarlar"><button type="button" class="bt-key" data-bt="sure" aria-pressed="' + y.sure + '">' + t("Time bar: ", "Süre çubuğu: ") + (y.sure ? t("on", "açık") : t("off", "kapalı")) + '</button>' +
+    '<button type="button" class="bt-key" data-bt="ses" aria-pressed="' + y.ses + '">' + t("Sound: ", "Ses: ") + (y.ses ? t("on", "açık") : t("off", "kapalı")) + '</button></div>' +
+    (y.sure ? "" : '<p class="bt-p bt-kucuk">' + t("With the time bar off there are no speed points.", "Süre çubuğu kapalıyken hız puanı yok.") + '</p>') +
+    '<div class="bt-satir"><button type="button" class="bt-key bt-go bt-big" data-bt="basla">' + t("Start", "Başla") + '</button></div></div>';
+}
+function kimlikHTML() {
+  var o = ogrenci() || {}, a = T.kAd != null ? T.kAd : (o.ad || ""), s = T.kSinif != null ? T.kSinif : (o.sinif || "");
+  return '<div class="bt-pan"><div class="bt-h">' + (T.askida ? t("One more step", "Bir adım kaldı") : t("Who is playing?", "Kim oynuyor?")) + '</div><p class="bt-p">' + (T.askida ? t("Let's write our class to send the result to our teacher.", "Öğretmenine göndermek için sınıfını yazalım.") : t("We write our name and class once. Our teacher sees the result with this name.", "Adımızı ve sınıfımızı bir kez yazıyoruz. Öğretmenimiz sonucu bu adla görür.")) + '</p>' +
+    '<div class="bt-form"><label class="bt-lab">' + t("Name and surname", "Ad Soyad") + '<input class="bt-in" data-bt-in="ad" type="text" maxlength="60" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="' + t("Ali Yılmaz", "Ali Yılmaz") + '" value="' + esc(a) + '"></label>' +
+    '<label class="bt-lab">' + t("Class", "Sınıf") + '<input class="bt-in bt-kisa" data-bt-in="sinif" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="9-A" value="' + esc(s) + '"></label></div>' +
+    '<div class="bt-uyari" role="alert">' + esc(T.uyari || "") + '</div>' +
+    '<div class="bt-satir"><button type="button" class="bt-key bt-go bt-big" data-bt="kimlik-tamam">' + t("Continue", "Devam") + '</button>' + (T.askida ? '<button type="button" class="bt-key" data-bt="kapat">' + t("Later", "Sonra") + '</button>' : ogrenci() ? '<button type="button" class="bt-key" data-bt="kimlik-vazgec">' + t("Cancel", "Vazgeç") + '</button>' : "") + '</div></div>';
+}
+function durumHTML() {
+  var s = T.sonuc;
+  if (!ayar()) return '<div class="bt-durum" data-bt-durum="yerel">' + t("The result stays on this device", "Sonuç yalnız bu cihazda") + '</div>';
+  if (!s || !kuyruktaMi(s.id)) return '<div class="bt-durum ok" data-bt-durum="gitti">' + t("Sent to your teacher", "Öğretmenine gönderildi") + '</div>';
+  if (GONDERIYOR) return '<div class="bt-durum" data-bt-durum="gidiyor">' + t("Sending…", "Gönderiliyor…") + '</div>';
+  return '<div class="bt-durum bek" data-bt-durum="bekliyor">' + t("It will be sent when the internet is back", "İnternet gelince gönderilecek") + '</div>';
+}
+function sonucHTML() {
+  var s = T.sonuc, o = { ad: s.ad_soyad, sinif: s.sinif }, d = new Date(T.bitti);
+  function iki(n) { return (n < 10 ? "0" : "") + n; }
+  return '<div class="bt-pan bt-sonuc"><div class="bt-h">' + (s.dogru === s.toplam ? t("Full marks!", "Hepsi doğru!") : t("Quiz finished", "Test bitti")) + '</div>' +
+    '<div class="bt-kisi">' + esc(o.ad) + ' <span>· ' + esc(o.sinif) + '</span></div>' +
+    '<div class="bt-rak"><div><span class="bt-rn" data-bt-son="puan">' + sayiYaz(s.puan) + '</span><span class="bt-rk">' + t("points", "puan") + '</span></div>' +
+    '<div><span class="bt-rn" data-bt-son="dogru">' + s.dogru + ' / ' + s.toplam + '</span><span class="bt-rk">' + t("right", "doğru") + '</span></div>' +
+    '<div><span class="bt-rn" data-bt-son="seri">' + T.enSeri + '</span><span class="bt-rk">' + t("longest streak", "en uzun seri") + '</span></div></div>' +
+    '<div class="bt-cizgi" style="justify-content:center">' + noktaHTML() + '</div>' +
+    '<div data-bt-durumkutu>' + durumHTML() + '</div>' +
+    '<div class="bt-tarih">' + esc(baslik()) + ' · ' + t("try ", "deneme ") + s.deneme + ' · ' + iki(d.getDate()) + '.' + iki(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + iki(d.getHours()) + ':' + iki(d.getMinutes()) + '</div>' +
+    '<div class="bt-satir bt-orta"><button type="button" class="bt-key bt-big" data-bt="yeniden">' + t("Try again", "Yeniden dene") + '</button><button type="button" class="bt-key bt-go bt-big" data-bt="kapat">' + t("Back to the lesson", "Derse dön") + '</button></div></div>';
+}
+function ciz(odak) {
+  if (!T || !ortu) return;
+  var h = "";
+  ortu.setAttribute("aria-label", baslik());
+  if (T.faz === "kimlik") h = ustHTML() + kimlikHTML();
+  else if (T.faz === "hazir") h = ustHTML() + kimHTML(true) + hazirHTML();
+  else if (T.faz === "sonuc") h = ustHTML() + sonucHTML();
+  else if (T.faz === "gitti") h = ustHTML() + kimHTML(false) + '<div class="bt-pan bt-sonuc"><div class="bt-h">' + t("Thank you!", "Teşekkürler!") + '</div><div data-bt-durumkutu>' + durumHTML() + '</div><div class="bt-satir bt-orta"><button type="button" class="bt-key bt-go bt-big" data-bt="kapat">' + t("Back to the lesson", "Derse dön") + '</button></div></div>';
+  else h = '<div class="bt-ust"><div class="bt-marka">' + (L(T.b.ad) ? esc(L(T.b.ad)) : esc(baslik())) + '</div><button type="button" class="bt-key" data-bt="cik" aria-label="' + t("Leave the quiz", "Testten çık") + '">✕</button></div>' + soruHTML();
+  ortu.innerHTML = '<div class="bt-ic">' + h + '</div>';
+  if (T.faz === "soru" || T.faz === "geri") cubuk();
+  if (odak) {
+    var el = ortu.querySelector(T.faz === "kimlik" ? '[data-bt-in="ad"]' : T.faz === "soru" && T.b.sorular[T.i].tur === "sayi" ? '[data-bt-in="sayi"]' : T.faz === "geri" ? '[data-bt="ileri"]' : T.faz === "soru" ? ".bt-sm" : ".bt-go");
+    if (el) { try { if (el.className === "bt-sm") { el.setAttribute("tabindex", "-1"); } el.focus({ preventScroll: T.faz !== "geri" }); } catch (e) {} }
+    if (T.faz !== "geri") ortu.scrollTop = 0;
+    else { var gk = ortu.querySelector('[data-bt="ileri"]'); if (gk && gk.scrollIntoView) gk.scrollIntoView({ block: "nearest" }); }
+  }
+}
+
+/* ---------- süre ---------- */
+function sureMs(q) { return (SURE[q.tur] || 20) * 1000; }
+function durSaat() { if (saat) { clearInterval(saat); saat = null; } }
+function cubuk() {
+  if (!T || !ortu) return;
+  var c = ortu.querySelector("[data-bt-cubuk]"), k = ortu.querySelector("[data-bt-kalan]");
+  if (!c) return;
+  var acik = yer().sure, lim = sureMs(T.b.sorular[T.i]), kalan;
+  if (!acik) { if (k) k.textContent = t("Time bar is off", "Süre çubuğu kapalı"); return; }
+  if (T.faz === "geri") kalan = Math.max(0, lim - T.cevaplar[T.i].sure_ms);
+  else kalan = Math.max(0, T.bitis - (T.durdu || simdi()));
+  var oran = kalan / lim, sn = Math.ceil(kalan / 1000);
+  if (AZ) oran = Math.min(1, sn * 1000 / lim);
+  c.firstChild.style.transform = "scaleX(" + oran.toFixed(4) + ")";
+  c.classList.toggle("bt-az", oran < 0.25);
+  if (k) k.textContent = sn + t(" s", " sn");
+}
+function basSaat() {
+  durSaat();
+  if (!yer().sure) return;
+  saat = setInterval(function () {
+    if (!T || T.faz !== "soru") return durSaat();
+    if (T.durdu) return;
+    if (simdi() >= T.bitis) return cevapla(null, true);
+    cubuk();
+  }, 100);
+}
+function duraklat() { if (T && T.faz === "soru" && !T.durdu) T.durdu = simdi(); }
+function surdur() {
+  if (!T || !T.durdu) return;
+  if (T.cikSor || doc.hidden) return;
+  var f = simdi() - T.durdu; T.t0 += f; T.bitis += f; T.durdu = 0;
+}
+
+/* ---------- akış ---------- */
+function yeniTest() {
+  T.faz = "soru"; T.i = 0; T.puan = 0; T.dogru = 0; T.seri = 0; T.enSeri = 0; T.cevaplar = []; T.sonuc = null; T.cikSor = false; T.durdu = 0;
+  soruKur(); ciz(true); basSaat();
+}
+function soruKur() {
+  var q = T.b.sorular[T.i];
+  T.faz = "soru"; T.sira = null; T.bits = null; T.girdi = ""; T.sec = null; T.es = null; T.sol = null; T.sag = null;
+  if (q.tur === "secmeli" || q.tur === "bosluk") T.sira = karistir(q.secenekler.length);
+  if (q.tur === "bit") T.bits = [false, false, false, false, false, false, false, false];
+  if (q.tur === "eslestir") {
+    T.es = q.ciftler.map(function () { return null; });
+    T.sira = karistir(q.ciftler.length);
+    if (T.sira.every(function (v, i) { return v === i; })) T.sira.push(T.sira.shift());   /* sağ sütun hiç karışmamış kalmasın */
+  }
+  T.t0 = simdi(); T.bitis = T.t0 + sureMs(q);
+}
+function sayiCoz(s) {
+  s = String(s || "").replace(/\s+/g, "");
+  if (!s) return null;
+  if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
+  s = s.replace(",", ".");
+  if (!/^-?\d+(\.\d+)?$/.test(s)) return null;
+  return Number(s);
+}
+function cevapla(secilen, sureBitti) {
+  if (!T || T.faz !== "soru") return;
+  var q = T.b.sorular[T.i], lim = sureMs(q), acik = yer().sure, gecen = Math.max(0, (T.durdu || simdi()) - T.t0), ok = false, kazanc = 0;
+  if (acik && gecen > lim) gecen = lim;
+  if (sureBitti) {
+    if (q.tur === "bit") secilen = bitToplam(T.bits);
+    else if (q.tur === "eslestir") secilen = T.es.slice();
+    else if (q.tur === "bosluk") secilen = T.sec;
+    else secilen = null;
+  } else if (q.tur === "secmeli" || q.tur === "bosluk" || q.tur === "dy" || q.tur === "sayi") ok = secilen === q.dogru || (q.tur === "sayi" && secilen != null && Math.abs(secilen - q.dogru) < 1e-9);
+  else if (q.tur === "bit") ok = secilen === q.hedef;
+  else if (q.tur === "eslestir") ok = secilen.every(function (v, i) { return v === i; });
+  if (ok) {
+    T.seri++; if (T.seri > T.enSeri) T.enSeri = T.seri;
+    kazanc = Math.round((100 + (acik ? Math.round(50 * Math.max(0, 1 - gecen / lim)) : 0)) * carpan(T.seri));
+    T.puan += kazanc; T.dogru++;
+    bip(660, 0.09); bip(880, 0.14, "sine", 0.09);
+  } else { T.seri = 0; bip(180, 0.22, "square"); }
+  T.cevaplar.push({ id: q.id, secilen: secilen, dogru: ok, sure_ms: Math.round(gecen), kazanc: kazanc, sureBitti: !!sureBitti });
+  T.faz = "geri"; T.cikSor = false; T.durdu = 0; durSaat();
+  ciz(true);
+  if (!ok && !AZ) { var p = ortu.querySelector("[data-bt-pano]") || ortu.querySelector(".bt-sahne"); if (p) p.classList.add("bt-sars"); }
+  clearTimeout(ileriZ);
+  if (ok) ileriZ = setTimeout(function () { if (T && T.faz === "geri") ileri(); }, 1400);
+}
+function ileri() {
+  clearTimeout(ileriZ);
+  if (!T || T.faz !== "geri") return;
+  if (T.i + 1 < T.b.sorular.length) { T.i++; soruKur(); ciz(true); basSaat(); return; }
+  var o = ogrenci(), sure = 0;
+  T.cevaplar.forEach(function (c) { sure += c.sure_ms; });
+  T.bitti = simdi(); T.faz = "sonuc";
+  dinleyen = function () { if (!T || T.faz !== "sonuc" || !ortu) return; var k = ortu.querySelector("[data-bt-durumkutu]"); if (k) k.innerHTML = durumHTML(); };
+  T.sonuc = kaydet(o, BANKA.ders, T.b.no, { puan: T.puan, dogru: T.dogru, toplam: T.b.sorular.length, sure_ms: sure, cevaplar: T.cevaplar });
+  ciz(true);
+}
+function kimlikTamam() {
+  var a = ortu.querySelector('[data-bt-in="ad"]'), s = ortu.querySelector('[data-bt-in="sinif"]');
+  var ad = adDuzelt(a.value), sinif = sinifDuzelt(s.value);
+  T.kAd = a.value; T.kSinif = s.value;
+  if (ad.length < 3 || ad.split(" ").length < 2) { T.uyari = t("Let's write our name and surname.", "Adımızı ve soyadımızı yazalım."); ciz(); ortu.querySelector('[data-bt-in="ad"]').focus(); return; }
+  if (!sinif) { T.uyari = t("Let's write our class too, for example 9-A.", "Sınıfımızı da yazalım, örnek: 9-A."); ciz(); ortu.querySelector('[data-bt-in="sinif"]').focus(); return; }
+  yaz(K_OGR, { ad: ad, sinif: sinif });
+  var giden = askidaGonder();
+  T.uyari = ""; T.kAd = null; T.kSinif = null;
+  if (T.askida) {
+    T.faz = "gitti"; T.sonuc = giden;
+    dinleyen = function () { if (!T || T.faz !== "gitti" || !ortu) return; var k = ortu.querySelector("[data-bt-durumkutu]"); if (k) k.innerHTML = durumHTML(); };
+    return ciz(true);
+  }
+  T.faz = "hazir"; ciz(true);
+}
+function tik(e) {
+  e.stopPropagation();
+  if (!T) return;
+  var el = e.target && e.target.closest ? e.target.closest("[data-bt]") : null;
+  if (!el || el.disabled) return;
+  var a = el.getAttribute("data-bt"), i = parseInt(el.getAttribute("data-i"), 10), q = T.b ? T.b.sorular[T.i] : null, y;
+  if (a === "kapat") return kapat();
+  if (a === "degistir") { T.faz = "kimlik"; T.uyari = ""; return ciz(true); }
+  if (a === "kimlik-tamam") return kimlikTamam();
+  if (a === "kimlik-vazgec") { T.faz = "hazir"; T.kAd = null; T.kSinif = null; return ciz(true); }
+  if (a === "sure" || a === "ses") { y = yer(); y[a] = !y[a]; yaz(K_YER, y); if (a === "ses" && y.ses) bip(660, 0.08); ciz(); var b = ortu.querySelector('[data-bt="' + a + '"]'); if (b) b.focus(); return; }
+  if (a === "basla" || a === "yeniden") { if (!ogrenci()) { T.faz = "kimlik"; return ciz(true); } dinleyen = null; return yeniTest(); }
+  if (a === "cik") { if (T.faz === "geri") return kapat(); T.cikSor = true; duraklat(); ciz(); var ce = ortu.querySelector('[data-bt="cik-hayir"]'); if (ce) ce.focus(); return; }
+  if (a === "cik-evet") return kapat();
+  if (a === "cik-hayir") { T.cikSor = false; surdur(); return ciz(true); }
+  if (a === "ileri") return ileri();
+  if (T.faz !== "soru" || T.cikSor) return;
+  if (a === "sec") return cevapla(i, false);
+  if (a === "dy") return cevapla(el.getAttribute("data-v") === "1", false);
+  if (a === "lamba") {
+    T.bits[i] = !T.bits[i];
+    el.classList.toggle("on", T.bits[i]); el.setAttribute("aria-pressed", String(T.bits[i])); el.querySelector(".bt-bd").textContent = T.bits[i] ? 1 : 0;
+    ortu.querySelector("[data-bt-toplam]").innerHTML = toplamYazi(T.bits); bip(T.bits[i] ? 520 : 300, 0.05); return;
+  }
+  if (a === "bit-tamam") return cevapla(bitToplam(T.bits), false);
+  if (a === "sayi-tamam") {
+    var v = sayiCoz(T.girdi), inp = ortu.querySelector('[data-bt-in="sayi"]');
+    if (v == null) { if (inp) { inp.focus(); inp.setAttribute("aria-invalid", "true"); inp.placeholder = t("a number", "bir sayı"); } return; }
+    return cevapla(v, false);
+  }
+  if (a === "bosluk") { T.sec = T.sec === i ? null : i; ciz(); var bb = ortu.querySelector('[data-bt="bosluk"][data-i="' + i + '"]'); if (bb) bb.focus(); return; }
+  if (a === "bosluk-tamam") { if (T.sec != null) cevapla(T.sec, false); return; }
+  if (a === "es-sol" || a === "es-sag") {
+    var sol = a === "es-sol";
+    if (sol) { if (T.es[i] != null && T.sag == null) { T.es[i] = null; T.sol = i; } else T.sol = T.sol === i ? null : i; }
+    else { var kim = T.es.indexOf(i); if (kim >= 0 && T.sol == null) { T.es[kim] = null; T.sag = i; } else T.sag = T.sag === i ? null : i; }
+    if (T.sol != null && T.sag != null) {
+      var eski = T.es.indexOf(T.sag); if (eski >= 0) T.es[eski] = null;
+      T.es[T.sol] = T.sag; T.sol = null; T.sag = null; bip(520, 0.05);
+    }
+    ciz(); var eb = ortu.querySelector('[data-bt="' + a + '"][data-i="' + i + '"]'); if (eb) eb.focus(); return;
+  }
+  if (a === "es-tamam") { if (T.es.indexOf(null) < 0) cevapla(T.es.slice(), false); return; }
+}
+function tus(e) {
+  e.stopPropagation();
+  if (!T) return;
+  if (e.key === "Escape") { e.preventDefault(); var b = ortu.querySelector(T.cikSor ? '[data-bt="cik-hayir"]' : '[data-bt="cik"],[data-bt="kimlik-vazgec"],[data-bt="kapat"]'); if (b) b.click(); return; }
+  if (e.key === "Enter" && e.target && e.target.getAttribute) {
+    var n = e.target.getAttribute("data-bt-in");
+    if (n === "ad" || n === "sinif") { e.preventDefault(); kimlikTamam(); }
+    else if (n === "sayi") { e.preventDefault(); T.girdi = e.target.value; var k = ortu.querySelector('[data-bt="sayi-tamam"]'); if (k) k.click(); }
+  }
+  if (e.key === "Tab") {  /* odak panonun içinde kalsın */
+    var f = ortu.querySelectorAll("button:not([disabled]),input,[tabindex='0']"); if (!f.length) return;
+    var ilk = f[0], son = f[f.length - 1];
+    if (e.shiftKey && doc.activeElement === ilk) { e.preventDefault(); son.focus(); }
+    else if (!e.shiftKey && doc.activeElement === son) { e.preventDefault(); ilk.focus(); }
+  }
+}
+
+/* ---------- açılış ---------- */
+function kur() {
+  BANKA = bankaOku();
+  doc.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('.bt-kutu [data-bt="ac"]') : null;
+    if (el) ac(parseInt(el.getAttribute("data-bolum"), 10));
+  });
+  doc.addEventListener("visibilitychange", function () { if (doc.hidden) duraklat(); else surdur(); });
+  if (typeof MutationObserver === "function") {
+    new MutationObserver(function () { kartlar(true); if (T) ciz(); }).observe(kok, { attributes: true, attributeFilter: ["lang"] });
+    if (BANKA) new MutationObserver(kartIste).observe(doc.body, { childList: true, subtree: true });
+  }
+  kartlar(false);
+  window.addEventListener("online", gonder);
+  gonder();
+}
+if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", kur); else kur();
+
+window.BolumTesti = {
+  /* dersin kendi "Testi bitir" sonucu (bölüm 0). ad ve sinif dersten gelebilir.
+     Kimlik tamsa hemen kaydeder. Eksikse sonuç askıya alınır ve sınıfı soran küçük pencere açılır; kimlik girilince gönderilir.
+     Dönen değer: "gitti" (kaydedildi; ayar varsa gönderim başladı), "askida" (kimlik bekliyor), false (geçersiz sonuç). */
+  dersSonu: function (r) {
+    try {
+      r = r && typeof r === "object" ? r : {};
+      var ders = dersNo(), kayitli = ogrenci(), o = null, toplam = Math.round(Number(r.toplam)), dogru = Math.round(Number(r.dogru));
+      var ad = r.ad != null ? adDuzelt(r.ad) : "", sinif = r.sinif != null ? sinifDuzelt(r.sinif) : "";
+      if (ad.length < 3) ad = "";
+      if (!ders || !(toplam >= 1 && toplam <= 50) || !(dogru >= 0 && dogru <= toplam)) return false;
+      if (ad && sinif) { o = { ad: ad, sinif: sinif }; if (!kayitli) yaz(K_OGR, o); }
+      else if (kayitli && (!ad || adSade(ad) === adSade(kayitli.ad))) o = kayitli;
+      if (o) { kaydet(o, ders, 0, { puan: Math.max(0, Number(r.puan) || 0), dogru: dogru, toplam: toplam, sure_ms: Number(r.sure_ms) || 0, cevaplar: r.cevaplar }); return "gitti"; }
+      if (!ayar()) return false;                         /* gönderim kapalıyken sormaya gerek yok */
+      askiyaAl(ders, r, ad);
+      sinifSor(ad);
+      return "askida";
+    } catch (e) { return false; }
+  },
+  /* "Yeni sınıf": kimliği siler. Gönderilmeyi bekleyen sonuçlar silinmez. */
+  sifirla: function () {
+    try { localStorage.removeItem(K_OGR); } catch (e) {}
+    var y = yer(); if (y.askida) { delete y.askida; yaz(K_YER, y); }
+    if (T) kapat(); else kartlar(true);
+  },
+  ogrenci: function () { return ogrenci(); },
+  bekleyen: function () { return kuyruk().length; },
+  askida: function () { var a = yer().askida; return Array.isArray(a) ? a.length : 0; },
+  gonder: gonder,
+  surum: 1
+};
+})();
+</script></head>
+<body>
+<header class="top">
+  <div class="brand" id="brand"></div>
+  <span class="sp"></span>
+  <span class="timer" id="tm" aria-label="timer">00:00 / 40:00</span>
+  <button class="btn go" id="startb" data-act="start"></button>
+  <button class="btn yeni-sinif" id="newb" data-act="reset"></button>
+  <div class="lang" role="group" aria-label="Language">
+    <button class="btn" data-act="lang" data-l="en" id="len">EN</button>
+    <button class="btn" data-act="lang" data-l="tr" id="ltr">TR</button>
+  </div>
+</header>
+<nav class="route" id="route" aria-label="Bölümler"></nav>
+<main>
+  <div id="intro"></div>
+  <section id="m1"></section>
+  <section id="m2"></section>
+  <section id="m3"></section>
+  <section id="m4"></section>
+  <section id="m5"></section>
+  <section id="m6"></section>
+  <section id="m7"></section>
+  <footer id="notes"></footer>
+</main>
+<noscript><p style="padding:16px">This lesson needs JavaScript. Bu ders için JavaScript gerekir.</p></noscript>
+<script>
+(function(){
+"use strict";
+var KEY = "yapay-zeka-ders-08-v1", NS = 7;
+var Z = "000000000000000000000000000000000000";
+
+function fresh(){ return {lang:"tr", start:null,
+  n1:{pred:null, rule:null, tried:{}},
+  n2:{ex:[], cur:Z, test:Z, res:null, judged:false, yes:0, no:0},
+  n3:{pred:null, ran:false, add:[]},
+  n4:{word:null, rd:0, pk:{}, cur:[], sents:[], extra:[]},
+  n5:{at:{}, miss:0},
+  n6:{a:{}},
+  vc:{i:0, miss:0}, quiz:{}, quizSent:false, sentAt:null, name:"", cls:""}; }
+var S = fresh();
+try { var sv = JSON.parse(localStorage.getItem(KEY) || "{}"); for (var k in sv) if (k in S) { if (S[k] && typeof S[k] === "object" && !Array.isArray(S[k]) && sv[k] && typeof sv[k] === "object" && !Array.isArray(sv[k])) { for (var j in sv[k]) S[k][j] = sv[k][j]; } else S[k] = sv[k]; } } catch (e) {}
+if (S.lang !== "en") S.lang = "tr";
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+var T = {fb:{}, sel5:null, startMsg:false, qfb:"", copied:false, draw:null, ekOut:[], open:{}};
+
+function $(id){ return document.getElementById(id); }
+/* ---------- Bölüm sonu testi (ortak/bolum-testi.js): yer tutucu ve kancalar. Motor yoksa hiçbir şey olmaz. ---------- */
+var BTK = {};
+/* Yer tutucu düğümü bir kez üretilir ve her yeniden çizimde aynı düğüm geri takılır; motorun doldurduğu kart kaybolmaz. */
+function btKoy(sec, n){ if (!sec) return; var k = BTK[n]; if (!k) { k = document.createElement("div"); k.className = "bt-kutu"; k.setAttribute("data-bolum", n); BTK[n] = k; } sec.appendChild(k); }
+function btSon(){ try { if (!window.BolumTesti) return; var c = [], d = 0; QUIZ.forEach(function(x, j){ var s = S.quiz[j], ok = s != null && s == x.a; if (ok) d++; c.push({id:"08-0-" + (j + 1), secilen:s == null ? null : +s, dogru:ok}); }); window.BolumTesti.dersSonu({puan:d * 100, dogru:d, toplam:QUIZ.length, cevaplar:c, ad:S.name, sinif:S.cls}); } catch (e) {} }
+function btSifir(){ try { if (window.BolumTesti) window.BolumTesti.sifirla(); } catch (e) {} }
+
+function t(en, tr){ return S.lang === "tr" ? tr : en; }
+function L(x){ return x[S.lang === "tr" ? 1 : 0]; }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+/* Türkçe kelime önce, İngilizcesi parantezde; ek Türkçe kelimeye gelir (trShown) */
+function term(en, tr, trShown){ return S.lang === "tr" ? '<b class="term">' + (trShown || tr) + '</b> <span class="gl" lang="en">(' + en + ')</span>' : '<b class="term">' + en + '</b>'; }
+function pad(n){ return (n < 10 ? "0" : "") + n; }
+function mmss(s){ s = Math.max(0, Math.floor(s)); return pad(Math.floor(s / 60)) + ":" + pad(s % 60); }
+function elapsed(){ if (!S.start) return 0; return ((S.quizSent && S.sentAt ? S.sentAt : Date.now()) - S.start) / 1000; }
+function when(ms0){ var d = new Date(ms0); return pad(d.getDate()) + "." + pad(d.getMonth() + 1) + "." + d.getFullYear() + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()); }
+var IC = {ok:'<path d="M4 12.5l5 5L20 6.5"/>', x:'<path d="M5 5l14 14M19 5L5 19"/>', copy:'<rect x="8" y="8" width="12" height="12"/><path d="M16 8V4H4v12h4"/>'};
+function ico(n, sz){ sz = sz || 18; return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + '</svg>'; }
+function box(kind, label, html, id){ var c = {job:"ye", guess:"bl", res:"gr", note:""}[kind]; return '<div class="bx ' + kind + '"' + (id ? ' id="' + id + '"' : '') + '><span class="tape ' + c + '">' + label + '</span>' + html + '</div>'; }
+function job(n, html){ return box("job", t("Our task", "Görevimiz") + (n ? " · " + t("Task ", "Görev ") + n : ""), '<p>' + html + '</p>'); }
+function fb(key){ var f = T.fb[key]; return '<p class="fb ' + (f ? f.k : "") + '" id="fb' + key + '" aria-live="polite">' + (f ? f.h : "") + '</p>'; }
+function setFb(key, k, h){ T.fb[key] = {k:k, h:h}; }
+function near(id){ var el = $(id); if (el && el.scrollIntoView) el.scrollIntoView({block:"nearest"}); }
+function head(n, title){ return '<div class="sh"><span class="tape' + (isDone(n) ? " dn" : "") + '">' + t("Part ", "Bölüm ") + n + (isDone(n) ? " · " + t("done", "tamam") : "") + '</span><span class="small">' + MIN[n] + ' ' + t("min", "dk") + '</span></div><h2>' + title + '</h2>'; }
+var MIN = [0, 5, 8, 7, 9, 4, 3, 4];
+var NAMES = [null, ["Rule or example?", "Kural mı?"], ["We teach it", "Öğretiyoruz"], ["Bad data", "Kötü veri"], ["The next word", "Sıradaki kelime"], ["Where is it?", "Nerede var?"], ["Smart use", "Kullanım"], ["Quiz", "Test"]];
+
+/* ---------- çizimler: 6 × 6 kare, 36 karakterlik dize ---------- */
+function P(s){ return s.split("/").map(function(r){ var o = ""; for (var i = 0; i < 6; i++) o += r.charAt(i) === "#" ? "1" : "0"; return o; }).join(""); }
+function dist(a, b){ var n = 0; for (var i = 0; i < 36; i++) if (a.charAt(i) !== b.charAt(i)) n++; return n; }
+function cnt(b){ var n = 0; for (var i = 0; i < 36; i++) if (b.charAt(i) === "1") n++; return n; }
+/* En yakın komşu: en az kare farkı olan örneğin etiketi. Başka etiketli bir örnek aynı uzaklıktaysa kararsız. */
+function nn(b, train){ var best = null; train.forEach(function(e, i){ var d = dist(b, e.b); if (!best || d < best.d) best = {d:d, i:i, l:e.l, tie:false}; else if (d === best.d && e.l !== best.l) best.tie = true; }); return best; }
+function thumb(b, px, diff){ px = px || 9; var w = px * 6, h = '<svg class="th" width="' + (w + 4) + '" height="' + (w + 4) + '" viewBox="0 0 ' + w + ' ' + w + '" aria-hidden="true">'; for (var i = 0; i < 36; i++) { var x = (i % 6) * px, y = Math.floor(i / 6) * px, on = b.charAt(i) === "1", df = diff && diff.charAt(i) !== b.charAt(i); h += '<rect x="' + (x + .5) + '" y="' + (y + .5) + '" width="' + (px - 1) + '" height="' + (px - 1) + '" fill="' + (on ? "#f7c81e" : "#fffdf7") + '"' + (df ? ' stroke="#d3273e" stroke-width="2"' : '') + '/>'; } return h + '</svg>'; }
+function grid(g, b, dis){ var h = '<div class="pg" data-g="' + g + '" role="group" aria-label="' + t("Drawing grid", "Çizim ızgarası") + '">'; for (var i = 0; i < 36; i++) h += '<button type="button" class="px' + (b.charAt(i) === "1" ? " on" : "") + '" id="px-' + g + '-' + i + '" data-i="' + i + '" aria-pressed="' + (b.charAt(i) === "1") + '" aria-label="' + t("row ", "satır ") + (Math.floor(i / 6) + 1) + ", " + t("column ", "sütun ") + (i % 6 + 1) + '"' + (dis ? " disabled" : "") + '></button>'; return h + '</div>'; }
+
+/* ================= ilerleme ================= */
+function exN(l){ return S.n2.ex.filter(function(e){ return e.l === l; }).length; }
+function isDone(n){
+  if (n === 1) return S.n1.pred != null && RULES.every(function(r){ return S.n1.tried[r.id]; });
+  if (n === 2) return S.n2.yes + S.n2.no >= 3;
+  if (n === 3) return S.n3.ran && score3() === TE3.length;
+  if (n === 4) return S.n4.rd >= RD.length && S.n4.sents.length >= 3;
+  if (n === 5) return CARDS.every(function(_, i){ return S.n5.at[i]; });
+  if (n === 6) return SC.every(function(x, i){ return S.n6.a[i] === x.a; });
+  return S.vc.i >= VC.length && S.quizSent;
+}
+function doneCount(){ var c = 0; for (var i = 1; i <= NS; i++) if (isDone(i)) c++; return c; }
+
+/* ================= üst çubuk ve giriş ================= */
+function rTop(){
+  document.documentElement.lang = S.lang;
+  document.title = t("Understanding AI · Lesson 08", "Yapay Zekâyı Anlamak · Ders 08");
+  $("brand").innerHTML = t("Understanding AI", "Yapay Zekâyı Anlamak") + ' <i>· ' + t("Lesson 08", "Ders 08") + '</i>';
+  var sb = $("startb"); sb.textContent = S.start ? t("Lesson running", "Ders sürüyor") : t("Start the lesson", "Derse başla"); sb.disabled = !!S.start;
+  $("newb").textContent = t("New class", "Yeni sınıf");
+  $("len").setAttribute("aria-pressed", S.lang === "en"); $("ltr").setAttribute("aria-pressed", S.lang === "tr");
+  var h = ""; for (var i = 1; i <= NS; i++) h += '<button class="pt' + (isDone(i) ? " dn" : "") + '" data-act="go" data-n="' + i + '" aria-label="' + t("Part ", "Bölüm ") + i + ": " + L(NAMES[i]) + (isDone(i) ? t(", done", ", tamam") : "") + '"><b>' + i + '</b><span class="nm">' + L(NAMES[i]) + '</span></button>';
+  $("route").innerHTML = h; $("route").setAttribute("aria-label", t("Parts", "Bölümler"));
+  var pg = $("prog"); if (pg) pg.textContent = t("Parts done: ", "Biten bölüm: ") + doneCount() + " / " + NS;
+  tick();
+}
+function tick(){ var e = elapsed(), el = $("tm"); el.textContent = mmss(e) + " / 40:00"; el.className = "timer" + (e > 2400 ? " late" : ""); }
+function heroArt(){
+  var one = P("..#.../.##.../..#.../..#.../..#.../.###.."), zero = P(".####./#....#/#....#/#....#/#....#/.####."), h = '<svg class="hero" viewBox="0 0 330 210" role="img" aria-label="' + t("Two pixel drawings with labels: 1 and 0", "Etiketli iki piksel çizim: 1 ve 0") + '"><rect x="6" y="8" width="318" height="194" fill="#fffdf7" stroke="#1b1a22" stroke-width="3"/>';
+  [[one, 26, "1", "#2146d8"], [zero, 178, "0", "#d3273e"]].forEach(function(a){
+    h += '<rect x="' + (a[1] - 4) + '" y="28" width="134" height="134" fill="#1b1a22"/>';
+    for (var i = 0; i < 36; i++) h += '<rect x="' + (a[1] + (i % 6) * 21) + '" y="' + (32 + Math.floor(i / 6) * 21) + '" width="19" height="19" fill="' + (a[0].charAt(i) === "1" ? "#f7c81e" : "#fffdf7") + '"/>';
+    h += '<g transform="rotate(-4 ' + (a[1] + 60) + ' 178)"><rect x="' + (a[1] + 18) + '" y="164" width="88" height="28" fill="' + a[3] + '"/><text x="' + (a[1] + 62) + '" y="184" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700" font-size="18" fill="#fff">' + t("label ", "etiket ") + a[2] + '</text></g>';
+  });
+  return h + '</svg>';
+}
+function rIntro(){
+  $("intro").innerHTML = '<div class="intro"><div><span class="tape ye">' + t("Prep · Lesson 08 · 40 minutes", "Hazırlık · Ders 08 · 40 dakika") + '</span>' +
+    '<h1>' + t("How do we teach a program what a 1 looks like, without writing rules?", "Kural yazmadan bir programa 1'in neye benzediğini nasıl öğretiriz?") + '</h1>' +
+    '<p class="lead">' + t("Artificial intelligence (AI) is not magic. It finds patterns in examples and makes a guess. Sometimes the guess is very good. Sometimes it is wrong. Today we build two tiny models ourselves and watch them guess.", "Yapay zekâ sihir değil. Örneklerden kalıp bulur ve tahmin yapar. Bu tahmin bazen çok iyidir, bazen de yanlıştır. Bugün iki küçük modeli kendimiz kuruyoruz ve nasıl tahmin ettiklerini izliyoruz.") + '</p>' +
+    '<p><b>' + t("Together we will discover:", "Birlikte keşfedeceğiz:") + '</b></p><ul>' +
+    '<li>' + t("the difference between a program with rules and a program that learns from examples,", "kurallı bir program ile örneklerden öğrenen bir program arasındaki farkı,") + '</li>' +
+    '<li>' + t("how we train a model with our own drawings,", "bir modeli kendi çizimlerimizle nasıl eğittiğimizi,") + '</li>' +
+    '<li>' + t("why a model is only as good as its data,", "bir modelin neden ancak verisi kadar iyi olduğunu,") + '</li>' +
+    '<li>' + t("how a chatbot writes by guessing the next word, and why it can be wrong.", "bir sohbet robotunun sıradaki kelimeyi tahmin ederek nasıl yazdığını ve neden yanılabildiğini.") + '</li></ul>' +
+    '<p class="prog" id="prog"></p></div>' + heroArt() + '</div>';
+}
+
+/* ================= BÖLÜM 1: kural mı, örnek mi? ================= */
+var D1 = [
+  [1, P("..#.../..#.../..#.../..#.../..#.../..#...")],
+  [1, P("...#../...#../...#../...#../...#../...#..")],
+  [1, P("....#./....#./...#../...#../..#.../..#...")],
+  [1, P("...#../..##../...#../...#../...#../...#..")],
+  [1, P("..#.../.##.../..#.../..#.../..#.../.###..")],
+  [0, P("#####./..#.../..#.../..#.../..#.../..#...")],
+  [0, P(".#..../.#..../.#..../.#..../.#..../.####.")],
+  [0, P(".....#/....#./...#../..#.../.#..../#.....")],
+  [0, P("....../....../######/....../....../......")]
+];
+function colFull(b, c){ for (var r = 0; r < 6; r++) if (b.charAt(r * 6 + c) !== "1") return false; return true; }
+function anyCol(b){ for (var c = 0; c < 6; c++) if (colFull(b, c)) return true; return false; }
+function c68(b){ var n = cnt(b); return n >= 6 && n <= 8; }
+var RULES = [
+  {id:"A", n:["Column 3 is full from top to bottom.", "3. sütun baştan sona dolu."], f:function(b){ return colFull(b, 2); }},
+  {id:"B", n:["Any one column is full from top to bottom.", "Herhangi bir sütun baştan sona dolu."], f:anyCol},
+  {id:"C", n:["The drawing has 6, 7 or 8 filled squares.", "Çizimde 6, 7 ya da 8 dolu kare var."], f:c68},
+  {id:"D", n:["Rule B and rule C together.", "B kuralı ve C kuralı birlikte."], f:function(b){ return anyCol(b) && c68(b); }}
+];
+function ruleScore(r){ return D1.filter(function(d){ return r.f(d[1]) === !!d[0]; }).length; }
+function r1(){
+  var n = S.n1, h = head(1, t("Is this a 1? Let's try to write a rule", "Bu bir 1 mi? Kural yazmayı deniyoruz"));
+  h += '<p class="lead">' + t("A calculator works with rules. 2 + 3 is always 5. A programmer writes the rule and the computer follows it. Can we also write a rule for reading a handwritten 1?", "Hesap makinesi kurallarla çalışır. 2 + 3 her zaman 5 eder. Kuralı programcı yazar, bilgisayar uygular. Peki el yazısı bir 1'i okumak için de kural yazabilir miyiz?") + '</p>';
+  h += '<p>' + t("Here are nine small drawings. We can see at once that five of them are a 1 and four are not.", "Aşağıda dokuz küçük çizim var. Beşinin 1 olduğunu, dördünün olmadığını bir bakışta görüyoruz.") + '</p>';
+  var r = RULES.filter(function(x){ return x.id === n.rule; })[0];
+  h += '<div class="cards" id="d1">';
+  D1.forEach(function(d, i){
+    var say = r ? r.f(d[1]) : null, ok = r ? say === !!d[0] : null;
+    h += '<div class="cd' + (r ? (ok ? " good" : " bad") : "") + '" id="d1-' + i + '">' + thumb(d[1], 13) + '<span>' + (d[0] ? t("This is a 1", "Bu bir 1") : t("Not a 1", "1 değil")) + '</span>' +
+      (r ? '<span class="v ' + (ok ? "good" : "bad") + '">' + ico(ok ? "ok" : "x", 15) + t("Rule: ", "Kural: ") + (say ? "1" : t("not 1", "1 değil")) + '</span>' : '') + '</div>';
+  });
+  h += '</div>';
+  h += box("guess", t("What do you think?", "Ne olacak sence?"), '<p>' + t("Below there are four rules. Will one of them sort all nine drawings correctly?", "Aşağıda dört kural var. İçlerinden biri dokuz çizimin hepsini doğru ayırır mı?") + '</p><div class="row">' +
+    '<button class="btn" data-act="p1" data-v="1" aria-pressed="' + (n.pred === 1) + '">' + t("Yes, one of them will", "Evet, biri ayırır") + '</button>' +
+    '<button class="btn" data-act="p1" data-v="0" aria-pressed="' + (n.pred === 0) + '">' + t("No, none of them", "Hayır, hiçbiri") + '</button></div>');
+  h += job(0, t("We try the four rules one by one. For each rule we look at which drawings it gets wrong.", "Dört kuralı tek tek deniyoruz. Her kuralda hangi çizimlerde yanıldığına bakıyoruz."));
+  h += '<div class="rules">';
+  RULES.forEach(function(x){ h += '<button class="btn" data-act="rule" data-id="' + x.id + '" aria-pressed="' + (n.rule === x.id) + '"><b>' + x.id + '</b><span>' + t("“It is a 1 if: ", "“Şu olursa 1'dir: ") + L(x.n) + '”</span>' + (n.tried[x.id] ? '<span class="small" style="margin-left:auto">' + ruleScore(x) + ' / ' + D1.length + '</span>' : '') + '</button>'; });
+  h += '</div>' + fb(1);
+  if (isDone(1)) {
+    var best = Math.max.apply(null, RULES.map(ruleScore));
+    h += box("res", t("What we saw", "Ne gördük?"), '<p>' + t("No rule was right for all nine drawings. The best one got " + best + " of " + D1.length + ". Every new way of drawing a 1 needs a new rule, and the rules never end.", "Hiçbir kural dokuz çizimin hepsinde doğru çıkmadı. En iyisi " + D1.length + " çizimin " + best + " tanesini bildi. 1'i her yeni çizme biçimi yeni bir kural istiyor ve kuralların sonu gelmiyor.") + '</p><p>' +
+      t("There is another way. We do not write rules. We show the program many examples, and it finds the pattern itself. This is called ", "Başka bir yol var. Kural yazmayız. Programa çok sayıda örnek gösteririz, kalıbı kendisi bulur. Buna ") + term("machine learning", "makine öğrenmesi") + t(". Most of the programs we call ", " denir. Bugün ") + term("artificial intelligence", "yapay zekâ") + t(" today work this way.", " dediğimiz programların çoğu böyle çalışır.") + '</p>', "res1");
+  }
+  $("m1").innerHTML = h; btKoy($("m1"), 1);
+}
+
+/* ================= BÖLÜM 2: makineye öğretiyoruz ================= */
+function res2HTML(){
+  var n = S.n2, r = n.res; if (!r) return '';
+  var h = '<div class="res2 pop" id="res2box"><div class="pair"><figure>' + thumb(r.b, 11, r.eb) + '<figcaption>' + t("our drawing", "bizim çizim") + '</figcaption></figure><figure>' + thumb(r.eb, 11, r.b) + '<figcaption>' + t("closest example", "en çok benzeyen örnek") + '</figcaption></figure></div><div>';
+  h += '<p>' + t("The closest example is different in <b>" + r.d + "</b> " + (r.d === 1 ? "square" : "squares") + " (red frames). Its label is <b>" + r.l + "</b>.", "En çok benzeyen örnekle arada yalnız <b>" + r.d + "</b> kare fark var (kırmızı çerçeveli kareler). Bu örneğin etiketi <b>" + r.l + "</b>.") + '</p>';
+  h += r.tie ? '<p class="big" id="guess2">' + t("The model cannot decide.", "Model kararsız.") + '</p><p class="small">' + t("An example with the other label is just as close.", "Öbür etiketten bir örnek de aynı uzaklıkta.") + '</p>' : '<p class="big" id="guess2">' + t("The model's guess: ", "Modelin tahmini: ") + r.l + '</p>';
+  if (!n.judged) h += '<p>' + t("Was the guess right?", "Tahmin doğru muydu?") + '</p><div class="row"><button class="btn" data-act="judge2" data-v="1">' + t("Yes", "Evet") + '</button><button class="btn" data-act="judge2" data-v="0">' + t("No", "Hayır") + '</button></div>';
+  return h + '</div></div>';
+}
+function r2(){
+  var n = S.n2, a = exN("1"), b = exN("0"), ready = a >= 4 && b >= 4, h = head(2, t("We teach the machine with our own drawings", "Makineye kendi çizimlerimizle öğretiyoruz"));
+  h += '<p class="lead">' + t("We write no rules now. We show examples, and on each example we write what it is. This name is the ", "Artık kural yazmıyoruz. Örnek gösteriyoruz ve her örneğin üstüne ne olduğunu yazıyoruz. Bu ada ") + term("label", "etiket") + t(". All the examples with labels together are the ", " diyoruz. Etiketli örneklerin hepsine birden ") + term("data", "veri") + t(". The program that finds the pattern is called a ", " denir. Kalıbı bulan programa ") + '<b class="term">model</b>' + t(", and showing it examples is called ", ", ona örnek gösterme işine de ") + term("training", "eğitim") + t(".", " denir.") + '</p>';
+  h += job(1, t("We draw a 1 on the grid and save it with the label 1. We draw a 0 and save it with the label 0. We need at least four of each. Let's draw each one a little differently.", "Izgaraya bir 1 çizip “1” etiketiyle kaydediyoruz. Bir 0 çizip “0” etiketiyle kaydediyoruz. Her birinden en az dört örnek gerekiyor. Her seferinde biraz farklı çizelim."));
+  h += '<div class="draw"><div>' + grid("cur", n.cur) + '</div><div><div class="row"><button class="btn go" data-act="save2" data-l="1"' + (a >= 6 ? " disabled" : "") + '>' + t("Save as 1", "1 olarak kaydet") + '</button><button class="btn go" data-act="save2" data-l="0"' + (b >= 6 ? " disabled" : "") + '>' + t("Save as 0", "0 olarak kaydet") + '</button><button class="btn" data-act="clr2" data-g="cur">' + t("Clear", "Temizle") + '</button></div><p class="small">' + t("We tap a square or slide a finger over the squares.", "Bir kareye dokunuyoruz ya da parmağımızı karelerin üstünde kaydırıyoruz.") + '</p></div></div>' + fb("2a");
+  ["1", "0"].forEach(function(l){
+    var list = n.ex.filter(function(e){ return e.l === l; });
+    h += '<div class="lab">' + t("Label ", "Etiket ") + l + ' · ' + list.length + ' ' + t(list.length === 1 ? "example" : "examples", "örnek") + '</div><div class="shelf" id="shelf' + l + '">';
+    list.forEach(function(e){ h += thumb(e.b, 8); });
+    for (var i = list.length; i < 4; i++) h += '<span class="emp"></span>';
+    if (list.length) h += '<button class="btn" data-act="undo2" data-l="' + l + '">' + t("Delete the last " + l, "Son " + l + " örneğini sil") + '</button>';
+    h += '</div>';
+  });
+  h += job(2, t("Now we draw a new 1 or 0 and ask the model. We do this at least three times and count how often it is right.", "Şimdi yeni bir 1 ya da 0 çizip modele soruyoruz. Bunu en az üç kez yapıyoruz ve kaç kez doğru bildiğini sayıyoruz."));
+  h += '<div class="draw"><div>' + grid("test", n.test, !ready) + '</div><div><div class="row"><button class="btn go" data-act="guess2"' + (ready ? "" : " disabled") + '>' + t("Ask the model", "Modele sor") + '</button><button class="btn" data-act="clr2" data-g="test"' + (ready ? "" : " disabled") + '>' + t("Clear", "Temizle") + '</button></div>' +
+    (ready ? '' : '<p class="lockl" id="lock2">' + t("First we need four examples of 1 and four examples of 0.", "Önce dört tane 1, dört tane 0 örneği gerekiyor.") + '</p>') +
+    '<p id="tally2"><b>' + t("Right: ", "Doğru: ") + n.yes + ' · ' + t("Wrong: ", "Yanlış: ") + n.no + '</b></p></div></div>' + fb("2b") + '<div id="res2">' + res2HTML() + '</div>';
+  if (isDone(2)) h += box("res", t("What did the model really do?", "Model aslında ne yaptı?"), '<p>' + t("The model did not understand our drawing. It compared the squares one by one, found the example that was the most similar, and said that example's label. This method is called ", "Model çizimimizi anlamadı. Kareleri tek tek karşılaştırdı, en çok benzeyen örneği buldu ve o örneğin etiketini söyledi. Bu yönteme ") + term("nearest neighbour", "en yakın komşu") + t(".", " denir.") + '</p><p>' + t("Real models use much bigger pictures, many more examples and other methods. The idea is the same: a pattern from examples, then a guess from the pattern. The model worked inside this browser. Our drawings were not sent anywhere.", "Gerçek modeller çok daha büyük resimlerle, çok daha fazla örnekle ve başka yöntemlerle çalışır. Fikir aynıdır: örneklerden kalıp, kalıptan tahmin. Model bu tarayıcının içinde çalıştı. Çizimlerimiz hiçbir yere gitmedi.") + '</p>', "res2done");
+  $("m2").innerHTML = h; btKoy($("m2"), 2);
+}
+function setCell(g, i, v){
+  var key = g === "cur" ? "cur" : "test", s = S.n2[key], c = v ? "1" : "0";
+  if (s.charAt(i) === c) return;
+  S.n2[key] = s.slice(0, i) + c + s.slice(i + 1);
+  var el = $("px-" + g + "-" + i); if (el) { el.classList.toggle("on", v); el.setAttribute("aria-pressed", String(v)); }
+  if (g === "test" && S.n2.res) { S.n2.res = null; S.n2.judged = false; var r = $("res2"); if (r) r.innerHTML = ""; }
+}
+
+/* ================= BÖLÜM 3: veri kötüyse ================= */
+var TR3 = [
+  {l:"1", b:P("..#.../..#.../..#.../..#.../..#.../..#...")}, {l:"1", b:P("...#../...#../...#../...#../...#../...#..")},
+  {l:"1", b:P("..#.../.##.../..#.../..#.../..#.../..#...")}, {l:"1", b:P("...#../...#../...#../...#../...#../..###.")},
+  {l:"0", b:P("######/#....#/#....#/#....#/#....#/######")}, {l:"0", b:P(".####./#....#/#....#/#....#/#....#/.####.")},
+  {l:"0", b:P("#####./#...#./#...#./#...#./#...#./#####.")}, {l:"0", b:P(".#####/.#...#/.#...#/.#...#/.#...#/.#####")}];
+var TE3 = [
+  {l:"1", b:P("..#.../..#.../..#.../..#.../..#.../.###..")}, {l:"0", b:P(".####./#....#/#....#/#....#/#....#/######")},
+  {l:"0", b:P("....../..##../.#..#./.#..#./..##../......")}, {l:"0", b:P("..##../.#..#./.#..#./.#..#./.#..#./..##..")},
+  {l:"0", b:P("....../....../...###/...#.#/...###/......")}, {l:"1", b:P("....#./....#./...#../...#../..#.../..#...")}];
+var EX3 = [
+  {l:"0", b:P("....../.###../.#.#../.#.#../.###../......"), n:["a small 0", "küçük bir 0"], nw:true},
+  {l:"0", b:P("######/#....#/#....#/#....#/#....#/.####."), n:["one more big 0", "bir büyük 0 daha"], nw:false},
+  {l:"0", b:P(".###../.#.#../.#.#../.#.#../.#.#../.###.."), n:["a thin 0", "ince bir 0"], nw:true},
+  {l:"1", b:P("...#../...#../...#../...#../...#../......"), n:["one more straight 1", "bir düz 1 daha"], nw:false},
+  {l:"0", b:P("....../....../..####/..#..#/..####/......"), n:["a 0 in the corner", "köşede bir 0"], nw:true}];
+function train3(){ return TR3.concat(EX3.filter(function(_, i){ return S.n3.add.indexOf(i) >= 0; })); }
+function run3(){ var tr = train3(); return TE3.map(function(x){ var r = nn(x.b, tr); return {r:r, ok:!r.tie && r.l === x.l, e:tr[r.i]}; }); }
+function score3(){ return run3().filter(function(x){ return x.ok; }).length; }
+function r3(){
+  var n = S.n3, h = head(3, t("One model, six new drawings: how many will it get right?", "Bir model, altı yeni çizim: kaçını doğru bilir?"));
+  h += '<p class="lead">' + t("Another class trained a model with the same method. Its data is below. At the start it has four examples of 1 and four examples of 0. Let's look at them carefully.", "Başka bir sınıf aynı yöntemle bir model eğitmiş. Modelin verisi aşağıda. Başlangıçta dört tane 1, dört tane 0 örneği var. Örneklere dikkatle bakalım.") + '</p>';
+  var tr = train3();
+  ["1", "0"].forEach(function(l){ h += '<div class="lab">' + t("Label ", "Etiket ") + l + '</div><div class="shelf" id="tr3-' + l + '">'; tr.forEach(function(e){ if (e.l === l) h += thumb(e.b, 8); }); h += '</div>'; });
+  h += '<p>' + t("Now six new drawings come from other students. The model has never seen them.", "Şimdi başka öğrencilerden altı yeni çizim geliyor. Model bunları daha önce hiç görmedi.") + '</p>';
+  var res = n.ran ? run3() : null, sc = res ? res.filter(function(x){ return x.ok; }).length : 0;
+  h += '<div class="cards" id="te3">';
+  TE3.forEach(function(x, i){ var q = res ? res[i] : null; h += '<div class="cd' + (q ? (q.ok ? " good" : " bad") : "") + '" id="te3-' + i + '">' + thumb(x.b, 13) + '<span>' + t("This is a ", "Bu bir ") + x.l + '</span>' + (q ? '<span class="v ' + (q.ok ? "good" : "bad") + '">' + ico(q.ok ? "ok" : "x", 15) + 'Model: ' + q.r.l + '</span><span class="nn">' + thumb(q.e.b, 4) + t("closest", "en benzer") + '</span>' : '') + '</div>'; });
+  h += '</div>';
+  h += box("guess", t("What do you think?", "Ne olacak sence?"), '<p>' + t("How many of the six drawings will the model get right?", "Model altı çizimin kaçını doğru bilir?") + '</p><div class="row">' +
+    [["All six", "Altısını da"], ["About half", "Yaklaşık yarısını"], ["None", "Hiçbirini"]].map(function(o, i){ return '<button class="btn" data-act="p3" data-v="' + i + '" aria-pressed="' + (n.pred === i) + '"' + (n.ran ? " disabled" : "") + '>' + L(o) + '</button>'; }).join("") + '</div>');
+  h += '<div class="row"><button class="btn go" data-act="run3"' + (n.ran ? " disabled" : "") + '>' + t("Test the model", "Modeli dene") + '</button>' + (n.ran ? '<b class="big" id="sc3">' + t("Right: ", "Doğru: ") + sc + ' / ' + TE3.length + '</b>' : '') + '</div>' + fb("3a");
+  if (n.ran) {
+    h += box("res", t("Why was it wrong?", "Neden yanıldı?"), '<p>' + t("In the first test the model called every small or thin 0 a 1. Let's look at its data again: all the 0 examples are very big. The model has never seen a small 0. For a small 0, the closest example was a thin 1.", "İlk denemede model küçük ve ince 0'ların hepsine 1 dedi. Verisine yeniden bakalım: bütün 0 örnekleri kocaman. Model hiç küçük 0 görmedi. Küçük bir 0'a en çok benzeyen örnek ince bir 1 oldu.") + '</p>', "why3");
+    h += job(0, t("We do not touch the program. We only change the data. We add examples to the training data and watch the score. Which examples help?", "Programa dokunmuyoruz. Yalnız veriyi değiştiriyoruz. Eğitim verisine örnek ekliyoruz ve sonuca bakıyoruz. Hangi örnekler işe yarıyor?"));
+    h += '<div class="cards" id="ex3">';
+    EX3.forEach(function(e, i){ var on = n.add.indexOf(i) >= 0; h += '<button class="cd" data-act="add3" data-i="' + i + '" aria-pressed="' + on + '">' + thumb(e.b, 11) + '<span>' + L(e.n) + '</span><span class="small">' + (on ? t("in the data · tap to remove", "veride · çıkarmak için dokun") : t("tap to add", "eklemek için dokun")) + '</span></button>'; });
+    h += '</div>' + fb("3b");
+    if (isDone(3)) h += box("res", t("The program is the same. The data changed.", "Program aynı. Değişen veri."), '<p>' + t("We did not change one line of the program. We added different kinds of 0, and now the model gets all six right. One more big 0 did not help: it was the same kind again.", "Programın tek satırını değiştirmedik. Veriye farklı türden 0'lar ekledik, model altı çizimin altısını da bildi. Bir büyük 0 daha eklemek işe yaramadı: o yine aynı türdendi.") + '</p><p>' + t("When the data has only one kind of example, the model is wrong about the other kinds. This is called ", "Veride tek tür örnek varsa model öbür türlerde yanılır. Buna ") + term("bias", "önyargı") + t(". It happens in real life too. A face recognition model trained mostly with one kind of face makes more mistakes with other faces. A model trained only with daytime photos has trouble at night. A model's mistake is very often the data's mistake.", " denir. Gerçek hayatta da olur. Çoğunlukla tek tür yüzle eğitilen bir yüz tanıma modeli öbür yüzlerde daha çok yanılır. Yalnız gündüz fotoğraflarıyla eğitilen bir model gece zorlanır. Modelin hatası çoğu zaman verinin hatasıdır.") + '</p>', "res3");
+  }
+  $("m3").innerHTML = h; btKoy($("m3"), 3);
+}
+
+/* ================= BÖLÜM 4: sıradaki kelime ================= */
+var CORP = {
+  tr:["Güneş bir yıldızdır.", "Dünya bir gezegendir.", "Ay bir uydudur.", "Dünya Güneş'in etrafında döner.", "Ay Dünya'nın etrafında döner.", "Mars bir gezegendir.", "Güneş çok sıcaktır.", "Mars çok soğuktur."],
+  en:["The sun is a star.", "The earth is a planet.", "The moon is a satellite.", "The earth turns once every day.", "The moon turns once every month.", "Mars is a planet.", "The sun burns very hot.", "Mars stays very cold."]
+};
+function toks(s, lang){ return s.replace(/[.,!?;:"“”()]/g, " ").trim().split(/\s+/).filter(Boolean).map(function(w){ return lang === "tr" ? w.toLocaleLowerCase("tr") : w.toLowerCase(); }); }
+/* Kelime çifti sayımı: her kelimeden sonra hangi kelime kaç kez gelmiş. "^" cümle başı, "." cümle sonu. */
+function build(list, lang){ var m = {}; list.forEach(function(s){ var w = ["^"].concat(Array.isArray(s) ? s : toks(s, lang), ["."]); for (var i = 0; i < w.length - 1; i++) { var a = w[i], b = w[i + 1]; if (!Object.prototype.hasOwnProperty.call(m, a)) m[a] = []; var f = m[a].filter(function(x){ return x[0] === b; })[0]; if (f) f[1]++; else m[a].push([b, 1]); } }); return m; }
+function mdl(){ return build(CORP[S.lang], S.lang); }
+function fol(m, w){ return Object.prototype.hasOwnProperty.call(m, w) ? m[w] : []; }
+function tot(f){ return f.reduce(function(s, x){ return s + x[1]; }, 0); }
+function top(f){ var b = null; f.forEach(function(x){ if (!b || x[1] > b[1]) b = x; }); return b; }
+function sample(f){ var r = Math.random() * tot(f), i; for (i = 0; i < f.length; i++) { r -= f[i][1]; if (r < 0) return f[i][0]; } return f[f.length - 1][0]; }
+function cap(s){ return s ? (S.lang === "tr" ? s.charAt(0).toLocaleUpperCase("tr") : s.charAt(0).toUpperCase()) + s.slice(1) : s; }
+function sentTxt(w){ return cap(w.join(" ")) + "."; }
+function isTrue(w, lang){ var k = w.join(" "); return CORP[lang].some(function(s){ return toks(s, lang).join(" ") === k; }); }
+function bars(f, opts, pick){ var tt = tot(f), h = '<div class="tbl">'; (opts || f.map(function(x){ return x[0]; })).forEach(function(w){ var x = f.filter(function(y){ return y[0] === w; })[0], c = x ? x[1] : 0; h += '<div class="bar' + (pick === w ? " pk" : "") + '"><span>' + esc(w === "." ? t("(end of sentence)", "(cümle biter)") : w) + '</span><i><u style="width:' + (tt ? Math.round(c / tt * 100) : 0) + '%"></u></i><span>' + c + ' / ' + tt + '</span></div>'; }); return h + '</div>'; }
+var RD = [
+  {p:{tr:"dünya güneş'in etrafında", en:"the earth turns"}, o:{tr:["döner", "gezegendir", "soğuktur"], en:["once", "planet", "cold"]},
+    n:["After this word the text always has the same next word. Here the model is sure.", "Metinde bu kelimeden sonra hep aynı kelime gelmiş. Model burada emin."]},
+  {p:{tr:"mars bir", en:"mars is a"}, o:{tr:["yıldızdır", "gezegendir", "uydudur"], en:["star", "planet", "satellite"]},
+    n:["Careful: the model does not know what Mars is. It only counted which word came most often after the last word.", "Dikkat: model Mars'ın ne olduğunu bilmiyor. Yalnız son kelimeden sonra en çok hangi kelimenin geldiğini saydı."]},
+  {p:{tr:"güneş bir", en:"the sun is a"}, o:{tr:["yıldızdır", "gezegendir", "uydudur"], en:["star", "planet", "satellite"]},
+    n:["The table is exactly the same as in the question before. Our model looks only at the last word. It does not even see the word “sun”. If it takes the most likely word, it writes “The sun is a planet.” The sentence sounds right, but it is false.", "Tablo bir önceki soruyla tıpatıp aynı. Modelimiz yalnız son kelimeye bakıyor. “güneş” kelimesini görmüyor bile. En olası kelimeyi seçerse “Güneş bir gezegendir.” yazar. Cümle kulağa doğru geliyor ama yanlış."]}
+];
+function r4(){
+  var n = S.n4, m = mdl(), lg = S.lang, h = head(4, t("A chatbot writes by guessing the next word", "Sohbet robotu sıradaki kelimeyi tahmin ederek yazar"));
+  h += '<p class="lead">' + t("A ", "") + term("chatbot", "Sohbet robotu", "Sohbet robotu") + t(" is a model that writes text. Its main job is this: it looks at the text so far and guesses the next word. Then the next one, and the next one. We now build a very small model with the same idea.", " yazı yazan bir modeldir. Temel işi şudur: şimdiye kadarki yazıya bakar ve sıradaki kelimeyi tahmin eder. Sonra bir sonrakini, sonra bir sonrakini. Şimdi aynı fikirle çalışan çok küçük bir model kuruyoruz.") + '</p>';
+  h += job(1, t("These eight sentences are all the text our model has read. We tap a word and see which words came after it.", "Modelimizin okuduğu bütün metin bu sekiz cümle. Bir kelimeye dokunuyoruz ve ondan sonra hangi kelimelerin geldiğine bakıyoruz."));
+  h += '<ul class="corp" id="corp">';
+  CORP[lg].forEach(function(s){ h += '<li>'; toks(s, lg).forEach(function(w){ h += '<button class="wd" data-act="w4" data-w="' + esc(w) + '" aria-pressed="' + (n.word === w) + '">' + esc(w) + '</button>'; }); h += '</li>'; });
+  h += '</ul><p class="small">' + t("The model does not look at capital letters, so everything is written small.", "Model büyük harfe bakmıyor; bu yüzden her şey küçük harfle yazılı.") + '</p>';
+  if (n.word && fol(m, n.word).length) h += '<div id="tbl4"><p><b>' + t("After “" + esc(n.word) + "” came:", "“" + esc(n.word) + "” kelimesinden sonra gelenler:") + '</b></p>' + bars(fol(m, n.word)) + '<p class="small">' + t("“2 / 4” means: this word came 2 times out of 4.", "“2 / 4” şu demek: 4 seferin 2'sinde bu kelime geldi.") + '</p></div>';
+  h += job(2, t("What is the next word? First we choose, then we look at the model's table.", "Sıradaki kelime ne? Önce biz seçiyoruz, sonra modelin tablosuna bakıyoruz."));
+  RD.forEach(function(r, i){
+    if (i > n.rd) return;
+    var pw = toks(r.p[lg], lg), f = fol(m, pw[pw.length - 1]), pk = n.pk[i], tp = top(f)[0];
+    h += '<div class="q" id="rd' + i + '"><div class="sent">' + esc(cap(r.p[lg])) + ' <em>' + (pk != null ? esc(r.o[lg][pk]) : "____") + '</em></div><div class="row">';
+    r.o[lg].forEach(function(w, z){ h += '<button class="btn" data-act="rd4" data-r="' + i + '" data-o="' + z + '" aria-pressed="' + (pk === z) + '"' + (pk != null ? " disabled" : "") + '>' + esc(w) + '</button>'; });
+    h += '</div>';
+    if (pk != null) h += bars(f, r.o[lg], tp) + '<p class="fb ok">' + (r.o[lg][pk] === tp ? t("The model also finds this word the most likely.", "Model de en olası kelime olarak bunu buluyor.") : t("For the model the most likely word is “" + tp + "”.", "Modelin en olası bulduğu kelime: “" + tp + "”.")) + '</p><p>' + L(r.n) + '</p>';
+    h += '</div>';
+  });
+  if (n.rd >= RD.length) {
+    h += job(3, t("Now the model writes. At each step it picks one word from its table by chance: a word with a bigger number is picked more often. We let it write at least three sentences, and for each one we decide: true or false?", "Şimdi model yazıyor. Her adımda tablosundan şansa bağlı bir kelime seçiyor: sayısı büyük olan kelime daha sık seçilir. En az üç cümle yazdırıyoruz ve her biri için karar veriyoruz: doğru mu, yanlış mı?"));
+    var done = n.cur.length && n.cur[n.cur.length - 1] === ".", words = done ? n.cur.slice(0, -1) : n.cur;
+    h += '<div class="sent" id="gen4">' + (words.length ? esc(done ? sentTxt(words) : cap(words.join(" "))) + (done ? "" : " <em>____</em>") : '<em>' + t("The sentence will appear here.", "Cümle burada oluşacak.") + '</em>') + '</div>';
+    if (T.draw && !done) h += '<p class="small">' + t("After “" + esc(T.draw.from) + "” the model picked from this table:", "“" + esc(T.draw.from) + "” kelimesinden sonra model bu tablodan seçti:") + '</p>' + bars(T.draw.f, null, T.draw.w);
+    if (done) h += '<p><b>' + t("Is this sentence true?", "Bu cümle doğru mu?") + '</b></p><div class="row"><button class="btn" data-act="judge4" data-v="1">' + t("True", "Doğru") + '</button><button class="btn" data-act="judge4" data-v="0">' + t("False", "Yanlış") + '</button></div>';
+    else h += '<div class="row"><button class="btn go" data-act="gen1">' + t("Add one word", "Bir kelime ekle") + '</button><button class="btn" data-act="genall">' + t("Finish the sentence", "Cümleyi tamamla") + '</button></div>';
+    h += fb(4);
+    var mine = n.sents.filter(function(s){ return s.l === lg; });
+    if (n.sents.length) { var fl = n.sents.filter(function(s){ return !s.ok; }).length; h += '<p id="tally4"><b>' + t("Sentences written: ", "Yazılan cümle: ") + n.sents.length + ' · ' + t("false: ", "yanlış: ") + fl + '</b></p>'; }
+    if (mine.length) { h += '<ul class="slist" id="slist">'; mine.forEach(function(s){ h += '<li><span class="tape ' + (s.ok ? "gr" : "re") + '">' + (s.ok ? t("true", "doğru") : t("false", "yanlış")) + '</span>' + esc(s.s) + '</li>'; }); h += '</ul>'; }
+  }
+  if (isDone(4)) {
+    h += box("res", t("Fluent, but not always true", "Akıcı ama her zaman doğru değil"), '<p>' + t("Our model is not lying, because it does not know what is true. It only has numbers: which word comes after which word. A sentence that sounds right but is false is called a ", "Modelimiz yalan söylemiyor, çünkü neyin doğru olduğunu da bilmiyor. Elinde yalnız sayılar var: hangi kelimeden sonra hangi kelime gelir. Kulağa doğru gelen ama yanlış olan cümleye ") + term("hallucination", "uydurma") + t(".", " denir.") + '</p>', "res4");
+    h += '<h3>' + t("Our small model and a real chatbot", "Küçük modelimiz ve gerçek bir sohbet robotu") + '</h3><p>' + t("Our model is a very, very small relative of a real chatbot. The differences are big:", "Modelimiz gerçek bir sohbet robotunun çok ama çok küçük bir benzeri. Aradaki fark büyük:") + '</p>' +
+      '<table class="cmp" id="cmp4"><tr><th></th><th>' + t("Our small model", "Küçük modelimiz") + '</th><th>' + t("A real chatbot", "Gerçek bir sohbet robotu") + '</th></tr>' +
+      [[["Text it read", "Okuduğu metin"], ["8 short sentences", "8 kısa cümle"], ["a very large amount of text", "çok büyük miktarda yazı"]],
+       [["What it looks at", "Neye bakar?"], ["only the last word", "yalnız son kelimeye"], ["a long part of the text before: our question and the earlier sentences", "önceki yazının uzun bir bölümüne: sorumuza ve daha önceki cümlelere"]],
+       [["How it guesses", "Nasıl tahmin eder?"], ["with a small counting table", "küçük bir sayım tablosuyla"], ["with an artificial neural network: a very large number of numbers that are set during training", "yapay sinir ağıyla: eğitim sırasında ayarlanan çok sayıda sayıyla"]],
+       [["What it adds each time", "Her adımda ne ekler?"], ["one whole word", "tam bir kelime"], ["a small piece of a word", "küçük bir kelime parçası"]]
+      ].map(function(r){ return '<tr><td><b>' + L(r[0]) + '</b></td><td>' + L(r[1]) + '</td><td>' + L(r[2]) + '</td></tr>'; }).join("") + '</table>' +
+      '<p>' + t("What is the same? Both write text piece by piece, by guessing what comes next. A real chatbot is wrong much less often than our model. But the model only produces text; it does not promise that the text is true. And when it is wrong, the sentence still sounds fluent and sure. That is why we check.", "Aynı olan ne? İkisi de yazıyı parça parça, sıradakini tahmin ederek üretir. Gerçek bir sohbet robotu bizim modelden çok daha seyrek yanılır. Ama model yalnız yazı üretir; yazdığının doğru olduğuna söz vermez. Yanıldığında da cümlesi akıcı ve emin görünür. Bu yüzden kontrol ediyoruz.") + '</p>';
+    h += '<details class="ek" id="ek4"' + (T.open.ek4 ? " open" : "") + '><summary><span class="tape re">' + t("Extra task", "Ek görev") + '</span>' + t("We add our own sentences to the text", "Metne kendi cümlelerimizi ekliyoruz") + '</summary>' +
+      '<p>' + t("We write a short sentence (2 to 8 words) and add it to the text the model reads. Then the model writes from the mixed text. Does it repeat our words?", "Kısa bir cümle yazıp (2–8 kelime) modelin okuduğu metne ekliyoruz. Sonra model karışık metinden yazıyor. Bizim kelimelerimizi tekrar ediyor mu?") + '</p>' +
+      '<div class="row"><input class="tin" id="ekin" maxlength="80" autocomplete="off" aria-label="' + t("Our sentence", "Cümlemiz") + '" placeholder="' + t("The moon is a white ball", "Ay bir beyaz toptur") + '"><button class="btn go" data-act="ekadd"' + (n.extra.length >= 3 ? " disabled" : "") + '>' + t("Add to the text", "Metne ekle") + '</button></div>' + fb("4e");
+    if (n.extra.length) { h += '<ul class="slist" id="eklist">'; n.extra.forEach(function(w){ h += '<li><span class="tape pu">' + t("ours", "bizim") + '</span>' + esc(w.join(" ")) + '</li>'; }); h += '</ul><div class="row"><button class="btn go" data-act="ekgen">' + t("Write from the mixed text", "Karışık metinden yazdır") + '</button><button class="btn" data-act="ekclr">' + t("Remove our sentences", "Cümlelerimizi çıkar") + '</button></div>'; }
+    if (T.ekOut.length) { h += '<ul class="slist" id="ekout">'; T.ekOut.forEach(function(s){ h += '<li>' + esc(s) + '</li>'; }); h += '</ul><p class="small">' + t("The page cannot know if these sentences are true. We decide.", "Bu cümlelerin doğru olup olmadığını sayfa bilemez. Karar bizde.") + '</p>'; }
+    h += '</details>';
+  }
+  $("m4").innerHTML = h; btKoy($("m4"), 4);
+}
+function genStep(){
+  var n = S.n4, m = mdl(), last = n.cur.length ? n.cur[n.cur.length - 1] : "^";
+  if (last === ".") return;
+  var f = fol(m, last), w = sample(f); n.cur.push(w); T.draw = {from:last === "^" ? t("(start)", "(başlangıç)") : last, f:f, w:w};
+}
+
+/* ================= BÖLÜM 5: hayatımızda nerede? ================= */
+var CARDS = [
+  {n:["Video suggestions", "Video önerileri"], a:1, w:["It finds patterns in what we watched and guesses the next video.", "İzlediklerimizden kalıp bulur ve sıradaki videoyu tahmin eder."]},
+  {n:["Calculator", "Hesap makinesi"], a:0, w:["The rules are fixed: 2 + 3 is always 5.", "Kurallar bellidir: 2 + 3 her zaman 5 eder."]},
+  {n:["Unlocking a phone with a face", "Telefonu yüzle açma"], a:1, w:["It uses a model trained with examples of faces.", "Yüz örnekleriyle eğitilmiş bir model kullanır."]},
+  {n:["Phone alarm", "Telefon alarmı"], a:0, w:["One rule: when it is 07.00, ring.", "Tek kural: saat 07.00 olunca çal."]},
+  {n:["Translation app", "Çeviri uygulaması"], a:1, w:["It learned from a very large number of translated sentences.", "Çok sayıda çevrilmiş cümleden öğrenmiştir."]},
+  {n:["Traffic light with fixed times", "Sabit süreli trafik ışığı"], a:0, w:["The times were written before. It does not learn from examples.", "Süreler önceden yazılmıştır. Örneklerden öğrenmez."]},
+  {n:["Turning speech into text", "Konuşmayı yazıya çevirme"], a:1, w:["It learned from many examples of speech.", "Çok sayıda konuşma örneğinden öğrenmiştir."]},
+  {n:["Lift button", "Asansör düğmesi"], a:0, w:["We press 3 and it goes to floor 3: a plain rule.", "3'e basarız, 3. kata gider: düz bir kural."]}
+];
+var BINS = [["Works with written rules · no AI", "Yazılmış kuralla çalışır · yapay zekâ yok"], ["Learned from examples · AI", "Örneklerden öğrenmiş · yapay zekâ var"]];
+function r5(){
+  var n = S.n5, h = head(5, t("Where is AI in our day, and where is it not?", "Günümüzde yapay zekâ nerede var, nerede yok?"));
+  h += '<p class="lead">' + t("Not every clever-looking thing has AI inside. We ask one question: were the rules written by a person, or did the program learn from examples?", "Akıllı görünen her şeyin içinde yapay zekâ yoktur. Tek bir soru soruyoruz: kuralları bir insan mı yazdı, yoksa program örneklerden mi öğrendi?") + '</p>';
+  h += job(0, t("We tap a card, then we tap the box where it belongs.", "Bir karta dokunuyoruz, sonra ait olduğu kutuya dokunuyoruz."));
+  h += '<div class="pool" id="pool5">';
+  CARDS.forEach(function(c, i){ if (!n.at[i]) h += '<button class="btn" data-act="card5" data-i="' + i + '" aria-pressed="' + (T.sel5 === i) + '">' + L(c.n) + '</button>'; });
+  h += '</div>' + fb(5) + '<div class="bins">';
+  [1, 0].forEach(function(b){ h += '<button class="bin' + (T.sel5 != null ? " aim" : "") + '" data-act="bin5" data-b="' + b + '" id="bin5-' + b + '"><span class="tape ' + (b ? "bl" : "") + '">' + L(BINS[b]) + '</span><ul>'; CARDS.forEach(function(c, i){ if (n.at[i] && c.a === b) h += '<li><b>' + L(c.n) + '.</b> ' + L(c.w) + '</li>'; }); h += '</ul></button>'; });
+  h += '</div>';
+  if (isDone(5)) h += box("res", t("One question is enough", "Tek soru yetiyor"), '<p>' + t("The word “smart” on a product does not tell us that there is AI inside. We ask: written rules, or learned from examples?", "Bir ürünün üstünde “akıllı” yazması, içinde yapay zekâ olduğunu göstermez. Soruyoruz: yazılmış kural mı, örneklerden öğrenme mi?") + '</p>', "res5");
+  $("m5").innerHTML = h; btKoy($("m5"), 5);
+}
+
+/* ================= BÖLÜM 6: akıllı kullanım ================= */
+var SC = [
+  {q:["We are talking with a chatbot. Which one do we not write?", "Bir sohbet robotuyla yazışıyoruz. Hangisini yazmayız?"], o:[["“Can you explain photosynthesis in a short way?”", "“Fotosentezi kısaca anlatır mısın?”"], ["Our home address and phone number", "Ev adresimizi ve telefon numaramızı"], ["“Ask me a riddle.”", "“Bana bir bilmece sor.”"]], a:1, w:["What we write goes to the company's computers and may be kept there. We do not write an address, a phone number, a password or an ID number.", "Yazdıklarımız şirketin bilgisayarlarına gider ve orada saklanabilir. Adres, telefon numarası, parola ve kimlik numarası yazmıyoruz."]},
+  {q:["A chatbot gives us the date of a historical event and sounds very sure. What do we do?", "Sohbet robotu tarihî bir olayın tarihini çok emin bir dille yazdı. Ne yaparız?"], o:[["It sounds sure, so it is true.", "Emin konuşuyor, öyleyse doğrudur."], ["The answer is long, so it is true.", "Cevap uzun, öyleyse doğrudur."], ["We check it in our book or another reliable source.", "Kitabımızdan ya da güvenilir başka bir kaynaktan kontrol ederiz."]], a:2, w:["In Part 4 we saw it: a model can write a fluent sentence that is false. Sounding sure is not the same as being right.", "Bölüm 4'te gördük: model akıcı ama yanlış bir cümle yazabilir. Emin konuşmak doğru olmak demek değildir."]},
+  {q:["We have a writing task for homework. Which way is honest?", "Yazı ödevimiz var. Hangisi dürüst bir yol?"], o:[["We ask for ideas, write the text ourselves, and tell our teacher that we got help.", "Fikir için sorarız, yazıyı kendimiz yazarız ve yardım aldığımızı öğretmenimize söyleriz."], ["We hand in the chatbot's text as our own.", "Robotun yazdığını kendi yazımız gibi teslim ederiz."], ["We change a few words in the chatbot's text and hand it in.", "Robotun yazdığında birkaç kelimeyi değiştirip teslim ederiz."]], a:0, w:["Homework is for our own learning. If the model writes it, the model gets the practice, not us.", "Ödev bizim öğrenmemiz içindir. Yazıyı model yazarsa alıştırmayı biz değil model yapmış olur."]}
+];
+function r6(){
+  var n = S.n6, h = head(6, t("Three situations: what would we do?", "Üç durum: biz ne yapardık?"));
+  h += '<p class="lead">' + t("Now we know how these models work. So we can use them with open eyes.", "Bu modellerin nasıl çalıştığını artık biliyoruz. Öyleyse onları gözümüz açık kullanabiliriz.") + '</p>';
+  SC.forEach(function(x, j){
+    var pk = n.a[j], ok = pk === x.a;
+    h += '<div class="q" id="sc' + j + '"><h4><span>' + (j + 1) + '.</span>' + L(x.q) + '</h4><div class="opts">';
+    x.o.forEach(function(o, z){ h += '<button class="opt' + (ok && z === x.a ? " good" : (pk === z && !ok ? " bad" : "")) + '" data-act="sc6" data-q="' + j + '" data-o="' + z + '" aria-pressed="' + (pk === z) + '"' + (ok ? " disabled" : "") + '>' + L(o) + '</button>'; });
+    h += '</div>' + (ok ? '<p class="why">' + L(x.w) + '</p>' : (pk != null ? '<p class="fb no">' + t("Let's think again and choose another one.", "Bir daha düşünelim ve başka birini seçelim.") + '</p>' : '')) + '</div>';
+  });
+  if (isDone(6)) h += box("res", t("In short", "Kısaca"), '<p>' + t("We do not share personal information. We check the answer. We are honest about our homework.", "Kişisel bilgi paylaşmıyoruz. Cevabı kontrol ediyoruz. Ödevde dürüst davranıyoruz.") + '</p>', "res6");
+  $("m6").innerHTML = h; btKoy($("m6"), 6);
+}
+
+/* ================= BÖLÜM 7: kelimeler ve test ================= */
+var VC = [
+  ["artificial intelligence", "yapay zekâ", ["Programs that find patterns in examples and make guesses.", "Örneklerden kalıp bulan ve tahmin yapan programlar."]],
+  ["data", "veri", ["All the examples that we show to a model.", "Bir modele gösterdiğimiz örneklerin hepsi."]],
+  ["label", "etiket", ["The name we write on an example: “this is a 1”.", "Bir örneğin üstüne yazdığımız ad: “bu bir 1”."]],
+  ["training", "eğitim", ["Showing examples to a model so that it finds the pattern.", "Kalıbı bulsun diye modele örnek gösterme işi."]],
+  ["prediction", "tahmin", ["The model's answer for something new.", "Modelin yeni bir şey için verdiği cevap."]],
+  ["pattern", "kalıp", ["Something that repeats in many examples.", "Birçok örnekte tekrar eden şey."]],
+  ["bias", "önyargı", ["The data has only one kind of example, so the model is wrong about the other kinds.", "Veride tek tür örnek vardır, model öbür türlerde yanılır."]],
+  ["chatbot", "sohbet robotu", ["A model that writes text by guessing what comes next.", "Sıradakini tahmin ederek yazı yazan model."]]
+];
+var VB = [3, 6, 0, 5, 1, 7, 2, 4];
+var QUIZ = [
+  {q:["How does a calculator work?", "Hesap makinesi nasıl çalışır?"], o:[["It learns from examples.", "Örneklerden öğrenir."], ["It follows rules that a programmer wrote.", "Programcının yazdığı kuralları uygular."], ["It guesses the answer.", "Cevabı tahmin eder."], ["It asks the internet.", "İnternete sorar."]], a:1, w:["2 + 3 is always 5. The rule is written, and the computer follows it.", "2 + 3 her zaman 5 eder. Kural yazılmıştır, bilgisayar uygular."]},
+  {q:["We tried to recognise a handwritten 1 with rules. What did we see?", "El yazısı bir 1'i kurallarla tanımayı denedik. Ne gördük?"], o:[["The first rule was right for every drawing.", "İlk kural her çizimde doğru çıktı."], ["Rules cannot be written on a computer.", "Bilgisayarda kural yazılamaz."], ["Every rule was wrong for some drawings.", "Her kural bazı çizimlerde yanıldı."], ["The drawings were all the same.", "Çizimlerin hepsi aynıydı."]], a:2, w:["Every new way of drawing a 1 needed a new rule.", "1'i her yeni çizme biçimi yeni bir kural istedi."]},
+  {q:["We write on an example what it is: “this is a 1”. What is this name called?", "Bir örneğin üstüne ne olduğunu yazıyoruz: “bu bir 1”. Bu ada ne denir?"], o:[["A label", "Etiket"], ["A rule", "Kural"], ["A password", "Parola"], ["A pixel", "Piksel"]], a:0, w:["Examples with labels are the data of the model.", "Etiketli örnekler modelin verisidir."]},
+  {q:["How did our model decide about a new drawing?", "Modelimiz yeni bir çizim için nasıl karar verdi?"], o:[["It understood the drawing like a person.", "Çizimi bir insan gibi anladı."], ["It asked the teacher.", "Öğretmene sordu."], ["It chose by chance.", "Rastgele seçti."], ["It found the most similar example and said its label.", "En çok benzeyen örneği bulup onun etiketini söyledi."]], a:3, w:["It compared the squares one by one. This is the nearest neighbour method.", "Kareleri tek tek karşılaştırdı. Bu, en yakın komşu yöntemidir."]},
+  {q:["Where did our drawings go?", "Çizimlerimiz nereye gitti?"], o:[["To a company on the internet", "İnternetteki bir şirkete"], ["Nowhere. They stayed in this browser.", "Hiçbir yere. Bu tarayıcıda kaldılar."], ["To the other students", "Öbür öğrencilere"], ["To a chatbot", "Bir sohbet robotuna"]], a:1, w:["The model works inside the browser. The drawings are not sent.", "Model tarayıcının içinde çalışır. Çizimler gönderilmez."]},
+  {q:["All the 0 examples of a model were very big. What did the model say for a small 0?", "Bir modelin bütün 0 örnekleri kocamandı. Model küçük bir 0 için ne dedi?"], o:[["It said 0, with no problem.", "Sorunsuzca 0 dedi."], ["It did not answer.", "Cevap vermedi."], ["It said 1. It was wrong.", "1 dedi. Yanıldı."], ["It deleted the drawing.", "Çizimi sildi."]], a:2, w:["It had never seen a small 0. The closest example was a thin 1.", "Hiç küçük 0 görmemişti. En çok benzeyen örnek ince bir 1 oldu."]},
+  {q:["How did we fix that model?", "O modeli nasıl düzelttik?"], o:[["We added different kinds of examples to the data.", "Veriye farklı türden örnekler ekledik."], ["We rewrote the program.", "Programı baştan yazdık."], ["We bought a faster computer.", "Daha hızlı bir bilgisayar aldık."], ["We added the same big 0 again.", "Aynı büyük 0'ı bir daha ekledik."]], a:0, w:["The program stayed the same. Only the data changed.", "Program aynı kaldı. Yalnız veri değişti."]},
+  {q:["The data has only one kind of example, so the model is wrong about other kinds. What is this called?", "Veride tek tür örnek var, model öbür türlerde yanılıyor. Buna ne denir?"], o:[["Label", "Etiket"], ["Training", "Eğitim"], ["Pattern", "Kalıp"], ["Bias", "Önyargı"]], a:3, w:["A model's mistake is very often the data's mistake.", "Modelin hatası çoğu zaman verinin hatasıdır."]},
+  {q:["What is the main job of a chatbot when it writes?", "Bir sohbet robotunun yazarken yaptığı temel iş nedir?"], o:[["It copies a ready answer from a book.", "Kitaptan hazır cevabı kopyalar."], ["It guesses the next word.", "Sıradaki kelimeyi tahmin eder."], ["It thinks like a person.", "İnsan gibi düşünür."], ["It only draws pictures.", "Yalnız resim çizer."]], a:1, w:["It looks at the text so far and guesses what comes next, again and again.", "Şimdiye kadarki yazıya bakar ve sıradakini tahmin eder; bunu tekrar tekrar yapar."]},
+  {q:["Our small model wrote “The sun is a planet.” Why?", "Küçük modelimiz “Güneş bir gezegendir.” yazdı. Neden?"], o:[["It wanted to trick us.", "Bizi kandırmak istedi."], ["Because the sun is a planet.", "Çünkü Güneş bir gezegendir."], ["The computer was broken.", "Bilgisayar bozuktu."], ["It looked only at the last word and does not know what is true.", "Yalnız son kelimeye baktı ve neyin doğru olduğunu bilmiyor."]], a:3, w:["The sentence sounds right but it is false. This is a hallucination.", "Cümle kulağa doğru geliyor ama yanlış. Buna uydurma denir."]},
+  {q:["Which one has AI inside?", "Hangisinin içinde yapay zekâ vardır?"], o:[["Video suggestions", "Video önerileri"], ["A calculator", "Hesap makinesi"], ["A phone alarm", "Telefon alarmı"], ["A lift button", "Asansör düğmesi"]], a:0, w:["Video suggestions find patterns in what we watched. The other three follow written rules.", "Video önerileri izlediklerimizden kalıp bulur. Öbür üçü yazılmış kuralla çalışır."]},
+  {q:["A chatbot tells us something and sounds very sure. What do we do?", "Sohbet robotu bir bilgiyi çok emin bir dille söyledi. Ne yaparız?"], o:[["We believe it; it sounds sure.", "İnanırız; emin konuşuyor."], ["We write our address so that it can help more.", "Daha iyi yardım etsin diye adresimizi yazarız."], ["We check it in another reliable source.", "Güvenilir başka bir kaynaktan kontrol ederiz."], ["We ask the same question ten times.", "Aynı soruyu on kez sorarız."]], a:2, w:["Sounding sure is not the same as being right.", "Emin konuşmak doğru olmak demek değildir."]}
+];
+function score(){ return QUIZ.filter(function(x, j){ return S.quiz[j] === x.a; }).length; }
+function resultLine(){
+  var nm = S.name.trim() || "–", cl = S.cls.trim() || "–";
+  return t("Understanding AI · L08", "Yapay Zekâyı Anlamak · Ders 08") + " | " + t("name", "ad") + ": " + nm + " | " + t("class", "sınıf") + ": " + cl + " | " + t("quiz", "test") + ": " + (S.quizSent ? score() + "/" + QUIZ.length : "–") + " | " + t("date", "tarih") + ": " + (S.sentAt ? when(S.sentAt) : "–") + " | " + t("time spent", "geçen süre") + ": " + (S.start ? mmss(elapsed()) : "–") + " | " + t("parts", "bölüm") + ": " + doneCount() + "/" + NS;
+}
+function passCard(){
+  var nm = S.name.trim() || "–", cl = S.cls.trim() || "–";
+  return '<div><span class="tape">' + t("Lesson report · Lesson 08", "Ders raporu · Ders 08") + '</span><div class="pn" id="pname">' + esc(nm) + '</div><dl><dt>' + t("Class", "Sınıf") + '</dt><dd id="pcls">' + esc(cl) + '</dd><dt>' + t("Date and time", "Tarih ve saat") + '</dt><dd id="pdate">' + (S.sentAt ? when(S.sentAt) : "–") + '</dd><dt>' + t("Time spent", "Geçen süre") + '</dt><dd id="ptime">' + (S.quizSent && S.start ? mmss(elapsed()) : "–") + '</dd><dt>' + t("Parts", "Bölümler") + '</dt><dd id="pparts">' + doneCount() + ' / ' + NS + '</dd></dl></div><div class="ps"><b id="pscore">' + (S.quizSent ? score() + "/" + QUIZ.length : "–") + '</b><span>' + t("quiz score", "test puanı") + '</span></div>';
+}
+function r7(){
+  var v = S.vc, h = head(7, t("First the words, then the quiz", "Önce kelimeler, sonra test"));
+  h += job(0, t("We read the meaning and tap the right word. Then everyone writes their name and does the quiz.", "Anlamı okuyup doğru kelimeye dokunuyoruz. Sonra herkes adını yazıp testi çözüyor."));
+  h += '<div class="lab">' + t("Words", "Kelimeler") + ' · ' + Math.min(v.i, VC.length) + ' / ' + VC.length + '</div>';
+  h += '<div class="vdef" id="vdef">' + (v.i >= VC.length ? t("All " + VC.length + " words found. We can say them in two languages now.", VC.length + " kelimenin hepsi bulundu. Artık onları iki dilde söyleyebiliriz.") : L(VC[v.i][2])) + '</div><div class="vgrid">';
+  VB.forEach(function(k){ var used = k < v.i; h += '<button class="btn" id="vb' + k + '" data-act="voc" data-k="' + k + '"' + (used || v.i >= VC.length ? " disabled" : "") + '><span lang="' + S.lang + '">' + VC[k][S.lang === "tr" ? 1 : 0] + '</span><small lang="' + (S.lang === "tr" ? "en" : "tr") + '">' + VC[k][S.lang === "tr" ? 0 : 1] + '</small></button>'; });
+  h += '</div>' + fb(7);
+  var ans = QUIZ.filter(function(_, j){ return S.quiz[j] != null; }).length;
+  h += '<div class="quiz" id="quiz"><div class="quiz-h">' + t("Quiz · " + QUIZ.length + " questions", "Test · " + QUIZ.length + " soru") + '<span id="qans">' + t("answered", "cevaplanan") + ' ' + ans + ' / ' + QUIZ.length + '</span></div>' +
+    '<div class="who"><label>' + t("Your name", "Adın soyadın") + '<input class="tin" id="sname" maxlength="40" autocomplete="off" value="' + esc(S.name) + '"' + (S.quizSent ? " disabled" : "") + '></label><label>' + t("Class (optional)", "Sınıf (isteğe bağlı)") + '<input class="tin" id="scls" maxlength="20" autocomplete="off" placeholder="Prep A" value="' + esc(S.cls) + '"' + (S.quizSent ? " disabled" : "") + '></label></div>' +
+    '<p class="small">' + t("When we finish the quiz, our name, our class and our answers go to our teacher. They do not go anywhere else. We can change our answers until we press Finish the quiz.", "Testi bitirince adımız, sınıfımız ve cevaplarımız öğretmenimize gider. Başka hiçbir yere gitmez. Testi bitir'e basana kadar cevaplarımızı değiştirebiliriz.") + '</p>' +
+    '<p class="lockl" id="qlock"' + (S.name.trim() || S.quizSent ? ' style="display:none"' : '') + '>' + t("Let's write our name first. The questions open when the name is written.", "Önce adımızı yazalım. Sorular ad yazılınca açılır.") + '</p>';
+  var named = !!S.name.trim() || S.quizSent;
+  QUIZ.forEach(function(x, j){
+    h += '<div class="q" id="qq' + j + '"><h4><span>' + (j + 1) + '.</span>' + L(x.q) + '</h4><div class="opts">';
+    x.o.forEach(function(o, z){ var cls = ""; if (S.quizSent) cls = z === x.a ? " good" : (S.quiz[j] === z ? " bad" : ""); h += '<button class="opt' + cls + (named ? '' : ' lock') + '" data-act="qa" data-q="' + j + '" data-o="' + z + '" aria-pressed="' + (S.quiz[j] === z) + '"' + (S.quizSent ? " disabled" : "") + '>' + L(o) + '</button>'; });
+    h += '</div>' + (S.quizSent ? '<p class="why">' + (S.quiz[j] === x.a ? t("Correct. ", "Doğru. ") : t("Not correct. ", "Yanlış. ")) + L(x.w) + '</p>' : '') + '</div>';
+  });
+  h += '<div class="row"><button class="btn go" data-act="qsend"' + (S.quizSent ? " disabled" : "") + '>' + (S.quizSent ? t("Quiz finished", "Test bitti") + ' · ' + score() + ' / ' + QUIZ.length : t("Finish the quiz", "Testi bitir")) + '</button><span class="fb no" id="qfb" aria-live="polite" style="margin:0">' + T.qfb + '</span></div></div>';
+  h += '<div class="pass" id="pass">' + passCard() + '</div>';
+  if (S.quizSent) h += '<label class="lab" for="rline" style="display:block">' + t("Result line for our teacher", "Öğretmenimiz için sonuç satırı") + '</label><textarea class="linebox" id="rline" readonly>' + esc(resultLine()) + '</textarea><div class="row"><button class="btn" data-act="copy">' + ico("copy", 16) + (T.copied ? t("Copied", "Kopyalandı") : t("Copy the line", "Satırı kopyala")) + '</button></div>';
+  $("m7").innerHTML = h;
+}
+
+/* ---------- öğretmen notları ---------- */
+function rNotes(){
+  var FL = [
+    ["0–5", "Part 1. Ask first: “How do you know that this is a 1?” Vote on the prediction, then try the four rules on the projector. Let them say which drawings break each rule.", "Bölüm 1. Önce soralım: “Bunun 1 olduğunu nereden biliyorsun?” Tahmini oylatın, sonra dört kuralı projeksiyonda deneyin. Her kuralı hangi çizimin bozduğunu öğrenciler söylesin."],
+    ["5–13", "Part 2. Everyone draws four 1s and four 0s (about three minutes), then tests at least three new drawings. Ask them to try to trick their own model. Point at the red frames: the model only counts different squares.", "Bölüm 2. Herkes dört 1 ve dört 0 çizer (yaklaşık üç dakika), sonra en az üç yeni çizim dener. Kendi modellerini şaşırtmaya çalışsınlar. Kırmızı çerçeveleri gösterin: model yalnız farklı kareleri sayıyor."],
+    ["13–20", "Part 3, the aha moment. Hands up for the prediction; most say “all six”. Press “Test the model” together. Stop and ask why before opening the explanation. Then they fix the data themselves; ask which examples did not help and why.", "Bölüm 3, aha anı. Tahmin için el kaldırtın; çoğu “altısını da” der. “Modeli dene”ye birlikte basın. Açıklamayı okumadan önce durup nedenini sorun. Sonra veriyi kendileri düzeltir; hangi örneklerin işe yaramadığını ve nedenini sorun."],
+    ["20–29", "Part 4. Task 1 together on the projector (tap “bir” / “a”). Task 2 alone; stop at the third question: the table is the same. Task 3 alone, three sentences. Read the comparison table aloud; this is where the difference from real chatbots is said clearly. The extra task only if there is time.", "Bölüm 4. Görev 1 projeksiyonda birlikte (“bir” kelimesine dokunun). Görev 2 tek başına; üçüncü soruda durun: tablo aynı. Görev 3 tek başına, üç cümle. Karşılaştırma tablosunu sesli okuyun; gerçek sohbet robotlarından fark burada açıkça söyleniyor. Ek görev yalnız zaman kalırsa."],
+    ["29–33", "Part 5. Pairs sort the eight cards.", "Bölüm 5. İkili gruplar sekiz kartı ayırır."],
+    ["33–36", "Part 6. Three situations, short. No long talk is needed; the reasons come from Parts 3 and 4.", "Bölüm 6. Üç durum, kısa. Uzun konuşmaya gerek yok; gerekçeler Bölüm 3 ve 4'ten geliyor."],
+    ["36–40", "Part 7. Words, then the quiz. Students write their name first; answers can be changed until Finish the quiz.", "Bölüm 7. Kelimeler, sonra test. Öğrenciler önce adını yazar; cevaplar Testi bitir'e kadar değiştirilebilir."]
+  ];
+  var h = '<span class="tape">' + t("For the teacher", "Öğretmen için") + '</span><details><summary>' + t("40-minute flow", "40 dakikalık akış") + '</summary><ul>';
+  FL.forEach(function(x){ h += '<li><b>' + x[0] + ' ' + t("min", "dk") + '</b> ' + t(x[1], x[2]) + '</li>'; });
+  h += '<li><b>' + t("Extra task", "Ek görev") + '</b> ' + t("Only one activity is an extra task: “We add our own sentences to the text” at the end of Part 4. It is folded and opens after Part 4 is done.", "Ek görev olan tek etkinlik: Bölüm 4'ün sonundaki “Metne kendi cümlelerimizi ekliyoruz”. Katlanmış durur ve Bölüm 4 bitince açılır.") + '</li></ul></details>';
+  h += '<details><summary>' + t("Answer key", "Cevap anahtarı") + '</summary><ul>' +
+    '<li><b>' + t("Part 1", "Bölüm 1") + '</b> ' + t("Prediction: no rule. Scores: ", "Tahmin: hiçbiri. Sonuçlar: ") + RULES.map(function(r){ return r.id + " " + ruleScore(r) + "/" + D1.length; }).join(" · ") + '</li>' +
+    '<li><b>' + t("Part 2", "Bölüm 2") + '</b> ' + t("Free drawings; there is no single answer. The model is done after three judged guesses.", "Serbest çizim; tek cevap yok. Üç tahmin değerlendirilince bölüm biter.") + '</li>' +
+    '<li><b>' + t("Part 3", "Bölüm 3") + '</b> ' + t("Prediction: about half (3 of 6). The three examples that help: the small 0, the thin 0, the 0 in the corner. The big 0 and the straight 1 change nothing.", "Tahmin: yaklaşık yarısı (6'da 3). İşe yarayan üç örnek: küçük 0, ince 0, köşedeki 0. Büyük 0 ve düz 1 hiçbir şeyi değiştirmez.") + '</li>' +
+    '<li><b>' + t("Part 4", "Bölüm 4") + '</b> ' + t("Question 1: once. Questions 2 and 3: the model's most likely word is planet (2 of 4) both times. A written sentence is true only if it is one of the eight sentences of the text.", "1. soru: döner. 2. ve 3. soru: modelin en olası kelimesi ikisinde de gezegendir (4'te 2). Yazılan bir cümle yalnız metindeki sekiz cümleden biriyse doğrudur.") + '</li>' +
+    '<li><b>' + t("Part 5", "Bölüm 5") + '</b> ' + t("AI: ", "Yapay zekâ var: ") + CARDS.filter(function(c){ return c.a; }).map(function(c){ return L(c.n); }).join(", ") + '. ' + t("No AI: ", "Yok: ") + CARDS.filter(function(c){ return !c.a; }).map(function(c){ return L(c.n); }).join(", ") + '.</li>' +
+    '<li><b>' + t("Part 6", "Bölüm 6") + '</b> ' + SC.map(function(x, j){ return (j + 1) + " " + "ABC".charAt(x.a); }).join(" · ") + '</li>' +
+    '<li><b>' + t("Quiz", "Test") + '</b> ' + QUIZ.map(function(x, j){ return (j + 1) + " " + "ABCD".charAt(x.a); }).join(" · ") + '</li></ul></details>';
+  h += '<details><summary>' + t("How the two small models work, and how they differ from real ones", "İki küçük model nasıl çalışıyor, gerçeklerinden farkı ne?") + '</summary><ul>' +
+    '<li>' + t("Drawing model (Parts 2 and 3): 6 × 6 squares. For a new drawing the page counts how many squares are different from each example and takes the label of the closest example (nearest neighbour with one neighbour). If an example with the other label is equally close, it says that it cannot decide. Real image models use much bigger images, far more examples and mostly neural networks. Lesson 09 comes back to nearest neighbour.", "Çizim modeli (Bölüm 2 ve 3): 6 × 6 kare. Sayfa yeni çizimin her örnekten kaç karede farklı olduğunu sayar ve en yakın örneğin etiketini alır (tek komşulu en yakın komşu). Öbür etiketten bir örnek aynı uzaklıktaysa kararsız olduğunu söyler. Gerçek görüntü modelleri çok daha büyük görüntüler, çok daha fazla örnek ve çoğunlukla yapay sinir ağı kullanır. Ders 09 en yakın komşuya geri döner.") + '</li>' +
+    '<li>' + t("Word model (Part 4): it counts word pairs in eight sentences and picks the next word by chance, in proportion to the counts. It sees only the last word. A real chatbot (a large language model) is a neural network trained on a very large amount of text; it looks at a long stretch of earlier text and produces pieces of words (tokens). Both produce text one piece at a time. The lesson never says that a model thinks, understands or knows.", "Kelime modeli (Bölüm 4): sekiz cümledeki kelime çiftlerini sayar ve sıradaki kelimeyi sayılarla orantılı olarak şansa bağlı seçer. Yalnız son kelimeyi görür. Gerçek bir sohbet robotu (büyük dil modeli) çok büyük miktarda yazıyla eğitilmiş bir yapay sinir ağıdır; önceki yazının uzun bir bölümüne bakar ve kelime parçaları (token) üretir. İkisi de yazıyı parça parça üretir. Ders hiçbir yerde modelin düşündüğünü, anladığını ya da bildiğini söylemez.") + '</li>' +
+    '<li>' + t("The two languages use different texts in Part 4. TR: ", "Bölüm 4'te iki dilin metni farklıdır. TR: ") + esc(CORP.tr.join(" ")) + ' EN: <span lang="en">' + esc(CORP.en.join(" ")) + '</span></li></ul></details>';
+  h += '<details><summary>' + t("Sentences I am not fully sure about", "Doğruluğundan tam emin olmadığım cümleler") + '</summary><ul>' +
+    '<li>' + t("“Most of the programs we call AI today learn from examples.” A general statement; older AI also includes rule-based systems.", "“Bugün yapay zekâ dediğimiz programların çoğu örneklerden öğrenir.” Genel bir cümledir; eski yapay zekâ kurallı sistemleri de kapsar.") + '</li>' +
+    '<li>' + t("“A face recognition model trained mostly with one kind of face makes more mistakes with other faces.” This is reported in research, but the page gives no source and no number.", "“Çoğunlukla tek tür yüzle eğitilen bir yüz tanıma modeli öbür yüzlerde daha çok yanılır.” Araştırmalarda bildirilmiştir; sayfada kaynak ve sayı verilmedi.") + '</li>' +
+    '<li>' + t("The comparison table in Part 4 is simplified and has no numbers on purpose (amount of text, size of the network, length of the text it looks at). Some chatbot products are also connected to a search tool; the page does not mention this.", "Bölüm 4'teki karşılaştırma tablosu sadeleştirilmiştir ve bilerek sayı içermez (yazı miktarı, ağın büyüklüğü, baktığı yazının uzunluğu). Bazı sohbet robotu ürünleri bir arama aracına da bağlıdır; sayfa bundan söz etmez.") + '</li>' +
+    '<li>' + t("“A real chatbot is wrong much less often than our model.” True compared with an eight-sentence model; how often a real one is wrong depends on the question.", "“Gerçek bir sohbet robotu bizim modelden çok daha seyrek yanılır.” Sekiz cümlelik modele göre doğrudur; gerçek bir robotun ne sıklıkla yanıldığı soruya göre değişir.") + '</li>' +
+    '<li>' + t("Part 5: products differ. The cards say what is usual today (suggestions, face unlock, translation, speech to text use trained models). Some traffic lights are adaptive, so the card says “with fixed times”.", "Bölüm 5: ürünler birbirinden farklıdır. Kartlar bugün yaygın olanı söyler (öneri, yüzle açma, çeviri ve konuşmayı yazıya çevirme eğitilmiş model kullanır). Bazı trafik ışıkları uyarlanabilir çalışır; kartta bu yüzden “sabit süreli” yazıyor.") + '</li>' +
+    '<li>' + t("“What we write goes to the company's computers and may be kept there.” It depends on the service and its settings.", "“Yazdıklarımız şirketin bilgisayarlarına gider ve orada saklanabilir.” Hizmete ve ayarlarına göre değişir.") + '</li>' +
+    '<li>' + t("Text of the word model: “Mars is very cold” is a rough statement. In the English text “The moon turns once every month” is approximate (about 27 days).", "Kelime modelinin metni: “Mars çok soğuktur” kaba bir cümledir. İngilizce metindeki “The moon turns once every month” yaklaşıktır (yaklaşık 27 gün).") + '</li>' +
+    '<li>' + t("There are no numbers in this lesson except the counts that the page computes itself.", "Bu derste sayfanın kendi hesapladığı sayımlar dışında sayı yoktur.") + '</li></ul></details>';
+  h += '<details><summary>' + t("About this page", "Bu sayfa hakkında") + '</summary><p>' + t("One file. It works offline in any modern browser and connects to no AI service. Both models run inside this page. All drawings were made for this page. Progress and the students' drawings stay in this browser on this device (localStorage). The name, class and answers in the quizzes (the part quizzes and the final quiz) go only to the teacher's panel.", "Tek dosya. İnternetsiz, her güncel tarayıcıda çalışır ve hiçbir yapay zekâ hizmetine bağlanmaz. İki model de bu sayfanın içinde çalışır. Tüm çizimler bu sayfa için yapıldı. İlerleme ve öğrencinin çizimleri bu cihazdaki bu tarayıcıda kalır (localStorage). Testlerdeki (bölüm testleri ve ders sonu testi) ad, sınıf ve cevaplar yalnız öğretmenin paneline gider.") + '</p></details>';
+  $("notes").innerHTML = h;
+}
+
+var RS = [null, r1, r2, r3, r4, r5, r6, r7];
+function renderAll(){ rIntro(); for (var i = 1; i <= NS; i++) RS[i](); rNotes(); rTop(); }
+function upd(n){ RS[n](); rTop(); save(); }
+
+/* ---------- olaylar ---------- */
+document.addEventListener("click", function(e){
+  var c = e.target.closest ? e.target.closest(".pg .px") : null;
+  if (c) { if (e.detail === 0 && !c.disabled) { setCell(c.parentNode.getAttribute("data-g"), +c.getAttribute("data-i"), !c.classList.contains("on")); save(); } return; }
+  var a = e.target.closest ? e.target.closest("[data-act]") : null;
+  if (!a || a.disabled) return;
+  onClick(a);
+});
+function onClick(a){
+  var act = a.getAttribute("data-act"), g = function(k){ return a.getAttribute("data-" + k); }, n, i, v;
+  if (act === "go") { var s = $("m" + g("n")); if (s) s.scrollIntoView(); return; }
+  if (act === "lang") { S.lang = g("l") === "en" ? "en" : "tr"; T.fb = {}; T.qfb = ""; T.draw = null; T.ekOut = []; S.n4.word = null; S.n4.cur = []; save(); renderAll(); return; }
+  if (act === "reset") { if (confirm(t("Clear all answers and start over?", "Tüm cevaplar silinsin ve baştan başlansın mı?"))) { try { localStorage.setItem(KEY, JSON.stringify({lang:S.lang})); } catch (er) {} btSifir(); location.reload(); } return; }
+  if (act === "start") { if (S.start) return; S.start = Date.now(); setFb(1, "ok", t("Timer started. Let's begin with the first task.", "Süre başladı. İlk görevle başlıyoruz.")); upd(1); window.scrollBy(0, $("m1").getBoundingClientRect().top - 56); return; }
+  /* Bölüm 1 */
+  if (act === "p1") { S.n1.pred = +g("v"); setFb(1, "ok", t("Noted. Now we try the rules.", "Tahminimiz yazıldı. Şimdi kuralları deniyoruz.")); upd(1); return; }
+  if (act === "rule") {
+    n = S.n1; if (n.pred == null) { setFb(1, "no", t("First we make our guess above.", "Önce yukarıda tahminimizi yapalım.")); upd(1); near("fb1"); return; }
+    n.rule = g("id"); n.tried[n.rule] = true; var r = RULES.filter(function(x){ return x.id === n.rule; })[0], sc = ruleScore(r);
+    setFb(1, "no", t("Rule " + r.id + ": right for " + sc + " of " + D1.length + " drawings. The red cards show where it is wrong.", r.id + " kuralı: " + D1.length + " çizimin " + sc + " tanesinde doğru. Yanıldığı çizimler kırmızı.")); upd(1); near("fb1"); return;
+  }
+  /* Bölüm 2 */
+  if (act === "clr2") { n = S.n2; if (g("g") === "cur") n.cur = Z; else { n.test = Z; n.res = null; n.judged = false; } T.fb["2a"] = T.fb["2b"] = null; upd(2); return; }
+  if (act === "save2") {
+    n = S.n2; v = g("l");
+    if (cnt(n.cur) < 3) setFb("2a", "no", t("Let's draw first: at least three squares.", "Önce çizelim: en az üç kare."));
+    else if (exN(v) >= 6) setFb("2a", "no", t("Six examples are enough for this label.", "Bu etiket için altı örnek yeter."));
+    else { n.ex.push({l:v, b:n.cur}); n.cur = Z; n.res = null; n.judged = false; var a1 = exN("1"), a0 = exN("0"); setFb("2a", "ok", a1 >= 4 && a0 >= 4 ? t("The data is ready. We can ask the model below.", "Veri hazır. Aşağıda modele sorabiliriz.") : t("Saved with the label " + v + ". Still needed: " + Math.max(0, 4 - a1) + " × 1 and " + Math.max(0, 4 - a0) + " × 0.", v + " etiketiyle kaydedildi. Gereken: " + Math.max(0, 4 - a1) + " tane 1, " + Math.max(0, 4 - a0) + " tane 0 daha.")); }
+    upd(2); near("fb2a"); return;
+  }
+  if (act === "undo2") { n = S.n2; v = g("l"); for (i = n.ex.length - 1; i >= 0; i--) if (n.ex[i].l === v) { n.ex.splice(i, 1); break; } n.res = null; n.judged = false; T.fb["2a"] = null; upd(2); return; }
+  if (act === "guess2") {
+    n = S.n2;
+    if (cnt(n.test) < 3) { setFb("2b", "no", t("Let's draw a 1 or a 0 on this grid first.", "Önce bu ızgaraya bir 1 ya da 0 çizelim.")); upd(2); near("fb2b"); return; }
+    var q = nn(n.test, n.ex); n.res = {b:n.test, d:q.d, l:q.l, tie:q.tie, eb:n.ex[q.i].b}; n.judged = false; T.fb["2b"] = null; upd(2); near("res2box"); return;
+  }
+  if (act === "judge2") {
+    n = S.n2; if (!n.res || n.judged) return; if (g("v") === "1") n.yes++; else n.no++; n.judged = true; n.test = Z;
+    var left = 3 - n.yes - n.no; setFb("2b", "ok", left > 0 ? t("Counted. " + left + " more to go: we draw a new one.", "Sayıldı. " + left + " deneme daha: yeni bir çizim yapıyoruz.") : t("Counted. We can keep testing: can we trick our model?", "Sayıldı. Denemeye devam edebiliriz: modelimizi şaşırtabilir miyiz?")); upd(2); near("fb2b"); return;
+  }
+  /* Bölüm 3 */
+  if (act === "p3") { S.n3.pred = +g("v"); setFb("3a", "ok", t("Noted. Now we test the model.", "Tahminimiz yazıldı. Şimdi modeli deniyoruz.")); upd(3); return; }
+  if (act === "run3") {
+    n = S.n3; if (n.pred == null) { setFb("3a", "no", t("First we make our guess.", "Önce tahminimizi yapalım.")); upd(3); near("fb3a"); return; }
+    n.ran = true; var s3 = score3(); setFb("3a", n.pred === 1 ? "ok" : "no", (n.pred === 1 ? t("Our guess was right. ", "Tahminimiz tuttu. ") : t("A surprise. ", "Şaşırtıcı. ")) + t("In the first test the model got only " + s3 + " of " + TE3.length + " right.", "İlk denemede model " + TE3.length + " çizimin yalnız " + s3 + " tanesini bildi.")); upd(3); near("fb3a"); return;
+  }
+  if (act === "add3") {
+    n = S.n3; i = +g("i"); var b0 = score3(), at = n.add.indexOf(i); if (at >= 0) n.add.splice(at, 1); else n.add.push(i); var b1 = score3(), nm = L(EX3[i].n);
+    setFb("3b", b1 > b0 ? "ok" : "no", (at >= 0 ? t("We removed " + nm + ". ", "Veriden çıkardık: " + nm + ". ") : t("We added " + nm + ". ", "Veriye ekledik: " + nm + ". ")) + (b1 === b0 ? t("The score did not change: " + b1 + " / " + TE3.length + ".", "Sonuç değişmedi: " + b1 + " / " + TE3.length + ".") : t("The score is now " + b1 + " / " + TE3.length + ".", "Sonuç artık " + b1 + " / " + TE3.length + "."))); upd(3); near("fb3b"); return;
+  }
+  /* Bölüm 4 */
+  if (act === "w4") { S.n4.word = S.n4.word === g("w") ? null : g("w"); upd(4); near("tbl4"); return; }
+  if (act === "rd4") { n = S.n4; i = +g("r"); if (n.pk[i] != null) return; n.pk[i] = +g("o"); if (n.rd === i) n.rd = i + 1; upd(4); near("rd" + i); return; }
+  if (act === "gen1" || act === "genall") { T.fb[4] = null; if (act === "gen1") genStep(); else { i = 0; while ((!S.n4.cur.length || S.n4.cur[S.n4.cur.length - 1] !== ".") && i++ < 30) genStep(); } upd(4); near("gen4"); return; }
+  if (act === "judge4") {
+    n = S.n4; if (!n.cur.length || n.cur[n.cur.length - 1] !== ".") return; var w = n.cur.slice(0, -1), ok = isTrue(w, S.lang), say = g("v") === "1";
+    n.sents.push({l:S.lang, s:sentTxt(w), ok:ok, j:say}); n.cur = []; T.draw = null;
+    setFb(4, say === ok ? "ok" : "no", (say === ok ? t("We agree. ", "Aynı fikirdeyiz. ") : t("Let's look again. ", "Bir daha bakalım. ")) + (ok ? t("This sentence is true. It is also in the text the model read.", "Bu cümle doğru. Modelin okuduğu metinde de var.") : t("This sentence is false. The model still wrote it fluently.", "Bu cümle yanlış. Model onu yine de akıcı bir biçimde yazdı."))); upd(4); near("fb4"); return;
+  }
+  if (act === "ekadd") {
+    n = S.n4; var inp = $("ekin"), ws = toks(inp ? inp.value : "", S.lang); T.open.ek4 = true;
+    if (ws.length < 2 || ws.length > 8) setFb("4e", "no", t("Let's write a sentence with 2 to 8 words.", "2–8 kelimelik bir cümle yazalım."));
+    else if (n.extra.length >= 3) setFb("4e", "no", t("Three sentences are enough.", "Üç cümle yeter."));
+    else { n.extra.push(ws); setFb("4e", "ok", t("Added. The model now reads " + (CORP[S.lang].length + n.extra.length) + " sentences.", "Eklendi. Model artık " + (CORP[S.lang].length + n.extra.length) + " cümle okuyor.")); }
+    upd(4); near("fb4e"); return;
+  }
+  if (act === "ekclr") { S.n4.extra = []; T.ekOut = []; T.fb["4e"] = null; T.open.ek4 = true; upd(4); return; }
+  if (act === "ekgen") {
+    var mm = build(CORP[S.lang].concat(S.n4.extra), S.lang), out = [], cur = "^"; T.open.ek4 = true;
+    for (i = 0; i < 12; i++) { cur = sample(fol(mm, cur)); if (cur === ".") break; out.push(cur); }
+    T.ekOut.unshift(sentTxt(out) + (cur === "." ? "" : " " + t("(stopped after 12 words)", "(12 kelimede durdurduk)"))); T.ekOut = T.ekOut.slice(0, 5); upd(4); near("ekout"); return;
+  }
+  /* Bölüm 5 */
+  if (act === "card5") { i = +g("i"); T.sel5 = T.sel5 === i ? null : i; T.fb[5] = null; upd(5); return; }
+  if (act === "bin5") {
+    n = S.n5; if (T.sel5 == null) { setFb(5, "no", t("First we tap a card.", "Önce bir karta dokunalım.")); upd(5); near("fb5"); return; }
+    var cd = CARDS[T.sel5];
+    if (cd.a === +g("b")) { n.at[T.sel5] = 1; setFb(5, "ok", L(cd.n) + ": " + L(cd.w)); T.sel5 = null; }
+    else { n.miss++; setFb(5, "no", t("Not this box. Let's think: ", "Bu kutu değil. Düşünelim: ") + L(cd.w)); }
+    upd(5); near("fb5"); return;
+  }
+  /* Bölüm 6 */
+  if (act === "sc6") { S.n6.a[+g("q")] = +g("o"); upd(6); return; }
+  /* Bölüm 7 */
+  if (act === "voc") {
+    v = S.vc; var kk = +g("k"); if (v.i >= VC.length) return;
+    if (kk === v.i) { v.i++; setFb(7, "ok", VC[kk][1] + " = " + VC[kk][0]); } else { v.miss++; setFb(7, "no", t("Not this word. Let's read the meaning again.", "Bu kelime değil. Anlamı bir daha okuyalım.")); }
+    upd(7); return;
+  }
+  if (act === "qa") {
+    if (S.quizSent) return;
+    if (!S.name.trim()) { var nmEl = $("sname"); T.qfb = ""; if (nmEl) { nmEl.scrollIntoView({block:"center"}); nmEl.focus(); } return; }
+    S.quiz[+g("q")] = +g("o"); T.qfb = ""; save();
+    var qd = $("qq" + g("q")); if (qd) [].forEach.call(qd.querySelectorAll(".opt"), function(o){ o.setAttribute("aria-pressed", String(o === a)); });
+    var qa = $("qans"); if (qa) qa.textContent = t("answered", "cevaplanan") + " " + QUIZ.filter(function(_, j){ return S.quiz[j] != null; }).length + " / " + QUIZ.length; return;
+  }
+  if (act === "qsend") {
+    if (S.quizSent) return;
+    if (!S.name.trim()) { T.qfb = t("Let's write our name first.", "Önce adımızı yazalım."); $("qfb").textContent = T.qfb; var ne = $("sname"); ne.scrollIntoView({block:"center"}); ne.focus(); return; }
+    var miss = []; QUIZ.forEach(function(_, j){ if (S.quiz[j] == null) miss.push(j); });
+    if (miss.length) { T.qfb = t("Not answered yet: question ", "Henüz cevaplanmayan soru: ") + miss.map(function(j){ return j + 1; }).join(", "); $("qfb").textContent = T.qfb; $("qq" + miss[0]).scrollIntoView({block:"center"}); return; }
+    S.quizSent = true; S.sentAt = Date.now(); T.qfb = ""; upd(7); btSon(); near("pass"); return;
+  }
+  if (act === "copy") {
+    var ta = $("rline"), done = function(){ T.copied = true; r7(); };
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(ta.value).then(done, function(){ ta.select(); try { document.execCommand("copy"); } catch (e2) {} done(); }); return; } } catch (e1) {}
+    ta.select(); try { document.execCommand("copy"); } catch (e3) {} done(); return;
+  }
+}
+document.addEventListener("input", function(e){
+  var id = e.target.id;
+  if (id === "sname" || id === "scls") {
+    if (id === "sname") S.name = e.target.value; else S.cls = e.target.value; save();
+    var named = !!S.name.trim(), lk = $("qlock"); if (lk) lk.style.display = named ? "none" : "";
+    [].forEach.call(document.querySelectorAll("#quiz .opt"), function(o){ o.classList.toggle("lock", !named); });
+    var p = $("pass"); if (p) p.innerHTML = passCard();
+  }
+});
+document.addEventListener("keydown", function(e){ if (e.key === "Enter" && e.target.id === "ekin") { var b = document.querySelector('[data-act="ekadd"]'); if (b && !b.disabled) b.click(); } });
+document.addEventListener("toggle", function(e){ if (e.target.id === "ek4") T.open.ek4 = e.target.open; }, true);
+/* çizim: dokun ya da kaydır (pointer events) */
+var paint = null;
+document.addEventListener("pointerdown", function(e){
+  var c = e.target.closest ? e.target.closest(".pg .px") : null; if (!c || c.disabled) return;
+  if (e.button != null && e.button > 0) return;
+  var g = c.parentNode.getAttribute("data-g"), v = !c.classList.contains("on");
+  paint = {g:g, v:v}; try { c.releasePointerCapture(e.pointerId); } catch (x) {}
+  setCell(g, +c.getAttribute("data-i"), v); e.preventDefault();
+});
+document.addEventListener("pointermove", function(e){
+  if (!paint) return; var el = document.elementFromPoint(e.clientX, e.clientY), c = el && el.closest ? el.closest(".pg .px") : null;
+  if (c && !c.disabled && c.parentNode.getAttribute("data-g") === paint.g) setCell(paint.g, +c.getAttribute("data-i"), paint.v);
+});
+function endPaint(){ if (paint) { paint = null; save(); } }
+document.addEventListener("pointerup", endPaint); document.addEventListener("pointercancel", endPaint);
+
+renderAll();
+setInterval(tick, 1000);
+/* sınama için: saf işlevler */
+window.__d08 = {nn:nn, dist:dist, P:P, RULES:RULES, D1:D1, ruleScore:ruleScore, build:build, CORP:CORP, toks:toks, isTrue:isTrue, TR3:TR3, TE3:TE3, EX3:EX3};
+})();
+</script>
+</body>
+</html>
