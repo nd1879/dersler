@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Büyük Teknoloji Şirketleri · Ders 10</title>
+<style>
+:root{--ink:#1c1a17;--mute:#5a544a;--paper:#e9e2d2;--sheet:#fbf8f1;--rule:#bdb39d;--blue:#173f96;--red:#a3261b;--ok:#17633a;--amb:#7a4e00;--hi:#f2c230;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;--sans:"Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:hidden;overflow-wrap:anywhere}
+button{font:inherit;color:inherit}
+h1,h2,h3,h4,p{margin:0}
+p{margin:0 0 10px}
+.gl{font-weight:500;color:var(--mute)}
+.small{font-size:15px;color:var(--mute)}
+/* gazete başlığı (üst çubuk) */
+.top{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:8px 12px;border-bottom:4px double #8d8674}
+.brand{font:700 19px var(--serif);min-width:0}
+.brand small{font:700 14px var(--sans);color:var(--hi)}
+.sp{flex:1 1 0}
+.timer{font:700 16px var(--mono);background:#000;border:1px solid #6a6455;border-radius:3px;padding:6px 10px;white-space:nowrap}
+.timer.late{color:#ffb4a8}
+.btn{-webkit-appearance:none;appearance:none;min-height:44px;min-width:44px;padding:8px 14px;border:2px solid var(--ink);border-radius:3px;background:#fff;color:var(--ink);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.go{background:var(--blue);border-color:#0c2a6b;color:#fff}
+.btn.sel{background:var(--hi);box-shadow:0 0 0 3px var(--ink)}
+.top .btn{border-color:#8d8674;background:#34302a;color:#fff}
+.top .btn.go{background:var(--hi);border-color:#fff;color:var(--ink)}
+.top .btn.go:disabled{opacity:1;background:#34302a;border-color:#8d8674;color:#cfc8b6}
+.lang{display:flex}
+.lang .btn{min-width:48px}
+.lang .btn:last-child{margin-left:-2px}
+.lang .btn[aria-pressed=true]{background:#fff;color:var(--ink)}
+.btn:focus-visible,.tin:focus-visible,.tab:focus-visible,summary:focus-visible,svg [data-act]:focus-visible{outline:3px solid #d98a00;outline-offset:2px}
+/* bölüm şeridi */
+.tabs{display:flex;gap:0;overflow-x:auto;max-width:980px;margin:12px auto 0;padding:0 12px}
+.tab{flex:1 0 auto;min-height:44px;min-width:44px;padding:6px 10px;border:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);background:transparent;color:var(--ink);font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:6px;justify-content:center}
+.tab+.tab{border-left:1px solid var(--rule)}
+.tab b{font:700 17px var(--serif)}
+.tab i{width:11px;height:11px;border:2px solid var(--mute);flex:none;transform:rotate(45deg)}
+.tab.done i{background:var(--ok);border-color:var(--ok)}
+main{max-width:980px;margin:0 auto;padding:0 12px 40px}
+.sheet{background:var(--sheet);border-top:5px double var(--ink);border-bottom:1px solid var(--rule);margin:18px 0 0;padding:16px 18px 8px;box-shadow:0 1px 0 #fff inset}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--ink);padding-bottom:4px;margin-bottom:10px;font-weight:700;font-size:15px}
+.sh .kick{color:var(--red);letter-spacing:.04em}
+.sh .mins{font-family:var(--mono);color:var(--mute)}
+h1{font:700 clamp(26px,4.6vw,40px)/1.15 var(--serif);margin:4px 0 12px}
+h2{font:700 clamp(23px,3.6vw,31px)/1.2 var(--serif);margin:0 0 10px}
+h3{font:700 20px/1.25 var(--serif);margin:16px 0 6px}
+.lead{font-size:18px}
+.goals{margin:0 0 10px;padding-left:22px}
+.goals li{margin:2px 0}
+.hero{column-gap:28px}
+/* kutular */
+.bx{margin:14px 0;padding:10px 14px 4px;border:1px solid var(--rule);background:#fff}
+.bx .bl{display:block;font-size:14px;letter-spacing:.04em;margin-bottom:4px}
+.bx.job{border-left:6px solid var(--blue)}.bx.job .bl{color:var(--blue)}
+.bx.guess{border:2px dashed var(--amb);background:#fff9e8}.bx.guess .bl{color:var(--amb)}
+.bx.res{border-left:6px solid var(--ok);background:#f1f8f1}.bx.res .bl{color:var(--ok)}
+.bx.aha{border:3px solid var(--ink);background:#fff6cf}.bx.aha .bl{color:var(--red)}
+.bx.ek{border:1px dashed var(--mute);background:#f4f0e6}.bx.ek .bl{color:var(--mute)}
+.col{display:grid;gap:8px;margin:8px 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.opt{justify-content:flex-start;text-align:left;font-weight:600}
+.opt[aria-pressed=true]{background:var(--hi);box-shadow:0 0 0 2px var(--ink)}
+.fb{min-height:26px;margin:8px 0;font-weight:700;display:flex;gap:8px;align-items:flex-start}
+.fb svg{flex:none;margin-top:3px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--red)}
+.lab{font-weight:700;font-size:15px;color:var(--mute);margin:14px 0 6px}
+/* Bölüm 1: zaman çizelgesi */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{font:700 18px var(--serif)}
+.tl{margin:12px 0 4px;padding:0;list-style:none;border-left:4px solid var(--ink);margin-left:8px}
+.ev{position:relative;padding:4px 0 10px 16px}
+.ev:before{content:"";position:absolute;left:-10px;top:10px;width:12px;height:12px;background:var(--sheet);border:3px solid var(--ink);border-radius:50%}
+.ev.in:before{background:var(--ok);border-color:var(--ok)}
+.ev .yr{font:700 24px/1.1 var(--serif)}
+.ev .dl{font-weight:700;font-size:15px;color:var(--red);margin:0 0 2px}
+.ev .st{margin:0 0 6px}
+.ev .nm{font:700 22px/1.2 var(--serif);margin:2px 0 4px}
+.ev .who{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 4px;padding:0;list-style:none;font-size:16px}
+.ev .who li{display:flex;align-items:center;gap:6px}
+.ini{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font:700 12px var(--sans);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.gap{padding:0 0 6px 16px;font:700 14px var(--mono);color:var(--mute)}
+.gap.big{padding:14px 0 20px 16px;color:var(--red)}
+/* Bölüm 2 */
+.prod{border:2px solid var(--ink);background:#fff;padding:12px 14px;margin:10px 0;text-align:center}
+.prod .pn{font:700 30px/1.15 var(--serif)}
+.prod p{margin:4px 0 0}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.cgrid .btn{font:700 17px var(--serif);padding:8px 4px}
+table{border-collapse:collapse;width:100%;margin:8px 0 12px;background:#fff}
+th,td{border:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-size:15px;background:#f1ecdf}
+td.c{font:700 17px var(--serif);white-space:nowrap;overflow-wrap:normal}
+/* Bölüm 3 */
+.ways{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.way{border:1px solid var(--rule);border-top:4px solid var(--ink);background:#fff;padding:8px 10px}
+.way b{display:flex;align-items:center;gap:6px;font-size:16px}
+.way p{font-size:15px;margin:4px 0 0}
+.wpick{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.wpick .btn{flex-direction:column;gap:2px;padding:8px 4px;font-size:15px}
+.mx th,.mx td{text-align:center;padding:6px 2px}
+.mx td.c,.mx th:first-child{text-align:left;padding-left:8px}
+.mx .m2{font-size:20px;color:var(--ink)}.mx .m1{font-size:20px;color:#8b8474}
+.mx th span{display:block;font-size:13px;font-weight:700}
+.eks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.eks .btn{flex-direction:column}.eks .btn.seen{background:#eef6ee;border-color:var(--ok)}.eks .btn[aria-pressed=true]{background:var(--hi)}
+.ekc{border:1px solid var(--rule);background:#fff;padding:8px 12px;margin:8px 0}
+.ekc p{margin:2px 0}
+/* Bölüm 4 */
+.two{display:grid;grid-template-columns:346fr 380fr;gap:14px;align-items:center;margin:8px 0}
+.two svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--rule)}
+svg text{font-family:"Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif}
+svg [data-act]{cursor:pointer}
+.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.parts .btn{justify-content:flex-start;text-align:left;font-weight:600;padding:6px 8px}
+.parts .btn b,.num{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:14px}
+.parts .btn.seen{background:#eef6ee;border-color:var(--ok)}
+.parts .btn[aria-pressed=true]{background:var(--hi);box-shadow:0 0 0 2px var(--ink)}
+.cap{border:2px solid var(--ink);background:#fff;padding:10px 12px;min-height:74px;margin:8px 0}
+/* Bölüm 5 */
+.ppl{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:10px 0}
+.pp{border:1px solid var(--rule);background:#fff;text-align:center;padding:6px 2px 4px;font-size:14px;line-height:1.25;min-height:92px}
+.pp svg{display:block;margin:0 auto 2px;color:#8b8474}
+.pp b{display:block;font-size:13px;color:var(--mute)}
+.pp.saw{border:3px solid var(--ink);background:#fff6cf;padding:4px 0 2px}
+.pp.saw svg{color:var(--ink)}
+.pp.hit{background:#dff0df;border-color:var(--ok)}
+.pp.hit svg{color:var(--ok)}
+.pp .ad{display:block;font-weight:700;font-size:12px;color:var(--red)}
+.cmp{margin:10px 0}
+.cmp div{display:grid;grid-template-columns:minmax(120px,1fr) 2fr;gap:8px;align-items:center;margin:4px 0;font-weight:600;font-size:15px}
+.cmp i{display:block;height:22px;background:#e3dccb;position:relative}
+.cmp i u{position:absolute;left:0;top:0;bottom:0;background:var(--ok)}
+.cmp i em{position:absolute;right:2px;top:2px;font:700 14px/18px var(--mono);font-style:normal;background:#fff;padding:0 5px}
+.nb{font-family:var(--mono);font-size:15px;background:#fffdf5;border:1px solid var(--rule);border-left:5px solid var(--red);padding:8px 12px;margin:8px 0}
+.nb div{padding:3px 0;border-bottom:1px dotted var(--rule)}
+.nb div:last-child{border:0}
+.nb .off{color:var(--mute);text-decoration:line-through}
+.nb .now{color:var(--mute)}
+.sws{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.sw{justify-content:space-between;text-align:left;font-weight:700}
+.sw i{flex:none;width:46px;height:26px;border-radius:13px;background:#8b8474;position:relative;transition:background .15s}
+.sw i:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.sw[aria-checked=true] i{background:var(--ok)}
+.sw[aria-checked=true] i:after{left:23px}
+.adbox{border:2px solid var(--ink);background:#fff;padding:8px 12px;margin:8px 0}
+.adbox b{display:block;font-size:13px;color:var(--red);letter-spacing:.04em}
+.adbox span{font:700 20px var(--serif)}
+.adbox small{display:block;color:var(--mute);font-size:15px}
+/* Bölüm 6 */
+.vdef{border:2px solid var(--ink);background:#fff;padding:10px 12px;font-weight:600;min-height:52px}
+.vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.vgrid .btn{flex-direction:column;gap:0;min-height:58px}
+.vgrid small{font-weight:500;color:var(--mute)}
+.quiz{border-top:4px double var(--ink);margin-top:22px;padding-top:10px}
+.quiz-h{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:700 22px var(--serif);margin-bottom:8px}
+.quiz-h span{font:700 15px var(--mono);color:var(--mute)}
+.who2{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.who2 label{display:grid;gap:4px;font-weight:700;font-size:15px}
+.tin{font:inherit;min-height:44px;padding:8px 10px;border:2px solid var(--ink);border-radius:3px;background:#fff;color:var(--ink);width:100%;min-width:0}
+.lockl{font-weight:700;color:var(--red);border:1px dashed var(--red);padding:8px 10px;background:#fff}
+.q{margin:14px 0;padding-top:10px;border-top:1px solid var(--rule)}
+.q h4{font-size:17px;margin-bottom:8px}
+.q h4 span{font-family:var(--mono);margin-right:6px;color:var(--red)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt.lock{opacity:.5}
+.opt.good{background:#dff0df;border-color:var(--ok)}
+.opt.bad{background:#fbe3df;border-color:var(--red)}
+.q .opt:disabled{opacity:1}
+.why{margin:8px 0 0;font-size:16px;color:var(--mute)}
+.pass{display:grid;grid-template-columns:1fr auto;gap:14px;border:3px solid var(--ink);background:#fff;padding:14px 16px;margin:16px 0 10px}
+.pass .kick{font-weight:700;font-size:14px;color:var(--red);letter-spacing:.04em}
+.pass .pn{font:700 26px var(--serif)}
+.pass dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:6px 0 0;font-size:16px}
+.pass dt{color:var(--mute)}.pass dd{margin:0;font-weight:700}
+.pass .ps{display:flex;align-items:center;border-left:4px double var(--ink);padding-left:14px;text-align:center}
+.pass .ps b{display:block;font:700 34px var(--serif)}
+.pass .ps span{font-size:14px;color:var(--mute)}
+.linebox{width:100%;min-height:72px;font:14px/1.4 var(--mono);padding:8px;border:1px solid var(--ink);background:#fff;color:var(--ink);resize:vertical}
+/* öğretmen notları */
+#notes{margin-top:26px;border-top:5px double var(--ink);padding-top:10px}
+#notes .tag{font-weight:700;color:var(--red);letter-spacing:.04em;font-size:15px;margin-bottom:6px}
+#notes details{background:var(--sheet);border:1px solid var(--rule);margin:6px 0;padding:0 12px}
+#notes summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+#notes ul{margin:0 0 10px;padding-left:20px}
+#notes li{margin:4px 0}
+.bt-kutu{margin:0 0 12px}
+.bt-kutu:empty{display:none}
+@media(max-width:760px){
+  .ways{grid-template-columns:1fr 1fr}.wpick{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}
+  .parts{grid-template-columns:1fr 1fr}.ppl{grid-template-columns:repeat(4,1fr)}.sws{grid-template-columns:1fr}
+  .vgrid{grid-template-columns:1fr 1fr}.opts{grid-template-columns:1fr}.cgrid{grid-template-columns:1fr 1fr}.eks{grid-template-columns:1fr}
+  .tab span{display:none}.who2{grid-template-columns:1fr}
+}
+@media(max-width:420px){body{font-size:16px}main{padding:0 8px 30px}.sheet{padding:12px 10px 6px}.tabs{padding:0 8px}.brand{font-size:16px}.pass{grid-template-columns:1fr}.pass .ps{border-left:0;border-top:4px double var(--ink);padding:8px 0 0;justify-content:center}.mx th span{font-size:11px}.cmp div{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.sw i,.sw i:after{transition:none}}
+</style>
+<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}html:not(.ogretmen) .yeni-sinif{display:none!important}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script><style id="bt-stil">/* Bölüm sonu testi: Bit Ustası görünümü. Bütün sınıflar bt- ile başlar; dersin kendi stiliyle çakışmaz. */
+.bt-kutu:empty{display:none}
+.bt-kutu{margin:22px 0 6px}
+.bt-kart,.bt-ortu{--bt-ink:#f6f3ff;--bt-mute:#c4bde6;--bt-dim:#958cc6;--bt-line:#3d3570;--bt-amb:#ffc93c;--bt-mint:#3ff0a8;--bt-coral:#ff6f61;--bt-sky:#5cc8ff;--bt-sans:"Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;--bt-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font:17px/1.5 var(--bt-sans);color:var(--bt-ink);text-align:left;letter-spacing:0;text-transform:none}
+.bt-kart *,.bt-ortu *{box-sizing:border-box}
+.bt-kart{box-sizing:border-box;display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(165deg,#4a3713 0,#2a2148 46%,#1f1940 100%);border:2px solid #a07a1c;border-bottom-width:6px;border-radius:18px;padding:14px 16px;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.bt-kart-l{display:flex;gap:5px;flex:0 0 auto}
+.bt-kart-l i{width:15px;height:15px;border-radius:50%;background:#16112d;border:2px solid #6f64ad}
+.bt-kart-l i.on{background:radial-gradient(circle at 42% 38%,#fffef2 0,#ffe36b 35%,#ffae22 80%);border-color:#fff1b8;box-shadow:0 0 10px rgba(255,201,60,.9)}
+.bt-kart-m{flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:1px}
+.bt-kart-b{font:900 21px/1.2 var(--bt-sans);color:#fff}
+.bt-kart-a{font:700 16px/1.35 var(--bt-sans);color:#efeaff}
+.bt-kart-k{font:700 15px/1.35 var(--bt-sans);color:var(--bt-mute)}
+.bt-kart-k .bt-iyi{color:var(--bt-mint)}
+
+.bt-key{-webkit-appearance:none;appearance:none;margin:0;background:#2d2659;color:var(--bt-ink);border:2px solid #5a4fa0;border-bottom-width:5px;border-radius:10px;min-height:48px;min-width:48px;padding:6px 14px;font:800 16px/1.2 var(--bt-sans);display:inline-flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation;cursor:pointer;text-transform:none;letter-spacing:0;text-decoration:none;box-shadow:none;width:auto}
+.bt-key:active{transform:translateY(3px);border-bottom-width:2px}
+.bt-key.bt-go{background:var(--bt-amb);color:#1f1638;border-color:#b98309}
+.bt-key.bt-big{min-height:58px;font-size:19px;padding:8px 26px}
+.bt-key[aria-pressed=true]{background:var(--bt-ink);color:#1f1638;border-color:#a99fe0}
+.bt-key[disabled]{opacity:.55;cursor:default;transform:none;border-bottom-width:5px}
+.bt-link{-webkit-appearance:none;appearance:none;background:none;border:0;margin:0;padding:0 6px;min-height:44px;min-width:44px;font:800 16px/1.2 var(--bt-sans);color:var(--bt-sky);text-decoration:underline;cursor:pointer;text-transform:none;letter-spacing:0}
+.bt-key:focus-visible,.bt-link:focus-visible,.bt-lamba:focus-visible,.bt-sec:focus-visible,.bt-in:focus-visible{outline:3px solid var(--bt-sky);outline-offset:2px}
+
+html.bt-acik,html.bt-acik body{overflow:hidden!important}
+.bt-ortu{position:fixed;inset:0;z-index:2147483000;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#120e24 radial-gradient(ellipse 110% 620px at 50% -180px,#47398a 0,#241c4a 46%,#120e24 100%) no-repeat}
+.bt-ic{max-width:860px;margin:0 auto;padding:10px 14px 28px;min-height:100%}
+.bt-ust{display:flex;align-items:center;gap:8px;min-height:52px;margin-bottom:8px}
+.bt-marka{font:900 20px/1.15 var(--bt-sans);color:#fff;min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
+.bt-marka span{color:var(--bt-amb)}
+.bt-kim{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font:800 16px/1.3 var(--bt-sans);color:var(--bt-mute);background:#19142f;border:2px solid var(--bt-line);border-radius:12px;padding:2px 12px;margin:0 0 12px;min-height:48px}
+.bt-kim .bt-kimad{color:#fff;overflow-wrap:anywhere}
+.bt-pan{background:linear-gradient(#2c2558,#1a1536);border:2px solid #4b418a;border-radius:20px;padding:18px 16px;box-shadow:0 22px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+.bt-h{font:900 clamp(28px,6vw,44px)/1.05 var(--bt-sans);color:var(--bt-amb);text-shadow:0 0 30px rgba(255,201,60,.35);margin:0 0 4px;letter-spacing:-.02em}
+.bt-h2{font:900 22px/1.2 var(--bt-sans);color:#fff;margin:0 0 8px}
+.bt-p{font:500 17px/1.5 var(--bt-sans);color:#e3def8;margin:0 0 10px}
+.bt-p.bt-kucuk{font-size:15px;color:var(--bt-mute)}
+.bt-satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bt-orta{justify-content:center}
+.bt-form{display:grid;gap:12px;margin:12px 0 14px}
+.bt-lab{display:grid;gap:4px;font:800 15px/1.3 var(--bt-sans);color:var(--bt-mute)}
+.bt-in{-webkit-appearance:none;appearance:none;display:block;margin:0;min-height:50px;width:100%;max-width:420px;border:2px solid #5a4fa0;border-radius:10px;background:#0f0b21;color:#fff;font:700 18px/1.2 var(--bt-sans);padding:8px 12px;text-transform:none;letter-spacing:0;box-shadow:none}
+.bt-in::placeholder{color:#8a81bb;opacity:1}
+.bt-in.bt-kisa{max-width:160px}
+.bt-uyari{font:800 16px/1.4 var(--bt-sans);color:#ffd5cf;min-height:22px;margin:0 0 8px}
+.bt-ayarlar{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 16px}
+
+.bt-hud{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px 16px}
+.bt-hm .bt-hb{display:block;font:900 20px/1.15 var(--bt-sans);color:#fff;overflow-wrap:anywhere}
+.bt-hm .bt-hs{font:700 15px/1.3 var(--bt-sans);color:var(--bt-mute)}
+.bt-alev{display:flex;align-items:center;gap:6px;min-width:84px}
+.bt-alev svg{width:30px;height:38px;overflow:visible;transition:transform .2s}
+.bt-alev .bt-an{font:900 26px/1 var(--bt-sans);color:#fff;font-variant-numeric:tabular-nums;display:block}
+.bt-alev .bt-ak,.bt-skor .bt-ak{display:block;font:700 13px/1.2 var(--bt-sans);color:var(--bt-mute)}
+.bt-alev .bt-fo{fill:none;stroke:#5a4fa0;stroke-width:2}
+.bt-alev .bt-fi{fill:none}
+.bt-alev.s1 .bt-fo{fill:#ff9a3d;stroke:#ffbf7a}
+.bt-alev.s1 .bt-fi{fill:#ffdf5a}
+.bt-alev.s3 svg{transform:scale(1.14)}
+.bt-alev.s3 .bt-fo{fill:#ff5f2b;stroke:#ff9a6b}
+.bt-alev.s3 .bt-fi{fill:#ffe98a}
+.bt-alev.s6 svg{transform:scale(1.3)}
+.bt-alev.s6 .bt-fo{fill:#ff2f6d;stroke:#ff8fb0}
+.bt-alev.s6 .bt-fi{fill:#fff6c4}
+.bt-alev .bt-fl{transform-box:view-box;transform-origin:20px 46px}
+.bt-alev.s1 .bt-fl{animation:bt-flk .55s ease-in-out infinite alternate}
+@keyframes bt-flk{from{transform:scale(1,1)}to{transform:scale(.93,1.07)}}
+.bt-mx{font:900 14px/1.3 var(--bt-sans);background:var(--bt-coral);color:#fff;border-radius:6px;padding:1px 6px}
+.bt-mx:empty{display:none}
+.bt-skor{text-align:right}
+.bt-skor .bt-sn{font:900 30px/1 var(--bt-sans);color:#fff;font-variant-numeric:tabular-nums;display:block}
+.bt-cubuk{position:relative;height:16px;border-radius:8px;background:#0e0a1f;border:2px solid var(--bt-line);overflow:hidden;margin-top:8px}
+.bt-cubuk i{position:absolute;inset:0;background:linear-gradient(90deg,#3ff0a8,#ffc93c);transform-origin:0 50%}
+.bt-cubuk.bt-az i{background:var(--bt-coral)}
+.bt-cubuk.bt-kapali i{background:#2c2558}
+.bt-cizgi{display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 15px/1.3 var(--bt-sans);color:var(--bt-mute);margin:5px 2px 10px;min-height:22px}
+.bt-nokta{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.bt-nokta i{width:13px;height:13px;border-radius:50%;border:2px solid #5a4fa0;background:#16112d}
+.bt-nokta i.ok{background:var(--bt-mint);border-color:#b8ffe0}
+.bt-nokta i.bad{background:var(--bt-coral);border-color:#ffc2bb}
+.bt-nokta i.cur{border-color:var(--bt-amb);box-shadow:0 0 0 2px rgba(255,201,60,.35)}
+
+.bt-sahne{display:grid;gap:12px}
+.bt-soru{background:#19142f;border:2px solid var(--bt-line);border-radius:18px;padding:14px 16px;text-align:center}
+.bt-soru .bt-st{font:800 15px/1.3 var(--bt-sans);color:var(--bt-mute);display:block;margin-bottom:4px}
+.bt-soru .bt-sm{font:800 clamp(20px,3.6vw,26px)/1.3 var(--bt-sans);color:#fff;display:block;overflow-wrap:anywhere}
+.bt-secenek{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bt-secenek.bt-dy{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bt-sec{-webkit-appearance:none;appearance:none;margin:0;min-height:68px;border-radius:16px;border:2px solid #5a4fa0;border-bottom-width:7px;background:#2d2659;color:var(--bt-ink);font:800 19px/1.25 var(--bt-sans);padding:10px 12px;touch-action:manipulation;cursor:pointer;text-align:center;overflow-wrap:anywhere;text-transform:none;letter-spacing:0;width:auto}
+.bt-sec:active{transform:translateY(3px);border-bottom-width:4px}
+.bt-sec.ok{background:var(--bt-mint);color:#082418;border-color:#1c9e68}
+.bt-sec.bad{background:var(--bt-coral);color:#2b0d09;border-color:#b9473c}
+.bt-sec[disabled]{cursor:default;transform:none;border-bottom-width:7px}
+.bt-sec[disabled]:not(.ok):not(.bad){opacity:.6}
+
+.bt-pano{position:relative;background:linear-gradient(#2c2558,#1a1536);border:2px solid #4b418a;border-radius:20px;padding:12px 6px 10px;box-shadow:0 22px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);transition:border-color .2s,box-shadow .2s}
+.bt-pano.win{border-color:var(--bt-mint);box-shadow:0 0 0 3px rgba(63,240,168,.28),0 22px 50px rgba(0,0,0,.45)}
+.bt-pano.miss{border-color:var(--bt-coral)}
+.bt-lambalar{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));max-width:720px;margin:0 auto}
+.bt-lamba{-webkit-appearance:none;appearance:none;background:none;border:0;border-radius:12px;margin:0;padding:2px 0 4px;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;gap:3px;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer;width:auto}
+div.bt-lamba{cursor:default}
+.bt-lamba .bt-pv{font:900 clamp(13px,3.4vw,19px)/1.35 var(--bt-sans);color:var(--bt-dim);font-variant-numeric:tabular-nums}
+.bt-lamba .bt-amp{display:block;width:clamp(26px,8.4vw,58px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 42% 38%,#2a2250 0,#16112d 60%);border:clamp(3px,.9vw,6px) solid #3a3168;outline:2px solid #6f64ad;outline-offset:-2px;transition:box-shadow .18s}
+.bt-lamba.on .bt-amp{background:radial-gradient(circle at 44% 40%,#fffef2 0,#ffe36b 33%,#ffae22 78%,#ee7a00 100%);box-shadow:0 0 18px 4px rgba(255,201,60,.6)}
+.bt-lamba .bt-tel{display:block;width:4px;height:10px;background:#3d3570;border-radius:2px}
+.bt-lamba.on .bt-tel{background:var(--bt-amb);box-shadow:0 0 8px rgba(255,201,60,.85)}
+.bt-lamba .bt-anah{display:block;position:relative;width:clamp(22px,6vw,38px);height:clamp(26px,7vw,44px);border-radius:8px;background:#110d25;border:2px solid #4f4590}
+.bt-lamba .bt-anah i{position:absolute;left:50%;bottom:22%;width:38%;height:38%;margin-left:-19%;border-radius:50%;background:#d2cbf2;transition:bottom .12s}
+.bt-lamba.on .bt-anah i{bottom:50%;background:var(--bt-amb)}
+.bt-lamba .bt-bd{font:800 clamp(18px,4.6vw,26px)/1.25 var(--bt-mono);color:#6f66a3}
+.bt-lamba.on .bt-bd,.bt-lamba.on .bt-pv{color:var(--bt-amb)}
+.bt-lamba.fix{background:rgba(255,111,97,.13);box-shadow:inset 0 0 0 2px rgba(255,111,97,.75)}
+.bt-sars{animation:bt-sh .38s}
+@keyframes bt-sh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.bt-toplam{text-align:center;font:800 18px/1.35 var(--bt-sans);color:var(--bt-mute);font-variant-numeric:tabular-nums;margin-top:8px;min-height:26px;overflow-wrap:anywhere}
+.bt-toplam b{font:900 26px/1 var(--bt-sans);color:#fff}
+.bt-sayi{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.bt-sayi .bt-in{max-width:220px;text-align:center;font:900 28px/1.1 var(--bt-sans);min-height:58px;font-variant-numeric:tabular-nums}
+
+.bt-kod{margin:0;background:#0b0818;border:2px solid var(--bt-line);border-radius:16px;padding:14px 16px;overflow-x:auto;text-align:left;font:700 clamp(15px,3.6vw,20px)/1.7 var(--bt-mono);color:#e9e4ff;white-space:pre;tab-size:4}
+.bt-kod code{font:inherit;color:inherit;background:none;padding:0;border:0}
+.bt-bosluk{display:inline-block;min-width:4.5em;text-align:center;border:2px dashed var(--bt-amb);border-radius:8px;padding:0 8px;margin:0 2px;color:var(--bt-amb);background:rgba(255,201,60,.1);line-height:1.45}
+.bt-bosluk.bos{color:transparent}
+.bt-bosluk.ok{border-style:solid;border-color:var(--bt-mint);color:var(--bt-mint);background:rgba(63,240,168,.12)}
+.bt-bosluk.bad{border-style:solid;border-color:var(--bt-coral);color:var(--bt-coral);background:rgba(255,111,97,.12)}
+.bt-sec.bt-mono{font:800 19px/1.25 var(--bt-mono);min-height:56px}
+.bt-secenek.bt-kodsec{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bt-sec[aria-pressed=true]{background:var(--bt-ink);color:#1f1638;border-color:#a99fe0}
+.bt-esle{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 14px}
+.bt-esk{display:grid;gap:10px;align-content:start}
+.bt-es{-webkit-appearance:none;appearance:none;margin:0;width:100%;min-height:60px;display:flex;align-items:center;gap:8px;text-align:left;border-radius:14px;border:2px solid #5a4fa0;border-bottom-width:6px;background:#2d2659;color:var(--bt-ink);font:800 17px/1.25 var(--bt-sans);padding:8px 10px;touch-action:manipulation;cursor:pointer;text-transform:none;letter-spacing:0;--bt-r:#5a4fa0}
+.bt-es:active{transform:translateY(3px);border-bottom-width:3px}
+.bt-es .bt-esn{flex:0 0 28px;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:900 15px/1 var(--bt-sans);background:#16112d;border:2px solid var(--bt-r);color:#fff}
+.bt-es .bt-esm{min-width:0;overflow-wrap:anywhere}
+.bt-es .bt-esm[lang=en]{font-family:var(--bt-mono)}
+.bt-es .bt-esd{color:#2b0d09;font-weight:900;white-space:nowrap}
+.bt-r0{--bt-r:#ffc93c}.bt-r1{--bt-r:#5cc8ff}.bt-r2{--bt-r:#ff5fa2}.bt-r3{--bt-r:#3ff0a8}.bt-r4{--bt-r:#c9a2ff}.bt-r5{--bt-r:#ff9a3d}
+.bt-es.bagli{border-color:var(--bt-r)}
+.bt-es.bagli .bt-esn{background:var(--bt-r);color:#16112d}
+.bt-es.secili{background:var(--bt-ink);color:#1f1638;border-color:#a99fe0}
+.bt-es.ok{background:var(--bt-mint);color:#082418;border-color:#1c9e68}
+.bt-es.bad{background:var(--bt-coral);color:#2b0d09;border-color:#b9473c}
+.bt-es[disabled]{cursor:default;transform:none;border-bottom-width:6px}
+
+.bt-geri{position:relative;min-height:96px;background:#0f0b21;border:2px solid var(--bt-line);border-radius:16px;padding:10px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.bt-geri:empty{display:none}
+.bt-gt{font:900 22px/1.25 var(--bt-sans)}
+.bt-geri.ok .bt-gt{color:var(--bt-mint)}
+.bt-geri.bad .bt-gt{color:var(--bt-coral)}
+.bt-gt .bt-pts{color:#fff;background:rgba(63,240,168,.22);border-radius:7px;padding:0 7px}
+.bt-gd{font:800 18px/1.35 var(--bt-sans);color:#fff;overflow-wrap:anywhere}
+.bt-gd b{color:var(--bt-amb)}
+.bt-ga{font:700 16px/1.4 var(--bt-sans);color:#ffd5cf;overflow-wrap:anywhere}
+.bt-kontrol{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:58px;align-items:center}
+.bt-cik{background:#19142f;border:2px solid var(--bt-coral);border-radius:14px;padding:10px 14px;margin:0 0 12px;font:800 16px/1.4 var(--bt-sans);color:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+
+.bt-sonuc{text-align:center}
+.bt-sonuc .bt-kisi{font:900 24px/1.2 var(--bt-sans);color:#fff;overflow-wrap:anywhere}
+.bt-sonuc .bt-kisi span{color:var(--bt-mute);font-weight:800}
+.bt-rak{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.bt-rak div{background:#0f0b21;border:2px solid var(--bt-line);border-radius:14px;padding:10px 6px}
+.bt-rak .bt-rn{display:block;font:900 clamp(26px,6vw,38px)/1.1 var(--bt-sans);color:var(--bt-amb);font-variant-numeric:tabular-nums}
+.bt-rak .bt-rk{display:block;font:700 14px/1.3 var(--bt-sans);color:var(--bt-mute)}
+.bt-durum{display:inline-flex;align-items:center;gap:8px;font:800 16px/1.35 var(--bt-sans);border-radius:999px;padding:6px 14px;margin:2px 0 12px;background:#19142f;border:2px solid var(--bt-line);color:var(--bt-mute)}
+.bt-durum::before{content:"";flex:0 0 10px;width:10px;height:10px;border-radius:50%;background:var(--bt-dim)}
+.bt-durum.ok{color:var(--bt-mint);border-color:#1c9e68}
+.bt-durum.ok::before{background:var(--bt-mint);box-shadow:0 0 8px var(--bt-mint)}
+.bt-durum.bek{color:var(--bt-amb);border-color:#b98309}
+.bt-durum.bek::before{background:var(--bt-amb)}
+.bt-tarih{font:700 14px/1.3 var(--bt-sans);color:var(--bt-dim);margin:0 0 10px}
+
+@media (max-width:560px){
+  .bt-secenek{grid-template-columns:1fr}
+  .bt-secenek.bt-dy{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bt-ic{padding:8px 10px 24px}
+  .bt-pan{padding:14px 12px}
+  .bt-hud{gap:6px 10px}
+  .bt-alev{min-width:0}
+  .bt-skor .bt-sn{font-size:26px}
+  .bt-kart .bt-key{flex:1 1 100%}
+  .bt-secenek.bt-kodsec{grid-template-columns:1fr}
+  .bt-esle{gap:8px}
+  .bt-es{font-size:15px;padding:6px 7px;gap:6px}
+  .bt-es .bt-esn{flex-basis:24px;width:24px;height:24px;font-size:13px}
+}
+@media (max-width:380px){.bt-pano{margin-left:-10px;margin-right:-10px;border-left:0;border-right:0;border-radius:0;padding-left:4px;padding-right:4px}}
+@media (prefers-reduced-motion:reduce){.bt-kart *,.bt-ortu,.bt-ortu *,.bt-ortu *::before,.bt-ortu *::after{animation:none!important;transition:none!important}}
+</style><script>window.BT_AYAR={"url":"","anahtar":""}</script><script type="application/json" id="bt-banka">{"ders":"10","bolumler":[{"no":1,"ad":{"tr":"Nasıl başladılar","en":"How they started"},"sorular":[{"id":"10-1-1","tur":"secmeli","soru":{"tr":"Bu dört şirketten hangisi en eski?","en":"Which of these four companies is the oldest?"},"secenekler":[{"tr":"Samsung","en":"Samsung"},{"tr":"Apple","en":"Apple"},{"tr":"Microsoft","en":"Microsoft"},{"tr":"Google","en":"Google"}],"dogru":0,"aciklama":{"tr":"Samsung 1938'de kuruldu; ötekilerden yıllarca önce.","en":"Samsung started in 1938, many years before the others."}},{"id":"10-1-2","tur":"dy","soru":{"tr":"Samsung ilk kurulduğunda telefon üretiyordu.","en":"When Samsung started, it made phones."},"dogru":false,"aciklama":{"tr":"Kuru balık, bakkaliye ürünleri ve erişte satan bir ticaret şirketiydi.","en":"It was a trading company that sold dried fish, groceries and noodles."}},{"id":"10-1-3","tur":"eslestir","soru":{"tr":"Şirketleri kurucularıyla eşleştirelim.","en":"Let's match the companies with their founders."},"ciftler":[["Microsoft","Bill Gates, Paul Allen"],["Apple","Steve Jobs, Steve Wozniak"],["Google","Larry Page, Sergey Brin"],["Amazon","Jeff Bezos"]],"aciklama":{"tr":"Microsoft 1975, Apple 1976, Amazon 1994, Google 1998.","en":"Microsoft 1975, Apple 1976, Amazon 1994, Google 1998."}},{"id":"10-1-4","tur":"secmeli","soru":{"tr":"Amazon'un ilk işi neydi?","en":"What was Amazon's first job?"},"secenekler":[{"tr":"İnternetten kitap satmak","en":"Selling books on the internet"},{"tr":"Telefon üretmek","en":"Making phones"},{"tr":"Arama motoru yapmak","en":"Making a search engine"},{"tr":"Oyun çipi yapmak","en":"Making game chips"}],"dogru":0,"aciklama":{"tr":"Amazon bir garajda başladı ve önce kitap sattı.","en":"Amazon started in a garage and sold books first."}},{"id":"10-1-5","tur":"secmeli","soru":{"tr":"Meta'nın ilk adı neydi?","en":"What was the first name of Meta?"},"secenekler":[{"tr":"Facebook","en":"Facebook"},{"tr":"Alphabet","en":"Alphabet"},{"tr":"Instagram","en":"Instagram"},{"tr":"Windows","en":"Windows"}],"dogru":0,"aciklama":{"tr":"Şirket bir yurt odasında Facebook adıyla açıldı; 2021'de Meta oldu.","en":"The company opened in a dormitory room as Facebook; it became Meta in 2021."}},{"id":"10-1-6","tur":"secmeli","soru":{"tr":"Bir şirketi kuran kişiye ne denir?","en":"What do we call the person who starts a company?"},"secenekler":[{"tr":"Kurucu","en":"Founder"},{"tr":"Müşteri","en":"Customer"},{"tr":"Merkez","en":"Headquarters"},{"tr":"Ürün","en":"Product"}],"dogru":0,"aciklama":{"tr":"Kurucu, şirketi başlatan kişidir.","en":"The founder is the person who starts the company."}}]},{"no":2,"ad":{"tr":"Kim ne yapar","en":"Who makes what"},"sorular":[{"id":"10-2-1","tur":"eslestir","soru":{"tr":"Ürünleri şirketleriyle eşleştirelim.","en":"Let's match the products with their companies."},"ciftler":[["iPhone","Apple"],["Windows","Microsoft"],["Android","Google"],["Galaxy","Samsung"]],"aciklama":{"tr":"iPhone Apple'ın, Windows Microsoft'un, Android Google'ın, Galaxy Samsung'undur.","en":"The iPhone is Apple's, Windows is Microsoft's, Android is Google's and Galaxy is Samsung's."}},{"id":"10-2-2","tur":"secmeli","soru":{"tr":"YouTube hangi şirketin?","en":"Which company owns YouTube?"},"secenekler":[{"tr":"Google","en":"Google"},{"tr":"Meta","en":"Meta"},{"tr":"Amazon","en":"Amazon"},{"tr":"Apple","en":"Apple"}],"dogru":0,"aciklama":{"tr":"Google, YouTube'u 2006'da satın aldı.","en":"Google bought YouTube in 2006."}},{"id":"10-2-3","tur":"secmeli","soru":{"tr":"Minecraft'ın sahibi hangi şirket?","en":"Which company owns Minecraft?"},"secenekler":[{"tr":"Microsoft","en":"Microsoft"},{"tr":"Nvidia","en":"Nvidia"},{"tr":"Samsung","en":"Samsung"},{"tr":"Google","en":"Google"}],"dogru":0,"aciklama":{"tr":"Microsoft, oyunu yapan Mojang stüdyosunu 2014'te satın aldı.","en":"Microsoft bought Mojang, the studio that made the game, in 2014."}},{"id":"10-2-4","tur":"dy","soru":{"tr":"Instagram ve WhatsApp aynı şirketindir.","en":"Instagram and WhatsApp belong to the same company."},"dogru":true,"aciklama":{"tr":"İkisinin de sahibi Meta'dır.","en":"Meta owns both."}},{"id":"10-2-5","tur":"secmeli","soru":{"tr":"Canlı yayın sitesi Twitch hangi şirketin?","en":"Which company owns the live streaming site Twitch?"},"secenekler":[{"tr":"Amazon","en":"Amazon"},{"tr":"Apple","en":"Apple"},{"tr":"TSMC","en":"TSMC"},{"tr":"Meta","en":"Meta"}],"dogru":0,"aciklama":{"tr":"Amazon, Twitch'i 2014'te satın aldı.","en":"Amazon bought Twitch in 2014."}},{"id":"10-2-6","tur":"secmeli","soru":{"tr":"GeForce ekran kartı çiplerini hangi şirket yapar?","en":"Which company makes GeForce graphics chips?"},"secenekler":[{"tr":"Nvidia","en":"Nvidia"},{"tr":"Amazon","en":"Amazon"},{"tr":"Meta","en":"Meta"},{"tr":"Google","en":"Google"}],"dogru":0,"aciklama":{"tr":"GeForce, Nvidia'nın ekran kartı çiplerinin adıdır.","en":"GeForce is the name of Nvidia's graphics chips."}}]},{"no":3,"ad":{"tr":"Para nereden gelir","en":"Where the money comes from"},"sorular":[{"id":"10-3-1","tur":"eslestir","soru":{"tr":"Her şirketi en büyük gelir yoluyla eşleştirelim.","en":"Let's match each company with its biggest way of earning."},"ciftler":[["Google",{"tr":"reklam","en":"advertising"}],["Apple",{"tr":"cihaz satışı","en":"selling devices"}],["Amazon",{"tr":"internetten alışveriş","en":"online shopping"}],["TSMC",{"tr":"çip üretimi","en":"making chips"}]],"aciklama":{"tr":"Google reklamdan, Apple cihazdan, Amazon alışveriş sitesinden, TSMC çip üretiminden kazanır.","en":"Google earns from adverts, Apple from devices, Amazon from its shop, TSMC from making chips."}},{"id":"10-3-2","tur":"secmeli","soru":{"tr":"Abonelik nedir?","en":"What is a subscription?"},"secenekler":[{"tr":"Her ay ya da her yıl yapılan ödeme","en":"A payment every month or every year"},{"tr":"Bir kez yapılan ödeme","en":"A payment made only once"},{"tr":"Ücretsiz bir uygulama","en":"A free app"},{"tr":"Bir çip türü","en":"A kind of chip"}],"dogru":0,"aciklama":{"tr":"Abonelikte müzik, film ya da program için düzenli ödeme yaparız.","en":"With a subscription we pay regularly for music, films or programs."}},{"id":"10-3-3","tur":"dy","soru":{"tr":"Bir şirketin yalnız bir gelir yolu olabilir.","en":"A company can have only one way of earning money."},"dogru":false,"aciklama":{"tr":"Şirketlerin çoğunun birden fazla yolu vardır; Amazon'un beş yolu da var.","en":"Most companies have more than one way; Amazon has all five."}},{"id":"10-3-4","tur":"secmeli","soru":{"tr":"Meta'nın parasının neredeyse tamamı nereden gelir?","en":"Where does almost all of Meta's money come from?"},"secenekler":[{"tr":"Reklam","en":"Advertising"},{"tr":"Telefon satışı","en":"Selling phones"},{"tr":"Kitap satışı","en":"Selling books"},{"tr":"Çip üretimi","en":"Making chips"}],"dogru":0,"aciklama":{"tr":"Meta, Instagram ve Facebook'taki reklamlardan kazanır.","en":"Meta earns from adverts on Instagram and Facebook."}},{"id":"10-3-5","tur":"eslestir","soru":{"tr":"Her gelir yolunu örneğiyle eşleştirelim.","en":"Let's match each way with its example."},"ciftler":[[{"tr":"Donanım","en":"Hardware"},{"tr":"telefon satmak","en":"selling a phone"}],[{"tr":"Reklam","en":"Advertising"},{"tr":"uygulamada ilan göstermek","en":"showing an advert in an app"}],[{"tr":"Abonelik","en":"Subscription"},{"tr":"aylık müzik üyeliği","en":"a monthly music plan"}],[{"tr":"Bulut","en":"Cloud"},{"tr":"veri merkezindeki bilgisayarı kiralamak","en":"renting a computer in a data centre"}]],"aciklama":{"tr":"Donanım cihazdır, reklamı başkası öder, abonelik düzenli ödemedir, bulut kiralamadır.","en":"Hardware is devices, others pay for adverts, a subscription is a regular payment, cloud is renting."}},{"id":"10-3-6","tur":"secmeli","soru":{"tr":"Nvidia en çok neyi satarak para kazanır?","en":"What does Nvidia sell to earn most of its money?"},"secenekler":[{"tr":"Çip","en":"Chips"},{"tr":"Reklam","en":"Adverts"},{"tr":"Kitap","en":"Books"},{"tr":"Televizyon","en":"TVs"}],"dogru":0,"aciklama":{"tr":"Nvidia oyunlar ve yapay zekâ için çip satar.","en":"Nvidia sells chips for games and for artificial intelligence."}}]},{"no":4,"ad":{"tr":"Bir telefon","en":"One phone"},"sorular":[{"id":"10-4-1","tur":"dy","soru":{"tr":"Bir telefonun bütün parçalarını üstünde adı yazan marka yapar.","en":"The brand on the phone makes all the parts of the phone."},"dogru":false,"aciklama":{"tr":"Parçalar farklı yerlerdeki çok sayıda şirketten gelir.","en":"The parts come from many companies in different places."}},{"id":"10-4-2","tur":"secmeli","soru":{"tr":"TSMC ne yapar?","en":"What does TSMC do?"},"secenekler":[{"tr":"Başka şirketlerin tasarladığı çipleri üretir","en":"It makes chips that other companies design"},{"tr":"Kendi adıyla telefon satar","en":"It sells phones with its own name"},{"tr":"Telefonları tasarlar","en":"It designs phones"},{"tr":"Reklam satar","en":"It sells adverts"}],"dogru":0,"aciklama":{"tr":"Çipi bir şirket tasarlar, TSMC üretir.","en":"One company designs the chip and TSMC makes it."}},{"id":"10-4-3","tur":"eslestir","soru":{"tr":"Her işi haritadaki yeriyle eşleştirelim.","en":"Let's match each job with its place on the map."},"ciftler":[[{"tr":"iPhone'un tasarımı","en":"Design of the iPhone"},{"tr":"Kaliforniya, ABD","en":"California, USA"}],[{"tr":"TSMC'nin çip üretimi","en":"TSMC's chip making"},{"tr":"Tayvan","en":"Taiwan"}],[{"tr":"Samsung'un ekranları","en":"Samsung's screens"},{"tr":"Güney Kore","en":"South Korea"}],[{"tr":"Sony'nin kamera sensörleri","en":"Sony's camera sensors"},{"tr":"Japonya","en":"Japan"}]],"aciklama":{"tr":"Tasarım Kaliforniya'da, çip Tayvan'da, ekran Güney Kore'de, sensör Japonya'da.","en":"Design in California, chips in Taiwan, screens in South Korea, sensors in Japan."}},{"id":"10-4-4","tur":"dy","soru":{"tr":"Samsung, rakibi olan telefon markalarına da ekran satar.","en":"Samsung also sells screens to phone brands that are its rivals."},"dogru":true,"aciklama":{"tr":"İki şirket aynı anda hem rakip hem ortak olabilir.","en":"Two companies can be rivals and partners at the same time."}},{"id":"10-4-5","tur":"secmeli","soru":{"tr":"Android'i hangi şirket geliştirir?","en":"Which company develops Android?"},"secenekler":[{"tr":"Google","en":"Google"},{"tr":"Apple","en":"Apple"},{"tr":"Sony","en":"Sony"},{"tr":"TSMC","en":"TSMC"}],"dogru":0,"aciklama":{"tr":"Android'i Google geliştirir; birçok marka telefonlarında kullanır.","en":"Google develops Android; many brands use it in their phones."}},{"id":"10-4-6","tur":"secmeli","soru":{"tr":"Telefonun bütün parçaları nerede birleştirilir?","en":"Where do all the parts of the phone come together?"},"secenekler":[{"tr":"Montaj fabrikasında","en":"In an assembly factory"},{"tr":"Mağazada","en":"In the shop"},{"tr":"Evimizde","en":"At home"},{"tr":"Veri merkezinde","en":"In a data centre"}],"dogru":0,"aciklama":{"tr":"Montaj fabrikaları çoğu zaman Asya'dadır.","en":"Assembly factories are very often in Asia."}}]},{"no":5,"ad":{"tr":"Ücretsiz uygulama ve verimiz","en":"Free apps and our data"},"sorular":[{"id":"10-5-1","tur":"secmeli","soru":{"tr":"Ücretsiz bir video uygulamasında şirkete parayı kim verir?","en":"Who gives the money to the company behind a free video app?"},"secenekler":[{"tr":"Reklam veren şirketler","en":"Companies that show adverts"},{"tr":"Devlet","en":"The state"},{"tr":"Telefon üreticileri","en":"Phone makers"},{"tr":"Hiç kimse","en":"Nobody"}],"dogru":0,"aciklama":{"tr":"Reklam verenler, reklamlarını göstermek için para öder.","en":"Advertisers pay to show their adverts."}},{"id":"10-5-2","tur":"dy","soru":{"tr":"Ücretsiz uygulamalar hiç para kazanmaz.","en":"Free apps earn no money."},"dogru":false,"aciklama":{"tr":"Biz ödemeyiz, ama reklam verenler öder.","en":"We do not pay, but the advertisers do."}},{"id":"10-5-3","tur":"secmeli","soru":{"tr":"Bisiklet dükkânımızın reklamı kime gösterilirse daha çok işe yarar?","en":"Who should see the advert of our bike shop for the best result?"},"secenekler":[{"tr":"Bisikletle ilgilenenlere","en":"People who like cycling"},{"tr":"Rastgele kişilere","en":"Random people"},{"tr":"Hiç kimseye","en":"Nobody"},{"tr":"Yalnız oyun sevenlere","en":"Only people who like games"}],"dogru":0,"aciklama":{"tr":"Rastgele 4 kişiden 1'i ilgiliydi; bisiklet sevenlerde 4'te 4.","en":"With random people 1 of 4 was interested; with cycling fans 4 of 4."}},{"id":"10-5-4","tur":"secmeli","soru":{"tr":"Uygulama kimin bisiklet sevdiğini nereden bilir?","en":"How does the app know who likes cycling?"},"secenekler":[{"tr":"İzlediklerimizden ve aradıklarımızdan","en":"From what we watch and search"},{"tr":"Öğretmenimizden","en":"From our teacher"},{"tr":"Telefonun renginden","en":"From the colour of the phone"},{"tr":"Bilemez","en":"It cannot know"}],"dogru":0,"aciklama":{"tr":"Uygulama yaptıklarımızı kaydeder; bu kayıtlara veri denir.","en":"The app records what we do; these records are data."}},{"id":"10-5-5","tur":"dy","soru":{"tr":"Kişiye özel reklamı kapatınca bütün reklamlar biter.","en":"When we turn off personalised adverts, all adverts go away."},"dogru":false,"aciklama":{"tr":"Reklam yine çıkar; yalnız bize göre seçilmez.","en":"We still see adverts; they are only not chosen for us."}},{"id":"10-5-6","tur":"eslestir","soru":{"tr":"Kapattığımız her ayarı sonucuyla eşleştirelim.","en":"Let's match each setting we turn off with its result."},"ciftler":[[{"tr":"Konum izni","en":"Location permission"},{"tr":"uygulama konumumuzu almaz","en":"the app does not get our location"}],[{"tr":"İzleme ve arama geçmişi","en":"Watch and search history"},{"tr":"yeni videolar kaydedilmez","en":"new videos are not recorded"}],[{"tr":"Kişiye özel reklam","en":"Personalised adverts"},{"tr":"reklam bize göre seçilmez","en":"adverts are not chosen for us"}]],"aciklama":{"tr":"Her anahtar başka bir şeyi kapatır; karar bizimdir.","en":"Each switch turns off a different thing; the choice is ours."}}]}]}</script><script>/* Bölüm sonu testi motoru (ACI dersleri). Yayın betiği bu dosyayı her dersin </head>'inden önce satır içine koyar.
+   Dersin kendi kodu bu motoru beklemez. Dışarıya yalnız window.BolumTesti açılır.
+   Veri: window.BT_AYAR = {url, anahtar} (boşsa gönderim kapalı) ve id'si bt-banka olan JSON öğesi. */
+(function () {
+"use strict";
+if (window.BolumTesti) return;
+var K_OGR = "aci-ogrenci-v1", K_KUY = "aci-gonderilecek-v1", K_YER = "aci-bt-v1";
+var SURE = { secmeli: 20, dy: 20, bit: 20, sayi: 20, bosluk: 30, eslestir: 40 };
+var doc = document, kok = doc.documentElement;
+var AZ = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches);
+
+/* ---------- küçük yardımcılar ---------- */
+function dil() { return /^en/i.test(kok.getAttribute("lang") || "") ? "en" : "tr"; }
+function t(en, tr) { return dil() === "en" ? en : tr; }
+function L(o) {
+  if (o == null) return "";
+  if (typeof o !== "object") return String(o);
+  var d = dil(); return String(o[d] != null ? o[d] : (o.tr != null ? o.tr : (o.en != null ? o.en : "")));
+}
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function oku(k, v) { try { var x = JSON.parse(localStorage.getItem(k)); return x == null ? v : x; } catch (e) { return v; } }
+function yaz(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+function simdi() { return Date.now(); }
+function uuid() {
+  try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
+  var b = new Array(16), i;
+  try { var u = new Uint8Array(16); crypto.getRandomValues(u); for (i = 0; i < 16; i++) b[i] = u[i]; } catch (e2) { for (i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256); }
+  b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+  var h = ""; for (i = 0; i < 16; i++) { h += (b[i] < 16 ? "0" : "") + b[i].toString(16); if (i === 3 || i === 5 || i === 7 || i === 9) h += "-"; }
+  return h;
+}
+function karistir(n) { var a = [], i, j, x; for (i = 0; i < n; i++) a.push(i); for (i = n - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+function sayiYaz(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, dil() === "en" ? "," : "."); }
+function carpanYaz(m) { return m === 2 ? "×2" : m === 1.5 ? (dil() === "en" ? "×1.5" : "×1,5") : ""; }
+
+/* ---------- kimlik: ad düzeltme (Türkçe büyük-küçük harf) ---------- */
+function adDuzelt(s) {
+  s = String(s == null ? "" : s).replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
+  return s.split(" ").map(function (w) {
+    return w.split(/([-'’])/).map(function (p) { return p ? p.charAt(0).toLocaleUpperCase("tr") + p.slice(1).toLocaleLowerCase("tr") : p; }).join("");
+  }).join(" ").trim();
+}
+function sinifDuzelt(s) {
+  s = String(s == null ? "" : s).replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().toLocaleUpperCase("tr");
+  var m = /^(\d{1,2})\s*[-\/.]?\s*([A-ZÇĞİÖŞÜ])$/.exec(s);
+  if (m) s = m[1] + "-" + m[2];
+  return s.slice(0, 12);
+}
+function ogrenci() {
+  var o = oku(K_OGR, null);
+  if (!o || typeof o !== "object") return null;
+  var ad = adDuzelt(o.ad), sinif = sinifDuzelt(o.sinif);
+  return ad.length >= 3 && sinif.length >= 1 ? { ad: ad, sinif: sinif } : null;
+}
+function yer() {
+  var y = oku(K_YER, null);
+  if (!y || typeof y !== "object") y = {};
+  if (typeof y.cihaz !== "string" || !y.cihaz) { y.cihaz = uuid().slice(0, 8); yaz(K_YER, y); }
+  if (!y.k || typeof y.k !== "object") y.k = {};
+  if (typeof y.sure !== "boolean") y.sure = true;
+  if (typeof y.ses !== "boolean") y.ses = false;
+  return y;
+}
+function kAnahtar(o, ders, bolum) { return o.ad + "|" + o.sinif + "|" + ders + "|" + bolum; }
+
+/* ---------- banka ---------- */
+var BANKA = null;
+function soruGecerli(q) {
+  if (!q || typeof q !== "object" || typeof q.id !== "string" || !q.id || q.soru == null) return false;
+  if (q.tur === "secmeli") return Array.isArray(q.secenekler) && q.secenekler.length >= 2 && q.secenekler.length <= 6 && q.dogru === Math.floor(q.dogru) && q.dogru >= 0 && q.dogru < q.secenekler.length;
+  if (q.tur === "dy") return typeof q.dogru === "boolean";
+  if (q.tur === "bit") return q.hedef === Math.floor(q.hedef) && q.hedef >= 0 && q.hedef <= 255;
+  if (q.tur === "sayi") return typeof q.dogru === "number" && isFinite(q.dogru);
+  if (q.tur === "bosluk") return typeof q.kod === "string" && q.kod.indexOf("___") >= 0 && Array.isArray(q.secenekler) && q.secenekler.length >= 2 && q.secenekler.length <= 6 && q.dogru === Math.floor(q.dogru) && q.dogru >= 0 && q.dogru < q.secenekler.length;
+  if (q.tur === "eslestir") return Array.isArray(q.ciftler) && q.ciftler.length >= 2 && q.ciftler.length <= 6 && q.ciftler.every(function (c) { return Array.isArray(c) && c.length === 2 && c[0] != null && c[1] != null; });
+  return false;
+}
+function bankaOku() {
+  var el = doc.getElementById("bt-banka"), b = null;
+  if (el) { try { b = JSON.parse(el.textContent); } catch (e) { b = null; } }
+  if (!b || typeof b !== "object" || !/^[0-9]{2}$/.test(String(b.ders)) || !Array.isArray(b.bolumler)) return null;
+  var o = { ders: String(b.ders), bolumler: [] };
+  b.bolumler.forEach(function (x) {
+    if (!x || x.no !== Math.floor(x.no) || x.no < 1 || x.no > 20 || !Array.isArray(x.sorular)) return;
+    var s = x.sorular.filter(soruGecerli).slice(0, 50);
+    if (s.length) o.bolumler.push({ no: x.no, ad: x.ad, sorular: s });
+  });
+  return o;
+}
+function dersNo() {
+  if (BANKA) return BANKA.ders;
+  var m = /(?:^|\/)([0-9]{2})-[^\/]*$/.exec(location.pathname || "");
+  return m ? m[1] : null;
+}
+function bolumBul(no) { if (!BANKA) return null; for (var i = 0; i < BANKA.bolumler.length; i++) if (BANKA.bolumler[i].no === no) return BANKA.bolumler[i]; return null; }
+
+/* ---------- gönderim: kuyruk, 8 sn zaman aşımı, çift kayıt yok (aynı id ikinci kez 409 döner) ---------- */
+function ayar() {
+  var a = window.BT_AYAR;
+  if (!a || typeof a !== "object") return null;
+  var u = String(a.url || "").trim().replace(/\/+$/, ""), k = String(a.anahtar || "").trim();
+  return /^https?:\/\//.test(u) && k ? { url: u, anahtar: k } : null;
+}
+var GONDERIYOR = false, TEKRAR = false, dinleyen = null;
+function kuyruk() { var q = oku(K_KUY, []); return Array.isArray(q) ? q.filter(function (x) { return x && typeof x === "object" && x.s && typeof x.s.id === "string"; }) : []; }
+function kuyrukCikar(id) { yaz(K_KUY, kuyruk().filter(function (x) { return x.s.id !== id; })); }
+function kuyrukKalici(id) { yaz(K_KUY, kuyruk().map(function (x) { if (x.s.id === id) x.kalici = 1; return x; })); }
+function kuyrugaEkle(satir) {
+  var q = kuyruk(); q.push({ s: satir, z: simdi() });
+  while (q.length > 300) q.shift();
+  return yaz(K_KUY, q);
+}
+function postla(a, satir) {
+  var h = { apikey: a.anahtar, "Content-Type": "application/json", Prefer: "return=minimal" };
+  if (/^eyJ/.test(a.anahtar)) h.Authorization = "Bearer " + a.anahtar;
+  var ac = typeof AbortController === "function" ? new AbortController() : null;
+  var z = ac ? setTimeout(function () { ac.abort(); }, 8000) : null;
+  var o = { method: "POST", headers: h, body: JSON.stringify(satir), cache: "no-store" };
+  if (ac) o.signal = ac.signal;
+  return fetch(a.url + "/rest/v1/sonuclar", o).then(function (y) {
+    clearTimeout(z);
+    if (y.status >= 200 && y.status < 300) return "ok";
+    if (y.status === 409) return "ok";                      /* bu id zaten kayıtlı: daha önce ulaşmış */
+    if (y.status === 400 || y.status === 422) return "red"; /* satır kurala uymuyor: yeniden denemek işe yaramaz */
+    return "sonra";
+  }, function () { clearTimeout(z); return "sonra"; });
+}
+function gonder() {
+  var a = ayar();
+  if (!a) return;
+  if (GONDERIYOR) { TEKRAR = true; return; }
+  GONDERIYOR = true; TEKRAR = false;
+  var liste = kuyruk().filter(function (x) { return !x.kalici; }), i = 0;
+  function bitir() { GONDERIYOR = false; if (dinleyen) dinleyen(); if (TEKRAR) gonder(); }
+  function sonraki() {
+    if (i >= liste.length) return bitir();
+    var x = liste[i++];
+    postla(a, x.s).then(function (r) {
+      if (r === "ok") { kuyrukCikar(x.s.id); if (dinleyen) dinleyen(); return sonraki(); }
+      if (r === "red") { kuyrukKalici(x.s.id); return sonraki(); }
+      bitir();                                               /* ağ ya da sunucu hatası: sıra bozulmasın, sonra denenir */
+    });
+  }
+  sonraki();
+}
+function kuyruktaMi(id) { return kuyruk().some(function (x) { return x.s.id === id; }); }
+
+function cevapTemiz(c) {
+  if (!Array.isArray(c)) return [];
+  return c.slice(0, 50).map(function (x) {
+    x = x && typeof x === "object" ? x : {};
+    var s = x.secilen;
+    if (Array.isArray(s)) s = s.slice(0, 8).map(function (v) { return typeof v === "number" && isFinite(v) ? v : null; });
+    else if (typeof s === "string") s = s.slice(0, 40);
+    else if (typeof s !== "number" && typeof s !== "boolean") s = null;
+    else if (typeof s === "number" && !isFinite(s)) s = null;
+    return { id: String(x.id == null ? "" : x.id).slice(0, 24), secilen: s, dogru: !!x.dogru, sure_ms: Math.max(0, Math.min(3600000, Math.round(Number(x.sure_ms) || 0))) };
+  });
+}
+/* bir sonucu kaydeder: cihazdaki deneme sayacı, en iyi sonuç, kuyruk, gönderim */
+function kaydet(o, ders, bolum, r) {
+  var y = yer(), k = kAnahtar(o, ders, bolum), e = y.k[k] && typeof y.k[k] === "object" ? y.k[k] : { d: 0 };
+  e.d = (Number(e.d) || 0) + 1;
+  if (e.p == null || r.dogru > e.dg || (r.dogru === e.dg && r.puan > e.p)) { e.p = r.puan; e.dg = r.dogru; e.t = r.toplam; }
+  e.z = simdi(); y.k[k] = e;
+  var ad = Object.keys(y.k);
+  if (ad.length > 400) { ad.sort(function (a, b) { return (y.k[a].z || 0) - (y.k[b].z || 0); }); for (var i = 0; i < ad.length - 400; i++) delete y.k[ad[i]]; }
+  yaz(K_YER, y);
+  var satir = { id: uuid(), ad_soyad: o.ad, sinif: o.sinif, ders: ders, bolum: bolum, deneme: Math.min(999, e.d), puan: Math.max(0, Math.min(100000, Math.round(r.puan))),
+    dogru: r.dogru, toplam: r.toplam, sure_ms: Math.max(0, Math.min(36000000, Math.round(r.sure_ms || 0))), cevaplar: cevapTemiz(r.cevaplar), cihaz: String(y.cihaz).slice(0, 40) };
+  if (ayar()) { kuyrugaEkle(satir); gonder(); }
+  return satir;
+}
+
+/* ---------- askıda: sınıfı (ya da adı) eksik ders sonu sonuçları. Kimlik girilince gönderilir. ----------
+   Başka bir öğrencinin sonucu yanlış ada gitmesin: dersten ad geldiyse yalnız aynı adla girilen kimlikle gönderilir. */
+function adSade(s) { return adDuzelt(s).toLocaleLowerCase("tr"); }
+function askiyaAl(ders, r, ad) {
+  var y = yer(), a = Array.isArray(y.askida) ? y.askida : [];
+  a.push({ ders: ders, ad: ad || "", z: simdi(), r: { puan: Math.max(0, Number(r.puan) || 0), dogru: Math.round(Number(r.dogru)), toplam: Math.round(Number(r.toplam)), sure_ms: Number(r.sure_ms) || 0, cevaplar: cevapTemiz(r.cevaplar) } });
+  while (a.length > 20) a.shift();
+  y.askida = a; yaz(K_YER, y);
+}
+function askidaGonder() {
+  var o = ogrenci(), y = yer(), a = Array.isArray(y.askida) ? y.askida : [], kalan = [], gidecek = [], son = null;
+  if (!o || !a.length) return null;
+  a.forEach(function (x) {
+    if (!x || !x.r || simdi() - (x.z || 0) > 7 * 864e5) return;                      /* bir haftadan eski: bırakılır */
+    if (x.ad && adSade(x.ad) !== adSade(o.ad)) kalan.push(x); else gidecek.push(x);
+  });
+  y.askida = kalan; yaz(K_YER, y);
+  gidecek.forEach(function (x) { son = kaydet(o, x.ders, 0, x.r); });
+  return son;
+}
+function sinifSor(ad) {
+  if (T || !doc.body) return;
+  oncekiOdak = doc.activeElement;
+  T = { b: null, faz: "kimlik", uyari: "", askida: true, kAd: ad || "", kSinif: "" };
+  ortuKur(); ciz(true);
+  var s = ortu.querySelector(ad ? '[data-bt-in="sinif"]' : '[data-bt-in="ad"]'); if (s) { try { s.focus(); } catch (e) {} }
+}
+
+/* ---------- ses: kapalı başlar, yalnız düğmeyle açılır ---------- */
+var AC = null;
+function bip(f, d, tur, at) {
+  if (!yer().ses) return;
+  try {
+    if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === "suspended") AC.resume();
+    var t0 = AC.currentTime + (at || 0), o = AC.createOscillator(), g = AC.createGain();
+    o.type = tur || "sine"; o.frequency.setValueAtTime(f, t0);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.07, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+    o.connect(g); g.connect(AC.destination); o.start(t0); o.stop(t0 + d + 0.03);
+  } catch (e) {}
+}
+
+/* ---------- sayfadaki kart ---------- */
+function kartHTML(b) {
+  var o = ogrenci(), e = o ? yer().k[kAnahtar(o, BANKA.ders, b.no)] : null, lamba = "", i;
+  var bitler = ("00000000" + (b.no * 37 % 256).toString(2)).slice(-5);
+  for (i = 0; i < 5; i++) lamba += '<i' + (bitler.charAt(i) === "1" || i === 0 ? ' class="on"' : '') + '></i>';
+  var ad = L(b.ad), n = b.sorular.length;
+  return '<div class="bt-kart"><span class="bt-kart-l" aria-hidden="true">' + lamba + '</span><span class="bt-kart-m"><span class="bt-kart-b">' + t("Part " + b.no + " quiz", "Bölüm " + b.no + " testi") + '</span>' +
+    (ad ? '<span class="bt-kart-a">' + esc(ad) + '</span>' : '') +
+    '<span class="bt-kart-k">' + n + (dil() === "en" ? (n === 1 ? " question" : " questions") : " soru") +
+    (e && e.p != null ? ' · <span class="bt-iyi">' + t("Best: ", "En iyi: ") + e.dg + '/' + e.t + ' · ' + sayiYaz(e.p) + t(" points", " puan") + '</span>' : '') + '</span></span>' +
+    '<button type="button" class="bt-key bt-go bt-big" data-bt="ac" data-bolum="' + b.no + '">' + (e && e.d ? t("Try again", "Yeniden dene") : t("Start", "Başla")) + '</button></div>';
+}
+var kartSirada = false;
+function kartlar(zorla) {
+  kartSirada = false;
+  if (!BANKA || !doc.body) return;
+  var ks = doc.querySelectorAll(".bt-kutu[data-bolum]"), d = dil(), i, k, b;
+  for (i = 0; i < ks.length; i++) {
+    k = ks[i];
+    if (!zorla && k.firstElementChild && k.getAttribute("data-bt-dil") === d) continue;
+    b = bolumBul(parseInt(k.getAttribute("data-bolum"), 10));
+    if (!b) continue;
+    k.setAttribute("data-bt-dil", d);
+    k.innerHTML = kartHTML(b);
+  }
+}
+function kartIste() { if (kartSirada) return; kartSirada = true; (window.requestAnimationFrame || setTimeout)(function () { kartlar(false); }, 16); }
+
+/* ---------- pano (tam ekran) ---------- */
+var T = null, ortu = null, saat = null, oncekiOdak = null, ileriZ = null;
+function ac(no) {
+  var b = bolumBul(no);
+  if (!b || T) return;
+  oncekiOdak = doc.activeElement;
+  T = { b: b, faz: ogrenci() ? "hazir" : "kimlik", uyari: "" };
+  ortuKur(); ciz(true);
+}
+function ortuKur() {
+  if (!ortu) {
+    ortu = doc.createElement("div"); ortu.className = "bt-ortu"; ortu.setAttribute("role", "dialog"); ortu.setAttribute("aria-modal", "true");
+    ortu.addEventListener("click", tik);
+    ortu.addEventListener("input", function (e) { if (T && e.target && e.target.getAttribute("data-bt-in") === "sayi") T.girdi = e.target.value; e.stopPropagation(); });
+    ortu.addEventListener("keydown", tus);
+    ortu.addEventListener("keyup", function (e) { e.stopPropagation(); });
+    ortu.addEventListener("keypress", function (e) { e.stopPropagation(); });
+  }
+  doc.body.appendChild(ortu); kok.classList.add("bt-acik");
+}
+function kapat() {
+  durSaat(); clearTimeout(ileriZ);
+  T = null; dinleyen = null;
+  if (ortu && ortu.parentNode) ortu.parentNode.removeChild(ortu);
+  kok.classList.remove("bt-acik");
+  kartlar(true);
+  try { if (oncekiOdak && doc.contains(oncekiOdak)) oncekiOdak.focus(); } catch (e) {}
+}
+function baslik() { return T.b ? t("Part " + T.b.no + " quiz", "Bölüm " + T.b.no + " testi") : t("End-of-lesson quiz", "Ders sonu testi"); }
+function ustHTML() {
+  return '<div class="bt-ust"><div class="bt-marka">' + esc(baslik()) + (T.b && L(T.b.ad) ? ' <span>· ' + esc(L(T.b.ad)) + '</span>' : '') + '</div>' +
+    '<button type="button" class="bt-key" data-bt="kapat" aria-label="' + t("Close", "Kapat") + '">✕</button></div>';
+}
+function kimHTML(degistir) {
+  var o = ogrenci(); if (!o) return "";
+  return '<div class="bt-kim"><span class="bt-kimad">' + esc(o.ad) + '</span><span>· ' + esc(o.sinif) + '</span>' + (degistir ? '<button type="button" class="bt-link" data-bt="degistir">' + t("Change", "Değiştir") + '</button>' : '') + '</div>';
+}
+function alevHTML() {
+  var s = T.seri, c = s >= 6 ? " s1 s3 s6" : s >= 3 ? " s1 s3" : s >= 1 ? " s1" : "";
+  return '<div class="bt-alev' + c + '" title="' + t("Right answers in a row", "Üst üste doğru") + '"><svg viewBox="0 0 40 48" aria-hidden="true"><g class="bt-fl"><path class="bt-fo" d="M20 2C27 12 36 19 35 32C34 42 27 47 20 47C12 47 5 42 5 32C5 24 11 20 12 11C15 15 17 19 17 23C20 16 22 9 20 2Z"/><path class="bt-fi" d="M20 21C24 27 28 31 27 37C26.5 42 23.5 45 20 45C16 45 13 42 13 37C13 32 17 29 20 21Z"/></g></svg>' +
+    '<div><span class="bt-an" data-bt-seri>' + s + '</span><span class="bt-ak">' + t("streak", "seri") + '</span></div><span class="bt-mx" data-bt-carpan>' + carpanYaz(carpan(s)) + '</span></div>';
+}
+function carpan(s) { return s >= 6 ? 2 : s >= 3 ? 1.5 : 1; }
+function noktaHTML() {
+  var h = "", i;
+  for (i = 0; i < T.b.sorular.length; i++) h += '<i class="' + (i < T.cevaplar.length ? (T.cevaplar[i].dogru ? "ok" : "bad") : (i === T.i ? "cur" : "")) + '"></i>';
+  return '<span class="bt-nokta" aria-hidden="true">' + h + '</span>';
+}
+function lambaHTML(i, on, canli, fix) {
+  var v = 128 >> i, tag = canli ? "button" : "div";
+  var a = canli ? ' type="button" data-bt="lamba" data-i="' + i + '" aria-pressed="' + !!on + '" aria-label="' + t("Lamp ", "Lamba ") + v + '"' : ' role="img" aria-label="' + v + ': ' + (on ? t("on", "yanık") : t("off", "sönük")) + '"';
+  return '<' + tag + ' class="bt-lamba' + (on ? " on" : "") + (fix ? " fix" : "") + '"' + a + '><span class="bt-pv">' + v + '</span><span class="bt-amp"></span><span class="bt-tel"></span><span class="bt-anah"><i></i></span><span class="bt-bd">' + (on ? 1 : 0) + '</span></' + tag + '>';
+}
+function bitToplam(b) { var s = 0, i; for (i = 0; i < 8; i++) if (b[i]) s += 128 >> i; return s; }
+function toplamYazi(b) {
+  var p = [], i; for (i = 0; i < 8; i++) if (b[i]) p.push(128 >> i);
+  return (p.length > 1 ? p.join(" + ") + " = " : "") + '<b>' + bitToplam(b) + '</b>';
+}
+function ikili(n) { return ("00000000" + n.toString(2)).slice(-8); }
+function kodHTML(q, dolgu, sinif) {
+  var kutu = '<span class="bt-bosluk' + (sinif ? " " + sinif : "") + (dolgu == null ? " bos" : "") + '">' + (dolgu == null ? "&nbsp;" : esc(dolgu)) + '</span>';
+  return '<pre class="bt-kod" lang="en"><code>' + q.kod.split("___").map(esc).join(kutu) + '</code></pre>';
+}
+
+function soruHTML() {
+  var q = T.b.sorular[T.i], g = T.faz === "geri", c = g ? T.cevaplar[T.i] : null, h = "", i, j, n, cls, y = yer();
+  h += '<div class="bt-hud"><div class="bt-hm"><span class="bt-hb">' + esc(baslik()) + '</span><span class="bt-hs">' + t("Question ", "Soru ") + (T.i + 1) + ' / ' + T.b.sorular.length + '</span></div>' + alevHTML() +
+    '<div class="bt-skor"><span class="bt-ak">' + t("points", "puan") + '</span><span class="bt-sn" data-bt-puan>' + sayiYaz(T.puan) + '</span></div></div>';
+  h += '<div class="bt-cubuk' + (y.sure ? "" : " bt-kapali") + '" data-bt-cubuk><i></i></div><div class="bt-cizgi"><span data-bt-kalan></span>' + noktaHTML() + '</div>';
+  if (T.cikSor) h += '<div class="bt-cik" role="alert"><span>' + t("Leave the quiz? This try will not be saved.", "Testten çıkalım mı? Bu deneme kaydedilmez.") + '</span><span class="bt-satir"><button type="button" class="bt-key" data-bt="cik-evet">' + t("Leave", "Çık") + '</button><button type="button" class="bt-key bt-go" data-bt="cik-hayir">' + t("Keep going", "Devam et") + '</button></span></div>';
+  h += '<div class="bt-sahne"><div class="bt-soru"><span class="bt-sm" id="bt-sm">' + esc(L(q.soru)) + '</span></div>';
+  if (q.tur === "secmeli") {
+    h += '<div class="bt-secenek" role="group" aria-labelledby="bt-sm">';
+    for (j = 0; j < T.sira.length; j++) {
+      i = T.sira[j]; cls = g ? (i === q.dogru ? " ok" : (c.secilen === i ? " bad" : "")) : "";
+      h += '<button type="button" class="bt-sec' + cls + '" data-bt="sec" data-i="' + i + '"' + (g ? " disabled" : "") + '>' + esc(L(q.secenekler[i])) + '</button>';
+    }
+    h += '</div>';
+  } else if (q.tur === "dy") {
+    h += '<div class="bt-secenek bt-dy" role="group" aria-labelledby="bt-sm">';
+    [true, false].forEach(function (v) {
+      cls = g ? (v === q.dogru ? " ok" : (c.secilen === v ? " bad" : "")) : "";
+      h += '<button type="button" class="bt-sec' + cls + '" data-bt="dy" data-v="' + (v ? 1 : 0) + '"' + (g ? " disabled" : "") + '>' + (v ? t("True", "Doğru") : t("False", "Yanlış")) + '</button>';
+    });
+    h += '</div>';
+  } else if (q.tur === "bit") {
+    var hedef = ikili(q.hedef), goster = g ? hedef.split("").map(function (x) { return x === "1"; }) : T.bits;
+    h += '<div class="bt-pano' + (g ? (c.dogru ? " win" : " miss") : "") + '" data-bt-pano><div class="bt-lambalar">';
+    for (i = 0; i < 8; i++) h += lambaHTML(i, goster[i], !g, g && !c.dogru && T.bits[i] !== goster[i]);
+    h += '</div><div class="bt-toplam" data-bt-toplam aria-live="polite">' + (g ? '<span lang="en">' + hedef + '</span> = <b>' + q.hedef + '</b>' : toplamYazi(T.bits)) + '</div></div>';
+    if (!g) h += '<div class="bt-kontrol"><button type="button" class="bt-key bt-go bt-big" data-bt="bit-tamam">' + t("Check", "Kontrol et") + '</button></div>';
+  } else if (q.tur === "sayi") {
+    if (!g) h += '<div class="bt-sayi"><input class="bt-in" data-bt-in="sayi" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="14" aria-labelledby="bt-sm" value="' + esc(T.girdi || "") + '"><button type="button" class="bt-key bt-go bt-big" data-bt="sayi-tamam">' + t("Check", "Kontrol et") + '</button></div>';
+  } else if (q.tur === "bosluk") {
+    h += kodHTML(q, T.sec == null ? null : L(q.secenekler[T.sec]), g ? (c.dogru ? "ok" : "bad") : "");
+    h += '<div class="bt-secenek bt-kodsec" role="group" aria-labelledby="bt-sm">';
+    for (j = 0; j < T.sira.length; j++) {
+      i = T.sira[j]; cls = g ? (i === q.dogru ? " ok" : (c.secilen === i ? " bad" : "")) : "";
+      h += '<button type="button" class="bt-sec bt-mono' + cls + '" lang="en" data-bt="bosluk" data-i="' + i + '" aria-pressed="' + (T.sec === i) + '"' + (g ? " disabled" : "") + '>' + esc(L(q.secenekler[i])) + '</button>';
+    }
+    h += '</div>';
+    if (!g) h += '<div class="bt-kontrol"><button type="button" class="bt-key bt-go bt-big" data-bt="bosluk-tamam"' + (T.sec == null ? " disabled" : "") + '>' + t("OK", "Tamam") + '</button></div>';
+  } else if (q.tur === "eslestir") {
+    n = q.ciftler.length;
+    h += '<div class="bt-esle" role="group" aria-labelledby="bt-sm"><div class="bt-esk">';
+    for (i = 0; i < n; i++) {
+      cls = g ? (T.es[i] === i ? " ok" : " bad") : (T.sol === i ? " secili" : "");
+      h += '<button type="button" class="bt-es bt-r' + i + (T.es[i] != null ? " bagli" : "") + cls + '" data-bt="es-sol" data-i="' + i + '"' + (g ? " disabled" : "") + ' aria-pressed="' + (T.sol === i) + '"><span class="bt-esn">' + (i + 1) + '</span><span class="bt-esm"' + (typeof q.ciftler[i][0] === "string" ? ' lang="en"' : "") + '>' + esc(L(q.ciftler[i][0])) + '</span></button>';
+    }
+    h += '</div><div class="bt-esk">';
+    for (j = 0; j < n; j++) {
+      i = T.sira[j]; var kim = T.es.indexOf(i);
+      cls = g ? (kim === i ? " ok" : " bad") : (T.sag === i ? " secili" : "");
+      h += '<button type="button" class="bt-es' + (kim >= 0 ? " bagli bt-r" + kim : "") + cls + '" data-bt="es-sag" data-i="' + i + '"' + (g ? " disabled" : "") + ' aria-pressed="' + (T.sag === i) + '"><span class="bt-esn">' + (kim >= 0 ? kim + 1 : "?") + '</span><span class="bt-esm"' + (typeof q.ciftler[i][1] === "string" ? ' lang="en"' : "") + '>' + esc(L(q.ciftler[i][1])) + (g && kim !== i ? '<span class="bt-esd"> → ' + (i + 1) + '</span>' : "") + '</span></button>';
+    }
+    h += '</div></div>';
+    if (!g) h += '<div class="bt-kontrol"><button type="button" class="bt-key bt-go bt-big" data-bt="es-tamam"' + (T.es.indexOf(null) >= 0 ? " disabled" : "") + '>' + t("OK", "Tamam") + '</button></div>';
+  }
+  h += '<div class="bt-geri' + (g ? (c.dogru ? " ok" : " bad") : "") + '" aria-live="polite">' + (g ? geriHTML(q, c) : "") + '</div>';
+  if (g) h += '<div class="bt-kontrol"><button type="button" class="bt-key bt-go bt-big" data-bt="ileri">' + (T.i + 1 < T.b.sorular.length ? t("Next", "Devam") : t("See the result", "Sonucu gör")) + '</button></div>';
+  return h + '</div>';
+}
+function dogruYazi(q) {
+  if (q.tur === "secmeli" || q.tur === "bosluk") return L(q.secenekler[q.dogru]);
+  if (q.tur === "dy") return q.dogru ? t("True", "Doğru") : t("False", "Yanlış");
+  if (q.tur === "bit") return ikili(q.hedef) + " = " + q.hedef;
+  if (q.tur === "sayi") return String(q.dogru).replace(".", dil() === "en" ? "." : ",");
+  return "";
+}
+function geriHTML(q, c) {
+  if (c.dogru) return '<div class="bt-gt">' + [t("Right!", "Doğru!"), t("Spot on!", "Tam isabet!"), t("Great!", "Harika!")][T.dogru % 3] + ' <span class="bt-pts">+' + c.kazanc + '</span></div>';
+  var h = '<div class="bt-gt">' + (c.sureBitti ? t("Time is up.", "Süre doldu.") : t("Not this one.", "Bu değil.")) + '</div>';
+  if (q.tur === "eslestir") { var n = 0, i; for (i = 0; i < q.ciftler.length; i++) if (T.es[i] === i) n++; h += '<div class="bt-gd">' + t("Right pairs: ", "Doğru çift: ") + '<b>' + n + ' / ' + q.ciftler.length + '</b></div>'; }
+  else h += '<div class="bt-gd">' + t("Right answer: ", "Doğru cevap: ") + '<b' + (q.tur === "bosluk" || q.tur === "bit" ? ' lang="en"' : "") + '>' + esc(dogruYazi(q)) + '</b></div>';
+  if (L(q.aciklama)) h += '<div class="bt-ga">' + esc(L(q.aciklama)) + '</div>';
+  return h;
+}
+function hazirHTML() {
+  var y = yer(), n = T.b.sorular.length;
+  return '<div class="bt-pan"><div class="bt-h">' + esc(baslik()) + '</div>' + (L(T.b.ad) ? '<div class="bt-h2">' + esc(L(T.b.ad)) + '</div>' : '') +
+    '<p class="bt-p">' + n + (dil() === "en" ? (n === 1 ? " question. " : " questions. ") : " soru. ") + t("Right answer: 100 points, plus up to 50 for speed. 3 in a row: ×1.5, 6 in a row: ×2.", "Doğru cevap 100 puan, hız için en çok 50 puan daha. Üst üste 3 doğru: ×1,5; 6 doğru: ×2.") + '</p>' +
+    '<div class="bt-ayarlar"><button type="button" class="bt-key" data-bt="sure" aria-pressed="' + y.sure + '">' + t("Time bar: ", "Süre çubuğu: ") + (y.sure ? t("on", "açık") : t("off", "kapalı")) + '</button>' +
+    '<button type="button" class="bt-key" data-bt="ses" aria-pressed="' + y.ses + '">' + t("Sound: ", "Ses: ") + (y.ses ? t("on", "açık") : t("off", "kapalı")) + '</button></div>' +
+    (y.sure ? "" : '<p class="bt-p bt-kucuk">' + t("With the time bar off there are no speed points.", "Süre çubuğu kapalıyken hız puanı yok.") + '</p>') +
+    '<div class="bt-satir"><button type="button" class="bt-key bt-go bt-big" data-bt="basla">' + t("Start", "Başla") + '</button></div></div>';
+}
+function kimlikHTML() {
+  var o = ogrenci() || {}, a = T.kAd != null ? T.kAd : (o.ad || ""), s = T.kSinif != null ? T.kSinif : (o.sinif || "");
+  return '<div class="bt-pan"><div class="bt-h">' + (T.askida ? t("One more step", "Bir adım kaldı") : t("Who is playing?", "Kim oynuyor?")) + '</div><p class="bt-p">' + (T.askida ? t("Let's write our class to send the result to our teacher.", "Öğretmenine göndermek için sınıfını yazalım.") : t("We write our name and class once. Our teacher sees the result with this name.", "Adımızı ve sınıfımızı bir kez yazıyoruz. Öğretmenimiz sonucu bu adla görür.")) + '</p>' +
+    '<div class="bt-form"><label class="bt-lab">' + t("Name and surname", "Ad Soyad") + '<input class="bt-in" data-bt-in="ad" type="text" maxlength="60" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="' + t("Ali Yılmaz", "Ali Yılmaz") + '" value="' + esc(a) + '"></label>' +
+    '<label class="bt-lab">' + t("Class", "Sınıf") + '<input class="bt-in bt-kisa" data-bt-in="sinif" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="9-A" value="' + esc(s) + '"></label></div>' +
+    '<div class="bt-uyari" role="alert">' + esc(T.uyari || "") + '</div>' +
+    '<div class="bt-satir"><button type="button" class="bt-key bt-go bt-big" data-bt="kimlik-tamam">' + t("Continue", "Devam") + '</button>' + (T.askida ? '<button type="button" class="bt-key" data-bt="kapat">' + t("Later", "Sonra") + '</button>' : ogrenci() ? '<button type="button" class="bt-key" data-bt="kimlik-vazgec">' + t("Cancel", "Vazgeç") + '</button>' : "") + '</div></div>';
+}
+function durumHTML() {
+  var s = T.sonuc;
+  if (!ayar()) return '<div class="bt-durum" data-bt-durum="yerel">' + t("The result stays on this device", "Sonuç yalnız bu cihazda") + '</div>';
+  if (!s || !kuyruktaMi(s.id)) return '<div class="bt-durum ok" data-bt-durum="gitti">' + t("Sent to your teacher", "Öğretmenine gönderildi") + '</div>';
+  if (GONDERIYOR) return '<div class="bt-durum" data-bt-durum="gidiyor">' + t("Sending…", "Gönderiliyor…") + '</div>';
+  return '<div class="bt-durum bek" data-bt-durum="bekliyor">' + t("It will be sent when the internet is back", "İnternet gelince gönderilecek") + '</div>';
+}
+function sonucHTML() {
+  var s = T.sonuc, o = { ad: s.ad_soyad, sinif: s.sinif }, d = new Date(T.bitti);
+  function iki(n) { return (n < 10 ? "0" : "") + n; }
+  return '<div class="bt-pan bt-sonuc"><div class="bt-h">' + (s.dogru === s.toplam ? t("Full marks!", "Hepsi doğru!") : t("Quiz finished", "Test bitti")) + '</div>' +
+    '<div class="bt-kisi">' + esc(o.ad) + ' <span>· ' + esc(o.sinif) + '</span></div>' +
+    '<div class="bt-rak"><div><span class="bt-rn" data-bt-son="puan">' + sayiYaz(s.puan) + '</span><span class="bt-rk">' + t("points", "puan") + '</span></div>' +
+    '<div><span class="bt-rn" data-bt-son="dogru">' + s.dogru + ' / ' + s.toplam + '</span><span class="bt-rk">' + t("right", "doğru") + '</span></div>' +
+    '<div><span class="bt-rn" data-bt-son="seri">' + T.enSeri + '</span><span class="bt-rk">' + t("longest streak", "en uzun seri") + '</span></div></div>' +
+    '<div class="bt-cizgi" style="justify-content:center">' + noktaHTML() + '</div>' +
+    '<div data-bt-durumkutu>' + durumHTML() + '</div>' +
+    '<div class="bt-tarih">' + esc(baslik()) + ' · ' + t("try ", "deneme ") + s.deneme + ' · ' + iki(d.getDate()) + '.' + iki(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + iki(d.getHours()) + ':' + iki(d.getMinutes()) + '</div>' +
+    '<div class="bt-satir bt-orta"><button type="button" class="bt-key bt-big" data-bt="yeniden">' + t("Try again", "Yeniden dene") + '</button><button type="button" class="bt-key bt-go bt-big" data-bt="kapat">' + t("Back to the lesson", "Derse dön") + '</button></div></div>';
+}
+function ciz(odak) {
+  if (!T || !ortu) return;
+  var h = "";
+  ortu.setAttribute("aria-label", baslik());
+  if (T.faz === "kimlik") h = ustHTML() + kimlikHTML();
+  else if (T.faz === "hazir") h = ustHTML() + kimHTML(true) + hazirHTML();
+  else if (T.faz === "sonuc") h = ustHTML() + sonucHTML();
+  else if (T.faz === "gitti") h = ustHTML() + kimHTML(false) + '<div class="bt-pan bt-sonuc"><div class="bt-h">' + t("Thank you!", "Teşekkürler!") + '</div><div data-bt-durumkutu>' + durumHTML() + '</div><div class="bt-satir bt-orta"><button type="button" class="bt-key bt-go bt-big" data-bt="kapat">' + t("Back to the lesson", "Derse dön") + '</button></div></div>';
+  else h = '<div class="bt-ust"><div class="bt-marka">' + (L(T.b.ad) ? esc(L(T.b.ad)) : esc(baslik())) + '</div><button type="button" class="bt-key" data-bt="cik" aria-label="' + t("Leave the quiz", "Testten çık") + '">✕</button></div>' + soruHTML();
+  ortu.innerHTML = '<div class="bt-ic">' + h + '</div>';
+  if (T.faz === "soru" || T.faz === "geri") cubuk();
+  if (odak) {
+    var el = ortu.querySelector(T.faz === "kimlik" ? '[data-bt-in="ad"]' : T.faz === "soru" && T.b.sorular[T.i].tur === "sayi" ? '[data-bt-in="sayi"]' : T.faz === "geri" ? '[data-bt="ileri"]' : T.faz === "soru" ? ".bt-sm" : ".bt-go");
+    if (el) { try { if (el.className === "bt-sm") { el.setAttribute("tabindex", "-1"); } el.focus({ preventScroll: T.faz !== "geri" }); } catch (e) {} }
+    if (T.faz !== "geri") ortu.scrollTop = 0;
+    else { var gk = ortu.querySelector('[data-bt="ileri"]'); if (gk && gk.scrollIntoView) gk.scrollIntoView({ block: "nearest" }); }
+  }
+}
+
+/* ---------- süre ---------- */
+function sureMs(q) { return (SURE[q.tur] || 20) * 1000; }
+function durSaat() { if (saat) { clearInterval(saat); saat = null; } }
+function cubuk() {
+  if (!T || !ortu) return;
+  var c = ortu.querySelector("[data-bt-cubuk]"), k = ortu.querySelector("[data-bt-kalan]");
+  if (!c) return;
+  var acik = yer().sure, lim = sureMs(T.b.sorular[T.i]), kalan;
+  if (!acik) { if (k) k.textContent = t("Time bar is off", "Süre çubuğu kapalı"); return; }
+  if (T.faz === "geri") kalan = Math.max(0, lim - T.cevaplar[T.i].sure_ms);
+  else kalan = Math.max(0, T.bitis - (T.durdu || simdi()));
+  var oran = kalan / lim, sn = Math.ceil(kalan / 1000);
+  if (AZ) oran = Math.min(1, sn * 1000 / lim);
+  c.firstChild.style.transform = "scaleX(" + oran.toFixed(4) + ")";
+  c.classList.toggle("bt-az", oran < 0.25);
+  if (k) k.textContent = sn + t(" s", " sn");
+}
+function basSaat() {
+  durSaat();
+  if (!yer().sure) return;
+  saat = setInterval(function () {
+    if (!T || T.faz !== "soru") return durSaat();
+    if (T.durdu) return;
+    if (simdi() >= T.bitis) return cevapla(null, true);
+    cubuk();
+  }, 100);
+}
+function duraklat() { if (T && T.faz === "soru" && !T.durdu) T.durdu = simdi(); }
+function surdur() {
+  if (!T || !T.durdu) return;
+  if (T.cikSor || doc.hidden) return;
+  var f = simdi() - T.durdu; T.t0 += f; T.bitis += f; T.durdu = 0;
+}
+
+/* ---------- akış ---------- */
+function yeniTest() {
+  T.faz = "soru"; T.i = 0; T.puan = 0; T.dogru = 0; T.seri = 0; T.enSeri = 0; T.cevaplar = []; T.sonuc = null; T.cikSor = false; T.durdu = 0;
+  soruKur(); ciz(true); basSaat();
+}
+function soruKur() {
+  var q = T.b.sorular[T.i];
+  T.faz = "soru"; T.sira = null; T.bits = null; T.girdi = ""; T.sec = null; T.es = null; T.sol = null; T.sag = null;
+  if (q.tur === "secmeli" || q.tur === "bosluk") T.sira = karistir(q.secenekler.length);
+  if (q.tur === "bit") T.bits = [false, false, false, false, false, false, false, false];
+  if (q.tur === "eslestir") {
+    T.es = q.ciftler.map(function () { return null; });
+    T.sira = karistir(q.ciftler.length);
+    if (T.sira.every(function (v, i) { return v === i; })) T.sira.push(T.sira.shift());   /* sağ sütun hiç karışmamış kalmasın */
+  }
+  T.t0 = simdi(); T.bitis = T.t0 + sureMs(q);
+}
+function sayiCoz(s) {
+  s = String(s || "").replace(/\s+/g, "");
+  if (!s) return null;
+  if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
+  s = s.replace(",", ".");
+  if (!/^-?\d+(\.\d+)?$/.test(s)) return null;
+  return Number(s);
+}
+function cevapla(secilen, sureBitti) {
+  if (!T || T.faz !== "soru") return;
+  var q = T.b.sorular[T.i], lim = sureMs(q), acik = yer().sure, gecen = Math.max(0, (T.durdu || simdi()) - T.t0), ok = false, kazanc = 0;
+  if (acik && gecen > lim) gecen = lim;
+  if (sureBitti) {
+    if (q.tur === "bit") secilen = bitToplam(T.bits);
+    else if (q.tur === "eslestir") secilen = T.es.slice();
+    else if (q.tur === "bosluk") secilen = T.sec;
+    else secilen = null;
+  } else if (q.tur === "secmeli" || q.tur === "bosluk" || q.tur === "dy" || q.tur === "sayi") ok = secilen === q.dogru || (q.tur === "sayi" && secilen != null && Math.abs(secilen - q.dogru) < 1e-9);
+  else if (q.tur === "bit") ok = secilen === q.hedef;
+  else if (q.tur === "eslestir") ok = secilen.every(function (v, i) { return v === i; });
+  if (ok) {
+    T.seri++; if (T.seri > T.enSeri) T.enSeri = T.seri;
+    kazanc = Math.round((100 + (acik ? Math.round(50 * Math.max(0, 1 - gecen / lim)) : 0)) * carpan(T.seri));
+    T.puan += kazanc; T.dogru++;
+    bip(660, 0.09); bip(880, 0.14, "sine", 0.09);
+  } else { T.seri = 0; bip(180, 0.22, "square"); }
+  T.cevaplar.push({ id: q.id, secilen: secilen, dogru: ok, sure_ms: Math.round(gecen), kazanc: kazanc, sureBitti: !!sureBitti });
+  T.faz = "geri"; T.cikSor = false; T.durdu = 0; durSaat();
+  ciz(true);
+  if (!ok && !AZ) { var p = ortu.querySelector("[data-bt-pano]") || ortu.querySelector(".bt-sahne"); if (p) p.classList.add("bt-sars"); }
+  clearTimeout(ileriZ);
+  if (ok) ileriZ = setTimeout(function () { if (T && T.faz === "geri") ileri(); }, 1400);
+}
+function ileri() {
+  clearTimeout(ileriZ);
+  if (!T || T.faz !== "geri") return;
+  if (T.i + 1 < T.b.sorular.length) { T.i++; soruKur(); ciz(true); basSaat(); return; }
+  var o = ogrenci(), sure = 0;
+  T.cevaplar.forEach(function (c) { sure += c.sure_ms; });
+  T.bitti = simdi(); T.faz = "sonuc";
+  dinleyen = function () { if (!T || T.faz !== "sonuc" || !ortu) return; var k = ortu.querySelector("[data-bt-durumkutu]"); if (k) k.innerHTML = durumHTML(); };
+  T.sonuc = kaydet(o, BANKA.ders, T.b.no, { puan: T.puan, dogru: T.dogru, toplam: T.b.sorular.length, sure_ms: sure, cevaplar: T.cevaplar });
+  ciz(true);
+}
+function kimlikTamam() {
+  var a = ortu.querySelector('[data-bt-in="ad"]'), s = ortu.querySelector('[data-bt-in="sinif"]');
+  var ad = adDuzelt(a.value), sinif = sinifDuzelt(s.value);
+  T.kAd = a.value; T.kSinif = s.value;
+  if (ad.length < 3 || ad.split(" ").length < 2) { T.uyari = t("Let's write our name and surname.", "Adımızı ve soyadımızı yazalım."); ciz(); ortu.querySelector('[data-bt-in="ad"]').focus(); return; }
+  if (!sinif) { T.uyari = t("Let's write our class too, for example 9-A.", "Sınıfımızı da yazalım, örnek: 9-A."); ciz(); ortu.querySelector('[data-bt-in="sinif"]').focus(); return; }
+  yaz(K_OGR, { ad: ad, sinif: sinif });
+  var giden = askidaGonder();
+  T.uyari = ""; T.kAd = null; T.kSinif = null;
+  if (T.askida) {
+    T.faz = "gitti"; T.sonuc = giden;
+    dinleyen = function () { if (!T || T.faz !== "gitti" || !ortu) return; var k = ortu.querySelector("[data-bt-durumkutu]"); if (k) k.innerHTML = durumHTML(); };
+    return ciz(true);
+  }
+  T.faz = "hazir"; ciz(true);
+}
+function tik(e) {
+  e.stopPropagation();
+  if (!T) return;
+  var el = e.target && e.target.closest ? e.target.closest("[data-bt]") : null;
+  if (!el || el.disabled) return;
+  var a = el.getAttribute("data-bt"), i = parseInt(el.getAttribute("data-i"), 10), q = T.b ? T.b.sorular[T.i] : null, y;
+  if (a === "kapat") return kapat();
+  if (a === "degistir") { T.faz = "kimlik"; T.uyari = ""; return ciz(true); }
+  if (a === "kimlik-tamam") return kimlikTamam();
+  if (a === "kimlik-vazgec") { T.faz = "hazir"; T.kAd = null; T.kSinif = null; return ciz(true); }
+  if (a === "sure" || a === "ses") { y = yer(); y[a] = !y[a]; yaz(K_YER, y); if (a === "ses" && y.ses) bip(660, 0.08); ciz(); var b = ortu.querySelector('[data-bt="' + a + '"]'); if (b) b.focus(); return; }
+  if (a === "basla" || a === "yeniden") { if (!ogrenci()) { T.faz = "kimlik"; return ciz(true); } dinleyen = null; return yeniTest(); }
+  if (a === "cik") { if (T.faz === "geri") return kapat(); T.cikSor = true; duraklat(); ciz(); var ce = ortu.querySelector('[data-bt="cik-hayir"]'); if (ce) ce.focus(); return; }
+  if (a === "cik-evet") return kapat();
+  if (a === "cik-hayir") { T.cikSor = false; surdur(); return ciz(true); }
+  if (a === "ileri") return ileri();
+  if (T.faz !== "soru" || T.cikSor) return;
+  if (a === "sec") return cevapla(i, false);
+  if (a === "dy") return cevapla(el.getAttribute("data-v") === "1", false);
+  if (a === "lamba") {
+    T.bits[i] = !T.bits[i];
+    el.classList.toggle("on", T.bits[i]); el.setAttribute("aria-pressed", String(T.bits[i])); el.querySelector(".bt-bd").textContent = T.bits[i] ? 1 : 0;
+    ortu.querySelector("[data-bt-toplam]").innerHTML = toplamYazi(T.bits); bip(T.bits[i] ? 520 : 300, 0.05); return;
+  }
+  if (a === "bit-tamam") return cevapla(bitToplam(T.bits), false);
+  if (a === "sayi-tamam") {
+    var v = sayiCoz(T.girdi), inp = ortu.querySelector('[data-bt-in="sayi"]');
+    if (v == null) { if (inp) { inp.focus(); inp.setAttribute("aria-invalid", "true"); inp.placeholder = t("a number", "bir sayı"); } return; }
+    return cevapla(v, false);
+  }
+  if (a === "bosluk") { T.sec = T.sec === i ? null : i; ciz(); var bb = ortu.querySelector('[data-bt="bosluk"][data-i="' + i + '"]'); if (bb) bb.focus(); return; }
+  if (a === "bosluk-tamam") { if (T.sec != null) cevapla(T.sec, false); return; }
+  if (a === "es-sol" || a === "es-sag") {
+    var sol = a === "es-sol";
+    if (sol) { if (T.es[i] != null && T.sag == null) { T.es[i] = null; T.sol = i; } else T.sol = T.sol === i ? null : i; }
+    else { var kim = T.es.indexOf(i); if (kim >= 0 && T.sol == null) { T.es[kim] = null; T.sag = i; } else T.sag = T.sag === i ? null : i; }
+    if (T.sol != null && T.sag != null) {
+      var eski = T.es.indexOf(T.sag); if (eski >= 0) T.es[eski] = null;
+      T.es[T.sol] = T.sag; T.sol = null; T.sag = null; bip(520, 0.05);
+    }
+    ciz(); var eb = ortu.querySelector('[data-bt="' + a + '"][data-i="' + i + '"]'); if (eb) eb.focus(); return;
+  }
+  if (a === "es-tamam") { if (T.es.indexOf(null) < 0) cevapla(T.es.slice(), false); return; }
+}
+function tus(e) {
+  e.stopPropagation();
+  if (!T) return;
+  if (e.key === "Escape") { e.preventDefault(); var b = ortu.querySelector(T.cikSor ? '[data-bt="cik-hayir"]' : '[data-bt="cik"],[data-bt="kimlik-vazgec"],[data-bt="kapat"]'); if (b) b.click(); return; }
+  if (e.key === "Enter" && e.target && e.target.getAttribute) {
+    var n = e.target.getAttribute("data-bt-in");
+    if (n === "ad" || n === "sinif") { e.preventDefault(); kimlikTamam(); }
+    else if (n === "sayi") { e.preventDefault(); T.girdi = e.target.value; var k = ortu.querySelector('[data-bt="sayi-tamam"]'); if (k) k.click(); }
+  }
+  if (e.key === "Tab") {  /* odak panonun içinde kalsın */
+    var f = ortu.querySelectorAll("button:not([disabled]),input,[tabindex='0']"); if (!f.length) return;
+    var ilk = f[0], son = f[f.length - 1];
+    if (e.shiftKey && doc.activeElement === ilk) { e.preventDefault(); son.focus(); }
+    else if (!e.shiftKey && doc.activeElement === son) { e.preventDefault(); ilk.focus(); }
+  }
+}
+
+/* ---------- açılış ---------- */
+function kur() {
+  BANKA = bankaOku();
+  doc.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('.bt-kutu [data-bt="ac"]') : null;
+    if (el) ac(parseInt(el.getAttribute("data-bolum"), 10));
+  });
+  doc.addEventListener("visibilitychange", function () { if (doc.hidden) duraklat(); else surdur(); });
+  if (typeof MutationObserver === "function") {
+    new MutationObserver(function () { kartlar(true); if (T) ciz(); }).observe(kok, { attributes: true, attributeFilter: ["lang"] });
+    if (BANKA) new MutationObserver(kartIste).observe(doc.body, { childList: true, subtree: true });
+  }
+  kartlar(false);
+  window.addEventListener("online", gonder);
+  gonder();
+}
+if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", kur); else kur();
+
+window.BolumTesti = {
+  /* dersin kendi "Testi bitir" sonucu (bölüm 0). ad ve sinif dersten gelebilir.
+     Kimlik tamsa hemen kaydeder. Eksikse sonuç askıya alınır ve sınıfı soran küçük pencere açılır; kimlik girilince gönderilir.
+     Dönen değer: "gitti" (kaydedildi; ayar varsa gönderim başladı), "askida" (kimlik bekliyor), false (geçersiz sonuç). */
+  dersSonu: function (r) {
+    try {
+      r = r && typeof r === "object" ? r : {};
+      var ders = dersNo(), kayitli = ogrenci(), o = null, toplam = Math.round(Number(r.toplam)), dogru = Math.round(Number(r.dogru));
+      var ad = r.ad != null ? adDuzelt(r.ad) : "", sinif = r.sinif != null ? sinifDuzelt(r.sinif) : "";
+      if (ad.length < 3) ad = "";
+      if (!ders || !(toplam >= 1 && toplam <= 50) || !(dogru >= 0 && dogru <= toplam)) return false;
+      if (ad && sinif) { o = { ad: ad, sinif: sinif }; if (!kayitli) yaz(K_OGR, o); }
+      else if (kayitli && (!ad || adSade(ad) === adSade(kayitli.ad))) o = kayitli;
+      if (o) { kaydet(o, ders, 0, { puan: Math.max(0, Number(r.puan) || 0), dogru: dogru, toplam: toplam, sure_ms: Number(r.sure_ms) || 0, cevaplar: r.cevaplar }); return "gitti"; }
+      if (!ayar()) return false;                         /* gönderim kapalıyken sormaya gerek yok */
+      askiyaAl(ders, r, ad);
+      sinifSor(ad);
+      return "askida";
+    } catch (e) { return false; }
+  },
+  /* "Yeni sınıf": kimliği siler. Gönderilmeyi bekleyen sonuçlar silinmez. */
+  sifirla: function () {
+    try { localStorage.removeItem(K_OGR); } catch (e) {}
+    var y = yer(); if (y.askida) { delete y.askida; yaz(K_YER, y); }
+    if (T) kapat(); else kartlar(true);
+  },
+  ogrenci: function () { return ogrenci(); },
+  bekleyen: function () { return kuyruk().length; },
+  askida: function () { var a = yer().askida; return Array.isArray(a) ? a.length : 0; },
+  gonder: gonder,
+  surum: 1
+};
+})();
+</script></head>
+<body>
+<header class="top">
+  <div class="brand" id="brand"></div>
+  <span class="sp"></span>
+  <span class="timer" id="tm" aria-label="timer">00:00 / 40:00</span>
+  <button class="btn go" id="startb" data-act="start"></button>
+  <button class="btn yeni-sinif" id="newb" data-act="reset"></button>
+  <div class="lang" role="group" aria-label="Language">
+    <button class="btn" data-act="lang" data-l="en" id="len">EN</button>
+    <button class="btn" data-act="lang" data-l="tr" id="ltr">TR</button>
+  </div>
+</header>
+<nav class="tabs" id="tabs" aria-label="Bölümler"></nav>
+<main>
+  <div id="intro"></div>
+  <section class="sheet" id="m1"><div id="s1"></div><div class="bt-kutu" data-bolum="1"></div></section>
+  <section class="sheet" id="m2"><div id="s2"></div><div class="bt-kutu" data-bolum="2"></div></section>
+  <section class="sheet" id="m3"><div id="s3"></div><div class="bt-kutu" data-bolum="3"></div></section>
+  <section class="sheet" id="m4"><div id="s4"></div><div class="bt-kutu" data-bolum="4"></div></section>
+  <section class="sheet" id="m5"><div id="s5"></div><div class="bt-kutu" data-bolum="5"></div></section>
+  <section class="sheet" id="m6"><div id="s6"></div></section>
+  <footer id="notes"></footer>
+</main>
+<noscript><p style="padding:16px">This lesson needs JavaScript. Bu ders için JavaScript gerekir.</p></noscript>
+<script>
+(function(){
+"use strict";
+var KEY = "teknoloji-sirketleri-ders-10-v1";
+var NQ = 12, NS = 6;
+function fresh(){ return {lang:"tr", start:null,
+  s1:{g:null, pl:[false, false, false, false, false, false, false, false]},
+  s2:{i:0},
+  s3:{i:0, ek:false, eks:[false, false, false]},
+  s4:{g:null, seen:[]},
+  s5:{g:null, r:false, t:false, last:null, sw:{loc:true, hist:true, ads:true}, tg:[]},
+  vc:0, quiz:[], name:"", cls:"", quizSent:false, sentAt:null}; }
+var S = fresh();
+try { var sv = JSON.parse(localStorage.getItem(KEY) || "{}"); for (var k0 in sv) if (k0 in S) { if (S[k0] && typeof S[k0] === "object" && !Array.isArray(S[k0])) { if (sv[k0] && typeof sv[k0] === "object") for (var k1 in sv[k0]) if (k1 in S[k0]) S[k0][k1] = sv[k0][k1]; } else S[k0] = sv[k0]; } } catch (e) {}
+if (S.lang !== "en") S.lang = "tr";
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+var T = {fb:{}, sel:null, qfb:"", copied:false, startMsg:false, part:null, last:null, ekl:null};
+
+function $(id){ return document.getElementById(id); }
+function t(en, tr){ return S.lang === "tr" ? tr : en; }
+function L(x){ return x[S.lang === "tr" ? 1 : 0]; }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function term(en, tr){ return S.lang === "tr" ? '<b>' + tr + '</b> <span class="gl" lang="en">(' + en + ')</span>' : '<b>' + en + '</b> <span class="gl" lang="tr">(' + tr + ')</span>'; }
+function pad(n){ return (n < 10 ? "0" : "") + n; }
+function mmss(s){ s = Math.max(0, Math.floor(s)); return pad(Math.floor(s / 60)) + ":" + pad(s % 60); }
+function elapsed(){ if (!S.start) return 0; return ((S.quizSent && S.sentAt ? S.sentAt : Date.now()) - S.start) / 1000; }
+function when(ms){ var d = new Date(ms); return pad(d.getDate()) + "." + pad(d.getMonth() + 1) + "." + d.getFullYear() + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()); }
+var IC = {
+  ok:'<path d="M4 12.5l5 5L20 6.5"/>', x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',
+  hw:'<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>',
+  ads:'<path d="M3 10v4h3l8 5V5L6 10H3z"/><path d="M18 9a4 4 0 0 1 0 6"/>',
+  cloud:'<path d="M7 18a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 8.5a4.5 4.5 0 0 1 .5 9.5H7z"/>',
+  shop:'<path d="M3 4h3l2.5 11h9L20 7H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',
+  sub:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 15l2.5 2.5 4.5-5"/>',
+  man:'<circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-5 3.5-8 8-8s8 3 8 8"/>'
+};
+function ico(n, sz){ sz = sz || 20; return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + '</svg>'; }
+
+/* ---------- Bölüm sonu testi kancaları (ortak/bolum-testi.js). Motor yoksa hiçbir şey olmaz. ---------- */
+function btSon(){ try { if (!window.BolumTesti) return; var c = [], d = 0; QUIZ.forEach(function(x, j){ var s = S.quiz[j], ok = s != null && s === x.a; if (ok) d++; c.push({id:"10-0-" + (j + 1), secilen:s == null ? null : +s, dogru:ok}); }); window.BolumTesti.dersSonu({puan:d * 100, dogru:d, toplam:QUIZ.length, cevaplar:c, ad:S.name, sinif:S.cls}); } catch (e) {} }
+function btSifir(){ try { if (window.BolumTesti) window.BolumTesti.sifirla(); } catch (e) {} }
+
+/* ---------- veri: sekiz şirket (kuruluş yılına göre sıralı) ---------- */
+var CO = [
+  {n:"Samsung", y:1938, dl:["Daegu, Korea", "Daegu, Kore"],
+   st:["This company started as a small trading company. It sold dried fish, groceries and noodles. It began to make electronics in 1969.", "Bu şirket küçük bir ticaret şirketi olarak başladı. Kuru balık, bakkaliye ürünleri ve erişte sattı. Elektronik üretmeye 1969'da başladı."],
+   f:["Lee Byung-chul"], hq:["Suwon, South Korea (Samsung Electronics)", "Suwon, Güney Kore (Samsung Electronics)"],
+   h:["Samsung is much older than the others, and it did not start with electronics.", "Samsung ötekilerden çok daha eski ve işe elektronikle başlamadı."]},
+  {n:"Microsoft", y:1975, dl:["Albuquerque, USA", "Albuquerque, ABD"],
+   st:["Two childhood friends wrote a program for one of the first personal computers. They did not build computers; they sold software.", "İki çocukluk arkadaşı, ilk kişisel bilgisayarlardan biri için program yazdı. Bilgisayar üretmediler; yazılım sattılar."],
+   f:["Bill Gates", "Paul Allen"], hq:["Redmond, USA", "Redmond, ABD"],
+   h:["Microsoft started with software, not with a device.", "Microsoft işe bir cihazla değil, yazılımla başladı."]},
+  {n:"Apple", y:1976, dl:["Los Altos, California, USA", "Los Altos, Kaliforniya, ABD"],
+   st:["Two friends built their first computers by hand, in a family home and its garage. A third founder left the company very soon.", "İki arkadaş ilk bilgisayarlarını bir aile evinde ve o evin garajında elle topladı. Üçüncü kurucu çok kısa süre sonra şirketten ayrıldı."],
+   f:["Steve Jobs", "Steve Wozniak", "Ronald Wayne"], hq:["Cupertino, USA", "Cupertino, ABD"],
+   h:["The first Apple product was a computer built by hand.", "Apple'ın ilk ürünü elle toplanmış bir bilgisayardı."]},
+  {n:"TSMC", y:1987, dl:["Hsinchu, Taiwan", "Hsinchu, Tayvan"],
+   st:["This company started with a new idea: it does not design its own chips. It only makes the chips that other companies design.", "Bu şirket yeni bir fikirle kuruldu: kendi çipini tasarlamaz. Yalnız başka şirketlerin tasarladığı çipleri üretir."],
+   f:["Morris Chang"], hq:["Hsinchu, Taiwan", "Hsinchu, Tayvan"],
+   h:["TSMC only makes chips for other companies.", "TSMC yalnız başka şirketler için çip üretir."]},
+  {n:"Nvidia", y:1993, dl:["California, USA", "Kaliforniya, ABD"],
+   st:["Three engineers planned this company at a restaurant table. Their goal was a chip for 3D graphics in games.", "Üç mühendis bu şirketi bir restoran masasında planladı. Hedefleri, oyunlardaki üç boyutlu grafikler için çip yapmaktı."],
+   f:["Jensen Huang", "Chris Malachowsky", "Curtis Priem"], hq:["Santa Clara, USA", "Santa Clara, ABD"],
+   h:["Nvidia was started to make graphics chips for games.", "Nvidia, oyun grafikleri için çip yapmak üzere kuruldu."]},
+  {n:"Amazon", y:1994, dl:["Bellevue, near Seattle, USA", "Bellevue (Seattle yakını), ABD"],
+   st:["This company started in the garage of a house. Its first job was selling books on the internet. The site opened in 1995.", "Bu şirket bir evin garajında başladı. İlk işi internetten kitap satmaktı. Site 1995'te açıldı."],
+   f:["Jeff Bezos"], hq:["Seattle, USA", "Seattle, ABD"],
+   h:["Amazon's first job was selling books on the internet.", "Amazon'un ilk işi internetten kitap satmaktı."]},
+  {n:"Google", y:1998, dl:["Menlo Park, California, USA", "Menlo Park, Kaliforniya, ABD"],
+   st:["Two university students made a search engine. Their first office was a rented garage.", "İki üniversite öğrencisi bir arama motoru yaptı. İlk ofisleri kiralık bir garajdı."],
+   f:["Larry Page", "Sergey Brin"], hq:["Mountain View, USA", "Mountain View, ABD"],
+   x:["Since 2015 the parent company is called Alphabet.", "2015'ten beri çatı şirketin adı Alphabet."],
+   h:["Google started with a search engine.", "Google bir arama motoruyla başladı."]},
+  {n:"Meta", y:2004, dl:["Harvard University, USA", "Harvard Üniversitesi, ABD"],
+   st:["This company opened in a university dormitory room, as a site where students could find each other. It had a different name then.", "Bu şirket bir üniversite yurt odasında, öğrencilerin birbirini bulduğu bir site olarak açıldı. O zaman adı başkaydı."],
+   f:["Mark Zuckerberg", "Eduardo Saverin", "Dustin Moskovitz", "Andrew McCollum", "Chris Hughes"], hq:["Menlo Park, USA", "Menlo Park, ABD"],
+   x:["Its first name was Facebook. The company became Meta in 2021.", "İlk adı Facebook'tu. Şirket 2021'de Meta adını aldı."],
+   h:["Meta's first name was Facebook, and it started at a university.", "Meta'nın ilk adı Facebook'tu ve bir üniversitede başladı."]}
+];
+var CHIPORD = [6, 0, 2, 3, 5, 1, 7, 4];
+function ci(name){ for (var i = 0; i < CO.length; i++) if (CO[i].n === name) return i; return -1; }
+function inits(nm){ return nm.split(" ").map(function(w){ return w.charAt(0); }).join("").slice(0, 2); }
+
+/* ---------- ortak parçalar ---------- */
+var MIN = [0, 7, 5, 7, 7, 9, 5];
+var TITLES = [null, ["How they started", "Nasıl başladılar"], ["Who makes what", "Kim ne yapar"], ["Where the money comes from", "Para nereden gelir"], ["One phone", "Bir telefon"], ["Free apps and our data", "Ücretsiz uygulama ve verimiz"], ["Words and quiz", "Kelimeler ve test"]];
+function isDone(n){
+  if (n === 1) return S.s1.pl.every(function(v){ return v; });
+  if (n === 2) return S.s2.i >= PR.length;
+  if (n === 3) return S.s3.i >= MQ.length;
+  if (n === 4) return S.s4.seen.length >= PT.length;
+  if (n === 5) return S.s5.r && S.s5.t && S.s5.tg.length >= 3;
+  return !!S.quizSent;
+}
+function doneCount(){ var c = 0; for (var i = 1; i <= NS; i++) if (isDone(i)) c++; return c; }
+function head(n, title){ return '<div class="sh"><span class="kick">' + t("Part ", "Bölüm ") + n + '</span><span class="mins">' + MIN[n] + ' ' + t("min", "dk") + '</span></div><h2>' + title + '</h2>'; }
+function box(kind, label, html, id){ return '<div class="bx ' + kind + '"' + (id ? ' id="' + id + '"' : '') + '><b class="bl">' + label + '</b>' + html + '</div>'; }
+function job(n, html){ return box("job", t("Our task", "Görevimiz") + (n ? " · " + t("Task ", "Görev ") + n : ""), '<p>' + html + '</p>'); }
+function fb(key){ var f = T.fb[key]; return '<p class="fb ' + (f ? f.k : "") + '" id="fb' + key + '" aria-live="polite">' + (f ? ico(f.k === "ok" ? "ok" : "x", 18) + '<span>' + f.h + '</span>' : "") + '</p>'; }
+function setFb(key, k, h){ T.fb[key] = {k:k, h:h}; T.last = key; }
+function guess(key, cur, q, opts){
+  var h = '<p>' + q + '</p><div class="col">';
+  opts.forEach(function(o, z){ h += '<button class="btn opt" data-act="guess" data-k="' + key + '" data-o="' + z + '" aria-pressed="' + (cur === z) + '">' + "ABCD".charAt(z) + ' · ' + o + '</button>'; });
+  return box("guess", t("What do we think?", "Ne olacak sence?"), h + '</div>' + (cur == null ? '<p class="small">' + t("We choose one. There is no wrong guess.", "Birini seçiyoruz. Tahminin yanlışı olmaz.") + '</p>' : ''));
+}
+function gres(cur, right){ return cur === right ? t("Good guess: ", "Tahmin tuttu: ") + "ABCD".charAt(right) : t("The answer is ", "Cevap ") + "ABCD".charAt(right); }
+function after(){ if (T.last) { var el = $("fb" + T.last); T.last = null; if (el && el.scrollIntoView) { var r = el.getBoundingClientRect(); if (r.bottom > window.innerHeight || r.top < 70) el.scrollIntoView({block:"nearest"}); } } }
+
+function rTop(){
+  document.documentElement.lang = S.lang;
+  document.title = t("Big Technology Companies · Lesson 10", "Büyük Teknoloji Şirketleri · Ders 10");
+  $("brand").innerHTML = t("Big Technology Companies", "Büyük Teknoloji Şirketleri") + ' <small>· ' + t("Lesson 10", "Ders 10") + '</small>';
+  var sb = $("startb"); sb.textContent = S.start ? t("Lesson running", "Ders sürüyor") : t("Start the lesson", "Derse başla"); sb.disabled = !!S.start;
+  $("newb").textContent = t("New class", "Yeni sınıf");
+  $("len").setAttribute("aria-pressed", S.lang === "en"); $("ltr").setAttribute("aria-pressed", S.lang === "tr");
+  var h = "";
+  for (var i = 1; i <= NS; i++) h += '<button class="tab' + (isDone(i) ? " done" : "") + '" data-act="go" data-n="' + i + '" aria-label="' + t("Part ", "Bölüm ") + i + ': ' + L(TITLES[i]) + '"><i></i><b>' + i + '</b><span>' + L(TITLES[i]) + '</span></button>';
+  $("tabs").innerHTML = h; $("tabs").setAttribute("aria-label", t("Parts", "Bölümler"));
+  tick();
+}
+function tick(){ var e = elapsed(), el = $("tm"); el.textContent = mmss(e) + " / 40:00"; el.className = "timer" + (e > 2400 ? " late" : ""); }
+
+function rIntro(){
+  var h = '<div class="sheet"><div class="sh"><span class="kick">' + t("Lesson 10", "Ders 10") + '</span><span class="mins">40 ' + t("min", "dk") + '</span></div>' +
+    '<h1>' + t("A shop that sold dried fish now makes phones. And who pays for a free app?", "Kuru balık satan bir şirket bugün telefon üretiyor. Peki ücretsiz bir uygulamanın parasını kim ödüyor?") + '</h1>' +
+    '<p class="lead">' + t("Every day we use the products of a few very big technology companies. Today we look at eight of them: how they started, what they make and how they earn money.", "Her gün birkaç çok büyük teknoloji şirketinin ürünlerini kullanıyoruz. Bugün bunlardan sekizine bakıyoruz: nasıl başladılar, ne yapıyorlar ve nasıl para kazanıyorlar?") + '</p>' +
+    '<p><b>' + t("Today we will discover together:", "Bugün birlikte keşfedeceğiz:") + '</b></p><ul class="goals">' +
+    '<li>' + t("when and how eight big companies started,", "sekiz büyük şirketin ne zaman ve nasıl başladığını,") + '</li>' +
+    '<li>' + t("which well-known product belongs to which company,", "tanıdığımız ürünlerin hangi şirkete ait olduğunu,") + '</li>' +
+    '<li>' + t("five ways a technology company earns money,", "bir teknoloji şirketinin para kazandığı beş yolu,") + '</li>' +
+    '<li>' + t("how many companies work on one phone,", "tek bir telefonda kaç şirketin emeği olduğunu,") + '</li>' +
+    '<li>' + t("how a free app earns money, and which settings are in our hands.", "ücretsiz bir uygulamanın nasıl para kazandığını ve hangi ayarların bizim elimizde olduğunu.") + '</li></ul>' +
+    '<p class="small">' + t("We do not praise or criticise these companies. We only look at how they work. This page does not use logos; the names are plain text.", "Bu şirketleri övmüyoruz, eleştirmiyoruz. Yalnız nasıl çalıştıklarına bakıyoruz. Bu sayfada logo yok; adlar düz yazıyla geçiyor.") + '</p>' +
+    (T.startMsg ? '<p class="fb ok" id="startMsg">' + ico("ok", 18) + '<span>' + t("Timer started. Let's begin with the first task.", "Süre başladı. İlk görevle başlıyoruz.") + '</span></p>' : '') + '</div>';
+  $("intro").innerHTML = h;
+}
+
+/* ---------- Bölüm 1: zaman çizelgesi ---------- */
+function r1(){
+  var s = S.s1, n = s.pl.filter(function(v){ return v; }).length;
+  var h = head(1, t("From a garage to the whole world", "Garajdan dünyaya"));
+  h += '<p>' + (S.lang === "tr" ? "Büyük şirketlerin hepsi küçük başladı. Bir şirketi kuran kişiye " + term("founder", "kurucu") + " denir. Sekiz şirketin başlangıç hikâyesine bakıyoruz." : "All big companies started small. The person who starts a company is its " + term("founder", "kurucu") + ". We look at how eight companies began.") + '</p>';
+  h += guess("s1", s.g, t("Which of these four companies is the oldest?", "Bu dört şirketten hangisi en eski?"), ["Apple", "Samsung", "Microsoft", "Google"]);
+  if (s.g != null) {
+    h += box("res", gres(s.g, 1), '<p>' + t("Samsung started in 1938, many years before the others. And its first job was not electronics. The story is in the timeline below.", "Samsung 1938'de kuruldu; ötekilerden yıllarca önce. İlk işi de elektronik değildi. Hikâyesi aşağıdaki zaman çizelgesinde.") + '</p>');
+    h += job(1, t("We read each story and decide: which company is this? We tap a name, then we tap “Put here” under the story.", "Her hikâyeyi okuyup karar veriyoruz: bu hangi şirket? Önce bir ada, sonra o hikâyenin altındaki “Buraya koy” düğmesine dokunuyoruz."));
+    if (n < CO.length) {
+      h += '<div class="lab">' + t("Companies", "Şirketler") + ' · ' + n + ' / ' + CO.length + '</div><div class="chips" id="chips">';
+      CHIPORD.forEach(function(k){ if (!s.pl[k]) h += '<button class="btn chip' + (T.sel === k ? " sel" : "") + '" data-act="chip" data-k="' + k + '" aria-pressed="' + (T.sel === k) + '">' + CO[k].n + '</button>'; });
+      h += '</div>';
+    }
+    h += fb(1) + '<ol class="tl" id="tl">';
+    CO.forEach(function(c, j){
+      if (j > 0) { var d = c.y - CO[j - 1].y; h += '<li class="gap' + (d > 20 ? " big" : "") + '" aria-hidden="true">' + (d > 20 ? "· · · " : "") + t(d + (d === 1 ? " year later" : " years later"), d + " yıl sonra") + (d > 20 ? " · · ·" : "") + '</li>'; }
+      h += '<li class="ev' + (s.pl[j] ? " in" : "") + '" id="ev' + j + '"><div class="yr">' + c.y + '</div><p class="dl">' + L(c.dl) + '</p>';
+      if (s.pl[j]) {
+        h += '<div class="nm">' + c.n + '</div><p class="st">' + L(c.st).replace(/^(This company|Bu şirket)/, c.n) + (c.x ? ' ' + L(c.x) : '') + '</p><ul class="who" aria-label="' + t("Founders", "Kurucular") + '">';
+        c.f.forEach(function(f){ h += '<li><span class="ini" aria-hidden="true">' + inits(f) + '</span>' + f + '</li>'; });
+        h += '</ul><p class="small"><b>' + t(c.f.length > 1 ? "Founders" : "Founder", c.f.length > 1 ? "Kurucular" : "Kurucu") + ':</b> ' + c.f.join(", ") + ' · <b>' + t("Headquarters today", "Bugün merkezi") + ':</b> ' + L(c.hq) + '</p>';
+      } else {
+        h += '<p class="st">' + L(c.st) + '</p><button class="btn" data-act="put" data-j="' + j + '">' + t("Put here", "Buraya koy") + '</button>';
+      }
+      h += '</li>';
+    });
+    h += '</ol>';
+    if (n >= CO.length) h += box("res", t("What do we see?", "Ne görüyoruz?"), '<p>' + t("There is a garage in three stories, a dormitory room in one and a restaurant table in another. Six of the eight companies started in the USA and two in East Asia. Between the first and the second company there are 37 years; the other seven started in only 29 years.", "Üç hikâyede garaj, birinde yurt odası, birinde restoran masası var. Sekiz şirketin altısı ABD'de, ikisi Doğu Asya'da kuruldu. Birinci ile ikinci şirketin arasında 37 yıl var; öteki yedi şirket yalnız 29 yıl içinde kuruldu.") + '</p><p>' + (S.lang === "tr" ? "Bir şirketin yönetildiği yere " + term("headquarters", "merkez") + " denir. Merkez, şirketin kurulduğu yerden farklı olabilir." : "The place where a company is managed is its " + term("headquarters", "merkez") + ". It can be different from the place where the company started.") + '</p>');
+  }
+  $("s1").innerHTML = h; after();
+}
+
+/* ---------- Bölüm 2: kim ne yapar ---------- */
+var PR = [
+  {p:"iPhone", c:"Apple", d:["a smartphone", "akıllı telefon"], w:["Apple showed the first iPhone in 2007. Apple also makes Mac computers and the iPad.", "Apple ilk iPhone'u 2007'de tanıttı. Mac bilgisayarları ve iPad'i de Apple yapar."], h:["this company built its first computers by hand in 1976.", "bu şirket 1976'da ilk bilgisayarlarını elle topladı."]},
+  {p:"YouTube", c:"Google", d:["a video site", "video sitesi"], w:["YouTube started in 2005 as a separate company. Google bought it in 2006.", "YouTube 2005'te ayrı bir şirket olarak kuruldu. Google onu 2006'da satın aldı."], h:["this company started with a search engine.", "bu şirket bir arama motoruyla başladı."]},
+  {p:"Windows", c:"Microsoft", d:["an operating system for computers", "bilgisayar işletim sistemi"], w:["Windows is Microsoft's operating system. Microsoft also makes the Office programs and the Xbox.", "Windows, Microsoft'un işletim sistemidir. Office programlarını ve Xbox'ı da Microsoft yapar."], h:["two childhood friends started this company in 1975.", "bu şirketi iki çocukluk arkadaşı 1975'te kurdu."]},
+  {p:"Instagram", c:"Meta", d:["a photo and video sharing app", "fotoğraf ve video paylaşma uygulaması"], w:["Instagram opened in 2010. Facebook (today Meta) bought it in 2012.", "Instagram 2010'da açıldı. Facebook (bugünkü Meta) onu 2012'de satın aldı."], h:["the first name of this company was Facebook.", "bu şirketin ilk adı Facebook'tu."]},
+  {p:"Galaxy", c:"Samsung", d:["a family of phones and tablets", "telefon ve tablet ailesi"], w:["Galaxy phones and tablets are made by Samsung. Samsung also makes TVs, screens and memory chips.", "Galaxy telefon ve tabletlerini Samsung yapar. Samsung televizyon, ekran ve bellek çipi de üretir."], h:["it is the oldest of the eight companies.", "sekiz şirketin en eskisi."]},
+  {p:"Minecraft", c:"Microsoft", d:["a game", "oyun"], w:["Minecraft was made by Mojang, a studio in Sweden. Microsoft bought the studio in 2014.", "Minecraft'ı İsveç'teki Mojang stüdyosu yaptı. Microsoft bu stüdyoyu 2014'te satın aldı."], h:["this company also makes the Xbox.", "Xbox'ı da bu şirket yapar."]},
+  {p:"GeForce", c:"Nvidia", d:["graphics chips for games", "oyunlar için ekran kartı çipleri"], w:["GeForce is the name of Nvidia's graphics chips (the GPU from Lesson 03). Nvidia chips are also used for artificial intelligence.", "GeForce, Nvidia'nın ekran kartı çiplerinin adıdır (Ders 03'teki GPU). Nvidia çipleri yapay zekâ için de kullanılır."], h:["three engineers planned this company at a restaurant table.", "bu şirketi üç mühendis bir restoran masasında planladı."]},
+  {p:"WhatsApp", c:"Meta", d:["a messaging app", "mesajlaşma uygulaması"], w:["WhatsApp started in 2009. Facebook (today Meta) bought it in 2014.", "WhatsApp 2009'da kuruldu. Facebook (bugünkü Meta) onu 2014'te satın aldı."], h:["the same company owns Instagram.", "Instagram'ın sahibiyle aynı şirket."]},
+  {p:"Android", c:"Google", d:["an operating system for phones", "telefon işletim sistemi"], w:["Google develops Android. Samsung and many other brands use it in their phones.", "Android'i Google geliştirir. Samsung ve başka birçok marka onu telefonlarında kullanır."], h:["the same company owns YouTube.", "YouTube'un sahibiyle aynı şirket."]},
+  {p:"Twitch", c:"Amazon", d:["a live streaming site for games", "oyunlar için canlı yayın sitesi"], w:["Amazon bought Twitch in 2014. Amazon also makes the Kindle e-book reader.", "Amazon, Twitch'i 2014'te satın aldı. Kindle e-kitap okuyucusunu da Amazon yapar."], h:["this company started by selling books on the internet.", "bu şirket internetten kitap satarak başladı."]}
+];
+function r2(){
+  var i = S.s2.i, h = head(2, t("Whose product is this?", "Bu ürün kimin?"));
+  h += '<p>' + (S.lang === "tr" ? "Bir şirketin sattığı ya da sunduğu şeye " + term("product", "ürün") + " denir: bir telefon, bir oyun, bir uygulama. Bazı ürünlerin sahibi bizi şaşırtabilir." : "The thing that a company sells or offers is a " + term("product", "ürün") + ": a phone, a game, an app. The owner of some products can surprise us.") + '</p>';
+  h += job(0, t("A product comes up. We tap the company that owns it. If we are not sure, we guess; the hint helps.", "Bir ürün geliyor. Sahibi olan şirkete dokunuyoruz. Emin değilsek tahmin ediyoruz; ipucu yardım eder."));
+  h += '<div class="lab">' + t("Products", "Ürünler") + ' · ' + Math.min(i, PR.length) + ' / ' + PR.length + '</div>';
+  if (i < PR.length) {
+    h += '<div class="prod" id="prod"><div class="pn">' + PR[i].p + '</div><p>' + L(PR[i].d) + '</p></div><div class="cgrid" id="cgrid">';
+    ["Apple", "Microsoft", "Google", "Amazon", "Meta", "Nvidia", "Samsung", "TSMC"].forEach(function(c){ h += '<button class="btn" data-act="own" data-c="' + c + '">' + c + '</button>'; });
+    h += '</div>';
+  }
+  h += fb(2);
+  if (i > 0) {
+    h += '<table id="ledger"><thead><tr><th>' + t("Company", "Şirket") + '</th><th>' + t("Products we found", "Bulduğumuz ürünler") + '</th></tr></thead><tbody>';
+    CO.forEach(function(c){
+      var ps = PR.filter(function(p, j){ return j < i && p.c === c.n; }).map(function(p){ return p.p + ' <span class="gl">(' + L(p.d) + ')</span>'; });
+      if (c.n === "TSMC" && i >= PR.length) ps = [t("chips that other companies design (Part 4)", "başka şirketlerin tasarladığı çipler (Bölüm 4)")];
+      if (ps.length) h += '<tr><td class="c">' + c.n + '</td><td>' + ps.join(", ") + '</td></tr>';
+    });
+    h += '</tbody></table>';
+  }
+  if (i >= PR.length) h += box("res", t("What do we see?", "Ne görüyoruz?"), '<p>' + t("Five of these ten products were not started by their owner of today: YouTube, Instagram, WhatsApp, Minecraft and Twitch. A big company bought them. Big companies grow in two ways: they make new products, and they buy other companies.", "Bu on üründen beşini bugünkü sahibi kurmadı: YouTube, Instagram, WhatsApp, Minecraft ve Twitch. Onları büyük bir şirket satın aldı. Büyük şirketler iki yolla büyür: yeni ürün yaparlar ve başka şirketleri satın alırlar.") + '</p>');
+  $("s2").innerHTML = h; after();
+}
+
+/* ---------- Bölüm 3: para nereden gelir ---------- */
+var WAYS = [
+  {k:"hw", n:["Hardware", "Donanım"], d:["The company sells devices or chips: phones, computers, graphics chips.", "Şirket cihaz ya da çip satar: telefon, bilgisayar, ekran kartı çipi."]},
+  {k:"ads", n:["Advertising", "Reklam"], d:["The app is free for us. Other companies pay to show their adverts in it.", "Uygulama bizim için ücretsizdir. Başka şirketler, reklamlarını orada göstermek için para öder."]},
+  {k:"cloud", n:["Cloud", "Bulut"], d:["The company rents the computers in its data centres to other companies.", "Şirket, veri merkezlerindeki bilgisayarları başka şirketlere kiralar."]},
+  {k:"shop", n:["E-commerce", "E-ticaret"], d:["The company sells products on the internet, or takes a share from other sellers on its site.", "Şirket internetten ürün satar ya da sitesindeki başka satıcılardan pay alır."]},
+  {k:"sub", n:["Subscription", "Abonelik"], d:["We pay every month or every year: music, films, games, office programs.", "Her ay ya da her yıl ödeme yaparız: müzik, film, oyun, ofis programları."]}
+];
+function wi(k){ for (var i = 0; i < WAYS.length; i++) if (WAYS[i].k === k) return i; return -1; }
+var MQ = [
+  {c:"Google", m:["ads"], o:["cloud", "sub", "hw"], w:["Most of Google's money comes from adverts in its search engine and on YouTube. It also has a cloud, subscriptions and some devices.", "Google'ın parasının büyük bölümü arama motorundaki ve YouTube'daki reklamlardan gelir. Bulutu, abonelikleri ve birkaç cihazı da vardır."], h:["Search and YouTube are free for us.", "Arama ve YouTube bizim için ücretsiz."]},
+  {c:"Apple", m:["hw"], o:["sub"], w:["Apple earns most from selling devices; the iPhone comes first. It also sells subscriptions such as music and storage.", "Apple en çok cihaz satışından kazanır; başta iPhone gelir. Müzik ve depolama gibi abonelikler de satar."], h:["Let's think of the iPhone and the Mac.", "iPhone'u ve Mac'i düşünelim."]},
+  {c:"Amazon", m:["shop"], o:["cloud", "sub", "ads", "hw"], w:["The biggest part of Amazon's money comes from its shopping site. It also has a very big cloud, a subscription, adverts and its own devices.", "Amazon'un parasının en büyük bölümü alışveriş sitesinden gelir. Çok büyük bir bulutu, aboneliği, reklamları ve kendi cihazları da vardır."], h:["This company started by selling books on the internet.", "Bu şirket internetten kitap satarak başlamıştı."]},
+  {c:"Nvidia", m:["hw"], o:[], w:["Nvidia sells chips: for games and, more and more, for artificial intelligence in data centres.", "Nvidia çip satar: oyunlar için ve giderek daha çok, veri merkezlerindeki yapay zekâ için."], h:["Let's think of GeForce.", "GeForce'u düşünelim."]},
+  {c:"Microsoft", m:["cloud", "sub"], o:["hw"], w:["Microsoft has two big ways: its cloud, and software that we pay for every month or year, such as the Office programs. It also sells the Xbox.", "Microsoft'un iki büyük yolu var: bulutu ve Office programları gibi her ay ya da her yıl ödenen yazılımlar. Xbox da satar."], h:["This company started with software. Two answers are right here.", "Bu şirket yazılımla başlamıştı. Burada iki cevap doğru."]},
+  {c:"Meta", m:["ads"], o:["hw"], w:["Almost all of Meta's money comes from adverts on Instagram and Facebook. It also sells virtual reality headsets.", "Meta'nın parasının neredeyse tamamı Instagram ve Facebook'taki reklamlardan gelir. Sanal gerçeklik gözlüğü de satar."], h:["Instagram and WhatsApp are free for us.", "Instagram ve WhatsApp bizim için ücretsiz."]},
+  {c:"Samsung", m:["hw"], o:[], w:["Samsung sells devices and parts: phones, TVs, screens and memory chips.", "Samsung cihaz ve parça satar: telefon, televizyon, ekran ve bellek çipi."], h:["Let's think of Galaxy phones and TVs.", "Galaxy telefonları ve televizyonları düşünelim."]},
+  {c:"TSMC", m:["hw"], o:[], w:["TSMC earns money by making chips for other companies.", "TSMC, başka şirketler için çip üreterek para kazanır."], h:["This company makes only one thing.", "Bu şirket yalnız tek bir şey üretir."]}
+];
+var EKS = [
+  {n:["Adverts", "Reklam"], a:["Everybody can use the app for free.", "Herkes uygulamayı ücretsiz kullanır."], b:["Users see adverts, and the app needs to know their interests.", "Kullanıcılar reklam görür; uygulamanın onların ilgilerini bilmesi gerekir."]},
+  {n:["Subscription", "Abonelik"], a:["No adverts. Money comes every month.", "Reklam yok. Para her ay gelir."], b:["Only people who pay can use it, so there are fewer users.", "Yalnız ödeyenler kullanır; kullanıcı sayısı daha az olur."]},
+  {n:["Sell it once", "Bir kez satmak"], a:["Simple: people pay one time and the app is theirs.", "Basit: insanlar bir kez öder, uygulama onların olur."], b:["For new money we always need new buyers.", "Yeni para için hep yeni alıcı gerekir."]}
+];
+function r3(){
+  var s = S.s3, i = s.i, h = head(3, t("Where does the money come from?", "Para nereden gelir?"));
+  h += '<p>' + t("A company must earn money to pay its workers and to make new products. Technology companies do this in five main ways.", "Bir şirket, çalışanlarına ödeme yapmak ve yeni ürünler geliştirmek için para kazanmak zorundadır. Teknoloji şirketleri bunu beş ana yolla yapar.") + '</p><div class="ways">';
+  WAYS.forEach(function(w){ h += '<div class="way"><b>' + ico(w.k, 22) + '<span>' + (S.lang === "tr" ? w.n[1] + ' <span class="gl" lang="en">(' + w.n[0].toLowerCase() + ')</span>' : w.n[0] + ' <span class="gl" lang="tr">(' + w.n[1].toLowerCase() + ')</span>') + '</span></b><p>' + L(w.d) + '</p></div>'; });
+  h += '</div>';
+  h += job(0, t("A company comes up. We tap the way that brings it the most money. A company can have more than one way; we look for the biggest one.", "Bir şirket geliyor. Ona en çok para getiren yola dokunuyoruz. Bir şirketin birden çok yolu olabilir; biz en büyüğünü arıyoruz."));
+  h += '<div class="lab">' + t("Companies", "Şirketler") + ' · ' + Math.min(i, MQ.length) + ' / ' + MQ.length + '</div>';
+  if (i < MQ.length) {
+    h += '<div class="prod" id="comp"><div class="pn">' + MQ[i].c + '</div><p>' + t("Which way brings the most money?", "En çok para hangi yoldan gelir?") + '</p></div><div class="wpick" id="wpick">';
+    WAYS.forEach(function(w){ h += '<button class="btn" data-act="way" data-k="' + w.k + '">' + ico(w.k, 22) + '<span>' + L(w.n) + '</span></button>'; });
+    h += '</div>';
+  }
+  h += fb(3);
+  if (i > 0) {
+    h += '<table class="mx" id="mx"><thead><tr><th>' + t("Company", "Şirket") + '</th>';
+    WAYS.forEach(function(w){ h += '<th>' + ico(w.k, 20) + '<span>' + L(w.n) + '</span></th>'; });
+    h += '</tr></thead><tbody>';
+    MQ.forEach(function(q, j){ if (j >= i) return; h += '<tr><td class="c">' + q.c + '</td>'; WAYS.forEach(function(w){ var m = q.m.indexOf(w.k) >= 0 ? 2 : (q.o.indexOf(w.k) >= 0 ? 1 : 0); h += '<td>' + (m === 2 ? '<span class="m2" role="img" aria-label="' + t("main way", "ana yol") + '">&#9679;</span>' : m === 1 ? '<span class="m1" role="img" aria-label="' + t("also", "ayrıca") + '">&#9675;</span>' : '') + '</td>'; }); h += '</tr>'; });
+    h += '</tbody></table><p class="small">&#9679; ' + t("the biggest way", "en büyük yol") + ' · &#9675; ' + t("another way of the same company", "aynı şirketin başka bir yolu") + '</p>';
+  }
+  if (i >= MQ.length) {
+    h += box("res", t("What do we see?", "Ne görüyoruz?"), '<p>' + t("Four of the eight companies earn most from hardware. Two earn most from adverts: Google and Meta. Most companies have more than one way.", "Sekiz şirketin dördü en çok donanımdan kazanıyor. İkisi en çok reklamdan kazanıyor: Google ve Meta. Şirketlerin çoğunun birden fazla yolu var.") + '</p><p>' + t("But how can adverts bring so much money when the apps are free? In Part 5 we become the advertiser and try it.", "Peki uygulamalar ücretsizken reklamdan nasıl bu kadar para kazanılır? Bölüm 5'te reklam veren biz oluyoruz ve deniyoruz.") + '</p>');
+    var eh = '<p>' + t("We made a new app. How will it earn money? We tap each way and read one good side and one hard side. Then we choose together.", "Yeni bir uygulama yaptık. Nasıl para kazanacak? Her yola dokunup bir iyi yanını ve bir zor yanını okuyoruz. Sonra birlikte seçiyoruz.") + '</p>';
+    if (!s.ek) eh += '<div class="row"><button class="btn" data-act="ekopen" id="ekopen">' + t("Open the extra task", "Ek görevi aç") + '</button></div>';
+    else {
+      eh += '<div class="eks">';
+      EKS.forEach(function(x, j){ eh += '<button class="btn' + (s.eks[j] ? " seen" : "") + '" data-act="ek" data-j="' + j + '" aria-pressed="' + (T.ekl === j) + '">' + L(x.n) + '</button>'; });
+      eh += '</div>';
+      EKS.forEach(function(x, j){ if (s.eks[j]) eh += '<div class="ekc"><b>' + L(x.n) + '</b><p>+ ' + L(x.a) + '</p><p>&minus; ' + L(x.b) + '</p></div>'; });
+      if (s.eks.every(function(v){ return v; })) eh += '<p><b>' + t("There is no single right answer. Every way has a price. Which one would we choose for a game? For a homework app?", "Tek doğru cevap yok. Her yolun bir bedeli var. Bir oyun için hangisini seçerdik? Bir ödev uygulaması için?") + '</b></p>';
+    }
+    h += box("ek", t("Extra task", "Ek görev") + ' · ' + t("How will our own app earn money?", "Kendi uygulamamız nasıl para kazansın?"), eh, "ekbox");
+  }
+  $("s3").innerHTML = h; after();
+}
+
+/* ---------- Bölüm 4: bir telefon kaç şirketin işi ---------- */
+var PT = [
+  {n:["Design and software", "Tasarım ve yazılım"], pin:[0], x:50, y:120,
+   w:["The phone brand designs the phone and prepares its software. Example: Apple designs the iPhone in California. Google develops Android.", "Telefon markası telefonu tasarlar ve yazılımını hazırlar. Örnek: Apple, iPhone'u Kaliforniya'da tasarlar. Android'i Google geliştirir."]},
+  {n:["Processor chip", "İşlemci çipi"], pin:[1], x:207, y:52,
+   w:["One company designs the chip; very often another company makes it. Example: TSMC makes the chips that Apple designs. Most TSMC factories are in Taiwan.", "Çipi bir şirket tasarlar; çoğu zaman başka bir şirket üretir. Örnek: Apple'ın tasarladığı çipleri TSMC üretir. TSMC fabrikalarının çoğu Tayvan'dadır."]},
+  {n:["Screen", "Ekran"], pin:[2], x:298, y:120,
+   w:["A screen maker makes the screen. Example: Samsung in South Korea. It sells screens to other phone brands too, also to its rivals.", "Ekranı bir ekran üreticisi yapar. Örnek: Güney Kore'deki Samsung. Başka telefon markalarına, rakiplerine de ekran satar."]},
+  {n:["Memory chip", "Bellek çipi"], pin:[2], x:207, y:108,
+   w:["Memory makers make the chips that keep our photos and apps. Example: Samsung makes memory chips too.", "Fotoğraflarımızı ve uygulamalarımızı tutan çipleri bellek üreticileri yapar. Örnek: Samsung bellek çipi de üretir."]},
+  {n:["Camera sensor", "Kamera sensörü"], pin:[3], x:142, y:52,
+   w:["The camera sensor turns light into numbers. Example: Sony in Japan sells camera sensors to many phone brands.", "Kamera sensörü ışığı sayılara çevirir. Örnek: Japonya'daki Sony birçok telefon markasına kamera sensörü satar."]},
+  {n:["Assembly", "Montaj"], pin:[4, 5, 6], x:175, y:215,
+   w:["All parts come together in an assembly factory. These factories are very often in Asia, for example in China, India and Vietnam.", "Bütün parçalar bir montaj fabrikasında birleştirilir. Bu fabrikalar çoğu zaman Asya'dadır; örneğin Çin'de, Hindistan'da ve Vietnam'da."]}
+];
+var PINS = [
+  {n:["California, USA", "Kaliforniya, ABD"], lo:238, la:37, dx:-8, dy:4, a:"end"},
+  {n:["Taiwan", "Tayvan"], lo:121, la:24, dx:8, dy:12, a:"start"},
+  {n:["South Korea", "Güney Kore"], lo:127.5, la:36.5, dx:0, dy:-10, a:"middle"},
+  {n:["Japan", "Japonya"], lo:138.5, la:36, dx:9, dy:4, a:"start"},
+  {n:["China", "Çin"], lo:113, la:29, dx:-9, dy:4, a:"end"},
+  {n:["India", "Hindistan"], lo:78, la:21, dx:2, dy:-11, a:"middle"},
+  {n:["Vietnam", "Vietnam"], lo:106, la:16, dx:6, dy:15, a:"start"}
+];
+var LAND = [
+  [[60,70],[70,73],[100,77],[130,72],[160,70],[180,68],[190,66],[180,63],[170,60],[163,57],[156,51],[156,57],[143,59],[135,54],[140,48],[130,42],[128,39.5],[129.5,35.5],[126.5,34.5],[125,38],[121,39],[118,38],[122,31],[120,26],[114,22],[108,21.5],[106,19],[109,12],[105,9],[101,13],[100,7],[103,2],[101,3],[98,8],[97,16],[94,18],[92,22],[87,21],[80,15],[78,8],[73,17],[72,21],[67,24],[60,25]],
+  [[130,31.5],[132,34],[136,34.5],[140,35.5],[141,38],[141.5,41],[145,43.5],[142,45.5],[140,43],[140,40],[137,37],[133,35.5],[130,33.5]],
+  [[120.2,23],[121,25.3],[122,25],[121,22]],
+  [[120,18.5],[122.3,18.3],[124,13],[126.3,8],[125,6],[122,8],[120.5,13.5]],
+  [[109,1.5],[113,3],[117,7],[119,5],[118,1],[116,-4],[110,-3]],
+  [[95,5.5],[98,3.5],[104,-2],[106,-6],[102,-4],[97,1.5]],
+  [[105.5,-6.3],[108,-6.5],[114.5,-7.5],[114,-8.6],[106,-7.6]],
+  [[119.5,0.5],[121,1],[125,1.5],[121.5,-1],[122.5,-5],[120,-5.5],[119.5,-3]],
+  [[131,-1],[135,-3.3],[141,-2.6],[146,-5.5],[150.5,-10.5],[147,-10],[143,-9],[138,-8],[134,-4]],
+  [[80,9.8],[81.8,7.5],[80.5,6],[79.7,8]],
+  [[250,69],[198,68.6],[192,66],[194,64],[195,60.5],[202,58.5],[198,55],[202,57],[208,58],[212,60],[220,60],[225,58],[229,55],[232,51],[236,48],[236,40],[238,37],[239.5,34.5],[243,32.5],[245.5,30],[248,26],[250,23]]
+];
+function mx(lo){ return Math.round((lo - 60) * 20) / 10; }
+function my(la){ return Math.round((68 - la) * 20) / 10; }
+function mapSVG(sel){
+  var on = sel != null ? PT[sel].pin : [], h = '<svg viewBox="0 0 380 158" role="img" id="map" aria-label="' + t("Simple map: East Asia on the left, the Pacific Ocean in the middle, North America on the right.", "Sade harita: solda Doğu Asya, ortada Büyük Okyanus, sağda Kuzey Amerika.") + '"><rect width="380" height="158" fill="#e6eef3"/><g fill="#d9cfb6" stroke="#8b8474" stroke-width="1" stroke-linejoin="round">';
+  LAND.forEach(function(p){ h += '<path d="M' + p.map(function(q){ return mx(q[0]) + ' ' + my(q[1]); }).join("L") + 'z"/>'; });
+  h += '</g><g font-size="11" fill="#6f7f88" font-weight="700"><text x="225" y="100" text-anchor="middle">' + t("Pacific Ocean", "Büyük Okyanus") + '</text></g><g font-size="11" fill="#8b7f60" font-weight="700"><text x="70" y="38" text-anchor="middle">' + t("Asia", "Asya") + '</text><text x="330" y="38" text-anchor="middle">' + t("North America", "Kuzey Amerika") + '</text></g>';
+  PINS.forEach(function(p, j){ if (on.indexOf(j) < 0) h += '<circle cx="' + mx(p.lo) + '" cy="' + my(p.la) + '" r="3.5" fill="#fff" stroke="#1c1a17" stroke-width="1.5"/>'; });
+  PINS.forEach(function(p, j){ if (on.indexOf(j) < 0) return; var x = mx(p.lo), y = my(p.la);
+    h += '<g class="pin-on"><circle cx="' + x + '" cy="' + y + '" r="9" fill="#f2c230" fill-opacity=".55" stroke="#1c1a17" stroke-width="1"/><circle cx="' + x + '" cy="' + y + '" r="4.5" fill="#a3261b" stroke="#fff" stroke-width="1.5"/><text x="' + (x + p.dx) + '" y="' + (y + p.dy) + '" text-anchor="' + p.a + '" font-size="12.5" font-weight="700" fill="#1c1a17" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">' + L(p.n) + '</text></g>'; });
+  return h + '</svg>';
+}
+function phoneSVG(sel){
+  var s = S.s4.seen;
+  function badge(j){ var p = PT[j], on = sel === j, sn = s.indexOf(j) >= 0;
+    return '<g data-act="part" data-j="' + j + '" role="button" tabindex="0" aria-label="' + (j + 1) + '. ' + L(p.n) + '"><circle cx="' + p.x + '" cy="' + p.y + '" r="25" fill="#fff" fill-opacity="0"/><circle cx="' + p.x + '" cy="' + p.y + '" r="14" fill="' + (on ? "#f2c230" : sn ? "#17633a" : "#1c1a17") + '" stroke="#fff" stroke-width="2.5"/><text x="' + p.x + '" y="' + (p.y + 5.5) + '" text-anchor="middle" font-size="15" font-weight="700" fill="' + (on ? "#1c1a17" : "#fff") + '">' + (j + 1) + '</text></g>'; }
+  var h = '<svg viewBox="0 0 346 250" id="phone" role="group" aria-label="' + t("An opened phone: design sheet, the inside of the body and the screen.", "Açılmış bir telefon: tasarım kâğıdı, gövdenin içi ve ekran.") + '">' +
+    /* tasarım kâğıdı */
+    '<g><rect x="10" y="52" width="80" height="136" fill="#eef2fb" stroke="#173f96" stroke-width="1.5"/><g stroke="#173f96" stroke-width="1" fill="none" opacity=".7"><rect x="30" y="66" width="40" height="76" rx="6"/><path d="M22 150h56M22 158h40M22 166h48M18 60v120M14 142h72" stroke-dasharray="3 3"/></g></g>' +
+    /* gövde */
+    '<rect x="108" y="12" width="134" height="226" rx="18" fill="#d8d3c6" stroke="#1c1a17" stroke-width="2.5"/><rect x="116" y="20" width="118" height="210" rx="12" fill="#f4f1e8" stroke="#8b8474"/>' +
+    '<g fill="#8b8474"><circle cx="122" cy="26" r="2.2"/><circle cx="228" cy="26" r="2.2"/><circle cx="122" cy="224" r="2.2"/><circle cx="228" cy="224" r="2.2"/></g>' +
+    /* kamera */
+    '<rect x="122" y="30" width="42" height="46" rx="8" fill="#3b3833"/><circle cx="143" cy="44" r="8" fill="#1c1a17" stroke="#8b8474" stroke-width="2"/><circle cx="143" cy="64" r="6" fill="#1c1a17" stroke="#8b8474" stroke-width="2"/>' +
+    /* kart, çipler */
+    '<rect x="172" y="28" width="56" height="104" rx="4" fill="#2f6b4a"/><rect x="186" y="34" width="36" height="36" rx="2" fill="#1c1a17"/><rect x="186" y="92" width="36" height="30" rx="2" fill="#44403a"/><path d="M178 80h44M178 84h30" stroke="#8fc3a5" stroke-width="1.5"/>' +
+    /* pil */
+    '<rect x="122" y="140" width="106" height="52" rx="5" fill="#bcb6a6" stroke="#8b8474"/><text x="175" y="171" text-anchor="middle" font-size="13" font-weight="700" fill="#4a463e">' + t("battery", "pil") + '</text>' +
+    /* ekran */
+    '<rect x="258" y="34" width="78" height="172" rx="10" fill="#1c1a17"/><rect x="263" y="40" width="68" height="160" rx="6" fill="#27456f"/><path d="M270 46l26 0-34 60z" fill="#fff" opacity=".12"/>';
+  [0, 4, 1, 3, 5, 2].forEach(function(j){ h += badge(j); });
+  return h + '</svg>';
+}
+function r4(){
+  var s = S.s4, h = head(4, t("How many companies make one phone?", "Bir telefon kaç şirketin işi?"));
+  h += '<p>' + t("We see one brand name on the back of a phone. Let's open the phone and look inside.", "Bir telefonun arkasında tek bir marka adı görürüz. Telefonu açıp içine bakalım.") + '</p>';
+  h += guess("s4", s.g, t("Who makes the parts of a smartphone?", "Bir akıllı telefonun parçalarını kim yapar?"), [
+    t("Only the brand on the phone", "Yalnız üstünde adı yazan marka"), t("Two or three companies", "İki ya da üç şirket"), t("Many companies in different places", "Farklı yerlerdeki çok sayıda şirket")]);
+  if (s.g != null) {
+    h += job(0, t("We tap the six numbers one by one. For each part we read who makes it and we find the place on the map.", "Altı numaraya sırayla dokunuyoruz. Her parçayı kimin yaptığını okuyor, yerini haritada buluyoruz."));
+    h += '<div class="two">' + phoneSVG(T.part) + mapSVG(T.part) + '</div><div class="parts">';
+    PT.forEach(function(p, j){ h += '<button class="btn' + (s.seen.indexOf(j) >= 0 ? " seen" : "") + '" data-act="part" data-j="' + j + '" aria-pressed="' + (T.part === j) + '"><b>' + (j + 1) + '</b><span>' + L(p.n) + '</span></button>'; });
+    h += '</div><div class="cap" id="partcap" aria-live="polite">' + (T.part != null ? '<b>' + (T.part + 1) + '. ' + L(PT[T.part].n) + '</b> · ' + PT[T.part].pin.map(function(k){ return L(PINS[k].n); }).join(", ") + '<br>' + L(PT[T.part].w) : t("Found: ", "Bulunan: ") + s.seen.length + ' / ' + PT.length) + '</div>';
+    if (s.seen.length >= PT.length) h += box("res", gres(s.g, 2), '<p>' + t("We looked at only six parts and we found seven places on the map. A real phone also has a battery, glass, speakers, antennas and many more parts, so many more companies work on it.", "Yalnız altı parçaya baktık ve haritada yedi yer bulduk. Gerçek bir telefonda pil, cam, hoparlör, anten ve daha pek çok parça vardır; yani çok daha fazla şirketin emeği vardır.") + '</p><p>' + t("One more thing: Samsung sells its own phones, and it also sells screens to other phone brands. Two companies can be rivals and partners at the same time.", "Bir şey daha: Samsung kendi telefonlarını satar, başka telefon markalarına da ekran satar. İki şirket aynı anda hem rakip hem ortak olabilir.") + '</p><p class="small">' + t("The map is a simple drawing. Which company makes which part changes from phone to phone and from year to year.", "Harita sade bir çizimdir. Hangi parçayı hangi şirketin yaptığı telefondan telefona ve yıldan yıla değişir.") + '</p>');
+  }
+  $("s4").innerHTML = h; after();
+}
+
+/* ---------- Bölüm 5: ücretsiz uygulama, reklam ve veri ---------- */
+var INT = [["gaming", "oyun"], ["cycling", "bisiklet"], ["music", "müzik"], ["basketball", "basketbol"], ["drawing", "resim"]];
+var PPL = [0, 1, 2, 3, 1, 0, 1, 2, 4, 3, 1, 0];
+var RND = [0, 4, 7, 9], TGT = [1, 4, 6, 10];
+function adText(){
+  var w = S.s5.sw;
+  if (!w.ads || (!w.hist && !w.loc)) return [t("A new phone plan", "Yeni bir telefon tarifesi"), t("Not chosen for us. Everybody sees the same advert.", "Bize göre seçilmedi. Herkes aynı reklamı görür.")];
+  if (w.hist && w.loc) return [t("Bike helmets, in a shop in İzmir", "Bisiklet kaskı, İzmir'deki mağazada"), t("Chosen for us: from our videos, our searches and our location.", "Bize göre seçildi: izlediklerimizden, aradıklarımızdan ve konumumuzdan.")];
+  if (w.hist) return [t("Bike helmets", "Bisiklet kaskı"), t("Chosen for us: from our videos and our searches. The city is not known.", "Bize göre seçildi: izlediklerimizden ve aradıklarımızdan. Şehir bilinmiyor.")];
+  return [t("A concert in İzmir", "İzmir'de bir konser"), t("Chosen for us: only from our location.", "Bize göre seçildi: yalnız konumumuzdan.")];
+}
+function r5(){
+  var s = S.s5, h = head(5, t("How does a free app earn money?", "Ücretsiz uygulama nasıl para kazanır?"));
+  h += '<p>' + t("We search, we watch videos, we send messages. Most of the time we pay nothing for these apps. But there are very big companies behind them.", "Arama yapıyoruz, video izliyoruz, mesaj gönderiyoruz. Çoğu zaman bu uygulamalara hiç para ödemiyoruz. Oysa arkalarında çok büyük şirketler var.") + '</p>';
+  h += guess("s5", s.g, t("We do not pay for a free video app. Who gives the money to the company?", "Ücretsiz bir video uygulamasına para ödemiyoruz. Şirkete parayı kim veriyor?"), [
+    t("The state", "Devlet"), t("Phone makers", "Telefon üreticileri"), t("Companies that show adverts", "Reklam veren şirketler"), t("Nobody; the company earns nothing", "Hiç kimse; şirket para kazanmaz")]);
+  if (s.g != null) {
+    h += box("res", gres(s.g, 2), '<p>' + (S.lang === "tr" ? "Parayı reklam veren şirketler öder. " + term("advertising", "Reklam") + ", Bölüm 3'teki beş yoldan biriydi. Şimdi bunun nasıl işlediğini deniyoruz." : "Companies that show adverts pay the money. " + term("Advertising", "reklam") + " was one of the five ways in Part 3. Now we try how it works.") + '</p>');
+    h += job(1, t("We own a bike shop. We have money to show our advert to 4 people in a video app with 12 users. We try both buttons.", "Bir bisiklet dükkânımız var. Reklamımızı, 12 kullanıcısı olan bir video uygulamasında 4 kişiye gösterecek kadar paramız var. İki düğmeyi de deniyoruz."));
+    h += '<div class="row"><button class="btn' + (s.last === "r" ? " sel" : "") + '" data-act="ad" data-m="r" id="adr">' + t("Show it to 4 random people", "Rastgele 4 kişiye göster") + '</button><button class="btn' + (s.last === "t" ? " sel" : "") + '" data-act="ad" data-m="t" id="adt">' + t("Show it to 4 people who like cycling", "Bisikletle ilgilenen 4 kişiye göster") + '</button></div>';
+    var cur = s.last === "r" ? RND : s.last === "t" ? TGT : [];
+    h += '<div class="ppl" id="ppl">';
+    PPL.forEach(function(k, j){
+      var saw = cur.indexOf(j) >= 0, known = (s.r && RND.indexOf(j) >= 0) || (s.t && TGT.indexOf(j) >= 0);
+      h += '<div class="pp' + (saw ? " saw" + (k === 1 ? " hit" : "") : "") + '">' + ico("man", 30) + '<b>' + t("User ", "Kullanıcı ") + (j + 1) + '</b>' + (known ? L(INT[k]) : "?") + (saw ? '<span class="ad">' + t("saw the ad", "reklamı gördü") + '</span>' : '') + '</div>';
+    });
+    h += '</div>' + fb(5);
+    if (s.r || s.t) {
+      h += '<div class="cmp" id="cmp">';
+      if (s.r) h += '<div><span>' + t("Random: interested", "Rastgele: ilgilenen") + '</span><i><u style="width:25%"></u><em>1 / 4</em></i></div>';
+      if (s.t) h += '<div><span>' + t("Cycling fans: interested", "Bisiklet sevenler: ilgilenen") + '</span><i><u style="width:100%"></u><em>4 / 4</em></i></div>';
+      h += '</div>';
+    }
+    if (s.r && s.t) {
+      h += box("aha", t("So this is how it works", "Demek böyle işliyor"), '<p>' + t("With the same money, the second advert reached four interested people, not one. So we, the bike shop, are happy to pay more for the second kind.", "Aynı parayla ikinci reklam bir değil, dört ilgili kişiye ulaştı. Biz, yani bisiklet dükkânı, ikinci tür reklama daha fazla para ödemeye razı oluruz.") + '</p><p>' + t("But how does the app know who likes cycling? It keeps a record of what each user does. This is User 7:", "Peki uygulama kimin bisiklet sevdiğini nereden biliyor? Her kullanıcının ne yaptığını kaydediyor. Kullanıcı 7'nin kaydı şöyle:") + '</p><div class="nb"><div>' + t("watched: 3 mountain bike videos", "izledi: 3 dağ bisikleti videosu") + '</div><div>' + t("searched: “bike helmet”", "aradı: “bisiklet kaskı”") + '</div><div>' + t("location: often near a bike path", "konum: sık sık bisiklet yolunun yakınında") + '</div></div><p>' + (S.lang === "tr" ? "Bu kayıtlara " + term("data", "veri") + " denir. <b>Uygulamaya para ödemiyoruz; reklam verenler ödüyor.</b> Uygulama, reklamı doğru kişiye gösterebilmek için verimizi kullanıyor." : "These records are called " + term("data", "veri") + ". <b>We do not pay for the app; the advertisers pay.</b> The app uses our data to show the advert to the right person.") + '</p><p>' + t("It is an exchange: we use the app without paying, and in return we see adverts and the app records what we do. When we know this, we can choose our own settings.", "Bu bir takas: uygulamayı para ödemeden kullanıyoruz; karşılığında reklam görüyoruz ve uygulama ne yaptığımızı kaydediyor. Bunu bilince kendi ayarlarımızı kendimiz seçebiliriz.") + '</p>', "aha");
+      h += '<h3>' + t("Which app knows what?", "Hangi uygulama neyi bilir?") + '</h3><table id="knows"><thead><tr><th>' + t("Kind of app", "Uygulama türü") + '</th><th>' + t("What it usually knows", "Çoğu zaman bildiği") + '</th></tr></thead><tbody>' +
+        '<tr><td>' + t("Map", "Harita") + '</td><td>' + t("where we are and where we go", "nerede olduğumuzu ve nereye gittiğimizi") + '</td></tr>' +
+        '<tr><td>' + t("Video", "Video") + '</td><td>' + t("what we watch and for how long", "ne izlediğimizi ve ne kadar izlediğimizi") + '</td></tr>' +
+        '<tr><td>' + t("Search", "Arama") + '</td><td>' + t("the words we search for", "aradığımız kelimeleri") + '</td></tr>' +
+        '<tr><td>' + t("Social media", "Sosyal medya") + '</td><td>' + t("what we like and who we follow", "neleri beğendiğimizi ve kimleri takip ettiğimizi") + '</td></tr></tbody></table>';
+      h += job(2, t("Most apps and phones have settings like these three. We turn each switch off and on, and we watch the record and the advert.", "Çoğu uygulamada ve telefonda şu üç ayara benzer ayarlar bulunur. Her anahtarı kapatıp açıyor, kayda ve reklama bakıyoruz."));
+      var w = s.sw, SWS = [["loc", t("Location permission", "Konum izni")], ["hist", t("Watch and search history", "İzleme ve arama geçmişi")], ["ads", t("Personalised adverts", "Kişiye özel reklam")]];
+      h += '<div class="sws" id="sws">';
+      SWS.forEach(function(x){ h += '<button class="btn sw" role="switch" aria-checked="' + !!w[x[0]] + '" data-act="sw" data-k="' + x[0] + '" id="sw-' + x[0] + '"><span>' + x[1] + ' · ' + (w[x[0]] ? t("on", "açık") : t("off", "kapalı")) + '</span><i></i></button>'; });
+      h += '</div><div class="lab">' + t("The app's record about us", "Uygulamanın bizimle ilgili kaydı") + '</div><div class="nb" id="mynb">' +
+        '<div' + (w.hist ? '' : ' class="off"') + '>' + t("watched: 3 bike videos, 2 game videos", "izledi: 3 bisiklet videosu, 2 oyun videosu") + '</div>' + (w.hist ? '' : '<div class="now">' + t("new videos are not recorded", "yeni videolar kaydedilmiyor") + '</div>') +
+        '<div' + (w.hist ? '' : ' class="off"') + '>' + t("searched: “bike helmet”", "aradı: “bisiklet kaskı”") + '</div>' + (w.hist ? '' : '<div class="now">' + t("new searches are not recorded", "yeni aramalar kaydedilmiyor") + '</div>') +
+        '<div' + (w.loc ? '' : ' class="off"') + '>' + t("location: İzmir", "konum: İzmir") + '</div>' + (w.loc ? '' : '<div class="now">' + t("location: no permission", "konum: izin yok") + '</div>') + '</div>';
+      var ad = adText();
+      h += '<div class="adbox" id="adbox"><b>' + t("The advert we see", "Gördüğümüz reklam") + '</b><span>' + ad[0] + '</span><small>' + ad[1] + '</small></div>';
+      h += '<p class="small" id="swn">' + t("Switches tried: ", "Denenen anahtar: ") + s.tg.length + ' / 3</p>';
+      if (s.tg.length >= 3) h += box("res", t("What is in our hands?", "Elimizde ne var?"), '<p>' + t("The adverts do not go away when we turn the switches off. They are only no longer chosen for us. What the app records is partly our choice.", "Anahtarları kapatınca reklam bitmiyor. Yalnız artık bize göre seçilmiyor. Uygulamanın neyi kaydedeceği kısmen bizim seçimimiz.") + '</p><p>' + t("Not every app has all three settings, and they are in different places. It is a good habit to open the settings of a new app once and look.", "Her uygulamada üç ayarın hepsi bulunmaz ve yerleri farklıdır. Yeni bir uygulamanın ayarlarını bir kez açıp bakmak iyi bir alışkanlıktır.") + '</p>');
+    }
+  }
+  $("s5").innerHTML = h; after();
+}
+
+/* ---------- Bölüm 6: kelimeler + test ---------- */
+var VC = [
+  ["company", "şirket", ["A group of people who work together to make and sell something.", "Bir şey üretmek ve satmak için birlikte çalışan insanların kurduğu yapı."]],
+  ["founder", "kurucu", ["The person who starts a company.", "Bir şirketi kuran kişi."]],
+  ["headquarters", "merkez", ["The place where a company is managed.", "Bir şirketin yönetildiği yer."]],
+  ["product", "ürün", ["The thing that a company sells or offers.", "Bir şirketin sattığı ya da sunduğu şey."]],
+  ["hardware", "donanım", ["Things we can touch: devices and chips.", "Elle tutulan şeyler: cihazlar ve çipler."]],
+  ["advertising", "reklam", ["A company pays to show its product to people.", "Bir şirket, ürününü insanlara göstermek için para öder."]],
+  ["subscription", "abonelik", ["We pay every month or every year.", "Her ay ya da her yıl ödeme yaparız."]],
+  ["data", "veri", ["Records of what we do in an app.", "Bir uygulamada yaptıklarımızın kaydı."]]
+];
+var VB = [5, 2, 7, 0, 4, 1, 6, 3];
+var QUIZ = [
+  {q:["What did Samsung sell when it started in 1938?", "Samsung 1938'de kurulduğunda ne satıyordu?"], o:[["Phones", "Telefon"], ["Dried fish, groceries and noodles", "Kuru balık, bakkaliye ürünleri ve erişte"], ["Computers", "Bilgisayar"], ["Books", "Kitap"]], a:1, w:["Samsung started as a trading company. It began to make electronics in 1969.", "Samsung bir ticaret şirketi olarak başladı. Elektronik üretmeye 1969'da başladı."]},
+  {q:["Which company started by selling books on the internet?", "Hangi şirket internetten kitap satarak başladı?"], o:[["Amazon", "Amazon"], ["Apple", "Apple"], ["Nvidia", "Nvidia"], ["Meta", "Meta"]], a:0, w:["Amazon started in a garage in 1994 and sold books first.", "Amazon 1994'te bir garajda başladı ve önce kitap sattı."]},
+  {q:["Who started Google?", "Google'ı kimler kurdu?"], o:[["Bill Gates and Paul Allen", "Bill Gates ve Paul Allen"], ["Steve Jobs and Steve Wozniak", "Steve Jobs ve Steve Wozniak"], ["Larry Page and Sergey Brin", "Larry Page ve Sergey Brin"], ["Jeff Bezos", "Jeff Bezos"]], a:2, w:["Larry Page and Sergey Brin started Google in 1998.", "Google'ı 1998'de Larry Page ve Sergey Brin kurdu."]},
+  {q:["What was the first name of Meta?", "Meta'nın ilk adı neydi?"], o:[["Instagram", "Instagram"], ["Alphabet", "Alphabet"], ["WhatsApp", "WhatsApp"], ["Facebook", "Facebook"]], a:3, w:["The company was called Facebook. It became Meta in 2021.", "Şirketin adı Facebook'tu. 2021'de Meta oldu."]},
+  {q:["Which company owns YouTube?", "YouTube hangi şirketin?"], o:[["Google", "Google"], ["Microsoft", "Microsoft"], ["Amazon", "Amazon"], ["Samsung", "Samsung"]], a:0, w:["Google bought YouTube in 2006.", "Google, YouTube'u 2006'da satın aldı."]},
+  {q:["Which company owns Instagram and WhatsApp?", "Instagram ve WhatsApp hangi şirketin?"], o:[["Apple", "Apple"], ["Google", "Google"], ["Meta", "Meta"], ["TSMC", "TSMC"]], a:2, w:["Meta bought Instagram in 2012 and WhatsApp in 2014.", "Meta, Instagram'ı 2012'de, WhatsApp'ı 2014'te satın aldı."]},
+  {q:["Apple earns most of its money from…", "Apple en çok hangi yoldan para kazanır?"], o:[["Adverts", "Reklam"], ["Selling devices", "Cihaz satışı"], ["Selling books", "Kitap satışı"], ["Making chips for other companies", "Başka şirketlere çip üretmek"]], a:1, w:["Apple earns most from hardware; the iPhone comes first.", "Apple en çok donanımdan kazanır; başta iPhone gelir."]},
+  {q:["What does TSMC do?", "TSMC ne yapar?"], o:[["It makes the chips that other companies design", "Başka şirketlerin tasarladığı çipleri üretir"], ["It sells phones with its own name", "Kendi adıyla telefon satar"], ["It has a video site", "Bir video sitesi işletir"], ["It sells adverts", "Reklam satar"]], a:0, w:["TSMC does not design its own chips. It makes chips for others.", "TSMC kendi çipini tasarlamaz. Başkaları için çip üretir."]},
+  {q:["Who makes the parts of a smartphone?", "Bir akıllı telefonun parçalarını kim yapar?"], o:[["Only the brand on the phone", "Yalnız üstünde adı yazan marka"], ["One factory in one city", "Tek şehirdeki tek fabrika"], ["Only the shop that sells it", "Yalnız onu satan mağaza"], ["Many companies in different places", "Farklı yerlerdeki çok sayıda şirket"]], a:3, w:["Design, chips, screen, camera sensor and assembly come from different companies and places.", "Tasarım, çipler, ekran, kamera sensörü ve montaj farklı şirketlerden ve yerlerden gelir."]},
+  {q:["We do not pay for a free video app. Who gives the money to the company?", "Ücretsiz bir video uygulamasına para ödemiyoruz. Şirkete parayı kim verir?"], o:[["The state", "Devlet"], ["Nobody", "Hiç kimse"], ["Companies that show adverts", "Reklam veren şirketler"], ["Phone makers", "Telefon üreticileri"]], a:2, w:["Advertisers pay to show their adverts in the app.", "Reklam verenler, reklamlarını uygulamada göstermek için para öder."]},
+  {q:["How does an app know which advert fits us?", "Bir uygulama bize hangi reklamın uyduğunu nereden bilir?"], o:[["It asks our teacher", "Öğretmenimize sorar"], ["From our data: what we watch and search", "Verimizden: izlediklerimizden ve aradıklarımızdan"], ["From the colour of our phone", "Telefonumuzun renginden"], ["It cannot know", "Bilemez"]], a:1, w:["The app keeps records of what we do. These records are data.", "Uygulama yaptıklarımızı kaydeder. Bu kayıtlara veri denir."]},
+  {q:["We turn off personalised adverts. What happens?", "Kişiye özel reklamı kapatıyoruz. Ne olur?"], o:[["All adverts go away", "Bütün reklamlar biter"], ["The app stops working", "Uygulama çalışmaz"], ["We must pay for the app", "Uygulama paralı olur"], ["We still see adverts, but they are not chosen for us", "Reklam yine çıkar, ama bize göre seçilmez"]], a:3, w:["The adverts stay. They are only no longer chosen from our data.", "Reklam kalır. Yalnız artık verimize göre seçilmez."]}
+];
+function score(){ return QUIZ.filter(function(x, j){ return S.quiz[j] === x.a; }).length; }
+function resultLine(){
+  var nm = S.name.trim() || "–", cl = S.cls.trim() || "–";
+  return t("Big Technology Companies · L10", "Büyük Teknoloji Şirketleri · Ders 10") + " | " + t("name", "ad") + ": " + nm + " | " + t("class", "sınıf") + ": " + cl + " | " + t("quiz", "test") + ": " + (S.quizSent ? score() + "/" + QUIZ.length : "–") + " | " + t("date", "tarih") + ": " + (S.sentAt ? when(S.sentAt) : "–") + " | " + t("time spent", "geçen süre") + ": " + (S.start ? mmss(elapsed()) : "–") + " | " + t("parts", "bölüm") + ": " + doneCount() + "/" + NS;
+}
+function r6(){
+  var v = S.vc, h = head(6, t("First the words, then the quiz", "Önce kelimeler, sonra test"));
+  h += job(0, t("We read the meaning and tap the right word. Then everyone writes their name and does the quiz.", "Anlamı okuyup doğru kelimeye dokunuyoruz. Sonra herkes adını yazıp testi çözüyor."));
+  h += '<div class="lab">' + t("Words", "Kelimeler") + ' · ' + Math.min(v, VC.length) + ' / ' + VC.length + '</div>';
+  h += '<div class="vdef" id="vdef">' + (v >= VC.length ? t("All " + VC.length + " words found. We can say them in two languages now.", VC.length + " kelimenin hepsi bulundu. Artık onları iki dilde söyleyebiliriz.") : L(VC[v][2])) + '</div><div class="vgrid">';
+  VB.forEach(function(k){ var tr = S.lang === "tr"; h += '<button class="btn" id="vb' + k + '" data-act="voc" data-k="' + k + '"' + (k < v || v >= VC.length ? " disabled" : "") + '><span lang="' + (tr ? "tr" : "en") + '">' + VC[k][tr ? 1 : 0] + '</span><small lang="' + (tr ? "en" : "tr") + '">' + VC[k][tr ? 0 : 1] + '</small></button>'; });
+  h += '</div>' + fb(6);
+  var ans = QUIZ.filter(function(_, j){ return S.quiz[j] != null; }).length, named = !!S.name.trim() || S.quizSent;
+  h += '<div class="quiz" id="quiz"><div class="quiz-h">' + t("Quiz · " + QUIZ.length + " questions", "Test · " + QUIZ.length + " soru") + '<span id="qans">' + t("answered", "cevaplanan") + ' ' + ans + ' / ' + QUIZ.length + '</span></div>' +
+    '<div class="who2"><label>' + t("Your name", "Adın soyadın") + '<input class="tin" id="sname" maxlength="40" autocomplete="off" value="' + esc(S.name) + '"' + (S.quizSent ? " disabled" : "") + '></label><label>' + t("Class (optional)", "Sınıf (isteğe bağlı)") + '<input class="tin" id="scls" maxlength="12" autocomplete="off" placeholder="Prep A" value="' + esc(S.cls) + '"' + (S.quizSent ? " disabled" : "") + '></label></div>' +
+    '<p class="small" id="qpriv" style="margin-top:8px">' + t("When we finish the quiz, our name, class and answers go to our teacher. They go nowhere else.", "Testi bitirince adımız, sınıfımız ve cevaplarımız öğretmenimize gider. Başka hiçbir yere gitmez.") + ' ' + t("We can change our answers until we press Finish the quiz.", "Testi bitir'e basana kadar cevaplarımızı değiştirebiliriz.") + '</p>' +
+    '<p class="lockl" id="qlock"' + (named ? ' style="display:none"' : '') + '>' + t("Let's write our name first. The questions open when the name is written.", "Önce adımızı yazalım. Sorular ad yazılınca açılır.") + '</p>';
+  QUIZ.forEach(function(x, j){
+    h += '<div class="q" id="qq' + j + '"><h4><span>' + (j + 1) + '.</span>' + L(x.q) + '</h4><div class="opts">';
+    x.o.forEach(function(o, z){ var cls = ""; if (S.quizSent) cls = z === x.a ? " good" : (S.quiz[j] === z ? " bad" : ""); h += '<button class="btn opt' + cls + (named ? '' : ' lock') + '" data-act="qa" data-q="' + j + '" data-o="' + z + '" aria-pressed="' + (S.quiz[j] === z) + '"' + (S.quizSent ? " disabled" : "") + '>' + L(o) + '</button>'; });
+    h += '</div>' + (S.quizSent ? '<p class="why">' + (S.quiz[j] === x.a ? t("Correct. ", "Doğru. ") : t("Not correct. ", "Yanlış. ")) + L(x.w) + '</p>' : '') + '</div>';
+  });
+  h += '<div class="row"><button class="btn go" id="qsend" data-act="qsend"' + (S.quizSent ? " disabled" : "") + '>' + (S.quizSent ? t("Quiz finished", "Test bitti") + ' · ' + score() + ' / ' + QUIZ.length : t("Finish the quiz", "Testi bitir")) + '</button><span class="fb no" id="qfb" aria-live="polite" style="margin:0">' + T.qfb + '</span></div></div>';
+  if (S.quizSent) {
+    var nm = S.name.trim() || "–", cl = S.cls.trim() || "–";
+    h += '<div class="pass" id="pass"><div><div class="kick">' + t("Lesson report · Lesson 10", "Ders raporu · Ders 10") + '</div><div class="pn" id="pname">' + esc(nm) + '</div><dl><dt>' + t("Class", "Sınıf") + '</dt><dd>' + esc(cl) + '</dd><dt>' + t("Date and time", "Tarih ve saat") + '</dt><dd>' + when(S.sentAt) + '</dd><dt>' + t("Time spent", "Geçen süre") + '</dt><dd>' + (S.start ? mmss(elapsed()) : "–") + '</dd><dt>' + t("Parts", "Bölümler") + '</dt><dd>' + doneCount() + ' / ' + NS + '</dd></dl></div><div class="ps"><div><b id="pscore">' + score() + '/' + QUIZ.length + '</b><span>' + t("quiz score", "test puanı") + '</span></div></div></div>';
+    h += '<label class="lab" for="rline" style="display:block">' + t("Result line for our teacher", "Öğretmenimiz için sonuç satırı") + '</label><textarea class="linebox" id="rline" readonly>' + esc(resultLine()) + '</textarea><div class="row"><button class="btn" data-act="copy">' + ico("copy", 16) + (T.copied ? t("Copied", "Kopyalandı") : t("Copy the line", "Satırı kopyala")) + '</button></div>';
+  }
+  $("s6").innerHTML = h; after();
+}
+
+/* ---------- öğretmen notları ---------- */
+function rNotes(){
+  var FL = [
+    ["0–7", "Part 1. Count hands for the guess, then the timeline. Students read each story and decide; a wrong try gives a hint. Stop at the 37-year gap. The founder names are not for memorising.", "Bölüm 1. Tahmin için el sayın, sonra zaman çizelgesi. Öğrenciler her hikâyeyi okuyup karar verir; yanlış denemede ipucu çıkar. 37 yıllık boşlukta durun. Kurucu adları ezber için değildir."],
+    ["7–12", "Part 2. Ten products, fast. Ask before each tap: “Who thinks it is…?” The surprise is the five products that were bought.", "Bölüm 2. On ürün, hızlı. Her dokunuştan önce soralım: “Kim … diyor?” Sürpriz, satın alınan beş üründür."],
+    ["12–19", "Part 3. Read the five ways together (one example each), then eight companies. Microsoft has two right answers. If a student picks a smaller way of the company, the page says so. The extra task (“How will our own app earn money?”) is only for when there is time.", "Bölüm 3. Beş yolu birlikte okuyun (her birine bir örnek), sonra sekiz şirket. Microsoft'ta iki doğru cevap var. Öğrenci şirketin küçük bir yolunu seçerse sayfa bunu söyler. Ek görev (“Kendi uygulamamız nasıl para kazansın?”) yalnız zaman kalırsa."],
+    ["19–26", "Part 4. Guess first; most students choose A or B. Six numbers on the projector, the map next to it. Ask: “Why does Samsung sell screens to its rivals?”", "Bölüm 4. Önce tahmin; çoğu A ya da B der. Altı numarayı projeksiyonda açın, harita yanında. Soralım: “Samsung rakiplerine neden ekran satar?”"],
+    ["26–35", "Part 5, the aha moment. Count hands for the guess. Press “random” first, then “cycling”, and compare 1/4 with 4/4. Ask before opening the record: “How does the app know?” Then the three switches. Keep it calm: this is an exchange, not a danger story.", "Bölüm 5, aha anı. Tahmin için el sayın. Önce “rastgele”, sonra “bisiklet” düğmesine basın ve 1/4 ile 4/4'ü karşılaştırın. Kaydı açmadan soralım: “Uygulama bunu nereden biliyor?” Sonra üç anahtar. Sakin anlatalım: bu bir takas, korku hikâyesi değil."],
+    ["35–40", "Part 6. Words, then the quiz. Students write their name first; answers can be changed until Finish the quiz. The part quizzes (the cards at the end of Parts 1–5) are for homework or the next lesson.", "Bölüm 6. Kelimeler, sonra test. Öğrenciler önce adını yazar; cevaplar Testi bitir'e kadar değiştirilebilir. Bölüm testleri (Bölüm 1–5'in sonundaki kartlar) ödev ya da sonraki ders içindir."]
+  ];
+  var h = '<div class="tag">' + t("For the teacher", "Öğretmen için") + '</div><details><summary>' + t("40-minute flow", "40 dakikalık akış") + '</summary><ul>';
+  FL.forEach(function(x){ h += '<li><b>' + x[0] + ' ' + t("min", "dk") + '</b> ' + t(x[1], x[2]) + '</li>'; });
+  h += '</ul></details><details><summary>' + t("Answer key", "Cevap anahtarı") + '</summary><ul>' +
+    '<li><b>' + t("Part 1", "Bölüm 1") + '</b> ' + t("Guess: B (Samsung). Timeline: ", "Tahmin: B (Samsung). Zaman çizelgesi: ") + CO.map(function(c){ return c.y + " " + c.n; }).join(" · ") + '</li>' +
+    '<li><b>' + t("Part 2", "Bölüm 2") + '</b> ' + PR.map(function(p){ return p.p + " → " + p.c; }).join(" · ") + '</li>' +
+    '<li><b>' + t("Part 3", "Bölüm 3") + '</b> ' + MQ.map(function(q){ return q.c + ": " + q.m.map(function(k){ return L(WAYS[wi(k)].n); }).join(t(" or ", " ya da ")); }).join(" · ") + '</li>' +
+    '<li><b>' + t("Part 4", "Bölüm 4") + '</b> ' + t("Guess: C. ", "Tahmin: C. ") + PT.map(function(p, j){ return (j + 1) + " " + L(p.n) + ": " + p.pin.map(function(k){ return L(PINS[k].n); }).join(", "); }).join(" · ") + '</li>' +
+    '<li><b>' + t("Part 5", "Bölüm 5") + '</b> ' + t("Guess: C. Random: 1 of 4 interested; cycling fans: 4 of 4. With all switches off, or with personalised adverts off, the advert is the general one.", "Tahmin: C. Rastgele: 4 kişiden 1'i ilgili; bisiklet sevenler: 4'te 4. Bütün anahtarlar ya da kişiye özel reklam kapalıyken genel reklam çıkar.") + '</li>' +
+    '<li><b>' + t("Words", "Kelimeler") + '</b> ' + VC.map(function(x){ return x[0] + " = " + x[1]; }).join(" · ") + '</li>' +
+    '<li><b>' + t("Quiz", "Test") + '</b> ' + QUIZ.map(function(x, j){ return (j + 1) + " " + "ABCD".charAt(x.a); }).join(" · ") + '</li></ul></details>' +
+    '<details><summary>' + t("Extra task", "Ek görev") + '</summary><ul><li>' + t("Part 3, “How will our own app earn money?” (adverts, subscription, sell it once). It is folded and opens with a button after the eight companies. It is not needed for the quiz. Good for a class discussion if 3–4 minutes are left.", "Bölüm 3, “Kendi uygulamamız nasıl para kazansın?” (reklam, abonelik, bir kez satmak). Katlanmış durur, sekiz şirket bitince bir düğmeyle açılır. Test için gerekmez. 3–4 dakika kalırsa sınıf tartışması için uygundur.") + '</li></ul></details>' +
+    '<details><summary>' + t("Simplifications and things I am not sure about", "Sadeleştirmeler ve emin olunmayanlar") + '</summary><ul>' +
+    '<li>' + t("This page was written without network access, from general knowledge up to 2025. Years, founders and cities are well-known facts, but please check anything that you will use outside this lesson. The page has no market values, rankings, user numbers or income numbers on purpose.", "Bu sayfa ağ bağlantısı olmadan, 2025'e kadarki genel bilgiyle yazıldı. Yıllar, kurucular ve şehirler iyi bilinen bilgilerdir; yine de ders dışında kullanacağınız her bilgiyi doğrulayın. Sayfada bilerek piyasa değeri, sıralama, kullanıcı sayısı ve gelir rakamı yok.") + '</li>' +
+    '<li>' + t("Apple and the garage: the company started in the Jobs family home in Los Altos. How much work was really done in the garage is disputed (Steve Wozniak has said it was little). The text says “a family home and its garage”. Ronald Wayne left after about two weeks.", "Apple ve garaj: şirket Los Altos'taki Jobs ailesinin evinde başladı. Garajda gerçekte ne kadar iş yapıldığı tartışmalıdır (Steve Wozniak az olduğunu söylemiştir). Metin “bir aile evinde ve o evin garajında” diyor. Ronald Wayne yaklaşık iki hafta sonra ayrıldı.") + '</li>' +
+    '<li>' + t("Samsung: sources usually list the first goods as dried fish, local groceries and noodles; the exact list changes from source to source. Suwon is the headquarters of Samsung Electronics; the Samsung group is managed from Seoul. In 1938 Korea was not yet divided, so the dateline says “Korea”.", "Samsung: kaynaklar ilk ürünleri çoğunlukla kuru balık, yerel bakkaliye ürünleri ve erişte diye sayar; liste kaynaktan kaynağa değişir. Suwon, Samsung Electronics'in merkezidir; Samsung grubu Seul'den yönetilir. 1938'de Kore henüz bölünmemişti; tarih satırı bu yüzden “Kore” diyor.") + '</li>' +
+    '<li>' + t("Microsoft: the first program was a BASIC for the Altair 8800. Amazon: the garage was in Bellevue; the company was first registered with another name (Cadabra). Google: the garage was in Menlo Park; the students were at Stanford. Nvidia: the restaurant was a Denny's in San Jose. These details are not in the student text.", "Microsoft: ilk program Altair 8800 için bir BASIC'ti. Amazon: garaj Bellevue'deydi; şirket ilk olarak başka bir adla (Cadabra) kaydedildi. Google: garaj Menlo Park'taydı; öğrenciler Stanford'daydı. Nvidia: restoran San Jose'deki bir Denny's idi. Bu ayrıntılar öğrenci metninde yok.") + '</li>' +
+    '<li>' + t("Meta: five people are usually counted as founders of Facebook; some lists name only Mark Zuckerberg. Students need only the idea “a dormitory room, first name Facebook”.", "Meta: Facebook'un kurucusu olarak çoğunlukla beş kişi sayılır; bazı listeler yalnız Mark Zuckerberg'i yazar. Öğrenciler için “bir yurt odası, ilk adı Facebook” fikri yeterlidir.") + '</li>' +
+    '<li>' + t("Purchase years (YouTube 2006, Instagram 2012, WhatsApp 2014, Mojang 2014, Twitch 2014): the year when the purchase was announced. Android was also bought by Google (2005) as a small company; the text says “Google develops Android”.", "Satın alma yılları (YouTube 2006, Instagram 2012, WhatsApp 2014, Mojang 2014, Twitch 2014): satın almanın duyurulduğu yıl. Android de küçük bir şirketken Google tarafından satın alındı (2005); metin “Android'i Google geliştirir” diyor.") + '</li>' +
+    '<li>' + t("Part 3, “the biggest way”: this is by income as I know it from the companies' yearly reports up to 2025, without numbers. It can change. Microsoft: cloud and paid software are both accepted. Amazon: the shop brings the most income, but a large part of the profit comes from the cloud. Nvidia: the biggest part moved from game chips to data-centre chips. TSMC and Samsung sell parts and production, which the page counts as hardware.", "Bölüm 3, “en büyük yol”: şirketlerin 2025'e kadarki yıllık raporlarından bildiğim kadarıyla, gelire göre ve sayısız yazıldı. Değişebilir. Microsoft: bulut da ücretli yazılım da doğru sayılır. Amazon: en çok gelir alışveriş sitesinden gelir, ama kârın büyük bölümü buluttan gelir. Nvidia: en büyük pay oyun çiplerinden veri merkezi çiplerine geçti. TSMC ve Samsung parça ve üretim satar; sayfa bunu donanım sayıyor.") + '</li>' +
+    '<li>' + t("Part 4: the examples (TSMC makes Apple's chips; Samsung sells screens to other brands; Sony sells camera sensors; assembly in China, India, Vietnam) are true in general, but not for every phone model and every year. TSMC also has factories outside Taiwan. The map is a rough hand-made drawing, not to scale. No number is given for the companies behind a real phone because I could not check one.", "Bölüm 4: örnekler (Apple'ın çiplerini TSMC üretir; Samsung başka markalara ekran satar; Sony kamera sensörü satar; montaj Çin, Hindistan, Vietnam) genel olarak doğrudur, ama her model ve her yıl için değil. TSMC'nin Tayvan dışında da fabrikaları vardır. Harita elle yapılmış kaba bir çizimdir, ölçekli değildir. Gerçek bir telefonun arkasındaki şirket sayısı için rakam verilmedi, çünkü doğrulayamadım.") + '</li>' +
+    '<li>' + t("Part 5 is a small model. Real advert systems choose with an automatic auction among many advertisers, and “interest” is a guess from data, not a fact. With personalised adverts off, an app can still choose adverts from the page we look at and from a rough location (from the network address). Turning history off usually stops new records; deleting old records is usually a separate step. The 12 users, the bike shop and the adverts are invented.", "Bölüm 5 küçük bir modeldir. Gerçek reklam sistemleri birçok reklam veren arasında otomatik bir açık artırmayla seçim yapar; “ilgi” de verilerden çıkarılan bir tahmindir, kesin bilgi değil. Kişiye özel reklam kapalıyken de uygulama, baktığımız sayfaya ve kaba konuma (ağ adresinden) göre reklam seçebilir. Geçmişi kapatmak çoğu zaman yeni kaydı durdurur; eski kayıtları silmek çoğu zaman ayrı bir adımdır. 12 kullanıcı, bisiklet dükkânı ve reklamlar uydurmadır.") + '</li></ul></details>' +
+    '<details><summary>' + t("About this page", "Bu sayfa hakkında") + '</summary><p>' + t("One file. It works offline in any modern browser and sends no requests of its own. All drawings were made for this page; there are no logos, brand images or portraits, and company names are plain text. The company names belong to their owners; this page is not connected to any of them. Progress is saved only in this browser on this device (localStorage). The name, class and answers of the tests go only to the teacher's panel. Nothing else is sent.", "Tek dosya. İnternetsiz, her güncel tarayıcıda çalışır ve kendisi hiçbir istek yollamaz. Tüm çizimler bu sayfa için yapıldı; logo, marka görseli ve portre yok, şirket adları düz yazıyla geçiyor. Şirket adları sahiplerine aittir; bu sayfanın hiçbiriyle bağı yoktur. İlerleme yalnız bu cihazdaki bu tarayıcıda saklanır (localStorage). Testlerdeki ad, sınıf ve cevaplar yalnız öğretmenin paneline gider; başka hiçbir şey gönderilmez.") + '</p></details>';
+  $("notes").innerHTML = h;
+}
+
+var RS = [null, r1, r2, r3, r4, r5, r6];
+function renderAll(){ rIntro(); for (var i = 1; i <= NS; i++) RS[i](); rNotes(); rTop(); }
+
+/* ---------- olaylar ---------- */
+document.addEventListener("click", function(e){
+  var a = e.target.closest ? e.target.closest("[data-act]") : null;
+  if (!a || a.disabled) return;
+  onClick(a);
+});
+document.addEventListener("keydown", function(e){
+  if (e.key !== "Enter" && e.key !== " ") return;
+  var a = e.target.closest ? e.target.closest("svg [data-act]") : null;
+  if (a) { e.preventDefault(); onClick(a); }
+});
+function onClick(a){
+  var act = a.getAttribute("data-act"), g = function(k){ return a.getAttribute("data-" + k); }, j, o, k;
+  if (act === "go") { var sc = $("m" + g("n")); if (sc) window.scrollBy(0, sc.getBoundingClientRect().top - 70); return; }
+  if (act === "lang") { S.lang = g("l"); T.fb = {}; T.qfb = ""; save(); renderAll(); return; }
+  if (act === "reset") { if (confirm(t("Clear all answers and start over?", "Tüm cevaplar silinsin ve baştan başlansın mı?"))) { try { localStorage.setItem(KEY, JSON.stringify({lang:S.lang})); } catch (er) {} btSifir(); location.reload(); } return; }
+  if (act === "start") { if (S.start) return; S.start = Date.now(); T.startMsg = true; save(); rTop(); rIntro(); var sm = $("m1"); window.scrollBy(0, sm.getBoundingClientRect().top - 110); return; }
+  if (act === "guess") {
+    k = g("k"); o = +g("o");
+    if (k === "s1") { if (S.s1.pl.some(function(v){ return v; })) return; S.s1.g = o; save(); r1(); }
+    else if (k === "s4") { if (S.s4.seen.length) return; S.s4.g = o; save(); r4(); }
+    else if (k === "s5") { if (S.s5.r || S.s5.t) return; S.s5.g = o; save(); r5(); }
+    rTop(); return;
+  }
+  /* 1 */
+  if (act === "chip") { k = +g("k"); T.sel = T.sel === k ? null : k; delete T.fb[1]; r1(); return; }
+  if (act === "put") {
+    j = +g("j");
+    if (T.sel == null) { setFb(1, "no", t("First we tap a company name above.", "Önce yukarıdan bir şirket adına dokunalım.")); r1(); return; }
+    if (T.sel === j) { S.s1.pl[j] = true; T.sel = null; setFb(1, "ok", t(CO[j].n + " started in " + CO[j].y + ".", CO[j].n + " " + CO[j].y + " yılında kuruldu.")); save(); r1(); rTop(); var ev = $("ev" + j); if (ev && ev.scrollIntoView) ev.scrollIntoView({block:"nearest"}); return; }
+    setFb(1, "no", t("This story is not " + CO[T.sel].n + ". Hint: ", "Bu hikâye " + CO[T.sel].n + " değil. İpucu: ") + L(CO[T.sel].h)); T.sel = null; r1(); return;
+  }
+  /* 2 */
+  if (act === "own") {
+    var p = PR[S.s2.i]; if (!p) return;
+    if (g("c") === p.c) { S.s2.i++; setFb(2, "ok", p.p + " → " + p.c + ". " + L(p.w)); }
+    else setFb(2, "no", t("Not " + g("c") + ". Hint: ", g("c") + " değil. İpucu: ") + L(p.h));
+    save(); r2(); rTop(); return;
+  }
+  /* 3 */
+  if (act === "way") {
+    var q = MQ[S.s3.i]; if (!q) return; k = g("k");
+    if (q.m.indexOf(k) >= 0) { S.s3.i++; setFb(3, "ok", q.c + ": " + L(q.w)); }
+    else if (q.o.indexOf(k) >= 0) setFb(3, "no", t(q.c + " earns money this way too, but it is not the biggest way. Hint: ", q.c + " bu yoldan da kazanır, ama en büyük yolu bu değil. İpucu: ") + L(q.h));
+    else setFb(3, "no", t("This is not a way for " + q.c + ". Hint: ", q.c + " için bu yol yok. İpucu: ") + L(q.h));
+    save(); r3(); rTop(); return;
+  }
+  if (act === "ekopen") { S.s3.ek = true; save(); r3(); return; }
+  if (act === "ek") { j = +g("j"); S.s3.eks[j] = true; T.ekl = j; save(); r3(); return; }
+  /* 4 */
+  if (act === "part") { j = +g("j"); T.part = j; if (S.s4.seen.indexOf(j) < 0) S.s4.seen.push(j); save(); r4(); rTop(); return; }
+  /* 5 */
+  if (act === "ad") {
+    var m = g("m"); S.s5[m] = true; S.s5.last = m;
+    setFb(5, "ok", m === "r" ? t("4 people saw the advert. Only 1 of them likes cycling.", "Reklamı 4 kişi gördü. Yalnız 1'i bisikletle ilgileniyor.") : t("4 people saw the advert. All 4 like cycling.", "Reklamı 4 kişi gördü. 4'ü de bisikletle ilgileniyor."));
+    T.last = null; save(); r5(); rTop(); return;
+  }
+  if (act === "sw") { k = g("k"); S.s5.sw[k] = !S.s5.sw[k]; if (S.s5.tg.indexOf(k) < 0) S.s5.tg.push(k); save(); r5(); rTop(); var sb = $("sw-" + k); if (sb) sb.focus({preventScroll:true}); return; }
+  /* 6 */
+  if (act === "voc") {
+    if (S.vc >= VC.length) return;
+    if (+g("k") === S.vc) { S.vc++; setFb(6, "ok", VC[S.vc - 1][0] + " = " + VC[S.vc - 1][1]); }
+    else setFb(6, "no", t("Not this one. Let's read the meaning again.", "Bu değil. Anlamı bir daha okuyalım."));
+    T.last = null; save(); r6(); return;
+  }
+  if (act === "qa") {
+    if (S.quizSent) return;
+    if (!S.name.trim()) { T.qfb = t("Let's write our name first.", "Önce adımızı yazalım."); r6(); var nmEl = $("sname"); if (nmEl) { nmEl.scrollIntoView({block:"center"}); nmEl.focus(); } return; }
+    S.quiz[+g("q")] = +g("o"); T.qfb = ""; save();
+    var qd = $("qq" + g("q")); if (qd) [].forEach.call(qd.querySelectorAll(".opt"), function(b){ b.setAttribute("aria-pressed", b === a); });
+    var qa = $("qans"); if (qa) qa.textContent = t("answered", "cevaplanan") + ' ' + QUIZ.filter(function(_, z){ return S.quiz[z] != null; }).length + ' / ' + QUIZ.length;
+    var qf = $("qfb"); if (qf) qf.textContent = "";
+    return;
+  }
+  if (act === "qsend") {
+    if (S.quizSent) return;
+    if (!S.name.trim()) { T.qfb = t("Let's write our name first.", "Önce adımızı yazalım."); r6(); var ne = $("sname"); if (ne) { ne.scrollIntoView({block:"center"}); ne.focus(); } return; }
+    var miss = []; QUIZ.forEach(function(_, z){ if (S.quiz[z] == null) miss.push(z); });
+    if (miss.length) { T.qfb = t(miss.length + (miss.length === 1 ? " question is" : " questions are") + " empty. First one: " + (miss[0] + 1) + ".", miss.length + " soru boş. İlki: " + (miss[0] + 1) + ". soru."); r6(); var mq = $("qq" + miss[0]); if (mq) mq.scrollIntoView({block:"center"}); return; }
+    S.quizSent = true; S.sentAt = Date.now(); T.qfb = ""; save(); r6(); rTop(); btSon();
+    var ps = $("pass"); if (ps) ps.scrollIntoView({block:"center"}); return;
+  }
+  if (act === "copy") {
+    var ta = $("rline"), fin = function(){ T.copied = true; r6(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(fin, function(){ ta.select(); try { document.execCommand("copy"); } catch (er) {} fin(); });
+    else { ta.select(); try { document.execCommand("copy"); } catch (er) {} fin(); }
+    return;
+  }
+}
+document.addEventListener("input", function(e){
+  var id = e.target.id;
+  if (id !== "sname" && id !== "scls") return;
+  if (id === "sname") { var was = !!S.name.trim(); S.name = e.target.value; var now = !!S.name.trim();
+    if (was !== now) { var lk = $("qlock"); if (lk) lk.style.display = now ? "none" : ""; [].forEach.call(document.querySelectorAll("#quiz .opt"), function(b){ b.classList.toggle("lock", !now); }); var qf = $("qfb"); if (qf && now) { qf.textContent = ""; T.qfb = ""; } } }
+  else S.cls = e.target.value;
+  save();
+});
+for (var qi = 0; qi < NQ; qi++) if (S.quiz[qi] === undefined) S.quiz[qi] = null;
+renderAll();
+setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
