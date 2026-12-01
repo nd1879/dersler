@@ -1116,7 +1116,7 @@ function canliKur() {
   window.addEventListener("pagehide", function () { canliBildir(true, true); });
   window.addEventListener("scroll", function () { var z = simdi(); if (z - C.kaydirma < 1000) return; C.kaydirma = z; setTimeout(function () { canliBildir(false); }, 1050); }, { passive: true });
   /* yoklama: sınıfımızın canlı dersi açıkken 3 sn'de bir ("Dinleyelim" gecikmesi kısa olsun), değilken 30 sn'de bir; gizli sekmede hiç */
-  setInterval(function () { if (!doc.hidden && (C.ben || simdi() - C.bakis >= 30000)) canliBak(); }, 3000);
+  setInterval(function () { if (!doc.hidden && (C.ben || simdi() - C.bakis >= 29500)) canliBak(); }, 3000);
   doc.addEventListener("keydown", perdeTus, true); doc.addEventListener("keypress", perdeTus, true); doc.addEventListener("keyup", perdeTus, true);
   setInterval(function () { if (C.ben && ondeMi()) canliBildir(true); }, 15000);
   canliBak();

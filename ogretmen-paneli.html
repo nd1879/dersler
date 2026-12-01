@@ -493,7 +493,7 @@ function canliHTML() {
   } else {
     h += '<div class="cust"><span class="durum" id="canliDurum"></span><span class="bos" style="flex:1"></span><button class="dg tehlike" data-a="canlibitir"' + (CAN.bekle ? " disabled" : "") + '>Bitir</button></div>' +
       '<p style="margin:14px 0 0"><button class="dg buyuk dinle" data-a="canlidinle" aria-pressed="' + !!v.dinle + '"' + (CAN.bekle ? " disabled" : "") + '>' + (v.dinle ? "Bırak" : "Dinleyelim") + '</button></p>' +
-      '<p class="bilgi" style="margin:8px 0 0">' + (v.dinle ? "Öğrenci sayfaları şu an kararık: “Öğretmenimizi dinliyoruz”. Bırak’a basınca açılır." : "Dinleyelim’e basınca bu sınıfın ders sayfaları kararır ve “Öğretmenimizi dinliyoruz” yazar (en geç 3–4 saniyede).") + '</p>';
+      '<p class="bilgi" style="margin:8px 0 0">' + (v.dinle ? "Öğrenci sayfaları şu an karanlık: “Öğretmenimizi dinliyoruz”. Bırak’a basınca açılır." : "Dinleyelim’e basınca bu sınıfın ders sayfaları kararır ve “Öğretmenimizi dinliyoruz” yazar (en geç 3–4 saniyede).") + '</p>';
   }
   return h + '</div><div id="canliListe"></div>';
 }
