@@ -179,6 +179,22 @@ body.inrace #notes,body.inrace #home,body.inrace #result{display:none}
 #notes h2{font:900 22px var(--sans);border-top:2px solid var(--line);padding-top:14px}
 #notes li{margin:3px 0}
 
+.tch{height:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 26px;align-items:center}
+.tcode small{display:block;font:800 15px var(--sans);color:var(--mute)}
+.tcode b{display:block;font:900 96px/1 var(--mono);color:var(--amb);letter-spacing:.06em}
+.tmid{min-width:0}
+#tDurum{font:800 19px/1.3 var(--sans);margin:0 0 10px}
+.trow{display:flex;flex-wrap:wrap;gap:10px}
+#tList{position:absolute;right:8px;top:8px;width:min(270px,48%);max-height:calc(100% - 16px);overflow:auto;background:rgba(9,7,20,.82);border:2px solid #3d3570;border-radius:6px 18px 6px 18px;padding:6px 8px;font:800 15px/1.3 var(--sans)}
+#tList h3{margin:0 0 4px;font:900 italic 17px var(--sans)}
+#tList ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+#tList li{display:grid;grid-template-columns:24px 12px minmax(0,1fr) auto;gap:6px;align-items:center}
+#tList li i{width:12px;height:12px;border-radius:3px}
+#tList li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tList li.st{opacity:.45}
+#tList em{font:800 12px var(--sans);font-style:normal;padding:0 6px;border-radius:4px;background:#2d2659;color:var(--mute)}
+#tList em.pit{background:var(--sky);color:#06202f}#tList em.q{background:var(--amb);color:#1f1638}#tList em.fin{background:var(--mint);color:#082418}
+html.proj #tList{font-size:20px;width:min(360px,48%)}html.proj .tcode b{font-size:130px}html.proj #tDurum{font-size:24px}
 html.proj body{font-size:20px}
 html.proj .pos{font-size:64px}html.proj .spd{font-size:52px}html.proj .hl2{font-size:22px}
 html.proj .sign .cn{font-size:24px}html.proj .toast{font-size:30px}
@@ -223,11 +239,12 @@ html.proj{--panel:262px}
   .toast{font-size:17px;top:30%}
   .tyre .pad,.tyre .pad.pit,.tyre .pad.nit{font-size:18px;padding:8px 10px;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px}.tyre .pad small{font-size:14px}
   .res .big b{font-size:70px}
+  .tch{grid-template-columns:1fr;gap:4px;padding:0 10px}.tcode b{font-size:54px}#tDurum{font-size:15px;margin-bottom:6px}
   .count .board{--lamp:60px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}html:not(.ogretmen) .yeni-sinif{display:none!important}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script></head>
+<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}html:not(.ogretmen) .yeni-sinif{display:none!important}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script><script>window.BT_AYAR={"url":"","anahtar":""}</script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <radialGradient id="gLens" cx="44%" cy="40%" r="66%"><stop offset="0" stop-color="#fffef2"/><stop offset=".33" stop-color="#ffe36b"/><stop offset=".78" stop-color="#ffae22"/><stop offset="1" stop-color="#ee7a00"/></radialGradient>
@@ -253,6 +270,7 @@ html.proj{--panel:262px}
     <div class="sign" id="hSign"></div>
     <div class="toast" id="hToast" hidden></div>
     <div class="count" id="count" hidden></div>
+    <div id="tList" hidden></div>
     <div class="ov" id="ov" hidden></div>
   </div>
   <div id="panel"></div>
@@ -364,14 +382,14 @@ var G = null, clk = 0, paused = false, manual = false, forceItem = null;
 var DT = 1 / 60;
 function newCar(id, name, col, isP, b){ return {id:id, name:name, col:col, isP:isP, sp:b ? b.sp : 1, envF:b ? b.env : (P.mode === "pro" ? 1 : .94), ans:b ? b.ans : 1, acc:b ? b.acc : 1,
   prog:0, s:0, lat:0, lane:0, v:0, nitro:0, nitroOn:false, B:0, streak:0, tyre:0, tyreP:0, shield:false, jam:false, safe:false, grace:0, pit:0, pitN:0, armed:false, pitPlan:1, bq:null, lead:null, think:0, fin:-1, slide:0, brake:false, laps:[], lastX:0, fricT:0, qual:0, grid:0, stun:0, nit:false}; }
-function carName(c){ return c.isP ? (P.name || t("You", "Sen")) : t(c.b.en, c.b.tr); }
+function carName(c){ return c.isP ? (P.name || t("You", "Sen")) : c.peer ? c.name : t(c.b.en, c.b.tr); }
 function startQuali(){
   GESTURE = true;
-  P.name = (($("nm") && $("nm").value) || P.name || "").trim().slice(0, 16); save();
+  if (!LIVE) P.name = (($("nm") && $("nm").value) || P.name || "").trim().slice(0, 16); save();
   clk = 0; paused = false;
   var me = newCar(0, "", "#ffc93c", true, null);
   G = {phase:"quali", cars:[me], me:me, t0:0, rt:0, q:null, qi:0, qPen:0, qT:0, boxes:[], toast:null, toasts:[], fx:[], rank:[me], stats:{ok:0, n:0, best:0, wrong:0}, ghost:null, rec:[], recN:0, endAt:0, cam:null, signK:""};
-  BOTS.forEach(function(b, i){ var c = newCar(i + 1, "", b.col, false, b); c.b = b; c.qual = b.ql * (0.88 + rnd() * 0.24); c.pitPlan = rnd() < 0.5 ? 0 : 1; G.cars.push(c); });
+  if (!LIVE) BOTS.forEach(function(b, i){ var c = newCar(i + 1, "", b.col, false, b); c.b = b; c.qual = b.ql * (0.88 + rnd() * 0.24); c.pitPlan = rnd() < 0.5 ? 0 : 1; G.cars.push(c); });
   placeGrid(G.cars.map(function(c){ return c; }));
   BOXS.forEach(function(s){ G.boxes.push({s:s, lane:ri(-1, 1), at:0}); });
   showRace(); hud(true);
@@ -469,7 +487,7 @@ function tickQ(){
 }
 function closeQ(){
   var q = G.q, me = G.me; G.q = null;
-  if (q.kind === "quali") { G.qi++; if (G.qi < 3) { openQ("quali"); return; } G.qT = (clk - G.qStart - 0.75 * 3) + G.qPen; if (G.qT < 1) G.qT = 1; save(); showGrid(); return; }
+  if (q.kind === "quali") { G.qi++; if (G.qi < 3) { openQ("quali"); return; } G.qT = (clk - G.qStart - 0.75 * 3) + G.qPen; if (G.qT < 1) G.qT = 1; save(); if (LIVE) liveReady(); else showGrid(); return; }
   save();
   if (q.kind === "pit") { me.tyre = q.hard ? 0.04 : 0.01; me.tyreP = me.prog; me.pit = 3; me.pitN++; toast(q.hard ? t("Soft tyres on · +4% speed", "Yumuşak lastik takıldı · +%4 hız") : t("Balanced tyres on · +1% speed", "Dengeli lastik takıldı · +%1 hız"), "sk"); }
   else { me.safe = false; me.grace = clk + 2.5; if (q.kind === "box" && q.res) giveItem(me); }
@@ -539,6 +557,7 @@ function giveItem(c){
 }
 function fireJam(c){
   var r = rankOf(c), tg = G.rank[r - 2]; if (!tg) return;
+  if (LIVE) { if (tg.peer) { netSend("parazit", {to:tg.pid, from:LIVE.ad}); G.lastJam = "sent"; sfx("jam"); toast(t("Interference → ", "Parazit → ") + carName(tg), "pk"); } return; }
   G.fx.push({k:"jam", a:c, b:tg, t:clk + 0.6}); if (c.isP || tg.isP) sfx("jam");
   if (tg.shield) { tg.shield = false; if (c.isP) toast(t("Interference sent, but ", "Parazit gitti ama ") + carName(tg) + t(" had a shield", " kalkanla durdurdu"), "sk"); else if (tg.isP) toast(t("Our shield stopped the interference from ", "Kalkanımız paraziti durdurdu: ") + carName(c), "sk"); G.lastJam = "blocked"; return; }
   tg.jam = true; G.lastJam = "hit";
@@ -616,16 +635,17 @@ function botAsk(c, kind){ c.safe = true; var tm = (kind === "fric" ? 3 + rnd() *
 function contacts(){
   var me = G.me; if (!solid(me) || G.phase !== "race") return;
   for (var j = 1; j < G.cars.length; j++) { var b = G.cars[j]; if (!solid(b)) continue; var d = wrap(b.s - me.s);
-    if (Math.abs(d) < CARL - 0.4 && Math.abs(b.lat - me.lat) < CARW - 0.25) {
+    var kx = b.peer ? 0.85 : 1; /* uzak arabanın temas kutusu küçük: gecikme haksız temas yazmasın */
+    if (Math.abs(d) < (CARL - 0.4) * kx && Math.abs(b.lat - me.lat) < (CARW - 0.25) * kx) {
       var chg = Math.abs(me.lat - me.lane * WD[idx(me.s)] / 3) > 0.7, mine = chg || (d > 0 && me.v >= b.v - 0.5);
       spark(me); sfx("hit");
       if (mine) { me.v = Math.max(5, Math.min(me.v, b.v - 5)); me.safe = true; me.nitroOn = false; G.fricN = (G.fricN || 0) + 1; toast(t("Contact with ", "Sürtünme: ") + carName(b), "pk", 1.4); openQ("fric"); }
-      else { b.v = Math.max(5, Math.min(b.v, me.v - 5)); botAsk(b, "fric"); me.grace = clk + 0.8; }
+      else { if (!b.peer) { b.v = Math.max(5, Math.min(b.v, me.v - 5)); botAsk(b, "fric"); } me.grace = clk + 0.8; }
       return; } }
 }
 function boxes(){
   for (var i = 0; i < G.boxes.length; i++) { var b = G.boxes[i]; if (clk < b.at) continue;
-    for (var j = 0; j < G.cars.length; j++) { var c = G.cars[j]; if (!solid(c) || c.fin >= 0) continue;
+    for (var j = 0; j < G.cars.length; j++) { var c = G.cars[j]; if (c.peer || !solid(c) || c.fin >= 0) continue;
       if (Math.abs(wrap(c.s - b.s)) < 3.4 && Math.abs(c.lat - b.lane * WD[idx(b.s)] / 3) < 2.3) {
         b.at = clk + 9; b.lane = ri(-1, 1);
         if (c.isP) { c.safe = true; c.nitroOn = false; G.boxN = (G.boxN || 0) + 1; openQ("box"); } else botAsk(c, "box");
@@ -633,7 +653,7 @@ function boxes(){
 }
 function tickRace(dt){
   var i, c;
-  for (i = 0; i < G.cars.length; i++) { c = G.cars[i]; stepCar(c, dt); if (c.bq) tickBotQ(c); }
+  for (i = 0; i < G.cars.length; i++) { c = G.cars[i]; if (c.peer) peerStep(c); else { stepCar(c, dt); if (c.bq) tickBotQ(c); } }
   if (G.phase === "race") { contacts(); boxes(); }
   G.rank = G.cars.slice().sort(function(a, b){ return (a.fin >= 0 || b.fin >= 0) ? ((a.fin >= 0 ? a.fin : 1e9) - (b.fin >= 0 ? b.fin : 1e9)) || (b.prog - a.prog) : b.prog - a.prog; });
   var rt = G.phase === "count" ? 0 : clk - G.t0;
@@ -671,26 +691,28 @@ function showResult(){
   var prev = P.best ? P.best.t : null, isRec = prev == null || tot < prev;
   var d = new Date(), ds = d.toLocaleDateString(P.lang === "en" ? "en-GB" : "tr-TR") + " " + ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
   G.phase = "done"; P.races++; P.notice = false;
-  if (isRec) { var rec = G.rec, dd = [], ll = [], last = rec[0]; for (var i = 0; i < rec.length; i += 2) { dd.push(i ? rec[i] - last : 0); last = rec[i]; ll.push(rec[i + 1]); }
+  if (isRec && !LIVE) { var rec = G.rec, dd = [], ll = [], last = rec[0]; for (var i = 0; i < rec.length; i += 2) { dd.push(i ? rec[i] - last : 0); last = rec[i]; ll.push(rec[i + 1]); }
     P.best = {t:tot, date:ds, pos:pos, lap:bl}; P.ghost = {v:1, dt:200, q:Math.round(G.qT * 10) / 10, p0:rec[0], d:dd, l:ll}; }
   var res = {pos:pos, tot:tot, laps:me.laps.slice(), ok:st.ok, n:st.n, best:st.best, rec:isRec, prev:prev, q:G.qT, date:ds, name:P.name};
   res.line = t("Izmir Rally", "İzmir Rallisi") + " · " + (P.name || "–") + " · " + pos + ". " + t("place", "sıra") + " · " + fmtT(tot) + " · " + t("best lap ", "en iyi tur ") + fmtT(bl) + " · " + t("correct ", "doğru ") + st.ok + "/" + st.n + " · " + t("longest streak ", "en uzun seri ") + st.best + (isRec && prev != null ? " · " + t("new record", "yeni rekor") : "") + " · " + ds;
+  if (LIVE) { res.live = true; res.rec = false; res.cnt = G.cars.length; LIVE.st = "bitti"; LIVE.fin = tot; LIVE.prog = me.prog; netSend("bitti", {i:LIVE.id, t:Math.round(tot * 10)}); }
   P.last = res; save();
   hideRace(); $("home").hidden = true; $("result").hidden = false; drawResult();
 }
 function drawResult(){
   var r = P.last; if (!r || !r.laps) return;
-  var h = '<div class="res"><div class="big"><b>' + r.pos + '.</b><span>' + t("place of 6 · Izmir", "sıra, 6 araba · İzmir") + '</span></div><div class="stripe"><i></i><i></i><i></i><i></i></div>';
-  if (r.rec && r.prev != null) h += '<div class="newrec" id="newrec">' + t("We beat our own record: ", "Kendi rekorunu geçtin: ") + fmtT(r.prev) + " → " + fmtT(r.tot) + '<br><span class="small">' + t("This race is now the ghost we race against.", "Bu yarış artık yarıştığımız hayalet.") + '</span></div>';
+  var h = '<div class="res"><div class="big"><b>' + r.pos + '.</b><span>' + (r.live ? t("place of " + r.cnt + " · live class race", "sıra, " + r.cnt + " araba · canlı sınıf yarışı") : t("place of 6 · Izmir", "sıra, 6 araba · İzmir")) + '</span></div><div class="stripe"><i></i><i></i><i></i><i></i></div>';
+  if (r.live) h += '<div class="newrec" id="sinifSira" style="border-color:var(--pink)">' + sinifHTML() + '</div>';
+  else if (r.rec && r.prev != null) h += '<div class="newrec" id="newrec">' + t("We beat our own record: ", "Kendi rekorunu geçtin: ") + fmtT(r.prev) + " → " + fmtT(r.tot) + '<br><span class="small">' + t("This race is now the ghost we race against.", "Bu yarış artık yarıştığımız hayalet.") + '</span></div>';
   else if (r.rec) h += '<div class="newrec" id="newrec">' + t("First record: ", "İlk rekorumuz: ") + fmtT(r.tot) + '<br><span class="small">' + t("In the next race this run drives next to us as a ghost.", "Sonraki yarışta bu sürüş hayalet olarak yanımızda olacak.") + '</span></div>';
   else h += '<p class="small" id="norec">' + t("Our record stays at ", "Rekorumuz hâlâ ") + fmtT(P.best.t) + t(". The ghost was faster this time.", ". Bu kez hayalet daha hızlıydı.") + '</p>';
   h += '<table><tr><td>' + t("Race time", "Yarış süresi") + '</td><td>' + fmtT(r.tot) + '</td></tr>';
   r.laps.forEach(function(l, i){ h += '<tr><td>' + t("Lap ", "Tur ") + (i + 1) + '</td><td>' + fmtT(l) + '</td></tr>'; });
   h += '<tr><td>' + t("Qualifying", "Sıralama turu") + '</td><td>' + fmtS(r.q) + ' ' + t("s", "sn") + '</td></tr><tr><td>' + t("Correct answers", "Doğru cevap") + '</td><td>' + r.ok + ' / ' + r.n + '</td></tr><tr><td>' + t("Longest streak", "En uzun seri") + '</td><td>' + r.best + '</td></tr></table>';
-  h += '<div class="line" id="resLine">' + esc(r.line) + '</div><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px"><button class="key go big" id="againBtn" type="button">' + t("Race again", "Tekrar yarış") + '</button><button class="key" id="copyBtn" type="button">' + t("Copy line", "Satırı kopyala") + '</button><button class="key" id="homeBtn" type="button">' + t("Home", "Ana ekran") + '</button></div></div>';
+  h += '<div class="line" id="resLine">' + esc(r.line) + '</div><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px">' + (r.live && LIVE ? '' : '<button class="key go big" id="againBtn" type="button">' + t("Race again", "Tekrar yarış") + '</button>') + '<button class="key" id="copyBtn" type="button">' + t("Copy line", "Satırı kopyala") + '</button><button class="key" id="homeBtn" type="button">' + (r.live && LIVE ? t("Leave room", "Odadan çık") : t("Home", "Ana ekran")) + '</button></div></div>';
   $("result").innerHTML = h;
-  $("againBtn").onclick = function(){ $("result").hidden = true; startQuali(); };
-  $("homeBtn").onclick = function(){ $("result").hidden = true; $("home").hidden = false; drawHome(); window.scrollTo(0, 0); };
+  if ($("againBtn")) $("againBtn").onclick = function(){ $("result").hidden = true; startQuali(); };
+  $("homeBtn").onclick = function(){ if (LIVE) liveLeave(); $("result").hidden = true; $("home").hidden = false; drawHome(); window.scrollTo(0, 0); };
   $("copyBtn").onclick = function(){ copy(r.line, this); };
 }
 function copy(txt, btn){ function done(){ btn.textContent = t("Copied", "Kopyalandı"); }
@@ -812,7 +834,8 @@ function render(){
   for (i = G.cars.length - 1; i >= 0; i--) { c = G.cars[i]; posAt(c.s, c.lat); var x = _p.x, y = _p.y, a = _p.a; if (Math.abs(x - cam.x) > R || Math.abs(y - cam.y) > R) continue;
     var al = 1; if (c.safe || clk < c.grace) al = (REDUCED || Math.floor(clk * 6) % 2) ? 0.5 : 0.75;
     if (c.nit) { ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.fillStyle = "#5cc8ff"; var fl = REDUCED ? 3 : 2.4 + rnd() * 1.6; ctx.beginPath(); ctx.moveTo(-3.1, -0.6); ctx.lineTo(-3.1 - fl, 0); ctx.lineTo(-3.1, 0.6); ctx.fill(); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.moveTo(-3.1, -0.3); ctx.lineTo(-3.1 - fl * .5, 0); ctx.lineTo(-3.1, 0.3); ctx.fill(); ctx.restore(); }
-    drawCar(sprites[c.isP ? "me" : "b" + c.id], x, y, a, al);
+    if (c.peer) al = c.stale ? 0.22 : Math.min(al, 0.6);
+    drawCar(c.spr || sprites[c.isP ? "me" : "b" + c.id], x, y, a, al);
     if (c.shield) { ctx.lineWidth = 0.35; ctx.strokeStyle = "#5cc8ff"; ctx.beginPath(); ctx.arc(x, y, 4.1, 0, 6.3); ctx.stroke(); }
     if (c.jam) { ctx.lineWidth = 0.3; ctx.strokeStyle = "#ff5fa2"; ctx.setLineDash([0.8, 0.8]); ctx.beginPath(); ctx.arc(x, y, 3.6, 0, 6.3); ctx.stroke(); ctx.setLineDash([]); }
     c._x = x; c._y = y; }
@@ -846,7 +869,7 @@ function hud(force){
   $("hPos").parentNode.style.visibility = (racing || ph === "grid") ? "" : "hidden"; $("hSpd").parentNode.parentNode.style.visibility = racing ? "" : "hidden";
   $("hSign").classList.toggle("wide", ph === "quali");
   if (ph === "quali") { setHTML("hSign", '<span class="cn">' + t("Qualifying: fast answers start in front", "Sıralama turu: hızlı cevaplayan önde başlar") + '</span>'); return; }
-  setHTML("hPos", rankOf(me) + '.<small>/6</small>');
+  setHTML("hPos", rankOf(me) + '.<small>/' + G.cars.length + '</small>');
   setHTML("hLap", '<span>' + t("Lap", "Tur") + '</span> ' + clamp(me.laps.length + 1, 1, LAPS) + '/' + LAPS);
   setTxt("hTime", fmtT(ph === "race" ? clk - G.t0 : ph === "fin" ? me.fin : 0));
   setTxt("hSpd", Math.round(me.v * 6)); setTxt("hUnit", t("km/h", "km/sa")); setTxt("hNl", "NİTRO"); setTxt("hTl", t("TYRES", "LASTİK"));
@@ -903,6 +926,7 @@ document.addEventListener("keyup", function(e){ var k = e.key; if (k === "ArrowD
 var raf = 0, lastNow = 0, acc = 0, perf = {n:0, sum:0, work:0, slow:0, max:0, ivs:[], works:[], on:false};
 function frame(now){
   raf = requestAnimationFrame(frame);
+  if (TG) { renderTeacher(); lastNow = now; return; }
   var dtR = lastNow ? (now - lastNow) / 1000 : 0; lastNow = now;
   var w0 = performance.now();
   if (!manual && !paused) { acc += Math.min(0.1, dtR); var n = 0; while (acc >= DT && n < 5) { tick(DT); acc -= DT; n++; } if (n === 5) acc = 0; }
@@ -917,7 +941,7 @@ function togglePause(force){
   if (!G || $("race").hidden || G.phase === "grid" || G.phase === "done") return;
   var want = force != null ? force : !paused; if (want === paused) return; paused = want; brake(false);
   if (paused) { $("ov").innerHTML = '<div class="card" id="pauseCard"><h2>' + t("Paused", "Duraklatıldı") + '</h2><p class="small">' + t("The clock is stopped. Nobody loses time.", "Saat durdu. Kimse süre kaybetmiyor.") + '</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="key go big" id="resBtn" type="button">' + t("Continue", "Devam") + '</button><button class="key" id="quitBtn" type="button">' + t("Leave race", "Yarıştan çık") + '</button></div></div>'; $("ov").hidden = false;
-    $("resBtn").onclick = function(){ togglePause(false); }; $("quitBtn").onclick = function(){ G = null; hideRace(); $("ov").hidden = true; $("home").hidden = false; drawHome(); }; }
+    $("resBtn").onclick = function(){ togglePause(false); }; $("quitBtn").onclick = function(){ if (LIVE) liveLeave(); G = null; hideRace(); $("ov").hidden = true; $("home").hidden = false; drawHome(); }; }
   else { $("ov").hidden = true; lastNow = 0; acc = 0; }
   labels();
 }
@@ -944,6 +968,7 @@ function drawHome(){
     '<label>' + t("Driving", "Sürüş") + '<span class="seg"><button class="key" id="mEasy" type="button" aria-pressed="' + (P.mode === "easy") + '">' + t("Easy", "Kolay") + '</button><button class="key" id="mPro" type="button" aria-pressed="' + (P.mode === "pro") + '">' + t("Expert", "Usta") + '</button></span></label></div>' +
     '<p class="small" id="modeTxt" style="margin:-6px 0 12px">' + (P.mode === "pro" ? t("Expert: we brake ourselves before the corners. Too fast means sliding into the wall.", "Usta: virajdan önce freni biz yapıyoruz. Fazla hız arabayı duvara kaydırır.") : t("Easy: the car brakes for corners by itself.", "Kolay: araba virajda kendisi fren yapıyor.")) + '</p>' +
     '<button class="key go big" id="startBtn" type="button">' + t("Enter qualifying", "Sıralama turuna gir") + '</button>' +
+    liveHTML() +
     (P.notice ? '<div class="rec" id="newTrack" style="border-color:var(--sky)"><b>' + t("New track: Izmir", "Yeni pist: İzmir") + '</b><br><span class="small">' + t("The record and the ghost from the old track do not fit here, so they start again. Our name and level stay.", "Eski pistteki rekor ve hayalet bu piste uymuyor; yeniden başlıyor. Adımız ve seviyemiz duruyor.") + '</span></div>' : "") +
     (P.best ? '<div class="rec" id="recBox">' + t("Our record: ", "Rekorumuz: ") + '<b>' + fmtT(P.best.t) + '</b> · ' + P.best.pos + '. ' + t("place", "sıra") + ' · ' + esc(P.best.date) + '<br><span class="small">' + (P.ghost ? t("The ghost of that race is on the track with us.", "O yarışın hayaleti pistte bizimle olacak.") : "") + '</span></div>' : "") +
     '</div><div class="map"><div class="cap">İZMİR<small>' + Math.round(L) + ' ' + t("units · our own drawing", "birim · kendi çizimimiz") + '</small></div>' + mapSVG() + '</div></div>' +
@@ -954,7 +979,8 @@ function drawHome(){
     '<div><svg viewBox="0 0 60 60"><path d="M4 30h10l5-18 7 38 7-30 6 22 5-12h12" fill="none" stroke="#ff5fa2" stroke-width="4" stroke-linejoin="round"/></svg><b>' + t("Contact and interference", "Sürtünme ve parazit") + '</b><span>' + t("If we touch a car, a 4-bit question comes. Interference makes the next lamps of the car in front flicker.", "Bir arabaya sürtersek 4 bitlik soru geliyor. Parazit, öndeki arabanın sonraki sorusunda lambaları titretiyor.") + '</span></div></div>' +
     (P.last ? '<div class="lastres"><h3>' + t("Last result", "Son sonuç") + '</h3><div class="line" id="lastLine">' + esc(P.last.line) + '</div><button class="key" id="copyLast" type="button">' + t("Copy line", "Satırı kopyala") + '</button></div>' : "");
   $("home").innerHTML = h;
-  $("startBtn").onclick = startQuali;
+  $("startBtn").onclick = function(){ if (LIVE) liveLeave(); startQuali(); };
+  liveWire();
   $("mEasy").onclick = function(){ P.name = $("nm").value; P.mode = "easy"; save(); drawHome(); }; $("mPro").onclick = function(){ P.name = $("nm").value; P.mode = "pro"; save(); drawHome(); };
   $("nm").onchange = function(){ P.name = this.value.trim().slice(0, 16); save(); };
   if ($("copyLast")) $("copyLast").onclick = function(){ copy(P.last.line, this); };
@@ -967,9 +993,12 @@ function drawNotes(){
     '<li>' + t("Rewards: a correct answer fills nitro (faster answer, more nitro). From the second correct answer in a row, each one adds 2% top speed (up to 12%). A wrong answer resets the streak but keeps the speed.", "Ödül: doğru cevap nitro doldurur (hızlı cevap, daha çok nitro). Art arda ikinci doğrudan başlayarak her doğru en yüksek hıza %2 ekler (en çok %12). Yanlış cevap seriyi sıfırlar, hızı düşürmez.") + '</li>' +
     '<li>' + t("Fairness: starting in front is an advantage but the best race is saved as a ghost, so everyone also races against their own record. Rivals behind us get up to 3% faster, rivals far in front up to 6% slower.", "Adalet: önde başlamak avantajdır ama en iyi yarış hayalet olarak saklanır; herkes kendi rekoruyla da yarışır. Arkamızdaki rakipler en çok %3 hızlanır, çok öne geçenler en çok %6 yavaşlar.") + '</li>' +
     '<li>' + t("Keys: ← → lane, ↓ or Space brake, ↑ or N nitro, B pit, 1–8 lamps, Enter send, P or Esc pause. On tablets: the pads below, or a tap on the left or right half of the track.", "Tuşlar: ← → şerit, ↓ ya da Boşluk fren, ↑ ya da N nitro, B pit, 1–8 lambalar, Enter gönder, P ya da Esc duraklat. Tablette: alttaki düğmeler ya da pistin sol ve sağ yarısına dokunmak.") + '</li>' +
+    '<li>' + t("Live class race: the teacher opens a room here and shows the 4-digit code; students tap \"Join the live class race\". The teacher screen shows every car, who is in the pits or answering, and the final order. Only positions travel through the room; nothing is stored.", "Canlı sınıf yarışı: öğretmen buradan oda açar, 4 haneli kodu gösterir; öğrenciler \"Canlı yarışa katıl\"a basar. Öğretmen ekranında bütün arabalar, kim pitte ya da soruda ve son sıralama görünür. Odadan yalnız konumlar geçer; hiçbir şey saklanmaz.") + '</li>' +
     '<li>' + t("Sound starts off. The projector button enlarges the texts. The game pauses when the tab is hidden.", "Ses kapalı başlar. Projeksiyon düğmesi yazıları büyütür. Sekme gizlenince oyun kendiliğinden durur.") + '</li>' +
     '<li>' + t("The track is our own drawing. The corner names are places in Izmir, but direction and scale are not real. The speed on the screen is a game number, not a measurement.", "Pist kendi çizimimizdir. Viraj adları İzmir'deki yerlerden alındı; yön ve ölçek gerçek değildir. Ekrandaki hız bir oyun sayısıdır, ölçüm değildir.") + '</li></ul>' +
+    '<p><button class="key go yeni-sinif" id="liveT" type="button">' + t("Live class race: open a room", "Canlı sınıf yarışı: oda aç") + '</button> <span class="small yeni-sinif">' + t("Teacher screen: every car on one track, on the projector.", "Öğretmen ekranı: bütün arabalar tek pistte, projeksiyonda.") + '</span></p>' +
     '<p><button class="key yeni-sinif" id="newBtn" type="button">' + t("New class: delete record and ghost", "Yeni sınıf: rekoru ve hayaleti sil") + '</button></p>';
+  $("liveT").onclick = teachOpen;
   $("newBtn").onclick = function(){ if (!window.confirm(t("Delete the name, the record, the ghost and the last result on this device?", "Bu cihazdaki ad, rekor, hayalet ve son sonuç silinsin mi?"))) return; try { localStorage.removeItem(KEY); } catch (e) {} P.name = ""; P.best = null; P.ghost = null; P.last = null; P.lvl = 1; P.races = 0; P.mode = "easy"; P.notice = false; if (!$("home").hidden) drawHome(); if (!$("result").hidden) { $("result").hidden = true; $("home").hidden = false; drawHome(); } };
 }
 function labels(){
@@ -982,19 +1011,182 @@ function labels(){
 }
 function setLang(l){ if (P.lang === l) return; P.lang = l; save(); labels(); drawNotes();
   if (!$("home").hidden) drawHome(); if (!$("result").hidden) drawResult();
-  if (G && !$("race").hidden) { if (G.phase === "grid") showGridAgain(); else drawPanel(); hud(true); if (paused) { paused = false; togglePause(true); } } }
+  if (TG) teachPanel();
+  if (G && !$("race").hidden) { if (G.phase === "grid") { if (LIVE) liveReady(true); else showGridAgain(); } else drawPanel(); hud(true); if (paused) { paused = false; togglePause(true); } } }
 function showGridAgain(){ showGrid(); }
 $("lTR").onclick = function(){ setLang("tr"); }; $("lEN").onclick = function(){ setLang("en"); };
 $("soundBtn").onclick = function(){ GESTURE = true; P.sound = !P.sound; save(); labels(); if (P.sound) sfx("ok"); };
 $("projBtn").onclick = function(){ P.proj = !P.proj; save(); labels(); if (!$("race").hidden) resize(); };
 $("pauseBtn").onclick = function(){ togglePause(); };
+
+/* ================= canlı sınıf yarışı (Supabase Realtime Broadcast, düz WebSocket) ================= */
+/* Kanal realtime:ralli-<kod>. Olaylar: katil, durum (5 Hz), basla, bitti, parazit. Hakem öğretmen ekranı.
+   Her öğrenci yalnız kendi arabasını hesaplar; ötekiler saydam çizilir. Veritabanına hiçbir şey yazılmaz. */
+var LIVE = null, TG = null, NET = null, NETP = {}, K_OGR = "aci-ogrenci-v1";
+var PCOL = ["#5cc8ff", "#ff5fa2", "#3ff0a8", "#ff6f61", "#b79cff", "#7ee081", "#ffa24c", "#6fd3c7", "#e68cff", "#9db4ff"];
+function liveCfg(){
+  var m = /[?&]ws=([^&]+)/.exec(QS); if (TEST && m) return decodeURIComponent(m[1]);
+  var a = window.BT_AYAR; if (!a) return null; var u = String(a.url || "").trim().replace(/\/+$/, ""), k = String(a.anahtar || "").trim();
+  if (!/^https?:\/\//.test(u) || !k) return null;
+  return u.replace(/^http/, "ws") + "/realtime/v1/websocket?apikey=" + encodeURIComponent(k) + "&vsn=1.0.0";
+}
+function netOpen(code, on){ netClose(); NET = {code:code, topic:"realtime:ralli-" + code, on:on, ref:1, up:false, want:true, ws:null, rt:0, sent:0, got:0, drops:0}; netConn(); }
+function netConn(){
+  var N0 = NET, url = liveCfg(), ws; if (!N0 || !url) return;
+  try { ws = new WebSocket(url); } catch (e) { N0.rt = setTimeout(netConn, 2000); return; }
+  N0.ws = ws;
+  ws.onopen = function(){ if (NET !== N0) return; try { ws.send(JSON.stringify({topic:N0.topic, event:"phx_join", payload:{config:{broadcast:{self:false, ack:false}, presence:{key:""}, postgres_changes:[], private:false}}, ref:String(N0.ref++), join_ref:"1"})); } catch (e) {} };
+  ws.onmessage = function(m){ if (NET !== N0) return; var d; try { d = JSON.parse(m.data); } catch (e) { return; }
+    if (d.event === "phx_reply" && d.topic === N0.topic) { if (d.payload && d.payload.status === "ok") { if (!N0.up) { N0.up = true; N0.on("_up", {}); } } else if (d.payload && d.payload.status === "error") { N0.err = JSON.stringify(d.payload.response || "").slice(0, 120); try { ws.close(); } catch (e) {} } }
+    else if (d.event === "broadcast" && d.topic === N0.topic && d.payload) { N0.got++; N0.on(String(d.payload.event), d.payload.payload || {}); }
+    else if (d.event === "phx_error" || d.event === "phx_close") { try { ws.close(); } catch (e) {} } };
+  ws.onerror = function(){};
+  ws.onclose = function(){ if (NET !== N0 || N0.ws !== ws) return; var was = N0.up; N0.up = false; N0.drops++; if (was) N0.on("_down", {}); if (N0.want) N0.rt = setTimeout(netConn, 1500); };
+}
+function netSend(ev, pl){ var n = NET; if (!n || !n.up || !n.ws || n.ws.readyState !== 1) return false; try { n.ws.send(JSON.stringify({topic:n.topic, event:"broadcast", payload:{type:"broadcast", event:ev, payload:pl}, ref:String(n.ref++), join_ref:"1"})); n.sent++; return true; } catch (e) { return false; } }
+function netClose(){ var n = NET; NET = null; if (!n) return; n.want = false; clearTimeout(n.rt); try { if (n.ws) n.ws.close(); } catch (e) {} }
+function peerCol(id){ var h = 0; for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0; return PCOL[h % PCOL.length]; }
+function peerIn(d){ if (!d || typeof d.i !== "string") return null; var o = NETP[d.i] || (NETP[d.i] = {i:d.i, a:"?", s:"", p:0, l:0, v:0, f:0, q:null, t:0, tR:0, dp:null});
+  if (typeof d.a === "string") o.a = d.a.slice(0, 24); if (typeof d.s === "string") o.s = d.s.slice(0, 8);
+  if (typeof d.p === "number") { o.p = d.p; o.l = +d.l || 0; o.v = +d.v || 0; o.f = d.f | 0; o.t = +d.t || 0; if (typeof d.q === "number") o.q = d.q; }
+  o.tR = performance.now(); return o; }
+function peerProg(o){ var age = (performance.now() - o.tR) / 1000, tg = o.p / 10 + ((o.f & 7) === 0 ? o.v * Math.min(age, 0.6) : 0); if (o.dp == null || Math.abs(tg - o.dp) > 45) o.dp = tg; else o.dp += (tg - o.dp) * 0.25; return o.dp; }
+function peerStep(c){ var o = NETP[c.pid]; if (!o || !o.live) return; c.prog = peerProg(o); c.s = mod(c.prog); c.lat += (o.l / 4 - c.lat) * 0.3; c.v = o.v;
+  c.stale = performance.now() - o.tR > 5000; c.safe = !!(o.f & 1); c.pit = (o.f & 2) ? 2 : 0; c.fin = (o.f & 4) ? o.t / 10 : -1; if (c.stale) c.grace = clk + 1; }
+
+/* ---- öğrenci ---- */
+function ogrOku(){ try { var o = JSON.parse(localStorage.getItem(K_OGR) || "null"); if (o && typeof o.ad === "string" && typeof o.sinif === "string") return {ad:o.ad, sinif:o.sinif}; } catch (e) {} return null; }
+function liveHTML(){
+  if (!liveCfg() || TG) return "";
+  if (!LIVE) return '<p style="margin:12px 0 0"><button class="key" id="liveJoin" type="button">' + t("Join the live class race", "Canlı yarışa katıl") + '</button></p>';
+  if (LIVE.st === "form") { var o = ogrOku() || {ad:P.name || "", sinif:""};
+    return '<div class="rec" id="liveBox" style="border-color:var(--pink)"><b>' + t("Live class race", "Canlı sınıf yarışı") + '</b><div class="who" style="margin:8px 0"><label>' + t("Room code", "Oda kodu") + '<input class="tin" id="lvKod" inputmode="numeric" maxlength="4" autocomplete="off" style="width:120px" value="' + esc(LIVE.code || "") + '"></label><label>' + t("Name and surname", "Ad soyad") + '<input class="tin" id="lvAd" maxlength="24" autocomplete="off" value="' + esc(o.ad) + '"></label><label>' + t("Class", "Sınıf") + '<input class="tin" id="lvSinif" maxlength="8" autocomplete="off" style="width:110px" value="' + esc(o.sinif) + '"></label></div><p class="small" id="lvMsg" style="margin:0 0 8px">' + esc(LIVE.msg || "") + '</p><button class="key go" id="lvGo" type="button">' + t("Join", "Katıl") + '</button> <button class="key" id="lvX" type="button">' + t("Cancel", "Vazgeç") + '</button></div>'; }
+  return '<div class="rec" id="liveBox" style="border-color:var(--pink)"><b>' + t("Room ", "Oda ") + esc(LIVE.code) + '</b> · ' + esc(LIVE.ad) + ' · ' + esc(LIVE.sinif) + '<br><span id="lvWait">' + liveWaitTxt() + '</span><p style="margin:8px 0 0"><button class="key" id="lvX" type="button">' + t("Leave room", "Odadan çık") + '</button></p></div>';
+}
+function liveWaitTxt(){ return NET && NET.up ? t("We are in. Qualifying opens when the teacher starts.", "Bağlandık. Öğretmen başlatınca sıralama turu açılır.") : (NET && NET.err ? t("The room did not accept us: ", "Oda bizi kabul etmedi: ") + NET.err : t("Connecting…", "Bağlanıyoruz…")); }
+function liveWire(){
+  if ($("liveJoin")) $("liveJoin").onclick = function(){ LIVE = {st:"form", code:"", msg:""}; drawHome(); var k = $("lvKod"); if (k) k.focus(); };
+  if ($("lvX")) $("lvX").onclick = function(){ liveLeave(); drawHome(); };
+  if ($("lvGo")) $("lvGo").onclick = function(){
+    var kod = $("lvKod").value.replace(/\D/g, ""), ad = $("lvAd").value.replace(/\s+/g, " ").trim().slice(0, 24), sn = $("lvSinif").value.replace(/\s+/g, " ").trim().slice(0, 8);
+    LIVE.code = kod; if (kod.length !== 4) { LIVE.msg = t("The room code has 4 digits.", "Oda kodu 4 haneli."); drawHome(); return; }
+    if (ad.length < 3 || !sn) { LIVE.msg = t("We write our name and class.", "Adımızı ve sınıfımızı yazıyoruz."); drawHome(); return; }
+    if (!ogrOku()) { try { localStorage.setItem(K_OGR, JSON.stringify({ad:ad, sinif:sn})); } catch (e) {} }
+    GESTURE = true; NETP = {};
+    LIVE = {st:"bekle", code:kod, ad:ad, sinif:sn, id:Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-3), tur:0, faz:"", sonuc:null, qT:null, fin:-1, prog:0, bt:0};
+    P.name = ad.slice(0, 16); save(); netOpen(kod, liveOn); drawHome(); };
+}
+function liveLeave(){ netClose(); LIVE = null; NETP = {}; }
+function liveOn(ev, d){
+  if (!LIVE) return; var me = G && G.me;
+  if (ev === "_up") { netSend("katil", {i:LIVE.id, a:LIVE.ad, s:LIVE.sinif}); if ($("lvWait")) $("lvWait").textContent = liveWaitTxt(); if (G) toast(t("Connected again", "Yeniden bağlandık"), "mt", 1.5); }
+  else if (ev === "_down") { if ($("lvWait")) $("lvWait").textContent = liveWaitTxt(); if (G && G.phase !== "done") toast(t("Connection lost. We keep driving; it reconnects by itself.", "Bağlantı koptu. Sürmeye devam; kendisi yeniden bağlanır."), "pk", 2.5); }
+  else if (ev === "durum" || ev === "katil") { if (d.i !== LIVE.id) peerIn(d); }
+  else if (ev === "parazit") { if (d.to === LIVE.id && me && G.phase === "race") { sfx("jam"); if (me.shield) { me.shield = false; toast(t("Our shield stopped the interference from ", "Kalkanımız paraziti durdurdu: ") + String(d.from || "").slice(0, 24), "sk"); } else { me.jam = true; toast(String(d.from || "").slice(0, 24) + t(" sent interference: our next lamps will flicker", " parazit yolladı: sonraki soruda lambalar titreyecek"), "pk"); } } }
+  else if (ev === "bitti") { if (Array.isArray(d.sonuc) && d.tur === LIVE.tur) { LIVE.sonuc = d.sonuc.slice(0, 60); var b = $("sinifSira"); if (b) b.innerHTML = sinifHTML(); } }
+  else if (ev === "basla") { var tur = d.tur | 0; if (tur < LIVE.tur) return;
+    if (d.faz === "bekle") { if (tur > LIVE.tur) { LIVE.tur = tur; LIVE.faz = ""; LIVE.sonuc = null; LIVE.fin = -1; LIVE.qT = null; if (LIVE.st !== "bekle") { LIVE.st = "bekle"; G = null; hideRace(); $("ov").hidden = true; $("result").hidden = true; $("home").hidden = false; drawHome(); } } }
+    else if (d.faz === "siralama") { if (tur > LIVE.tur || LIVE.faz === "") { LIVE.tur = tur; LIVE.faz = "siralama"; LIVE.sonuc = null; LIVE.fin = -1; LIVE.qT = null; LIVE.st = "quali"; $("result").hidden = true; startQuali(); } }
+    else if (d.faz === "yaris" && Array.isArray(d.grid)) { if (tur > LIVE.tur || LIVE.faz !== "yaris") { LIVE.tur = tur; LIVE.faz = "yaris"; LIVE.sonuc = null; LIVE.fin = -1; liveRace(d.grid); } } }
+}
+function liveReady(again){ if (!again) { LIVE.qT = G.qT; LIVE.st = "hazir"; } G.phase = "grid"; snapCam();
+  $("ov").innerHTML = '<div class="card" id="liveReady"><h2>' + t("Qualifying done: ", "Sıralama bitti: ") + fmtS(G.qT) + ' ' + t("s", "sn") + '</h2><p class="small">' + t("The lights come on when the teacher gives the start. The fastest answers start in front.", "Öğretmen startı verince ışıklar yanacak. En hızlı cevaplayan önde başlar.") + '</p></div>'; $("ov").hidden = false; drawPanel(); }
+function liveRace(grid){
+  if (!G || G.phase === "done" || G.phase === "race" || G.phase === "fin") { $("result").hidden = true; startQuali(); }
+  if (G.q || LIVE.qT == null) { G.q = null; G.tyreAsk = false; LIVE.qT = 99; G.qT = 99; }
+  var me = G.me, order = [], seen = false; G.cars = [me]; G.ghost = null;
+  grid.slice(0, 40).forEach(function(id){ if (id === LIVE.id) { order.push(me); seen = true; return; } var o = NETP[id]; if (!o) o = peerIn({i:String(id)}); var c = newCar(G.cars.length, o.a, peerCol(o.i), false, null); c.peer = true; c.pid = o.i; c.name = o.a; c.spr = sprites["p" + c.col] || (sprites["p" + c.col] = carSprite(c.col)); G.cars.push(c); order.push(c); });
+  if (!seen) order.push(me);
+  placeGrid(order); G.rank = order.slice();
+  G.cars.forEach(function(c){ if (c.peer) { var o = NETP[c.pid]; o.live = true; o.p = c.prog * 10; o.l = c.lat * 4; o.v = 0; o.f = 0; o.t = 0; o.dp = c.prog; o.tR = performance.now(); } });
+  LIVE.st = "yaris"; $("ov").hidden = true; G.phase = "count"; G.cT = clk; G.cN = -1; snapCam(); drawPanel(); hud(true);
+}
+function sinifHTML(){ var sn = LIVE && LIVE.sonuc; if (!sn || !sn.length) return t("The class order appears here when the teacher's screen sends it.", "Sınıf sıralaması öğretmen ekranından gelince burada görünür.");
+  var h = '<b>' + t("Class order", "Sınıf sıralaması") + '</b><ol class="grid" style="margin:6px 0 0">'; sn.forEach(function(r, n){ h += '<li class="' + (r.i === LIVE.id ? "me" : "") + '"><span>' + (n + 1) + '.</span><i style="background:' + (r.i === LIVE.id ? "#ffc93c" : peerCol(String(r.i))) + '"></i><span>' + esc(String(r.a).slice(0, 24)) + '</span><em>' + (r.t ? fmtT(r.t / 10) : t("on track", "pistte")) + '</em></li>'; }); return h + '</ol>'; }
+function liveBeat(){
+  if (TG) { teachBeat(); return; }
+  if (!LIVE || !NET || !NET.up || LIVE.st === "form") return; LIVE.bt++;
+  if (LIVE.st === "bekle") { if (LIVE.bt % 10 === 0) netSend("katil", {i:LIVE.id, a:LIVE.ad, s:LIVE.sinif}); return; }
+  var me = G && G.me, np = 0, k; for (k in NETP) np++;
+  if (LIVE.st === "bitti" || !me) { if (LIVE.bt % 5 === 0) netSend("durum", {i:LIVE.id, a:LIVE.ad, p:Math.round(LIVE.prog * 10), l:0, v:0, f:LIVE.fin >= 0 ? 4 : 0, t:Math.round(Math.max(0, LIVE.fin) * 10), q:LIVE.qT}); return; }
+  if (np > 18 && LIVE.bt % 5 % 2 === 1) return; /* kalabalık sınıfta 3 Hz: ileti kotasını zorlamayalım */
+  if (G.phase !== "race" && G.phase !== "fin" && LIVE.bt % 5 !== 0) return;
+  netSend("durum", {i:LIVE.id, a:LIVE.ad, p:Math.round(me.prog * 10), l:Math.round(me.lat * 4), v:Math.round(me.v * 10) / 10, f:((me.safe || G.q || G.phase === "quali") ? 1 : 0) | (me.pit ? 2 : 0) | (me.fin >= 0 ? 4 : 0), t:Math.round(Math.max(0, me.fin) * 10), q:LIVE.qT});
+}
+setInterval(liveBeat, 200);
+setInterval(function(){ var n = NET; if (n && n.ws && n.ws.readyState === 1) { try { n.ws.send(JSON.stringify({topic:"phoenix", event:"heartbeat", payload:{}, ref:String(n.ref++)})); } catch (e) {} } }, 25000);
+
+/* ---- öğretmen ekranı (hakem) ---- */
+function teachOpen(){
+  if (!liveCfg()) { window.alert(t("Live race is not set up on this page (no Supabase address and key).", "Bu sayfada canlı yarış ayarı yok (Supabase adresi ve anahtarı gelmemiş).")); return; }
+  liveLeave(); G = null; NETP = {}; TG = {code:String(1000 + Math.floor(Math.random() * 9000)), faz:"", tur:1, bt:0, grid:[], sonuc:[], auto:0, nfin:-1};
+  netOpen(TG.code, teachOn); initGfx(); document.body.classList.add("inrace"); $("home").hidden = true; $("result").hidden = true; $("race").hidden = false; $("ov").hidden = true; $("count").hidden = true; $("hToast").hidden = true; $("tList").hidden = false;
+  [".hud.l", ".hud.r", "#hSign"].forEach(function(q){ document.querySelector(q).style.visibility = "hidden"; });
+  resize(); teachPanel(); if (!raf) { lastNow = 0; raf = requestAnimationFrame(frame); } window.scrollTo(0, 0);
+}
+function teachClose(){ netClose(); TG = null; NETP = {}; $("tList").hidden = true; [".hud.l", ".hud.r", "#hSign"].forEach(function(q){ document.querySelector(q).style.visibility = ""; }); hideRace(); $("panel").innerHTML = ""; $("home").hidden = false; drawHome(); }
+function teachOn(ev, d){ if (!TG) return; if (ev === "katil" || ev === "durum" || ev === "bitti") { if (typeof d.i === "string") { var o = peerIn(d); if (ev === "bitti" && d.t) { o.f |= 4; o.t = +d.t; } } } else if (ev === "_up" || ev === "_down") teachPanel(); }
+function teachIds(){ var a = [], k; for (k in NETP) a.push(NETP[k]); return a; }
+function teachSonuc(){ return teachIds().filter(function(o){ return TG.grid.indexOf(o.i) >= 0; }).sort(function(a, b){ var fa = (a.f & 4) && a.t ? a.t : 1e9, fb = (b.f & 4) && b.t ? b.t : 1e9; return fa - fb || b.p - a.p; }).map(function(o){ return {i:o.i, a:o.a, t:(o.f & 4) && o.t ? o.t : 0}; }); }
+function teachGo(){
+  var ids = teachIds(), now = performance.now();
+  if (TG.faz === "") { if (!ids.length) return; ids.forEach(function(o){ o.q = null; o.f = 0; o.t = 0; o.live = false; }); TG.faz = "siralama"; TG.auto = 0; netSend("basla", {tur:TG.tur, faz:"siralama"}); }
+  else if (TG.faz === "siralama") { TG.grid = ids.filter(function(o){ return now - o.tR < 15000; }).sort(function(a, b){ return (a.q == null ? 1e9 : a.q) - (b.q == null ? 1e9 : b.q); }).map(function(o){ return o.i; }); ids.forEach(function(o, n){ o.f = 0; o.t = 0; o.dp = null; o.p = 0; }); TG.faz = "yaris"; TG.nfin = -1; netSend("basla", {tur:TG.tur, faz:"yaris", grid:TG.grid}); }
+  else if (TG.faz === "yaris") { TG.faz = "bitti"; TG.sonuc = teachSonuc(); netSend("bitti", {tur:TG.tur, sonuc:TG.sonuc}); }
+  else { TG.tur++; TG.faz = ""; TG.grid = []; TG.sonuc = []; netSend("basla", {tur:TG.tur, faz:"bekle"}); }
+  teachPanel();
+}
+function teachPanel(){
+  if (!TG) return; var ids = teachIds(), n = ids.length, rdy = ids.filter(function(o){ return o.q != null; }).length, fin = ids.filter(function(o){ return (o.f & 4) && TG.grid.indexOf(o.i) >= 0; }).length, f = TG.faz;
+  var st = !NET || !NET.up ? t("Connecting to the room…", "Odaya bağlanıyoruz…") + (NET && NET.err ? " " + NET.err : "") : f === "" ? n + t(" students in the room. Students open the game and tap \"Join the live class race\".", " öğrenci odada. Öğrenciler oyunu açıp \"Canlı yarışa katıl\"a basar.") : f === "siralama" ? t("Qualifying: ", "Sıralama turu: ") + rdy + "/" + n + t(" ready", " hazır") : f === "yaris" ? t("Race: ", "Yarış: ") + fin + "/" + TG.grid.length + t(" finished", " bitirdi") : t("Race over. The order is on the right.", "Yarış bitti. Sıralama sağda.");
+  var la = f === "" ? t("Start qualifying", "Sıralamayı başlat") : f === "siralama" ? t("Give the start", "Startı ver") : f === "yaris" ? t("End the race", "Yarışı bitir") : t("New race", "Yeni yarış");
+  var k = st + "|" + la + "|" + P.lang + "|" + (NET && NET.up); if (TG.pk === k && $("tA")) return; TG.pk = k;
+  $("panel").innerHTML = '<div class="tch"><div class="tcode"><small>' + t("Room code", "Oda kodu") + '</small><b id="tKod">' + TG.code + '</b></div><div class="tmid"><div id="tDurum">' + esc(st) + '</div><div class="trow"><button class="key go big" id="tA" type="button"' + ((f === "" && !n) || !NET || !NET.up ? " disabled" : "") + '>' + la + '</button><button class="key" id="tX" type="button">' + t("Close room", "Odayı kapat") + '</button></div></div></div>';
+  $("tA").onclick = teachGo; $("tX").onclick = function(){ if (TG.faz === "" || window.confirm(t("Close the room for everyone?", "Oda herkes için kapatılsın mı?"))) teachClose(); };
+}
+function teachBeat(){
+  TG.bt++; var ids = teachIds(), now = performance.now();
+  if (NET && NET.up && TG.bt % 15 === 0) { if (TG.faz === "siralama") netSend("basla", {tur:TG.tur, faz:"siralama"}); else if (TG.faz === "yaris") netSend("basla", {tur:TG.tur, faz:"yaris", grid:TG.grid}); else if (TG.faz === "bitti") netSend("bitti", {tur:TG.tur, sonuc:TG.sonuc}); else netSend("basla", {tur:TG.tur, faz:"bekle"}); }
+  if (TG.faz === "siralama") { var act = ids.filter(function(o){ return now - o.tR < 15000; }); if (act.length && act.every(function(o){ return o.q != null; })) { if (!TG.auto) TG.auto = now; else if (now - TG.auto > 1500) teachGo(); } else TG.auto = 0; }
+  if (TG.faz === "yaris") { var inr = ids.filter(function(o){ return TG.grid.indexOf(o.i) >= 0; }), nf = inr.filter(function(o){ return o.f & 4; }).length;
+    if (nf !== TG.nfin) { TG.nfin = nf; TG.sonuc = teachSonuc(); netSend("bitti", {tur:TG.tur, sonuc:TG.sonuc}); }
+    if (inr.length && inr.every(function(o){ return (o.f & 4) || now - o.tR > 5000; }) && nf > 0) teachGo(); }
+  if (TG.bt % 2 === 0) { teachPanel(); teachList(); }
+}
+function teachList(){
+  var now = performance.now(), f = TG.faz, rows = f === "bitti" ? TG.sonuc.map(function(r){ return NETP[r.i]; }).filter(Boolean) : teachIds().sort(function(a, b){ if (f === "yaris") { var fa = (a.f & 4) && a.t ? a.t : 1e9, fb = (b.f & 4) && b.t ? b.t : 1e9; return fa - fb || b.p - a.p; } return (a.q == null ? 1e9 : a.q) - (b.q == null ? 1e9 : b.q) || (a.a < b.a ? -1 : 1); });
+  var h = '<h3>' + (f === "" ? t("In the room", "Odadakiler") : f === "siralama" ? t("Qualifying", "Sıralama turu") : f === "yaris" ? t("Race order", "Yarış sırası") : t("Result", "Sonuç")) + ' (' + rows.length + ')</h3><ol>';
+  rows.forEach(function(o, n){ var stale = now - o.tR > 5000, bd = "";
+    if (f === "siralama") bd = o.q != null ? '<em class="fin">' + fmtS(o.q) + ' ' + t("s", "sn") + '</em>' : '<em class="q">' + t("answering", "soruda") + '</em>';
+    else if (f === "yaris" || f === "bitti") { if (TG.grid.indexOf(o.i) < 0) bd = '<em>' + t("waiting", "bekliyor") + '</em>'; else bd = (o.f & 4) && o.t ? '<em class="fin">' + fmtT(o.t / 10) + '</em>' : (o.f & 2) ? '<em class="pit">PİT</em>' : (o.f & 1) ? '<em class="q">' + t("QUESTION", "SORU") + '</em>' : '<em>' + t("lap ", "tur ") + clamp(Math.floor(o.p / 10 / L) + 1, 1, LAPS) + '</em>'; }
+    if (stale && !((o.f & 4) && o.t)) bd = '<em>' + t("no signal", "bağlantı yok") + '</em>';
+    h += '<li class="' + (stale ? "st" : "") + '" data-i="' + esc(o.i) + '"><span>' + (f === "" ? "" : (n + 1) + ".") + '</span><i style="background:' + peerCol(o.i) + '"></i><span>' + esc(o.a) + (o.s ? " · " + esc(o.s) : "") + '</span>' + bd + '</li>'; });
+  h += '</ol>'; if (TG.lk !== h) { TG.lk = h; $("tList").innerHTML = h; }
+}
+function renderTeacher(){
+  if (!paths) return; var bb = paths.bb, pad = 34, proj = document.documentElement.classList.contains("proj"), lw = VW > 700 ? (proj ? 372 : 282) : 0, aw = VW - lw - 12, bw = bb[2] - bb[0] + pad * 2, bh = bb[3] - bb[1] + pad * 2, sc = Math.min(aw / bw, (VH - 8) / bh), ox = 6 + (aw - bw * sc) / 2, oy = 4 + (VH - 8 - bh * sc) / 2, i, now = performance.now();
+  ctx.setTransform(RS, 0, 0, RS, 0, 0); ctx.fillStyle = "#0c2a55"; ctx.fillRect(0, 0, VW, VH);
+  ctx.save(); ctx.translate(ox, oy); ctx.scale(sc, sc); ctx.translate(pad - bb[0], pad - bb[1]);
+  ctx.fillStyle = "#1a1636"; ctx.fill(paths.land); ctx.fill(paths.mid); ctx.fillStyle = "#e9e4ff"; ctx.fill(paths.boats);
+  ctx.fillStyle = "#2a2450"; ctx.fill(paths.walk, "evenodd"); ctx.fillStyle = "#3b3560"; ctx.fill(paths.asph, "evenodd"); ctx.fillStyle = "#2c2748"; ctx.fill(paths.pit);
+  ctx.lineWidth = 0.7; ctx.strokeStyle = "rgba(246,243,255,.8)"; ctx.stroke(paths.eL); ctx.stroke(paths.eR); ctx.lineWidth = 1.6; ctx.strokeStyle = "#ff6f61"; ctx.setLineDash([2.5, 2.5]); ctx.stroke(paths.kerb); ctx.setLineDash([]); ctx.fillStyle = "#f6f3ff"; ctx.fill(paths.start);
+  var k = clamp(4.4 / sc * (proj ? 1.25 : 1) * (VW > 700 ? 1 : 0.7), 1.6, 6), ids = teachIds(), lab = [];
+  for (i = 0; i < ids.length; i++) { var o = ids[i]; if (TG.faz !== "yaris" && TG.faz !== "bitti") continue; if (TG.grid.indexOf(o.i) < 0) continue; var pr = peerProg(o); posAt(pr, o.l / 4 * 1.0); var stale = now - o.tR > 5000, col = peerCol(o.i), sp = sprites["p" + col] || (sprites["p" + col] = carSprite(col));
+    ctx.save(); ctx.translate(_p.x, _p.y); ctx.rotate(_p.a); ctx.globalAlpha = stale ? 0.3 : 1; ctx.drawImage(sp, -4 * k, -2 * k, 8 * k, 4 * k); ctx.restore();
+    lab.push({x:ox + (_p.x + pad - bb[0]) * sc, y:oy + (_p.y + pad - bb[1]) * sc, o:o, stale:stale, col:col}); }
+  ctx.restore();
+  ctx.font = "800 " + (proj ? 17 : 13) + "px system-ui,sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+  for (i = 0; i < lab.length; i++) { var b = lab[i], nm = b.o.a.split(" ")[0].slice(0, 12) + ((b.o.f & 4) ? "" : (b.o.f & 2) ? " · PİT" : (b.o.f & 1) ? " · ?" : ""), tw = ctx.measureText(nm).width + 10, hh = proj ? 21 : 17, yy = b.y - k * sc * 2 - 3;
+    ctx.fillStyle = b.stale ? "rgba(60,60,70,.85)" : "rgba(9,7,20,.8)"; ctx.fillRect(b.x - tw / 2, yy - hh, tw, hh); ctx.fillStyle = b.stale ? "#9a9aa6" : b.col; ctx.fillText(nm, b.x, yy - 1); }
+}
+
 initGfx(); labels(); drawHome(); drawNotes();
 
 if (TEST) window.__ralli = {
   get G(){ return G; }, P:P, L:L, DS:DS, KV:KV, WD:WD, ENV:ENV, SECT:SECT, PIT_IN:PIT_IN, BOXS:BOXS, perf:perf, V0:V0, envAt:envAt, idx:idx,
   manual:function(v){ manual = !!v; }, step:function(sec){ var n = Math.round(sec / DT); for (var i = 0; i < n; i++) tick(DT); if (G && G.phase !== "done") { render(); hud(true); } },
   force:function(it){ forceItem = it; }, botJam:function(){ var r = rankOf(G.me), b = G.rank[r]; if (!b) return null; fireJam(b); return carName(b); },
-  clk:function(){ return clk; }, ql:function(){ return QL; }, rs:function(){ return RS; }, wrap:wrap, seed:function(s){ SEED = s; }
+  clk:function(){ return clk; }, get LIVE(){ return LIVE; }, get TG(){ return TG; }, get NET(){ return NET; }, get NETP(){ return NETP; }, send:function(e, p){ return netSend(e, p); }, ql:function(){ return QL; }, rs:function(){ return RS; }, wrap:wrap, seed:function(s){ SEED = s; }
 };
 })();
 </script>
