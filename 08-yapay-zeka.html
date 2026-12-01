@@ -361,7 +361,7 @@ div.bt-lamba{cursor:default}
 .bt-serit i{flex:0 0 10px;width:10px;height:10px;border-radius:50%;background:#ff6f61;box-shadow:0 0 8px #ff6f61}
 .bt-serit span{min-width:0;overflow-wrap:anywhere}
 html.bt-canli .bt-ic{padding-bottom:76px}
-html.bt-canli body{scroll-padding-bottom:60px}
+html.bt-canli body{padding-bottom:64px}
 @media print{.bt-serit{display:none}}
 /* "Dinleyelim" perdesi: koyu, sakin, hareketsiz */
 .bt-dinle{position:fixed;inset:0;z-index:2147483000;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:24px 18px 84px;background:#0d0a1c;color:#f6f3ff;text-align:center;outline:0;overscroll-behavior:contain;touch-action:none;cursor:default}
@@ -1657,7 +1657,7 @@ function rNotes(){
     '<li>' + t("“What we write goes to the company's computers and may be kept there.” It depends on the service and its settings.", "“Yazdıklarımız şirketin bilgisayarlarına gider ve orada saklanabilir.” Hizmete ve ayarlarına göre değişir.") + '</li>' +
     '<li>' + t("Text of the word model: “Mars is very cold” is a rough statement. In the English text “The moon turns once every month” is approximate (about 27 days).", "Kelime modelinin metni: “Mars çok soğuktur” kaba bir cümledir. İngilizce metindeki “The moon turns once every month” yaklaşıktır (yaklaşık 27 gün).") + '</li>' +
     '<li>' + t("There are no numbers in this lesson except the counts that the page computes itself.", "Bu derste sayfanın kendi hesapladığı sayımlar dışında sayı yoktur.") + '</li></ul></details>';
-  h += '<details><summary>' + t("About this page", "Bu sayfa hakkında") + '</summary><p>' + t("One file. It works offline in any modern browser and connects to no AI service. Both models run inside this page. All drawings were made for this page. Progress and the students' drawings stay in this browser on this device (localStorage). The name, class and answers in the quizzes (the part quizzes and the final quiz) go only to the teacher's panel.", "Tek dosya. İnternetsiz, her güncel tarayıcıda çalışır ve hiçbir yapay zekâ hizmetine bağlanmaz. İki model de bu sayfanın içinde çalışır. Tüm çizimler bu sayfa için yapıldı. İlerleme ve öğrencinin çizimleri bu cihazdaki bu tarayıcıda kalır (localStorage). Testlerdeki (bölüm testleri ve ders sonu testi) ad, sınıf ve cevaplar yalnız öğretmenin paneline gider.") + '</p></details>';
+  h += '<details><summary>' + t("About this page", "Bu sayfa hakkında") + '</summary><p>' + t("One file. It works offline in any modern browser and connects to no AI service. Both models run inside this page. All drawings were made for this page. Progress and the students' drawings stay in this browser on this device (localStorage). The name, class and answers in the quizzes (the part quizzes and the final quiz) go only to the teacher's panel. When the teacher starts a live lesson, whether this page is open in front and which part we are on also go there.", "Tek dosya. İnternetsiz, her güncel tarayıcıda çalışır ve hiçbir yapay zekâ hizmetine bağlanmaz. İki model de bu sayfanın içinde çalışır. Tüm çizimler bu sayfa için yapıldı. İlerleme ve öğrencinin çizimleri bu cihazdaki bu tarayıcıda kalır (localStorage). Testlerdeki (bölüm testleri ve ders sonu testi) ad, sınıf ve cevaplar yalnız öğretmenin paneline gider. Öğretmen canlı ders başlatınca bu sayfanın önde açık olup olmadığı ve hangi bölümde olduğumuz da gider.") + '</p></details>';
   $("notes").innerHTML = h;
 }
 
