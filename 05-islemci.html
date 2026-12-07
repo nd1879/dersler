@@ -257,6 +257,17 @@ details.why summary b{color:var(--cu)}
 .jc .wt{color:var(--mu);font-size:14px;margin:0}
 @media (max-width:520px){.vals{grid-template-columns:1fr}.vals div{display:flex;justify-content:space-between;align-items:center;gap:8px}}
 .bt-kutu:empty{display:none}
+/* 7 Ara hazırlık sadeleştirmesi: tek fikir şeridi, puanı bul, Bölüm 5 ek görev */
+.idea{border-left:6px solid var(--cy);background:#14262b;padding:8px 14px;margin:4px 0 12px;font-size:18px;max-width:46em}
+.idea b{color:var(--cy)}
+.box.hid .mn{color:var(--mu);font-weight:400}
+button.box{cursor:pointer}
+.lgd{font:600 12px var(--mono);color:var(--mu);letter-spacing:0;text-transform:none}
+.rail button.ek{opacity:.75}
+.rail button.ek .pin{border-style:dashed}
+details.why.z5x{margin-top:6px}
+details.why.z5x>summary{font-size:15px}
+details.why.z5x .chain{margin-top:10px}
 </style>
 <style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}html:not(.ogretmen) .yeni-sinif{display:none!important}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script><style id="bt-stil">/* Bölüm sonu testi: Bit Ustası görünümü. Bütün sınıflar bt- ile başlar; dersin kendi stiliyle çakışmaz. */
 .bt-kutu:empty{display:none}
@@ -1323,7 +1334,7 @@ window.BolumTesti = {
 };
 })();
 </script></head>
-<body>
+<body><style>.atolye-ust{display:flex;padding:8px 12px 6px}.atolye-ust a{display:inline-flex;align-items:center;gap:8px;min-height:44px;max-width:100%;box-sizing:border-box;padding:8px 16px;border:2px solid #1b1f2a;border-radius:999px;background:#fff;color:#1b1f2a;box-shadow:0 0 0 3px rgba(255,255,255,.28);text-decoration:none;font:700 16px/1.2 system-ui,-apple-system,sans-serif}.atolye-ust a:hover,.atolye-ust a:focus-visible{background:#ffe27a;outline:none}html[lang=en] .atolye-ust .ad-tr,html:not([lang=en]) .atolye-ust .ad-en{display:none}</style><nav class="atolye-ust"><a id="atolyeUst" class="atolye-git" href="index.html"><span aria-hidden="true">←</span><span class="ad-tr">Atölyeye dön</span><span class="ad-en">Back to the workshop</span></a></nav>
 <div class="top" id="top"></div>
 <nav class="rail" id="rail" aria-label="Bölümler"></nav>
 <main>
@@ -1335,7 +1346,7 @@ window.BolumTesti = {
 <section id="z5"></section>
 <section id="z6"></section>
 <div class="sheet" id="notes"></div>
-</main><style>.atolye-don{display:flex;justify-content:center;padding:28px 16px 44px}.atolye-don a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;max-width:100%;box-sizing:border-box;padding:12px 26px;border:2px solid #1b1f2a;border-radius:999px;background:#fff;color:#1b1f2a;box-shadow:0 0 0 3px rgba(255,255,255,.28),0 4px 14px rgba(0,0,0,.22);text-decoration:none;font:700 19px/1.25 system-ui,-apple-system,sans-serif;text-align:center}.atolye-don a:hover,.atolye-don a:focus-visible{background:#ffe27a;outline:none}html[lang=en] .atolye-don .ad-tr,html:not([lang=en]) .atolye-don .ad-en{display:none}</style><nav class="atolye-don"><a id="atolyeDon" href="index.html"><span aria-hidden="true">←</span><span class="ad-tr">Atölyeye dön</span><span class="ad-en">Back to the workshop</span></a></nav><script>if(/[?&]ogretmen\b/.test(location.search))document.getElementById("atolyeDon").href="ogretmen.html"</script>
+<style>.atolye-don{display:flex;justify-content:center;padding:28px 16px 44px}.atolye-don a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;max-width:100%;box-sizing:border-box;padding:12px 26px;border:2px solid #1b1f2a;border-radius:999px;background:#fff;color:#1b1f2a;box-shadow:0 0 0 3px rgba(255,255,255,.28),0 4px 14px rgba(0,0,0,.22);text-decoration:none;font:700 19px/1.25 system-ui,-apple-system,sans-serif;text-align:center}.atolye-don a:hover,.atolye-don a:focus-visible{background:#ffe27a;outline:none}html[lang=en] .atolye-don .ad-tr,html:not([lang=en]) .atolye-don .ad-en{display:none}</style><nav class="atolye-don"><a id="atolyeDon" class="atolye-git" href="index.html"><span aria-hidden="true">←</span><span class="ad-tr">Atölyeye dön</span><span class="ad-en">Back to the workshop</span></a></nav><script>if(/[?&]ogretmen\b/.test(location.search))document.querySelectorAll("a.atolye-git").forEach(function(a){a.href="ogretmen.html"})</script></main>
 <script>
 (function(){
 "use strict";
@@ -1344,29 +1355,40 @@ var DEF = [0x26, 0x4A, 0x66, 0x86, 0, 0];      /* LOAD 6, ADD 10, STORE 6, SHOW 
 var BROKEN = [0x26, 0x66, 0x4A, 0x86, 0, 0];   /* LOAD 6, STORE 6, ADD 10, SHOW 6 */
 var DATA = [40, 3];
 var GHZ = 3e9;
-var S = {v:2, lang:"tr", prog:DEF.slice(), s1:0, s1w:[], x1:0, x1w:[], ed:null, run3:false, runStop:false, j25:false, bug:false, jSaw:false, jFix:false, jLoop:false, jWrap:false, jData:false,
+var S = {v:3, lang:"tr", prog:DEF.slice(), s1:0, s1w:[], f1:false, r1:[], x1:0, x1w:[], ed:null, run3:false, runStop:false, j25:false, bug:false, jSaw:false, jFix:false, jLoop:false, jWrap:false, jData:false,
   pred:null, rate:0, taps:0, lamp:null, lamp3:false, score:50, c5:0, xc:false, dsel:0, codeW:[], rows:[0,0,0,0,0,0,0,0], col:0, pl:-1, pd:-1, pp:"", sent:false, cabW:[], cabOk:false, scan:0, far:false,
   wm:{}, wsel:null, ww:0, name:"", cls:"", qa:[], t0:0, tEnd:0, qDate:"", sl:null, g1:null, g2:null};
 var sv = {};
 try { sv = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; for (var kk in sv) S[kk] = sv[kk]; } catch (e) { sv = {}; }
 if (S.qSent == null) S.qSent = !!S.qDate;
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-/* Saved progress from the first version (v1, before 30 Nov afternoon) is moved to the new task structure. */
+/* Saved progress of older versions is moved to the new task structure. The key stays the same; v says which version wrote it.
+   v1 (before 30 Nov afternoon) → v2 (30 Nov) → v3 (7 Dec, prep-class simplification). */
+function qMigAdd(nums){ var a = Array.isArray(S.qMig) ? S.qMig : S.qMig === true ? [3, 6] : []; nums.forEach(function(n){ if (a.indexOf(n) < 0) a.push(n); }); S.qMig = a.sort(function(x, y){ return x - y; }); }
 function migrate(o){
-  if (!o || typeof o !== "object" || o.v === 2) return;
+  if (!o || typeof o !== "object" || o.v === 3) return;
   var had = false; for (var x in o) { had = true; break; }
   if (!had) return;
-  /* Section 1 was four decoding questions (d1). Now: three questions about the steps (s1); decoding is the extra task (x1). */
-  if (typeof o.d1 === "number" && o.d1 >= 4) S.s1 = 3;
-  /* Section 5 was six steps (ch). Now: four steps (c5); the character code is the extra task (xc). */
-  if (typeof o.ch === "number"){ var c = o.ch; S.c5 = c >= 6 ? 4 : c >= 5 ? 3 : c >= 4 ? 2 : c >= 3 ? 1 : 0; S.xc = c >= 2; }
-  /* Word pair 4 is new ("machine code" became "loop"). */
-  if (S.wm && typeof S.wm === "object") delete S.wm[3];
-  if (S.wsel === 3) S.wsel = null;
-  /* Quiz questions 3 and 6 are new: their old answers are removed. A finished quiz is opened again for these two. */
-  if (Array.isArray(S.qa) && (S.qa[2] != null || S.qa[5] != null)){ S.qa[2] = null; S.qa[5] = null; S.qMig = true; if (S.qSent){ S.qSent = false; S.tEnd = 0; S.qDate = ""; } }
-  delete S.d1; delete S.d1w; delete S.ch;
-  S.v = 2; save();
+  if (o.v !== 2){
+    /* v1 → v2. Section 1 was four decoding questions (d1). Then: three questions about the steps (s1); decoding is the extra task (x1). */
+    if (typeof o.d1 === "number" && o.d1 >= 4) S.s1 = 3;
+    /* Section 5 was six steps (ch). Then: four steps (c5); the character code is the extra task (xc). */
+    if (typeof o.ch === "number"){ var c = o.ch; S.c5 = c >= 6 ? 4 : c >= 5 ? 3 : c >= 4 ? 2 : c >= 3 ? 1 : 0; S.xc = c >= 2; }
+    /* Word pair 4 is new ("machine code" became "loop"). */
+    if (S.wm && typeof S.wm === "object") delete S.wm[3];
+    if (S.wsel === 3) S.wsel = null;
+    /* Quiz questions 3 and 6 are new: their old answers are removed. A finished quiz is opened again for these two. */
+    if (Array.isArray(S.qa) && (S.qa[2] != null || S.qa[5] != null)){ S.qa[2] = null; S.qa[5] = null; qMigAdd([3, 6]); if (S.qSent){ S.qSent = false; S.tEnd = 0; S.qDate = ""; } }
+    delete S.d1; delete S.d1w; delete S.ch;
+  }
+  /* v2 → v3 (7 Dec). Section 1: the three questions became "find the score in RAM" (f1, r1). Three answered questions = section done. */
+  if (+S.s1 >= 3){ S.f1 = true; S.r1 = [0,1,2,3,4,5,6,7]; }
+  /* Word pair 6 is new ("sub-pixel" became "software"; Section 5 is now an extra task). */
+  if (S.wm && typeof S.wm === "object") delete S.wm[5];
+  if (S.wsel === 5) S.wsel = null;
+  /* Quiz questions 7 and 8 are new (they asked about Section 5). Old answers are removed; a finished quiz is opened again for these two. */
+  if (Array.isArray(S.qa) && (S.qa[6] != null || S.qa[7] != null)){ S.qa[6] = null; S.qa[7] = null; qMigAdd([7, 8]); if (S.qSent){ S.qSent = false; S.tEnd = 0; S.qDate = ""; } }
+  S.v = 3; save();
 }
 function cl(v, lo, hi){ v = +v; return isFinite(v) ? Math.max(lo, Math.min(hi, Math.floor(v))) : lo; }
 function sanitize(){
@@ -1381,6 +1403,12 @@ function sanitize(){
   /* 1 Ara: Bölüm 1'de komutlar tek tek açılıyor (sl). Eski kayıtta soru çözülmüşse ya da program çalıştırılmışsa beşi de açık başlar. */
   if (S.sl == null) S.sl = (S.s1 > 0 || S.s1w.length || S.runStop) ? 5 : 0;
   S.sl = cl(S.sl, 0, 5);
+  /* 7 Ara: Bölüm 1'de "puanı bul" (r1: dokunulan kutular, f1: puan bulundu). */
+  S.r1 = Array.isArray(S.r1) ? S.r1.filter(function(x, i, a){ return x === Math.floor(x) && x >= 0 && x < 8 && a.indexOf(x) === i; }) : [];
+  S.f1 = S.f1 === true || S.r1.indexOf(6) >= 0;
+  if (S.f1 && S.sl < 5) S.sl = 5;
+  if (S.qMig === true) S.qMig = [3, 6];
+  if (!Array.isArray(S.qMig)) S.qMig = false; else { S.qMig = S.qMig.filter(function(n){ return n === Math.floor(n) && n >= 1 && n <= 8; }); if (!S.qMig.length) S.qMig = false; }
 }
 migrate(sv); sanitize(); save();
 function t(en, tr){ return S.lang === "tr" ? tr : en; }
@@ -1447,7 +1475,7 @@ function spent(){ return S.t0 && S.tEnd ? Math.max(1, Math.round((S.tEnd - S.t0)
 function elapsed(){ if (!S.t0) return 0; return Math.max(0, Math.floor(((S.tEnd || Date.now()) - S.t0) / 1000)); }
 function mmss(s){ var m = Math.floor(s / 60), r = s % 60; return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r; }
 function zdone(i){
-  if (i === 1) return S.s1 >= 3;
+  if (i === 1) return S.f1;
   if (i === 2) return S.run3 && S.runStop;
   if (i === 3) return S.j25 && S.jFix && S.jLoop && S.jWrap;
   if (i === 4) return S.pred != null && S.rate > 0 && S.lamp3;
@@ -1460,13 +1488,14 @@ function renderTop(){
     (S.t0 ? '' : '<button class="k go" data-a="start">' + t("Start lesson","Derse başla") + '</button>') + '<button class="k yeni-sinif" data-a="wipe">' + t("New class","Yeni sınıf") + '</button>' +
     '<button class="k" data-a="lang" data-v="tr" aria-pressed="' + (S.lang === "tr") + '">TR</button><button class="k" data-a="lang" data-v="en" aria-pressed="' + (S.lang === "en") + '">EN</button>';
   var names = [t("Steps","Adımlar"), t("Tick","Vuruş"), t("Change","Değiştir"), t("Speed","Hız"), t("Screen","Ekran"), t("Quiz","Test")];
-  var h = ""; for (var i = 1; i <= 6; i++) h += '<button data-a="go" data-v="' + i + '" aria-label="' + t("Section","Bölüm") + ' ' + i + ': ' + names[i - 1] + '"><span class="pin' + (zdone(i) ? " on" : "") + '"></span>' + i + '<span class="rl">' + names[i - 1] + '</span></button>';
+  /* 7 Ara: Bölüm 5 ek görevdir (katlı); rail'de soluk ve kesik çizgili durur. */
+  var h = ""; for (var i = 1; i <= 6; i++) h += '<button data-a="go" data-v="' + i + '"' + (i === 5 ? ' class="ek"' : '') + ' aria-label="' + t("Section","Bölüm") + ' ' + i + ': ' + names[i - 1] + (i === 5 ? ' (' + t("extra task","ek görev") + ')' : '') + '"><span class="pin' + (zdone(i) ? " on" : "") + '"></span>' + i + '<span class="rl">' + names[i - 1] + (i === 5 ? ' · ' + t("extra","ek") : '') + '</span></button>';
   $("rail").innerHTML = h;
   document.documentElement.lang = S.lang;
   document.title = t("How the CPU runs software · Lesson 05","İşlemci yazılımı nasıl çalıştırır? · Ders 05");
   var pg = $("prog"); if (pg) pg.textContent = progText();
 }
-function progText(){ var n = 0; for (var i = 1; i <= 6; i++) if (zdone(i)) n++; return t(n + " of 6 sections finished", "6 bölümden " + n + " tanesi bitti"); }
+function progText(){ var n = 0; [1, 2, 3, 4, 6].forEach(function(i){ if (zdone(i)) n++; }); return t("Sections finished: " + n + " / 5 (Section 5 is an extra task)", "Biten bölüm: " + n + " / 5 (Bölüm 5 ek görev)"); }
 setInterval(function(){ var e = $("tm"); if (e) e.textContent = mmss(elapsed()) + " / 40:00"; }, 1000);
 
 function head(n, min, title, done){
@@ -1478,13 +1507,14 @@ function opt(act, i, text, cls, dis){ return '<button class="opt ' + (cls || "")
 function renderIntro(){
   $("intro").innerHTML = '<span class="slow">' + t("Lesson 05 · slow motion","Ders 05 · ağır çekim") + '</span>' +
    '<h1>' + t("What does the CPU do when we collect a coin?","Bir altın topladığımızda işlemci ne yapar?") + '</h1>' +
-   '<p class="lead">' + t("We are inside a chip. Time is very slow here. The clock does not tick by itself. We tick it with our fingers.","Bir çipin (yonga) içindeyiz. Burada zaman çok yavaş. Saat kendi kendine vurmuyor. Saati parmağımızla biz vuruyoruz.") + '</p>' +
+   '<p class="lead">' + t("We are inside a chip. Time is very slow here: we tick the clock with our finger.","Bir çipin (yonga) içindeyiz. Burada zaman çok yavaş: saati parmağımızla biz vuruyoruz.") + '</p>' +
+   '<p class="idea" id="idea"><b>' + t("Today's one idea:","Bugünün tek fikri:") + '</b> ' + t("The CPU does instructions one by one, very fast. The instructions are bits too.","İşlemci komutları tek tek ve çok hızlı yapar. Komutlar da bittir.") + '</p>' +
    '<details class="why" id="goalsd"' + (XO.goalsd ? ' open' : '') + '><summary>' + t("In this lesson we will see together","Bu derste birlikte göreceğiz") + '</summary><ul class="goals">' +
-   '<li>' + t("how the score in a game goes up, step by step,","bir oyunda puanın adım adım nasıl arttığını,") + '</li>' +
-   '<li>' + t("that instructions are bits in RAM, just like the score,","komutların da puan gibi RAM'de bit olarak durduğunu,") + '</li>' +
-   '<li>' + t("how the CPU does every instruction in three steps: read, understand, do,","işlemcinin her komutu üç adımda yaptığını: oku, anla, yap,") + '</li>' +
+   '<li>' + t("how the score in a game goes up, one instruction at a time,","bir oyunda puanın komut komut nasıl arttığını,") + '</li>' +
+   '<li>' + t("that the instructions are bits in RAM, just like the score,","komutların da puan gibi RAM'de bit olarak durduğunu,") + '</li>' +
+   '<li>' + t("how the CPU does them one by one when we tick the clock,","saati biz vurunca işlemcinin onları tek tek yaptığını,") + '</li>' +
    '<li>' + t("how the game changes when we change the instructions,","komutları değiştirince oyunun nasıl değiştiğini,") + '</li>' +
-   '<li>' + t("how the score becomes light on the screen.","puanın ekranda nasıl ışığa dönüştüğünü.") + '</li></ul></details>' +
+   '<li>' + t("how fast a real CPU is.","gerçek işlemcinin ne kadar hızlı olduğunu.") + '</li></ul></details>' +
    '<p class="small" id="prog">' + progText() + '</p>';
 }
 
