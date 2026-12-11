@@ -495,12 +495,16 @@ function sinifDuzelt(s) {
   return s.slice(0, 24);
 }
 function hamOgr() { var o = oku(K_OGR, null); return o && typeof o === "object" ? o : null; }
+/* öğrenci kodu (isteğe bağlı): öğretmenin verdiği 6 karakter. Kimlikle birlikte saklanır; kod yoksa her şey eskisi gibi adla çalışır. */
+function kodSade(s) { s = String(s == null ? "" : s).toUpperCase().replace(/[^A-Z0-9]/g, ""); return /^[BCDFGHJKMNPQRSTVWXYZ2-9]{6}$/.test(s) ? s : ""; }
+function kodu() { var o = hamOgr(); return o ? kodSade(o.kod) : ""; }
+function ogrYaz(ad, sinif, kod) { var o = { ad: ad, sinif: sinif }; if (kod) o.kod = kod; return yaz(K_OGR, o); }
 function ogrenci() {
   var o = hamOgr();
   if (!o) return null;
   var ad = adDuzelt(o.ad), sinif = sinifDuzelt(o.sinif);
   if (!(ad.length >= 3 && sinif.length >= 1)) return null;
-  if (o.sinif !== sinif) yaz(K_OGR, { ad: ad, sinif: sinif });   /* yazım farkı sessizce düzelir */
+  if (o.sinif !== sinif) ogrYaz(ad, sinif, kodSade(o.kod));   /* yazım farkı sessizce düzelir */
   return { ad: ad, sinif: sinif };
 }
 function yer() {
@@ -576,17 +580,20 @@ function kuyrugaEkle(satir) {
   while (q.length > 300) q.shift();
   return yaz(K_KUY, q);
 }
-function postla(a, satir) {
+function postla(a, satir, kodsuz) {
   var h = { apikey: a.anahtar, "Content-Type": "application/json", Prefer: "return=minimal" };
   if (/^eyJ/.test(a.anahtar)) h.Authorization = "Bearer " + a.anahtar;
   var ac = typeof AbortController === "function" ? new AbortController() : null;
   var z = ac ? setTimeout(function () { ac.abort(); }, 8000) : null;
-  var o = { method: "POST", headers: h, body: JSON.stringify(satir), cache: "no-store" };
+  var govde = satir, kodVar = satir && satir.ogrenci_kod != null;
+  if (kodsuz && kodVar) { govde = {}; Object.keys(satir).forEach(function (k) { if (k !== "ogrenci_kod") govde[k] = satir[k]; }); }
+  var o = { method: "POST", headers: h, body: JSON.stringify(govde), cache: "no-store" };
   if (ac) o.signal = ac.signal;
   return fetch(a.url + "/rest/v1/sonuclar", o).then(function (y) {
     clearTimeout(z);
     if (y.status >= 200 && y.status < 300) return "ok";
     if (y.status === 409) return "ok";                      /* bu id zaten kayıtlı: daha önce ulaşmış */
+    if (kodVar && !kodsuz && (y.status === 400 || y.status === 401 || y.status === 403 || y.status === 404)) return postla(a, satir, true);   /* sunucu kod kolonunu tanımıyor olabilir: sonuç adla gitsin */
     if (y.status === 400 || y.status === 422) return "red"; /* satır kurala uymuyor: yeniden denemek işe yaramaz */
     return "sonra";
   }, function () { clearTimeout(z); return "sonra"; });
@@ -635,6 +642,7 @@ function kaydet(o, ders, bolum, r) {
   yaz(K_YER, y);
   var satir = { id: uuid(), ad_soyad: o.ad, sinif: o.sinif, ders: ders, bolum: bolum, deneme: Math.min(999, e.d), puan: Math.max(0, Math.min(100000, Math.round(r.puan))),
     dogru: r.dogru, toplam: r.toplam, sure_ms: Math.max(0, Math.min(36000000, Math.round(r.sure_ms || 0))), cevaplar: cevapTemiz(r.cevaplar), cihaz: String(y.cihaz).slice(0, 40) };
+  var kd = kodu(); if (kd) satir.ogrenci_kod = kd;           /* kod varsa sonuç öğrenciye kodla bağlanır; ad yanlış yazılsa da */
   if (ayar()) { kuyrugaEkle(satir); gonder(); }
   SONUC_DINLE.forEach(function (fn) { try { fn({ ders: ders, bolum: bolum, puan: satir.puan, dogru: r.dogru, toplam: r.toplam }); } catch (e2) {} });   /* LMS köprüsü kancası */
   return satir;
@@ -649,12 +657,12 @@ function askiyaAl(ders, r, ad) {
   while (a.length > 20) a.shift();
   y.askida = a; yaz(K_YER, y);
 }
-function askidaGonder() {
+function askidaGonder(kodlu) {
   var o = ogrenci(), y = yer(), a = Array.isArray(y.askida) ? y.askida : [], kalan = [], gidecek = [], son = null;
   if (!o || !a.length) return null;
   a.forEach(function (x) {
     if (!x || !x.r || simdi() - (x.z || 0) > 7 * 864e5) return;                      /* bir haftadan eski: bırakılır */
-    if (x.ad && adSade(x.ad) !== adSade(o.ad)) kalan.push(x); else gidecek.push(x);
+    if (x.ad && adSade(x.ad) !== adSade(o.ad) && !(kodlu && simdi() - (x.z || 0) < 600000)) kalan.push(x); else gidecek.push(x);
   });
   y.askida = kalan; yaz(K_YER, y);
   gidecek.forEach(function (x) { son = kaydet(o, x.ders, 0, x.r); });
@@ -862,9 +870,10 @@ function kimlikHTML() {
     : '<div class="bt-lab" id="bt-sinif-l">' + t("Class", "Sınıf") + '<div class="bt-sinifsec" role="group" aria-labelledby="bt-sinif-l">' + l.map(function (x) { return '<button type="button" class="bt-key' + (x.length > 8 ? " bt-uzun" : "") + '" data-bt="sinif-sec" data-v="' + esc(x) + '" aria-pressed="' + (sinifDuzelt(s) === x) + '">' + esc(x) + '</button>'; }).join("") + '</div></div>';
   return '<div class="bt-pan"><div class="bt-h">' + (T.duzelt ? t("Let's pick our class", "Sınıfımızı seçelim") : T.canli ? t("The live lesson has started", "Canlı ders başladı") : T.askida ? t("One more step", "Bir adım kaldı") : t("Who is playing?", "Kim oynuyor?")) + '</div><p class="bt-p">' + (T.duzelt ? t("The class list is new. Let's pick our class from the list.", "Sınıf listesi yenilendi. Listeden sınıfımızı seçelim.") : T.canli ? t("Live lesson has started: let's write our name and class. During the live lesson our teacher sees if this page is open in front.", "Canlı ders başladı: adımızı ve sınıfımızı yazalım. Canlı derste öğretmenimiz bu sayfanın önde açık olup olmadığını görür.") : T.askida ? t("Let's write our class to send the result to our teacher.", siniflar().length ? "Öğretmenine göndermek için sınıfını seçelim." : "Öğretmenine göndermek için sınıfını yazalım.") : t("We write our name and class once. Our teacher sees the result with this name.", "Adımızı ve sınıfımızı bir kez yazıyoruz. Öğretmenimiz sonucu bu adla görür.")) + '</p>' +
     '<div class="bt-form"><label class="bt-lab">' + t("Name and surname", "Ad Soyad") + '<input class="bt-in" data-bt-in="ad" type="text" maxlength="60" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="' + t("Ali Yılmaz", "Ali Yılmaz") + '" value="' + esc(a) + '"></label>' +
-    sinifAlan + '</div>' +
+    sinifAlan + (ayar() && window.BT_LMS !== true ? '<label class="bt-lab">' + t("Student code (if we have one)", "Öğrenci kodu (varsa)") + '<input class="bt-in bt-kisa" data-bt-in="kod" type="text" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" lang="en" style="font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em" value="' + esc(T.kKod != null ? T.kKod : kodu()) + '">' +
+      '<span style="display:block;font:600 14px/1.35 var(--bt-sans);text-transform:none;letter-spacing:0;opacity:.85">' + t("With a code, our name and class come from our teacher's list.", "Kod yazarsak adımız ve sınıfımız öğretmenimizin listesinden gelir.") + '</span></label>' : "") + '</div>' +
     '<div class="bt-uyari" role="alert">' + esc(T.uyari || "") + '</div>' +
-    '<div class="bt-satir"><button type="button" class="bt-key bt-go bt-big" data-bt="kimlik-tamam">' + t("Continue", "Devam") + '</button>' + (T.askida || T.canli || T.duzelt ? '<button type="button" class="bt-key" data-bt="kapat">' + t("Later", "Sonra") + '</button>' : ogrenci() ? '<button type="button" class="bt-key" data-bt="kimlik-vazgec">' + t("Cancel", "Vazgeç") + '</button>' : "") + '</div></div>';
+    '<div class="bt-satir"><button type="button" class="bt-key bt-go bt-big" data-bt="kimlik-tamam"' + (T.kodBekle ? " disabled" : "") + '>' + t("Continue", "Devam") + '</button>' + (T.askida || T.canli || T.duzelt ? '<button type="button" class="bt-key" data-bt="kapat">' + t("Later", "Sonra") + '</button>' : ogrenci() ? '<button type="button" class="bt-key" data-bt="kimlik-vazgec">' + t("Cancel", "Vazgeç") + '</button>' : "") + '</div></div>';
 }
 function durumHTML() {
   var s = T.sonuc;
@@ -884,6 +893,7 @@ function sonucHTML() {
     '<div class="bt-cizgi" style="justify-content:center">' + noktaHTML() + '</div>' +
     '<div data-bt-durumkutu>' + durumHTML() + '</div>' +
     '<div class="bt-tarih">' + esc(baslik()) + ' · ' + t("try ", "deneme ") + s.deneme + ' · ' + iki(d.getDate()) + '.' + iki(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + iki(d.getHours()) + ':' + iki(d.getMinutes()) + '</div>' +
+    (ayar() && window.BT_LMS !== true ? '<div class="bt-cizgi" style="justify-content:center"><a class="bt-link" style="display:inline-flex;align-items:center" href="ilerlemem.html" data-bt-ilerlemem>' + t("My progress", "İlerlemem") + '</a></div>' : "") +
     '<div class="bt-satir bt-orta"><button type="button" class="bt-key bt-big" data-bt="yeniden">' + t("Try again", "Yeniden dene") + '</button><button type="button" class="bt-key bt-go bt-big" data-bt="kapat">' + t("Back to the lesson", "Derse dön") + '</button></div></div>';
 }
 function ciz(odak) {
@@ -1002,14 +1012,39 @@ function ileri() {
   ciz(true);
 }
 function kimlikTamam() {
-  var a = ortu.querySelector('[data-bt-in="ad"]'), s = ortu.querySelector('[data-bt-in="sinif"]');
-  var ad = adDuzelt(a.value), sinif = sinifDuzelt(s ? s.value : T.kSinif);
-  T.kAd = a.value; if (s) T.kSinif = s.value;
+  var a = ortu.querySelector('[data-bt-in="ad"]'), s = ortu.querySelector('[data-bt-in="sinif"]'), kEl = ortu.querySelector('[data-bt-in="kod"]');
+  var ad = adDuzelt(a.value), sinif = sinifDuzelt(s ? s.value : T.kSinif), hamKod = kEl ? String(kEl.value).trim() : "", kod = kodSade(hamKod), eski = hamOgr();
+  if (T.kodBekle) return;
+  T.kAd = a.value; if (s) T.kSinif = s.value; if (kEl) T.kKod = kEl.value;
+  function kodUyari(m) { T.uyari = m; ciz(); var kf = ortu.querySelector('[data-bt-in="kod"]'); if (kf) kf.focus(); }
+  if (hamKod) {                                               /* kod yazıldı: ad ve sınıf öğretmenin listesinden gelir */
+    if (!kod) return kodUyari(t("The code has 6 letters and digits. Let's check it.", "Kod 6 harf ve rakamdan oluşur. Bir daha bakalım."));
+    if (eski && kodSade(eski.kod) === kod && ogrenci()) return kimlikBitir(true);   /* aynı kod zaten bu cihazda */
+    T.kodBekle = true; T.uyari = t("Checking the code…", "Kod kontrol ediliyor…"); ciz();
+    rpc("ogrenci_kimlik", { p_kod: kod }).then(function (r) {
+      if (!T || T.faz !== "kimlik" || !ortu) return;
+      T.kodBekle = false;
+      if (r && typeof r === "object" && typeof r.ad === "string" && adDuzelt(r.ad).length >= 3) {
+        var sn = sinifDuzelt(r.sinif) || sinif;
+        if (!sn) { T.uyari = siniflar().length ? t("Let's pick our class too.", "Sınıfımızı da seçelim.") : t("Let's write our class too, for example 9-A.", "Sınıfımızı da yazalım, örnek: 9-A."); return ciz(); }
+        ogrYaz(adDuzelt(r.ad), sn, kod);
+        return kimlikBitir(true);
+      }
+      if (r === null) return kodUyari(t("We could not find this code. Let's check it, or leave the box empty.", "Bu kodu bulamadık. Kodu kontrol edelim ya da kutuyu boş bırakalım."));
+      if (r && r.hata === "bekle") return kodUyari(t("Too many wrong codes were tried. Let's try again in 10 minutes, or leave the box empty.", "Çok fazla yanlış kod denendi. 10 dakika sonra yeniden deneyelim ya da kutuyu boş bırakalım."));
+      kodUyari(t("The code could not be checked right now. We can leave the box empty and go on with our name.", "Kod şu an kontrol edilemedi. Kutuyu boş bırakıp adımızla devam edebiliriz."));
+    });
+    return;
+  }
   if (ad.length < 3 || ad.split(" ").length < 2) { T.uyari = t("Let's write our name and surname.", "Adımızı ve soyadımızı yazalım."); ciz(); ortu.querySelector('[data-bt-in="ad"]').focus(); return; }
   if (!sinif) { T.uyari = siniflar().length ? t("Let's pick our class too.", "Sınıfımızı da seçelim.") : t("Let's write our class too, for example 9-A.", "Sınıfımızı da yazalım, örnek: 9-A."); ciz(); var sf = ortu.querySelector('[data-bt-in="sinif"],[data-bt="sinif-sec"]'); if (sf) sf.focus(); return; }
-  yaz(K_OGR, { ad: ad, sinif: sinif });
-  var giden = askidaGonder();
-  T.uyari = ""; T.kAd = null; T.kSinif = null;
+  /* kod kutusu yoksa (gönderim kapalı) ve ad ile sınıf değişmediyse kayıtlı kod korunur; kutu boşaltıldıysa kod bırakılır */
+  ogrYaz(ad, sinif, !kEl && eski && adSade(eski.ad) === adSade(ad) && sinifDuzelt(eski.sinif) === sinif ? kodSade(eski.kod) : "");
+  kimlikBitir(false);
+}
+function kimlikBitir(kodlu) {
+  var giden = askidaGonder(kodlu);
+  T.uyari = ""; T.kAd = null; T.kSinif = null; T.kKod = null;
   canliKimlik();
   if (T.canli || T.duzelt) return kapat();
   if (T.askida) {
@@ -1026,10 +1061,10 @@ function tik(e) {
   if (!el || el.disabled) return;
   var a = el.getAttribute("data-bt"), i = parseInt(el.getAttribute("data-i"), 10), q = T.sorular ? T.sorular[T.i] : null, y;
   if (a === "kapat") return kapat();
-  if (a === "degistir") { T.faz = "kimlik"; T.uyari = ""; return ciz(true); }
-  if (a === "sinif-sec") { var ki = ortu.querySelector('[data-bt-in="ad"]'); if (ki) T.kAd = ki.value; T.kSinif = el.getAttribute("data-v"); T.uyari = ""; ciz(); var sb = ortu.querySelector('[data-bt="sinif-sec"][aria-pressed="true"]'); if (sb) sb.focus(); return; }
+  if (a === "degistir") { T.faz = "kimlik"; T.uyari = ""; T.kKod = null; return ciz(true); }
+  if (a === "sinif-sec") { var ki = ortu.querySelector('[data-bt-in="ad"]'), kk = ortu.querySelector('[data-bt-in="kod"]'); if (ki) T.kAd = ki.value; if (kk) T.kKod = kk.value; T.kSinif = el.getAttribute("data-v"); T.uyari = ""; ciz(); var sb = ortu.querySelector('[data-bt="sinif-sec"][aria-pressed="true"]'); if (sb) sb.focus(); return; }
   if (a === "kimlik-tamam") return kimlikTamam();
-  if (a === "kimlik-vazgec") { T.faz = "hazir"; T.kAd = null; T.kSinif = null; return ciz(true); }
+  if (a === "kimlik-vazgec") { T.faz = "hazir"; T.kAd = null; T.kSinif = null; T.kKod = null; T.kodBekle = false; return ciz(true); }
   if (a === "sure" || a === "ses") { y = yer(); y[a] = !y[a]; yaz(K_YER, y); if (a === "ses" && y.ses) bip(660, 0.08); ciz(); var b = ortu.querySelector('[data-bt="' + a + '"]'); if (b) b.focus(); return; }
   if (a === "basla" || a === "yeniden") { if (!ogrenci()) { T.faz = "kimlik"; return ciz(true); } dinleyen = null; return yeniTest(); }
   if (a === "cik") { if (T.faz === "geri") return kapat(); T.cikSor = true; duraklat(); ciz(); var ce = ortu.querySelector('[data-bt="cik-hayir"]'); if (ce) ce.focus(); return; }
@@ -1070,7 +1105,7 @@ function tus(e) {
   if (e.key === "Escape") { e.preventDefault(); var b = ortu.querySelector(T.cikSor ? '[data-bt="cik-hayir"]' : '[data-bt="cik"],[data-bt="kimlik-vazgec"],[data-bt="kapat"]'); if (b) b.click(); return; }
   if (e.key === "Enter" && e.target && e.target.getAttribute) {
     var n = e.target.getAttribute("data-bt-in");
-    if (n === "ad" || n === "sinif") { e.preventDefault(); kimlikTamam(); }
+    if (n === "ad" || n === "sinif" || n === "kod") { e.preventDefault(); kimlikTamam(); }
     else if (n === "sayi") { e.preventDefault(); T.girdi = e.target.value; var k = ortu.querySelector('[data-bt="sayi-tamam"]'); if (k) k.click(); }
   }
   if (e.key === "Tab") {  /* odak panonun içinde kalsın */
@@ -1290,11 +1325,12 @@ window.BolumTesti = {
   /* her kaydedilen sonuçta çağrılır: fn({ders, bolum, puan, dogru, toplam}); bolum 0 = ders sonu testi */
   sonucDinle: function (fn) { if (typeof fn === "function") SONUC_DINLE.push(fn); },
   ogrenci: function () { return ogrenci(); },
+  kodlu: function () { return !!(ogrenci() && kodu()); },   /* bu cihazda öğrenci kodu kayıtlı mı (kodun kendisi dışarı verilmez) */
   bekleyen: function () { return kuyruk().length; },
   askida: function () { var a = yer().askida; return Array.isArray(a) ? a.length : 0; },
   gonder: gonder,
   canli: function () { return { acik: C.acik.slice(), bildiriyor: C.ben, dinle: C.dinle }; },
-  surum: 1
+  surum: 2
 };
 })();
 </script></head>
