@@ -1236,6 +1236,13 @@ function rpc(ad, govde, kapanis) {
   } catch (e) { return Promise.resolve(undefined); }
 }
 function ondeMi() { return doc.visibilityState === "visible" && (typeof doc.hasFocus !== "function" || doc.hasFocus()); }
+/* 22 Ara kurucu: "öğrenciler atölye ana sayfası ve oyunlardayken derste değilmiş gözüküyorlar" → ana sayfa ve oyunlar da bildirir.
+   Yayın betiği bu sayfalara window.BT_CANLI_YER = { ders: "00" (atölye ana sayfası) ya da "99" (oyun), bolum: oyun numarası } koyar; ders sayfasında yoktur. */
+function yerSayfa() {
+  var y = window.BT_CANLI_YER;
+  if (!y || typeof y !== "object" || !/^[0-9]{2}$/.test(String(y.ders))) return null;
+  var b = Math.floor(Number(y.bolum)); return { ders: String(y.ders), bolum: b >= 0 && b <= 20 ? b : 0 };
+}
 /* hangi bölümdeyiz: henüz yukarıda kalmamış ilk görünür yer tutucunun numarası; hepsi yukarıdaysa bir sonraki; bilinmiyorsa 0 */
 function bolumSimdi() {
   if (T && T.b) return Math.min(20, T.b.no);
@@ -1283,8 +1290,8 @@ function dinleAyarla(ac) {
 }
 function canliBildir(zorla, kapanis) {
   if (!C.ben) return;
-  var o = ogrenci(), ders = dersNo(); if (!o || !ders) return canliDur();
-  var onde = kapanis ? false : ondeMi(), bolum = bolumSimdi();
+  var o = ogrenci(), ys = yerSayfa(), ders = ys ? ys.ders : dersNo(); if (!o || !ders) return canliDur();
+  var onde = kapanis ? false : ondeMi(), bolum = ys ? ys.bolum : bolumSimdi();
   if (!zorla && C.son && C.son.onde === onde && C.son.bolum === bolum) return;
   C.son = { onde: onde, bolum: bolum };
   rpc("durum_bildir", { p_cihaz: String(yer().cihaz).slice(0, 40), p_ad: o.ad, p_sinif: o.sinif, p_ders: ders, p_bolum: bolum, p_onde: onde }, kapanis).then(function (r) {
@@ -1316,7 +1323,7 @@ function canliBak() {
       return;
     }
     canliDur();
-    if (!o && C.acik.length && !T && C.sorulan < 3) { C.sorulan++; canliSor(); }
+    if (!o && C.acik.length && !T && C.sorulan < 3 && !yerSayfa()) { C.sorulan++; canliSor(); }   /* ana sayfa ve oyunda ad sorulmaz; ders sayfası sorar */
   });
 }
 /* ---------- kapalı ders: öğretmen henüz açmadıysa yumuşak bir örtü. İnternet yoksa ya da cevap gelmezse örtü yok; ?ogretmen ile hiç yok. ---------- */
