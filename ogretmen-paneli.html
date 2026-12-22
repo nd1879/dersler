@@ -631,7 +631,6 @@ function canliYer(o) {
   if (o.ders === "99") return "Oyun · " + (OYUNAD[o.bolum] || o.bolum);
   return "Ders " + dno(o.ders) + " · " + (o.bolum ? "Bölüm " + o.bolum : "bölüm –");
 }
-function sureYaz(sn) { sn = Math.max(0, Math.round(sn)); return sn < 120 ? sn + " sn" : Math.floor(sn / 60) + " dk " + (sn % 60) + " sn"; }
 function canliHTML() {
   var v = CAN.veri, acik = !!(v && v.acik), sin = {}, h;
   if (LISTE.length) LISTE.forEach(function (x) { sin[x] = 1; }); else SATIR.forEach(function (x) { sin[x.sinif] = 1; });
@@ -657,17 +656,18 @@ function canliListeCiz() {
   if (dur) dur.textContent = S.csinif + " · canlı ders açık · kalan " + Math.max(0, Math.ceil(kalan / 60)) + " dk";
   /* 22 Ara kurucu "süre durmuyor, sürekli artıyor": durum önceki günden kalabiliyor; süre en çok bu canlı dersin geçen süresi (ders 60 dk) */
   var gecen = Math.max(0, Math.min(3600, 3600 - kalan));
+  /* 22 Ara 18:43 kurucu "öğrencilerin ders süresi kapatılsın": listede süre yazmaz; durum ve "kaç kez" kalır, sıra ada göre */
   var l = v.ogrenciler.map(function (o) {
-    var sure = Math.min(o.sure_sn + e, gecen), sessiz = Math.min(o.sessiz_sn + e, gecen), tur = !o.onde ? "k" : sessiz > 45 ? "g" : "y";
+    var sessiz = Math.min(o.sessiz_sn + e, gecen), tur = !o.onde ? "k" : sessiz > 45 ? "g" : "y";
     n[tur]++;
-    return { o: o, tur: tur, sure: tur === "g" ? sessiz : sure, dinlerken: v.dinle && tur === "k" ? Math.min(sure, v.dinle_sn + e) : null };
-  }).sort(function (a, b) { var s = { k: 0, g: 1, y: 2 }; return s[a.tur] - s[b.tur] || (a.tur === "y" ? trSirala(a.o.ad_soyad, b.o.ad_soyad) : b.sure - a.sure); });
+    return { o: o, tur: tur, dinlerken: !!(v.dinle && tur === "k") };
+  }).sort(function (a, b) { var s = { k: 0, g: 1, y: 2 }; return s[a.tur] - s[b.tur] || trSirala(a.o.ad_soyad, b.o.ad_soyad); });
   var ozet = v.dinle ? n.y + " dinliyor · " + n.k + " başka yerde" + (n.g ? " · " + n.g + " bağlantı yok" : "") : n.y + " önde · " + n.k + " başka yerde · " + n.g + " bağlantı yok";
   var h = '<div class="kart"><p class="cozet" id="canliOzet">' + ozet + '</p>';
   if (!l.length) h += '<p class="bilgi" style="margin:0">Henüz bildiren öğrenci yok. Öğrenciler ders sayfasını açıp ad ve sınıflarını yazınca burada görünür.</p>';
   else h += '<div id="canliSatirlar" style="border:1px solid var(--line);border-radius:10px;overflow:hidden">' + l.map(function (x) {
-    var o = x.o, rozet = x.tur === "k" ? '<span class="rz k">Başka sekmede/uygulamada · ' + sureYaz(x.sure) + '</span>' : x.tur === "g" ? '<span class="rz g">Bağlantı yok · ' + sureYaz(x.sure) + '</span>' : '<span class="rz y">' + (v.dinle ? "Dinliyor" : atolyeMi(o) ? "Atölye sayfası önde" : "Ders sayfası önde") + '</span>';
-    if (x.dinlerken != null) rozet += ' <span class="rz d" data-dinlerken>Dinlerken çıktı · ' + sureYaz(x.dinlerken) + (o.dinle_cikis > 1 ? ' · ' + o.dinle_cikis + ' kez' : "") + '</span>';
+    var o = x.o, rozet = x.tur === "k" ? '<span class="rz k">Başka sekmede/uygulamada</span>' : x.tur === "g" ? '<span class="rz g">Bağlantı yok</span>' : '<span class="rz y">' + (v.dinle ? "Dinliyor" : atolyeMi(o) ? "Atölye sayfası önde" : "Ders sayfası önde") + '</span>';
+    if (x.dinlerken) rozet += ' <span class="rz d" data-dinlerken>Dinlerken çıktı' + (o.dinle_cikis > 1 ? ' · ' + o.dinle_cikis + ' kez' : "") + '</span>';
     else if (o.dinle_cikis > 0) rozet += ' <span class="rz d" data-dinlerken>Dinlerken çıktı · ' + o.dinle_cikis + ' kez</span>';
     return '<div class="crow ' + x.tur + '" data-cihaz="' + esc(o.cihaz) + '" data-tur="' + x.tur + '"><span class="cad">' + esc(o.ad_soyad) + '</span><span class="cyer">' + esc(canliYer(o)) + '</span><span>' + rozet + '</span></div>';
   }).join("") + '</div><p class="bilgi" style="margin:10px 0 0">Listede olmayan öğrenci atölye sayfalarını (ders, ana sayfa, oyun) bu canlı derste hiç açmamış ya da adını yazmamıştır.</p>';
