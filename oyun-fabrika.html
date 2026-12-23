@@ -284,7 +284,7 @@ html.proj .neden{font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){.tus:active,.zr:active,.urun:active{transform:none}.kasa-btn .kapak{transition:none}.modul.hata .lm{animation:none}.ucan.git{animation:none}.modul.secili{transform:none}.rhb{animation:none}}
 </style>
-<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}html:not(.ogretmen) .yeni-sinif{display:none!important}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script><script>(function(){window.BT_ACIK=["01","02","03","04","05","06","10","11","12","16"];try{var v=JSON.parse(localStorage.getItem("aci-acik-v1")||"null");if(v&&v.z>1797954301200&&Array.isArray(v.acik)&&v.acik.every(function(x){return /^[0-9]{2}$/.test(x)}))window.BT_ACIK=v.acik}catch(e){}})()</script><style id="bt-stil">/* Bölüm sonu testi: Bit Ustası görünümü. Bütün sınıflar bt- ile başlar; dersin kendi stiliyle çakışmaz. */
+<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}html:not(.ogretmen) .yeni-sinif{display:none!important}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script><script>(function(){window.BT_ACIK=["01","02","03","04","05","06","10","11","12","16"];try{var v=JSON.parse(localStorage.getItem("aci-acik-v1")||"null");if(v&&v.z>1798052967217&&Array.isArray(v.acik)&&v.acik.every(function(x){return /^[0-9]{2}$/.test(x)}))window.BT_ACIK=v.acik}catch(e){}})()</script><style id="bt-stil">/* Bölüm sonu testi: Bit Ustası görünümü. Bütün sınıflar bt- ile başlar; dersin kendi stiliyle çakışmaz. */
 .bt-kutu:empty{display:none}
 .bt-kutu{margin:22px 0 6px}
 .bt-kart,.bt-ortu{--bt-ink:#f6f3ff;--bt-mute:#c4bde6;--bt-dim:#958cc6;--bt-line:#3d3570;--bt-amb:#ffc93c;--bt-mint:#3ff0a8;--bt-coral:#ff6f61;--bt-sky:#5cc8ff;--bt-sans:"Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;--bt-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font:17px/1.5 var(--bt-sans);color:var(--bt-ink);text-align:left;letter-spacing:0;text-transform:none}
@@ -507,6 +507,27 @@ html.bt-canli body{padding-bottom:64px}
 .bt-kapali-d{margin-top:22px}
 @media (max-width:380px){.bt-pano{margin-left:-10px;margin-right:-10px;border-left:0;border-right:0;border-radius:0;padding-left:4px;padding-right:4px}}
 @media (prefers-reduced-motion:reduce){.bt-kart *,.bt-ortu,.bt-ortu *,.bt-ortu *::before,.bt-ortu *::after{animation:none!important;transition:none!important}}
+/* 22 Ara: bölüm altındaki "Sınav çalışması" notu (yapışkan not kâğıdı; her ders temasında kendi renkleriyle okunur) ve ünite deneme sınavı */
+.bt-calisma{box-sizing:border-box;position:relative;margin:14px 4px 0;padding:16px 16px 12px 40px;background:#fff6c9;background-image:repeating-linear-gradient(180deg,transparent 0,transparent 29px,rgba(80,120,200,.22) 29px,rgba(80,120,200,.22) 30px);background-position:0 46px;border-radius:4px 4px 14px 4px;box-shadow:0 10px 22px rgba(20,10,40,.28),0 2px 0 rgba(0,0,0,.08);color:#2b2340;font:600 16px/1.55 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;transform:rotate(-.4deg)}
+.bt-calisma::before{content:"";position:absolute;left:26px;top:0;bottom:0;width:2px;background:rgba(230,70,90,.55)}
+.bt-calisma::after{content:"";position:absolute;top:-9px;left:50%;width:84px;height:20px;margin-left:-42px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.06);transform:rotate(2deg)}
+.bt-calisma-b{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font:900 19px/1.2 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;color:#b3261e;margin:0 0 6px;letter-spacing:.01em}
+.bt-calisma-b span{font:800 13px/1.2 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#6b5f8f;letter-spacing:.08em;text-transform:uppercase}
+.bt-calisma ul{margin:0;padding:0 0 0 18px}
+.bt-calisma li{margin:0 0 6px;overflow-wrap:anywhere}
+.bt-calisma li::marker{color:#b3261e}
+.bt-kart.bt-sinavkart{margin-top:16px;background:linear-gradient(165deg,#5a1650 0,#2a2148 50%,#1f1940 100%);border-color:#ff5fd2}
+.bt-sinavkart .bt-kart-l i.on{background:radial-gradient(circle at 42% 38%,#fff 0,#ff9ae6 40%,#ff3fb8 85%);border-color:#ffd1f3;box-shadow:0 0 10px rgba(255,95,210,.85)}
+.bt-kacan{text-align:left;margin:14px 0 12px;padding:12px 14px;background:#19142f;border:2px solid var(--bt-line);border-radius:14px}
+.bt-kacan-tam{text-align:center;font:900 19px/1.35 var(--bt-sans);color:var(--bt-mint)}
+.bt-kacan-b{font:900 19px/1.2 var(--bt-sans);color:var(--bt-amb);margin:0 0 8px}
+.bt-kq{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid var(--bt-line)}
+.bt-kq:first-of-type{border-top:0}
+.bt-kq b{font:800 17px/1.35 var(--bt-sans);color:#fff;overflow-wrap:anywhere}
+.bt-kq-b{font:800 12px/1.2 var(--bt-mono);color:var(--bt-dim);letter-spacing:.1em;text-transform:uppercase}
+.bt-kq-d{font:800 16px/1.4 var(--bt-sans);color:var(--bt-mint);overflow-wrap:anywhere}
+.bt-kq-a{font:600 15px/1.45 var(--bt-sans);color:#e3def8;overflow-wrap:anywhere}
+@media print{.bt-calisma{transform:none;box-shadow:none;border:1px solid #999}}
 </style><script>window.BT_AYAR={"url":"https://hhtglsttkhjxvqhrkhln.supabase.co","anahtar":"sb_publishable_sK4Fz4kAQf-kGlx7v_INNg_bSSjvIvD","soru_sayisi":3};window.BT_SINIFLAR=["Prep A","Prep B","Prep C","Prep D","Prep E","Prep F","Prep G","Prep H","Prep J"];window.BT_CANLI_YER={"ders":"99","bolum":4}</script><script>/* Bölüm sonu testi motoru (ACI dersleri). Yayın betiği bu dosyayı her dersin </head>'inden önce satır içine koyar.
    Dersin kendi kodu bu motoru beklemez. Dışarıya yalnız window.BolumTesti açılır.
    Veri: window.BT_AYAR = {url, anahtar} (boşsa gönderim kapalı) ve id'si bt-banka olan JSON öğesi. */
@@ -603,6 +624,9 @@ function soruGecerli(q) {
 function bankaOku() {
   var el = doc.getElementById("bt-banka"), b = null;
   if (el) { try { b = JSON.parse(el.textContent); } catch (e) { b = null; } }
+  return bankaCoz(b);
+}
+function bankaCoz(b) {
   if (!b || typeof b !== "object" || !/^[0-9]{2}$/.test(String(b.ders)) || !Array.isArray(b.bolumler)) return null;
   var o = { ders: String(b.ders), bolumler: [] };
   b.bolumler.forEach(function (x) {
@@ -620,8 +644,8 @@ function dersNo() {
 /* her denemede bankadan kaç soru gösterilir: ayar.json › soru_sayisi (varsayılan 3). Bölümde daha az soru varsa hepsi. */
 function soruSayisi() { var a = window.BT_AYAR, n = a && typeof a === "object" ? Math.floor(Number(a.soru_sayisi)) : NaN; return n >= 1 && n <= 50 ? n : 3; }
 /* bu deneme için sorular: önce bu cihazda son denemelerde gösterilmeyenler (rastgele), yetmezse en eski gösterilenler. Aynı soru bir denemede iki kez gelmez. */
-function soruSec(b) {
-  var hepsi = b.sorular, n = Math.min(soruSayisi(), hepsi.length), y = yer(), k = BANKA.ders + "-" + b.no;
+function soruSec(b, ders) {
+  var hepsi = b.sorular, n = Math.min(b.sayi || soruSayisi(), hepsi.length), y = yer(), k = (ders || BANKA.ders) + "-" + b.no;
   if (!y.gor || typeof y.gor !== "object") y.gor = {};
   var son = Array.isArray(y.gor[k]) ? y.gor[k].filter(function (id) { return typeof id === "string"; }) : [], yeni = [], eski = [], sec, i;
   karistir(hepsi.length).forEach(function (j) { var q = hepsi[j], s = son.lastIndexOf(q.id); if (s < 0) yeni.push(q); else eski.push({ q: q, s: s }); });
@@ -772,6 +796,23 @@ function kartHTML(b) {
     (e && e.p != null ? ' · <span class="bt-iyi">' + t("Best: ", "En iyi: ") + e.dg + '/' + e.t + ' · ' + sayiYaz(e.p) + t(" points", " puan") + '</span>' : '') + '</span></span>' +
     '<button type="button" class="bt-key bt-go bt-big" data-bt="ac" data-bolum="' + b.no + '">' + (e && e.d ? t("Try again", "Yeniden dene") : t("Start", "Başla")) + '</button></div>';
 }
+/* 22 Ara kurucu: "sınav çalışma notlarını bölümlerin altına sınav çalışmaları olarak ekle" (window.BT_SINAV_NOT: ders → bölüm → [{tr,en}]) */
+function calismaHTML(d, no) {
+  var m = window.BT_SINAV_NOT, l = m && typeof m === "object" && m[d] && m[d][String(no)];
+  if (!Array.isArray(l) || !l.length) return "";
+  return '<div class="bt-calisma"><div class="bt-calisma-b">' + t("Exam study", "Sınav çalışması") + '<span>' + t("Part ", "Bölüm ") + no + '</span></div><ul>' +
+    l.map(function (x) { return '<li>' + esc(L(x)) + '</li>'; }).join("") + '</ul></div>';
+}
+var SINAV_SAYI = 30;
+function toplamSoru(bk) { var n = 0; bk.bolumler.forEach(function (x) { n += x.sorular.length; }); return n; }
+function sinavKartHTML(d) {
+  var bk = sinavBanka(d); if (!bk || toplamSoru(bk) < SINAV_SAYI) return "";
+  var o = ogrenci(), e = o ? yer().k[kAnahtar(o, d, 20)] : null;
+  return '<div class="bt-kart bt-sinavkart"><span class="bt-kart-l" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="bt-kart-m"><span class="bt-kart-b">' + t("Unit practice exam", "Ünite deneme sınavı") + '</span>' +
+    '<span class="bt-kart-a">' + SINAV_SAYI + t(" questions from every part", " soru, bütün bölümlerden") + '</span>' +
+    '<span class="bt-kart-k">' + (e && e.p != null ? '<span class="bt-iyi">' + t("Best: ", "En iyi: ") + e.dg + '/' + e.t + ' · ' + sayiYaz(e.p) + t(" points", " puan") + '</span>' : t("Before the exam week", "Sınav haftasından önce")) + '</span></span>' +
+    '<button type="button" class="bt-key bt-go bt-big" data-bt="sinav" data-ders="' + esc(d) + '">' + (e && e.d ? t("Try again", "Yeniden dene") : t("Start", "Başla")) + '</button></div>';
+}
 var kartSirada = false;
 function kartlar(zorla) {
   kartSirada = false;
@@ -783,11 +824,33 @@ function kartlar(zorla) {
     b = bolumBul(parseInt(k.getAttribute("data-bolum"), 10));
     if (!b) continue;
     k.setAttribute("data-bt-dil", d);
-    k.innerHTML = kartHTML(b);
+    k.innerHTML = kartHTML(b) + calismaHTML(BANKA.ders, b.no) + (b === BANKA.bolumler[BANKA.bolumler.length - 1] ? sinavKartHTML(BANKA.ders) : "");
   }
 }
 function kartIste() { if (kartSirada) return; kartSirada = true; (window.requestAnimationFrame || setTimeout)(function () { kartlar(false); }, 16); }
 
+/* ---------- ünite deneme sınavı (22 Ara kurucu: "30 ar soruluk sınavlar olsun"): bölüm no 20 olarak kaydedilir (tablo 0–20 kabul eder) ---------- */
+var SINAV = null;
+function sinavBanka(d) {
+  if (BANKA && BANKA.ders === d) return BANKA;
+  if (SINAV === null) {
+    SINAV = {};
+    var el = doc.getElementById("bt-sinav"), v = null;
+    if (el) { try { v = JSON.parse(el.textContent); } catch (e) { v = null; } }
+    if (v && typeof v === "object") Object.keys(v).forEach(function (k) { var b = bankaCoz(v[k]); if (b) SINAV[b.ders] = b; });
+  }
+  return SINAV[d] || null;
+}
+function sinavAc(d) {
+  var bk = sinavBanka(String(d)); if (!bk || T || toplamSoru(bk) < SINAV_SAYI) return false;
+  var s = []; bk.bolumler.forEach(function (x) { s = s.concat(x.sorular); });
+  var m = window.BT_DERSLER, ad = m && typeof m === "object" && typeof m[bk.ders] === "string" ? m[bk.ders] : "", no = notDersNo(bk.ders);
+  oncekiOdak = doc.activeElement;
+  T = { b: { no: 20, ad: { tr: "Ders " + no + (ad ? " · " + ad : ""), en: "Lesson " + no }, sorular: s, sayi: SINAV_SAYI, sinav: true }, ders: bk.ders, faz: ogrenci() ? "hazir" : "kimlik", uyari: "" };
+  ortuKur(); ciz(true); canliBildir(false);
+  return true;
+}
+var KAPAT_DINLE = [];
 /* ---------- pano (tam ekran) ---------- */
 var T = null, ortu = null, saat = null, oncekiOdak = null, ileriZ = null;
 function ac(no) {
@@ -810,13 +873,16 @@ function ortuKur() {
 }
 function kapat() {
   durSaat(); clearTimeout(ileriZ);
+  var sinavdi = !!(T && T.b && T.b.sinav);
   T = null; dinleyen = null;
+  if (sinavdi) canliBildir(false);
+  KAPAT_DINLE.forEach(function (fn) { try { fn(); } catch (e) {} });
   if (ortu && ortu.parentNode) ortu.parentNode.removeChild(ortu);
   if (!KD.ortu) kok.classList.remove("bt-acik");
   kartlar(true);
   try { if (oncekiOdak && doc.contains(oncekiOdak)) oncekiOdak.focus(); } catch (e) {}
 }
-function baslik() { return T.b ? t("Part " + T.b.no + " quiz", "Bölüm " + T.b.no + " testi") : T.notlar ? t("My results", "Notlarım") : T.canli ? t("Live lesson", "Canlı ders") : t("End-of-lesson quiz", "Ders sonu testi"); }
+function baslik() { return T.b ? (T.b.sinav ? t("Unit practice exam", "Ünite deneme sınavı") : t("Part " + T.b.no + " quiz", "Bölüm " + T.b.no + " testi")) : T.notlar ? t("My results", "Notlarım") : T.canli ? t("Live lesson", "Canlı ders") : t("End-of-lesson quiz", "Ders sonu testi"); }
 function ustHTML() {
   return '<div class="bt-ust"><div class="bt-marka">' + esc(baslik()) + (T.b && L(T.b.ad) ? ' <span>· ' + esc(L(T.b.ad)) + '</span>' : '') + '</div>' +
     '<button type="button" class="bt-key" data-bt="kapat" aria-label="' + t("Close", "Kapat") + '">✕</button></div>';
@@ -926,9 +992,10 @@ function geriHTML(q, c) {
   return h;
 }
 function hazirHTML() {
-  var y = yer(), n = Math.min(soruSayisi(), T.b.sorular.length);
+  var y = yer(), n = Math.min(T.b.sayi || soruSayisi(), T.b.sorular.length);
   return '<div class="bt-pan"><div class="bt-h">' + esc(baslik()) + '</div>' + (L(T.b.ad) ? '<div class="bt-h2">' + esc(L(T.b.ad)) + '</div>' : '') +
-    '<p class="bt-p">' + n + (dil() === "en" ? (n === 1 ? " question. " : " questions. ") : " soru. ") + t("Right answer: 100 points, plus up to 50 for speed. 3 in a row: ×1.5, 6 in a row: ×2.", "Doğru cevap 100 puan, hız için en çok 50 puan daha. Üst üste 3 doğru: ×1,5; 6 doğru: ×2.") + '</p>' +
+    '<p class="bt-p">' + n + (dil() === "en" ? (n === 1 ? " question. " : " questions. ") : " soru. ") + t("Right answer: 100 points, plus up to 50 for speed. 3 in a row: ×1.5, 6 in a row: ×2.", "Doğru cevap 100 puan, hız için en çok 50 puan daha. Üst üste 3 doğru: ×1,5; 6 doğru: ×2.") +
+    (T.b.sinav ? '</p><p class="bt-p">' + t("The questions come from every part of the unit. At the end we look at the ones we missed, together with the right answers.", "Sorular ünitenin bütün bölümlerinden gelir. Sonunda kaçırdıklarımıza doğru cevaplarıyla birlikte bakarız.") : "") + '</p>' +
     '<div class="bt-ayarlar"><button type="button" class="bt-key" data-bt="sure" aria-pressed="' + y.sure + '">' + t("Time bar: ", "Süre çubuğu: ") + (y.sure ? t("on", "açık") : t("off", "kapalı")) + '</button>' +
     '<button type="button" class="bt-key" data-bt="ses" aria-pressed="' + y.ses + '">' + t("Sound: ", "Ses: ") + (y.ses ? t("on", "açık") : t("off", "kapalı")) + '</button></div>' +
     (y.sure ? "" : '<p class="bt-p bt-kucuk">' + t("With the time bar off there are no speed points.", "Süre çubuğu kapalıyken hız puanı yok.") + '</p>') +
@@ -938,12 +1005,12 @@ function kimlikHTML() {
   var o = ogrenci() || {}, ham = hamOgr() || {}, a = T.kAd != null ? T.kAd : (o.ad || adDuzelt(ham.ad) || ""), s = T.kSinif != null ? T.kSinif : (o.sinif || ""), l = siniflar();
   var sinifAlan = !l.length ? '<label class="bt-lab">' + t("Class", "Sınıf") + '<input class="bt-in bt-kisa" data-bt-in="sinif" type="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="9-A" value="' + esc(s) + '"></label>'
     : '<div class="bt-lab" id="bt-sinif-l">' + t("Class", "Sınıf") + '<div class="bt-sinifsec" role="group" aria-labelledby="bt-sinif-l">' + l.map(function (x) { return '<button type="button" class="bt-key' + (x.length > 8 ? " bt-uzun" : "") + '" data-bt="sinif-sec" data-v="' + esc(x) + '" aria-pressed="' + (sinifDuzelt(s) === x) + '">' + esc(x) + '</button>'; }).join("") + '</div></div>';
-  return '<div class="bt-pan"><div class="bt-h">' + (T.notlar ? t("Who is looking?", "Kim bakıyor?") : T.duzelt ? t("Let's pick our class", "Sınıfımızı seçelim") : T.canli ? t("The live lesson has started", "Canlı ders başladı") : T.askida ? t("One more step", "Bir adım kaldı") : t("Who is playing?", "Kim oynuyor?")) + '</div><p class="bt-p">' + (T.notlar ? t("We write our name and class to see our results and our teacher's notes.", "Sonuçlarımızı ve öğretmenimizin notlarını görmek için adımızı ve sınıfımızı yazıyoruz.") : T.duzelt ? t("The class list is new. Let's pick our class from the list.", "Sınıf listesi yenilendi. Listeden sınıfımızı seçelim.") : T.canli ? t("Live lesson has started: let's write our name and class. During the live lesson our teacher sees if this page is open in front.", "Canlı ders başladı: adımızı ve sınıfımızı yazalım. Canlı derste öğretmenimiz bu sayfanın önde açık olup olmadığını görür.") : T.askida ? t("Let's write our class to send the result to our teacher.", siniflar().length ? "Öğretmenine göndermek için sınıfını seçelim." : "Öğretmenine göndermek için sınıfını yazalım.") : t("We write our name and class once. Our teacher sees the result with this name.", "Adımızı ve sınıfımızı bir kez yazıyoruz. Öğretmenimiz sonucu bu adla görür.")) + '</p>' +
+  return '<div class="bt-pan"><div class="bt-h">' + (T.notlar || T.yalnizKimlik ? t("Who is looking?", "Kim bakıyor?") : T.duzelt ? t("Let's pick our class", "Sınıfımızı seçelim") : T.canli ? t("The live lesson has started", "Canlı ders başladı") : T.askida ? t("One more step", "Bir adım kaldı") : t("Who is playing?", "Kim oynuyor?")) + '</div><p class="bt-p">' + (T.notlar ? t("We write our name and class to see our results and our teacher's notes.", "Sonuçlarımızı ve öğretmenimizin notlarını görmek için adımızı ve sınıfımızı yazıyoruz.") : T.duzelt ? t("The class list is new. Let's pick our class from the list.", "Sınıf listesi yenilendi. Listeden sınıfımızı seçelim.") : T.canli ? t("Live lesson has started: let's write our name and class. During the live lesson our teacher sees if this page is open in front.", "Canlı ders başladı: adımızı ve sınıfımızı yazalım. Canlı derste öğretmenimiz bu sayfanın önde açık olup olmadığını görür.") : T.askida ? t("Let's write our class to send the result to our teacher.", siniflar().length ? "Öğretmenine göndermek için sınıfını seçelim." : "Öğretmenine göndermek için sınıfını yazalım.") : t("We write our name and class once. Our teacher sees the result with this name.", "Adımızı ve sınıfımızı bir kez yazıyoruz. Öğretmenimiz sonucu bu adla görür.")) + '</p>' +
     '<div class="bt-form"><label class="bt-lab">' + t("Name and surname", "Ad Soyad") + '<input class="bt-in" data-bt-in="ad" type="text" maxlength="60" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="' + t("Ali Yılmaz", "Ali Yılmaz") + '" value="' + esc(a) + '"></label>' +
     sinifAlan + (ayar() && window.BT_LMS !== true ? '<label class="bt-lab">' + t("Student code (if we have one)", "Öğrenci kodu (varsa)") + '<input class="bt-in bt-kisa" data-bt-in="kod" type="text" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" lang="en" style="font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em" value="' + esc(T.kKod != null ? T.kKod : kodu()) + '">' +
       '<span style="display:block;font:600 14px/1.35 var(--bt-sans);text-transform:none;letter-spacing:0;opacity:.85">' + t("With a code, our name and class come from our teacher's list.", "Kod yazarsak adımız ve sınıfımız öğretmenimizin listesinden gelir.") + '</span></label>' : "") + '</div>' +
     '<div class="bt-uyari" role="alert">' + esc(T.uyari || "") + '</div>' +
-    '<div class="bt-satir"><button type="button" class="bt-key bt-go bt-big" data-bt="kimlik-tamam"' + (T.kodBekle ? " disabled" : "") + '>' + t("Continue", "Devam") + '</button>' + (T.askida || T.canli || T.duzelt ? '<button type="button" class="bt-key" data-bt="kapat">' + t("Later", "Sonra") + '</button>' : ogrenci() ? '<button type="button" class="bt-key" data-bt="kimlik-vazgec">' + t("Cancel", "Vazgeç") + '</button>' : "") + '</div></div>';
+    '<div class="bt-satir"><button type="button" class="bt-key bt-go bt-big" data-bt="kimlik-tamam"' + (T.kodBekle ? " disabled" : "") + '>' + t("Continue", "Devam") + '</button>' + (T.askida || T.canli || T.duzelt || T.yalnizKimlik ? '<button type="button" class="bt-key" data-bt="kapat">' + t("Later", "Sonra") + '</button>' : ogrenci() ? '<button type="button" class="bt-key" data-bt="kimlik-vazgec">' + t("Cancel", "Vazgeç") + '</button>' : "") + '</div></div>';
 }
 function durumHTML() {
   var s = T.sonuc;
@@ -961,10 +1028,23 @@ function sonucHTML() {
     '<div><span class="bt-rn" data-bt-son="dogru">' + s.dogru + ' / ' + s.toplam + '</span><span class="bt-rk">' + t("right", "doğru") + '</span></div>' +
     '<div><span class="bt-rn" data-bt-son="seri">' + T.enSeri + '</span><span class="bt-rk">' + t("longest streak", "en uzun seri") + '</span></div></div>' +
     '<div class="bt-cizgi" style="justify-content:center">' + noktaHTML() + '</div>' +
-    '<div data-bt-durumkutu>' + durumHTML() + '</div>' +
+    '<div data-bt-durumkutu>' + durumHTML() + '</div>' + (T.b && T.b.sinav ? kacanHTML() : "") +
     '<div class="bt-tarih">' + esc(baslik()) + ' · ' + t("try ", "deneme ") + s.deneme + ' · ' + iki(d.getDate()) + '.' + iki(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + iki(d.getHours()) + ':' + iki(d.getMinutes()) + '</div>' +
     (ayar() && window.BT_LMS !== true ? '<div class="bt-cizgi" style="justify-content:center"><a class="bt-link" style="display:inline-flex;align-items:center" href="ilerlemem.html" data-bt-ilerlemem>' + t("My progress", "İlerlemem") + '</a></div>' : "") +
-    '<div class="bt-satir bt-orta"><button type="button" class="bt-key bt-big" data-bt="yeniden">' + t("Try again", "Yeniden dene") + '</button><button type="button" class="bt-key bt-go bt-big" data-bt="kapat">' + t("Back to the lesson", "Derse dön") + '</button></div></div>';
+    '<div class="bt-satir bt-orta"><button type="button" class="bt-key bt-big" data-bt="yeniden">' + t("Try again", "Yeniden dene") + '</button><button type="button" class="bt-key bt-go bt-big" data-bt="kapat">' + (yerSayfa() ? t("Back to the workshop", "Atölyeye dön") : t("Back to the lesson", "Derse dön")) + '</button></div></div>';
+}
+/* 22 Ara: deneme sınavının sonunda kaçırdığımız sorular, doğru cevap ve kısa açıklamayla (sınava çalışırken asıl işe yarayan liste) */
+function kacanHTML() {
+  var l = T.cevaplar.filter(function (c) { return !c.dogru; }), h;
+  if (!l.length) return '<div class="bt-kacan bt-kacan-tam">' + t("We missed nothing. Ready for the exam!", "Hiçbir soruyu kaçırmadık. Sınava hazırız!") + '</div>';
+  h = '<div class="bt-kacan"><div class="bt-kacan-b">' + t("Let's look again", "Yeniden bakalım") + ' · ' + l.length + (dil() === "en" ? (l.length === 1 ? " question" : " questions") : " soru") + '</div>';
+  l.forEach(function (c) {
+    var q = null, i; for (i = 0; i < T.sorular.length; i++) if (T.sorular[i].id === c.id) q = T.sorular[i];
+    if (!q) return;
+    var bn = /^[0-9]{2}-([0-9]+)-/.exec(q.id), dy = q.tur === "eslestir" ? q.ciftler.map(function (p) { return L(p[0]) + " → " + L(p[1]); }).join(" · ") : dogruYazi(q);
+    h += '<div class="bt-kq"><span class="bt-kq-b">' + (bn ? t("Part ", "Bölüm ") + bn[1] : "") + '</span><b>' + esc(L(q.soru)) + '</b><span class="bt-kq-d">' + t("Right answer: ", "Doğru cevap: ") + esc(dy) + '</span>' + (L(q.aciklama) ? '<span class="bt-kq-a">' + esc(L(q.aciklama)) + '</span>' : "") + '</div>';
+  });
+  return h + '</div>';
 }
 function ciz(odak) {
   if (!T || !ortu) return;
@@ -1022,7 +1102,7 @@ function surdur() {
 
 /* ---------- akış ---------- */
 function yeniTest() {
-  T.sorular = soruSec(T.b);
+  T.sorular = soruSec(T.b, T.ders);
   T.faz = "soru"; T.i = 0; T.puan = 0; T.dogru = 0; T.seri = 0; T.enSeri = 0; T.cevaplar = []; T.sonuc = null; T.cikSor = false; T.durdu = 0;
   soruKur(); ciz(true); basSaat();
 }
@@ -1079,7 +1159,7 @@ function ileri() {
   T.cevaplar.forEach(function (c) { sure += c.sure_ms; });
   T.bitti = simdi(); T.faz = "sonuc";
   dinleyen = function () { if (!T || T.faz !== "sonuc" || !ortu) return; var k = ortu.querySelector("[data-bt-durumkutu]"); if (k) k.innerHTML = durumHTML(); };
-  T.sonuc = kaydet(o, BANKA.ders, T.b.no, { puan: T.puan, dogru: T.dogru, toplam: T.sorular.length, sure_ms: sure, cevaplar: T.cevaplar });
+  T.sonuc = kaydet(o, T.ders || BANKA.ders, T.b.no, { puan: T.puan, dogru: T.dogru, toplam: T.sorular.length, sure_ms: sure, cevaplar: T.cevaplar });
   ciz(true);
 }
 function kimlikTamam() {
@@ -1117,7 +1197,7 @@ function kimlikBitir(kodlu) {
   var giden = askidaGonder(kodlu);
   T.uyari = ""; T.kAd = null; T.kSinif = null; T.kKod = null;
   canliKimlik();
-  if (T.canli || T.duzelt) return kapat();
+  if (T.canli || T.duzelt || T.yalnizKimlik) return kapat();
   if (T.askida) {
     T.faz = "gitti"; T.sonuc = giden;
     dinleyen = function () { if (!T || T.faz !== "gitti" || !ortu) return; var k = ortu.querySelector("[data-bt-durumkutu]"); if (k) k.innerHTML = durumHTML(); };
@@ -1230,6 +1310,7 @@ function notDersNo(d) { var m = window.BT_DERSNO; return m && typeof m === "obje
 function notDersAd(d) { var m = window.BT_DERSLER, ad = m && typeof m === "object" && typeof m[d] === "string" ? m[d] : ""; return t("Lesson ", "Ders ") + notDersNo(d) + (ad ? " · " + ad : ""); }
 function notBolumAd(d, b) {
   if (b === 0) return t("End-of-lesson quiz", "Ders sonu testi");
+  if (b === 20) return t("Unit practice exam", "Ünite deneme sınavı");
   var x = BANKA && BANKA.ders === d ? bolumBul(b) : null, ad = x ? L(x.ad) : "";
   return t("Part ", "Bölüm ") + b + (ad ? ": " + ad : "");
 }
@@ -1278,7 +1359,7 @@ function notlarHTML() {
    Yoklama (30 sn): rpc/canli_dersler → açık sınıf kodları; öğrenci bilgisi gitmez.
    Bildirim: rpc/durum_bildir(cihaz, ad, sınıf, ders, bölüm, önde). Önde = sayfa görünür ve odakta.
    Önde değilken kalp atışı gönderilmez (tarayıcı arka sekmenin zamanlayıcısını zaten yavaşlatır; aynı tarayıcıdaki iki ders sekmesi de birbirini ezmez). */
-var C = { acik: [], ben: false, son: null, bakis: 0, bakiyor: false, sorulan: 0, serit: null, kaydirma: 0, dinle: false, dinleOk: 0, perde: null, perdeOdak: null };
+var K_CAN = "aci-canli-v1", C = { icGecis: 0, acik: [], ben: false, son: null, bakis: 0, bakiyor: false, sorulan: 0, serit: null, kaydirma: 0, dinle: false, dinleOk: 0, perde: null, perdeOdak: null };
 function rpc(ad, govde, kapanis) {
   var a = ayar(); if (!a) return Promise.resolve(undefined);
   var h = { apikey: a.anahtar, "Content-Type": "application/json" };
@@ -1320,7 +1401,7 @@ function seritCiz() {
   if (C.serit.parentNode !== doc.body) doc.body.appendChild(C.serit);
   kok.classList.add("bt-canli");
 }
-function canliDur() { dinleAyarla(false); if (!C.ben) return; C.ben = false; C.son = null; seritCiz(); }
+function canliDur() { dinleAyarla(false); try { sessionStorage.removeItem(K_CAN); } catch (e) {} if (!C.ben) return; C.ben = false; C.son = null; seritCiz(); }
 /* "Dinleyelim": öğretmen açınca sayfanın üstüne sakin, koyu bir perde gelir. Kapatılamaz; sayfa silinmez, perde kalkınca kalınan yerden devam edilir. */
 function perdeCiz() {
   if (!C.perde) return;
@@ -1346,10 +1427,10 @@ function dinleAyarla(ac) {
 }
 function canliBildir(zorla, kapanis) {
   if (!C.ben) return;
-  var o = ogrenci(), ys = yerSayfa(), ders = ys ? ys.ders : dersNo(); if (!o || !ders) return canliDur();
-  var onde = kapanis ? false : ondeMi(), bolum = ys ? ys.bolum : bolumSimdi();
-  if (!zorla && C.son && C.son.onde === onde && C.son.bolum === bolum) return;
-  C.son = { onde: onde, bolum: bolum };
+  var o = ogrenci(), ys = yerSayfa(), sv = T && T.b && T.b.sinav, ders = sv ? T.ders : ys ? ys.ders : dersNo(); if (!o || !ders) return canliDur();
+  var onde = kapanis ? false : ondeMi(), bolum = sv ? 20 : ys ? ys.bolum : bolumSimdi();
+  if (!zorla && C.son && C.son.onde === onde && C.son.bolum === bolum && C.son.ders === ders) return;
+  C.son = { onde: onde, bolum: bolum, ders: ders };
   rpc("durum_bildir", { p_cihaz: String(yer().cihaz).slice(0, 40), p_ad: o.ad, p_sinif: o.sinif, p_ders: ders, p_bolum: bolum, p_onde: onde }, kapanis).then(function (r) {
     if (r === false) canliDur();                                  /* sınıfımızın canlı dersi bitmiş */
   });
@@ -1373,6 +1454,7 @@ function canliBak() {
     C.acik = [];
     liste.forEach(function (x) { if (x && typeof x.sinif === "string") { C.acik.push(x.sinif); if (o && x.sinif === o.sinif) benim = x; } });
     if (benim) {
+      try { sessionStorage.setItem(K_CAN, JSON.stringify({ s: o.sinif, z: simdi() })); } catch (e) {}
       if (!C.ben) { C.ben = true; C.son = null; seritCiz(); canliBildir(true); }
       if (benim.dinle === true) C.dinleOk = simdi();
       dinleAyarla(benim.dinle === true);
@@ -1411,7 +1493,16 @@ function canliKur() {
   function degisti() { canliBildir(false); if (!doc.hidden && simdi() - C.bakis >= (C.ben ? 2500 : 30000)) canliBak(); }
   doc.addEventListener("visibilitychange", degisti);
   window.addEventListener("blur", degisti); window.addEventListener("focus", degisti);
-  window.addEventListener("pagehide", function () { canliBildir(true, true); });
+  window.addEventListener("pagehide", function () { if (simdi() - C.icGecis < 5000) return; canliBildir(true, true); });
+  doc.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a || (a.target && a.target !== "_self") || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    try { var u = new URL(a.href, location.href); if (u.origin === location.origin && u.pathname !== location.pathname && /(\.html|\/)$/.test(u.pathname)) C.icGecis = simdi(); } catch (x) {}
+  }, true);
+  try {
+    var cs = JSON.parse(sessionStorage.getItem(K_CAN) || "null"), oo = ogrenci();
+    if (cs && oo && cs.s === oo.sinif && simdi() - cs.z < 120000) { C.ben = true; C.son = null; seritCiz(); canliBildir(true); }
+  } catch (e) {}
   window.addEventListener("scroll", function () { var z = simdi(); if (z - C.kaydirma < 1000) return; C.kaydirma = z; setTimeout(function () { canliBildir(false); }, 1050); }, { passive: true });
   /* yoklama: sınıfımızın canlı dersi açıkken 3 sn'de bir ("Dinleyelim" gecikmesi kısa olsun), değilken 30 sn'de bir; gizli sekmede hiç */
   setInterval(function () { if (!doc.hidden && (C.ben || simdi() - C.bakis >= 29500)) canliBak(); }, 3000);
@@ -1426,6 +1517,8 @@ function kur() {
   doc.addEventListener("click", function (e) {
     var el = e.target && e.target.closest ? e.target.closest('.bt-kutu [data-bt="ac"]') : null;
     if (el) ac(parseInt(el.getAttribute("data-bolum"), 10));
+    var sv = e.target && e.target.closest ? e.target.closest('[data-bt="sinav"][data-ders]') : null;
+    if (sv && !(ortu && ortu.contains(sv))) sinavAc(sv.getAttribute("data-ders"));
     setTimeout(function () { canliBildir(false); }, 400);          /* sayfalı derslerde bölüm tıklamayla değişir */
   });
   doc.addEventListener("visibilitychange", function () { if (doc.hidden) duraklat(); else surdur(); });
@@ -1496,7 +1589,22 @@ window.BolumTesti = {
   askida: function () { var a = yer().askida; return Array.isArray(a) ? a.length : 0; },
   gonder: gonder,
   canli: function () { return { acik: C.acik.slice(), bildiriyor: C.ben, dinle: C.dinle }; },
-  surum: 2
+  sinav: function (d) { try { return sinavAc(d); } catch (e) { return false; } },
+  sinavVar: function (d) { var bk = sinavBanka(String(d)); return !!(bk && toplamSoru(bk) >= SINAV_SAYI); },
+  kimlik: function () { if (T || !doc.body) return false; oncekiOdak = doc.activeElement; T = { b: null, faz: "kimlik", uyari: "", yalnizKimlik: true }; ortuKur(); ciz(true); return true; },
+  kapanis: function (fn) { if (typeof fn === "function") KAPAT_DINLE.push(fn); },
+  sonuclarim: function (cb) {
+    var o = ogrenci(); if (typeof cb !== "function") return; if (!o) return cb(null);
+    var y = yer(), on = o.ad + "|" + o.sinif + "|", yerel = [];
+    Object.keys(y.k || {}).forEach(function (k) { var e = y.k[k], p; if (k.indexOf(on) === 0 && e && e.t > 0) { p = k.slice(on.length).split("|"); yerel.push({ ders: p[0], bolum: Number(p[1]), dogru: e.dg, toplam: e.t, puan: e.p, n: e.d }); } });
+    var bek = kuyruk().map(function (x) { return x.s; }).filter(function (s) { return s.ad_soyad === o.ad && s.sinif === o.sinif; });
+    if (!ayar()) return cb({ sonuclar: bek, notlar: [], yerel: yerel, durum: "kapali" });
+    rpc("ilerleme_ad", { p_ad: o.ad, p_sinif: o.sinif }).then(function (r) {
+      if (r && typeof r === "object" && Array.isArray(r.sonuclar)) cb({ sonuclar: r.sonuclar.concat(bek), notlar: Array.isArray(r.notlar) ? r.notlar : [], yerel: yerel, durum: "tamam" });
+      else cb({ sonuclar: bek, notlar: [], yerel: yerel, durum: r === null ? "yok" : "hata" });
+    });
+  },
+  surum: 3
 };
 })();
 </script><style>#ok-kart{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(7,6,13,.78)}#ok-kart .ok-c{max-width:30rem;width:100%;background:#1a1330;color:#f4f0ff;border:3px solid var(--okn);border-radius:14px;box-shadow:0 0 0 6px #12091f,0 0 28px var(--okn);padding:1.4rem 1.4rem 1.2rem;font:500 1.05rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}#ok-kart .ok-u{margin:0 0 .5rem;font:800 .75rem/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;color:var(--okn)}#ok-kart h2{margin:0 0 .7rem;font:900 clamp(1.6rem,5vw,2.2rem)/1.05 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#fff;text-shadow:0 0 12px var(--okn)}#ok-kart p.ok-m{margin:0 0 1.1rem}#ok-kart button{min-height:48px;min-width:10rem;padding:.6rem 1.4rem;border:0;border-radius:10px;background:var(--okn);color:#12091f;font:900 1.05rem/1 system-ui,sans-serif;letter-spacing:.06em;cursor:pointer}#ok-kart button:focus-visible{outline:3px solid #fff;outline-offset:3px}@media (prefers-reduced-motion:no-preference){#ok-kart .ok-c{animation:okk .35s ease-out both}@keyframes okk{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}}</style><script>(function(){var K={"ad":"oyun-fabrika","b":"Robot Vardiyası","tr":"Gelecekteki bir fabrikada doğru cevap verdikçe robot alıyoruz. Üretim hattının adımlarını doğru sıraya diziyoruz: sıra yanlışsa kazanç düşer. Adımları doğru sıraya dizmek bir algoritmadır. (1. sürüm)","en":"In a factory of the future we buy robots with right answers. We put the steps of the production line in the right order: a wrong order lowers what we earn. Putting steps in order is an algorithm. (Version 1)","n":"#9dff6e"};var A="ok-kart-"+K.ad;try{if(sessionStorage.getItem(A))return}catch(e){}function ac(){if(document.getElementById("ok-kart"))return;var en=(document.documentElement.lang||"").toLowerCase().indexOf("en")===0;var d=document.createElement("div");d.id="ok-kart";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","ok-b");d.style.setProperty("--okn",K.n);var c=document.createElement("div");c.className="ok-c";var u=document.createElement("p");u.className="ok-u";u.textContent=en?"GAME":"OYUN";var h=document.createElement("h2");h.id="ok-b";h.textContent=K.b;var m=document.createElement("p");m.className="ok-m";m.textContent=en?K.en:K.tr;var b=document.createElement("button");b.type="button";b.textContent=en?"Start":"Başla";c.appendChild(u);c.appendChild(h);c.appendChild(m);c.appendChild(b);d.appendChild(c);document.body.appendChild(d);function kapa(){try{sessionStorage.setItem(A,"1")}catch(e){}document.removeEventListener("keydown",tus,true);d.remove()}function tus(e){if(e.key==="Enter"||e.key==="Escape"||e.key===" "){e.preventDefault();kapa()}e.stopPropagation()}b.addEventListener("click",kapa);d.addEventListener("click",function(e){if(e.target===d)kapa()});document.addEventListener("keydown",tus,true);setTimeout(function(){b.focus()},30)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ac);else ac()})()</script></head>

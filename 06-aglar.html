@@ -475,6 +475,27 @@ html.bt-canli body{padding-bottom:64px}
 .bt-kapali-d{margin-top:22px}
 @media (max-width:380px){.bt-pano{margin-left:-10px;margin-right:-10px;border-left:0;border-right:0;border-radius:0;padding-left:4px;padding-right:4px}}
 @media (prefers-reduced-motion:reduce){.bt-kart *,.bt-ortu,.bt-ortu *,.bt-ortu *::before,.bt-ortu *::after{animation:none!important;transition:none!important}}
+/* 22 Ara: bölüm altındaki "Sınav çalışması" notu (yapışkan not kâğıdı; her ders temasında kendi renkleriyle okunur) ve ünite deneme sınavı */
+.bt-calisma{box-sizing:border-box;position:relative;margin:14px 4px 0;padding:16px 16px 12px 40px;background:#fff6c9;background-image:repeating-linear-gradient(180deg,transparent 0,transparent 29px,rgba(80,120,200,.22) 29px,rgba(80,120,200,.22) 30px);background-position:0 46px;border-radius:4px 4px 14px 4px;box-shadow:0 10px 22px rgba(20,10,40,.28),0 2px 0 rgba(0,0,0,.08);color:#2b2340;font:600 16px/1.55 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;transform:rotate(-.4deg)}
+.bt-calisma::before{content:"";position:absolute;left:26px;top:0;bottom:0;width:2px;background:rgba(230,70,90,.55)}
+.bt-calisma::after{content:"";position:absolute;top:-9px;left:50%;width:84px;height:20px;margin-left:-42px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.06);transform:rotate(2deg)}
+.bt-calisma-b{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font:900 19px/1.2 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;color:#b3261e;margin:0 0 6px;letter-spacing:.01em}
+.bt-calisma-b span{font:800 13px/1.2 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#6b5f8f;letter-spacing:.08em;text-transform:uppercase}
+.bt-calisma ul{margin:0;padding:0 0 0 18px}
+.bt-calisma li{margin:0 0 6px;overflow-wrap:anywhere}
+.bt-calisma li::marker{color:#b3261e}
+.bt-kart.bt-sinavkart{margin-top:16px;background:linear-gradient(165deg,#5a1650 0,#2a2148 50%,#1f1940 100%);border-color:#ff5fd2}
+.bt-sinavkart .bt-kart-l i.on{background:radial-gradient(circle at 42% 38%,#fff 0,#ff9ae6 40%,#ff3fb8 85%);border-color:#ffd1f3;box-shadow:0 0 10px rgba(255,95,210,.85)}
+.bt-kacan{text-align:left;margin:14px 0 12px;padding:12px 14px;background:#19142f;border:2px solid var(--bt-line);border-radius:14px}
+.bt-kacan-tam{text-align:center;font:900 19px/1.35 var(--bt-sans);color:var(--bt-mint)}
+.bt-kacan-b{font:900 19px/1.2 var(--bt-sans);color:var(--bt-amb);margin:0 0 8px}
+.bt-kq{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid var(--bt-line)}
+.bt-kq:first-of-type{border-top:0}
+.bt-kq b{font:800 17px/1.35 var(--bt-sans);color:#fff;overflow-wrap:anywhere}
+.bt-kq-b{font:800 12px/1.2 var(--bt-mono);color:var(--bt-dim);letter-spacing:.1em;text-transform:uppercase}
+.bt-kq-d{font:800 16px/1.4 var(--bt-sans);color:var(--bt-mint);overflow-wrap:anywhere}
+.bt-kq-a{font:600 15px/1.45 var(--bt-sans);color:#e3def8;overflow-wrap:anywhere}
+@media print{.bt-calisma{transform:none;box-shadow:none;border:1px solid #999}}
 </style><script>window.BT_AYAR={"url":"https://hhtglsttkhjxvqhrkhln.supabase.co","anahtar":"sb_publishable_sK4Fz4kAQf-kGlx7v_INNg_bSSjvIvD","soru_sayisi":3};window.BT_SINIFLAR=["Prep A","Prep B","Prep C","Prep D","Prep E","Prep F","Prep G","Prep H","Prep J"];window.BT_DERSLER={"01":"Bilgisayar donanımı","02":"Dijital bilgi","03":"Oyunlar ve donanım","04":"Algoritmalar ve yazılım","05":"İşlemci yazılımı nasıl çalıştırır?","06":"Bilgisayar ağları","16":"Veri yolculuğu","11":"İnternet nedir?","12":"İnternetin tarihi","10":"Dünyanın büyük teknoloji şirketleri","07":"Python 1","13":"Python 2","14":"Python 3","08":"Yapay zekâyı anlamak","09":"Yapay zekâ algoritmaları","15":"3B tasarım (Onshape)","17":"Timeline: teknolojinin zaman çizelgesi","18":"Fikirden şirkete","19":"Türkiye'den dünyaya"};window.BT_DERSNO={"01":"01","02":"02","03":"03","04":"04","05":"05","06":"06","16":"07","11":"08","12":"09","10":"10","07":"11","13":"12","14":"13","08":"14","09":"15","15":"16","17":"17","18":"18","19":"19"};window.BT_SINAV_NOT={"06":{"1":[{"tr":"Ağ: bağlı cihazlar yazıcı, dosya ve internet paylaşır; kabloyla ya da kablosuz bağlanır.","en":"A network: connected devices share a printer, files and the internet; they connect by cable or wirelessly."},{"tr":"Anahtar (switch) paketi yalnız alıcısına yollar. Yıldız ağda ortadaki anahtar giderse herkes kopar; 5 cihaz = 5 kablo. Kurallar: Ethernet.","en":"A switch sends a packet only to its receiver. In a star network, if the middle switch goes, everyone is cut off; 5 devices = 5 cables. The rules: Ethernet."}],"2":[{"tr":"Küçükten büyüğe: PAN (kişinin çevresi), LAN (bina, okul), MAN (şehir), WAN (ülkeler, kıtalar).","en":"From small to big: PAN (around a person), LAN (a building, a school), MAN (a city), WAN (countries, continents)."}],"3":[{"tr":"Bakırda elektrik (UTP en çok 100 m), fiberde ışık (kilometrelerce), Wi-Fi’da radyo dalgası.","en":"Copper carries electricity (UTP at most 100 m), fibre carries light (for kilometres), Wi-Fi uses radio waves."},{"tr":"Yer değiştiren tabletlere Wi-Fi uygundur; duvarlar ve uzaklık sinyali zayıflatır.","en":"Wi-Fi suits tablets that move around; walls and distance make the signal weaker."}],"4":[{"tr":"İsteyen cihaz istemci, cevap veren sunucudur. Her paketin numarası (sıra için) ve adresi (yol için) vardır.","en":"The device that asks is the client; the one that answers is the server. Every packet has a number (for order) and an address (for the way)."},{"tr":"Paketler karışık gelebilir; kaybolan paket yeniden yollanır. IP adresi 0–255 arası dört sayıdır.","en":"Packets can arrive mixed; a lost packet is sent again. An IP address is four numbers from 0 to 255."}],"5":[{"tr":"Wi-Fi yalnız ilk birkaç metredir. Okulu internete İSS bağlar; kıtalar arası veri çoğunlukla denizaltı kablolarından geçer.","en":"Wi-Fi is only the first few metres. An ISP connects the school to the internet; data between continents mostly goes through undersea cables."},{"tr":"VPN şifreli bir tünel kurar; site VPN sunucusunun adresini görür. VPN bizi tamamen görünmez yapmaz.","en":"A VPN builds an encrypted tunnel; the site sees the VPN server’s address. A VPN does not make us fully invisible."}]}}</script><script type="application/json" id="bt-banka">{"ders":"06","bolumler":[{"no":1,"ad":{"tr":"Sınıfı ağa bağlıyoruz","en":"We connect the classroom"},"sorular":[{"id":"06-1-1","tur":"secmeli","soru":{"tr":"Bilgisayar ağı nedir?","en":"What is a computer network?"},"secenekler":[{"tr":"Çok hızlı tek bir bilgisayar","en":"One very fast computer"},{"tr":"Bir oyun türü","en":"A kind of game"},{"tr":"Bir yazıcı markası","en":"A printer brand"},{"tr":"Birbirine bağlı cihazlar","en":"Devices that are connected to each other"}],"dogru":3,"aciklama":{"tr":"Ağdaki cihazlar bağlıdır ve yazıcı, dosya, internet gibi şeyleri paylaşır.","en":"The devices in a network are connected and share things like a printer, files and the internet."}},{"id":"06-1-2","tur":"dy","soru":{"tr":"Cihazlar ağa yalnız kabloyla bağlanabilir.","en":"Devices can only connect to a network with a cable."},"dogru":false,"aciklama":{"tr":"Cihazlar kabloyla ya da kablosuz, radyo dalgasıyla bağlanır.","en":"Devices connect with a cable or without one, by radio waves."}},{"id":"06-1-3","tur":"secmeli","soru":{"tr":"Ağ anahtarı (switch) bir paketi kime yollar?","en":"Who does a switch send a packet to?"},"secenekler":[{"tr":"Yalnız alıcısına","en":"Only to its receiver"},{"tr":"Ağdaki herkese","en":"To everyone in the network"},{"tr":"Hiç kimseye","en":"To nobody"}],"dogru":0,"aciklama":{"tr":"D'nin sayfası yalnız yazıcıya gitti; A, B ve C'ye gitmedi.","en":"The page from D went only to the printer, not to A, B and C."}},{"id":"06-1-4","tur":"secmeli","soru":{"tr":"Yıldız şeklindeki ağda ortadaki anahtarın fişi çekiliyor. Ne olur?","en":"In a star network, someone unplugs the switch in the middle. What happens?"},"secenekler":[{"tr":"Bütün ağ durur","en":"The whole network stops"},{"tr":"Yalnız bir bilgisayar kopar","en":"Only one computer is cut off"},{"tr":"Hiçbir şey olmaz","en":"Nothing happens"}],"dogru":0,"aciklama":{"tr":"Yıldızın zayıf yeri ortasıdır: her cihaz anahtara bağlıdır.","en":"The weak point of a star is the middle: every device connects to the switch."}},{"id":"06-1-5","tur":"sayi","soru":{"tr":"5 cihazı bir anahtara yıldız şeklinde bağlıyoruz. Kaç kablo gerekir?","en":"We connect 5 devices to a switch in a star. How many cables do we need?"},"dogru":5,"aciklama":{"tr":"Her cihazdan anahtara bir kablo gider.","en":"One cable goes from each device to the switch."}},{"id":"06-1-6","tur":"secmeli","soru":{"tr":"Kablolu ağların çoğu hangi kurallarla çalışır?","en":"Which rules do most wired networks follow?"},"secenekler":[{"tr":"Ethernet","en":"Ethernet"},{"tr":"Bluetooth","en":"Bluetooth"},{"tr":"VPN","en":"VPN"}],"dogru":0,"aciklama":{"tr":"Ethernet kablosu, yuvası ve anahtarı bu kurallara göre yapılır.","en":"Ethernet cables, ports and switches are made by these rules."}}]},{"no":2,"ad":{"tr":"Ağın boyu","en":"The size of a network"},"sorular":[{"id":"06-2-1","tur":"secmeli","soru":{"tr":"PAN ne demektir?","en":"What does PAN mean?"},"secenekler":[{"tr":"Yerel alan ağı","en":"Local area network"},{"tr":"Geniş alan ağı","en":"Wide area network"},{"tr":"Kişisel alan ağı","en":"Personal area network"}],"dogru":2,"aciklama":{"tr":"PAN, bir kişinin çevresindeki en küçük ağdır.","en":"A PAN is the smallest network, around one person."}},{"id":"06-2-2","tur":"secmeli","soru":{"tr":"Okulun bilgisayar laboratuvarı hangi ağdır?","en":"Which network is the school computer lab?"},"secenekler":[{"tr":"MAN","en":"MAN"},{"tr":"WAN","en":"WAN"},{"tr":"LAN","en":"LAN"},{"tr":"PAN","en":"PAN"}],"dogru":2,"aciklama":{"tr":"LAN tek bir binanın ya da kampüsün içindedir.","en":"A LAN is inside one building or one campus."}},{"id":"06-2-3","tur":"secmeli","soru":{"tr":"Bir şehri kaplayan ağa ne denir?","en":"What do we call a network that covers a city?"},"secenekler":[{"tr":"PAN","en":"PAN"},{"tr":"LAN","en":"LAN"},{"tr":"MAN","en":"MAN"}],"dogru":2,"aciklama":{"tr":"MAN, kentsel alan ağıdır; şehirdeki LAN'ları birbirine bağlar.","en":"A MAN is a metropolitan area network; it connects the LANs in a city."}},{"id":"06-2-4","tur":"secmeli","soru":{"tr":"Bir şirketin İzmir, Berlin ve Tokyo'daki ofislerini bağlayan ağ hangisidir?","en":"Which network connects the offices of a company in İzmir, Berlin and Tokyo?"},"secenekler":[{"tr":"PAN","en":"PAN"},{"tr":"MAN","en":"MAN"},{"tr":"WAN","en":"WAN"},{"tr":"LAN","en":"LAN"}],"dogru":2,"aciklama":{"tr":"WAN ülkeleri ve kıtaları kaplar.","en":"A WAN covers countries and continents."}},{"id":"06-2-5","tur":"secmeli","soru":{"tr":"Küçükten büyüğe doğru sıra hangisidir?","en":"Which order goes from the smallest to the biggest?"},"secenekler":[{"tr":"LAN, PAN, WAN, MAN","en":"LAN, PAN, WAN, MAN"},{"tr":"WAN, MAN, LAN, PAN","en":"WAN, MAN, LAN, PAN"},{"tr":"PAN, LAN, MAN, WAN","en":"PAN, LAN, MAN, WAN"}],"dogru":2,"aciklama":{"tr":"Uzaklaştıkça sırayla PAN, LAN, MAN ve WAN'ı gördük.","en":"When we zoomed out we saw PAN, LAN, MAN and WAN in this order."}},{"id":"06-2-6","tur":"eslestir","soru":{"tr":"Her ağı boyuyla eşleştirelim.","en":"Let's match each network with its size."},"ciftler":[["PAN",{"tr":"bir kişinin çevresi","en":"around one person"}],["LAN",{"tr":"tek bir bina","en":"one building"}],["MAN",{"tr":"bir şehir","en":"a city"}],["WAN",{"tr":"ülkeler ve kıtalar","en":"countries and continents"}]],"aciklama":{"tr":"Ağlara boylarına göre ad veririz.","en":"We name networks by their size."}}]},{"no":3,"ad":{"tr":"Bakır, ışık, radyo","en":"Copper, light, radio"},"sorular":[{"id":"06-3-1","tur":"secmeli","soru":{"tr":"Bakır kabloda bitleri ne taşır?","en":"What carries the bits in a copper cable?"},"secenekler":[{"tr":"Ses","en":"Sound"},{"tr":"Su","en":"Water"},{"tr":"Elektrik","en":"Electricity"},{"tr":"Işık","en":"Light"}],"dogru":2,"aciklama":{"tr":"Bakırda yüksek gerilim 1, düşük gerilim 0 demektir.","en":"In copper, high voltage means 1 and low voltage means 0."}},{"id":"06-3-2","tur":"sayi","soru":{"tr":"Bir UTP kablo en çok kaç metre olabilir?","en":"How many metres long can a UTP cable be, at most?"},"dogru":100,"aciklama":{"tr":"Ethernet kuralı: UTP kablo en çok 100 m olabilir.","en":"The Ethernet rule: a UTP cable can be 100 m at most."}},{"id":"06-3-3","tur":"secmeli","soru":{"tr":"Kilometrelerce uzağa hangi bağlantıyı seçeriz?","en":"Which connection do we choose for many kilometres?"},"secenekler":[{"tr":"Fiber optik","en":"Fibre optic"},{"tr":"Bluetooth","en":"Bluetooth"},{"tr":"UTP kablo","en":"UTP cable"},{"tr":"Wi-Fi","en":"Wi-Fi"}],"dogru":0,"aciklama":{"tr":"Fiberdeki ışık kilometrelerce gider.","en":"The light in a fibre travels for kilometres."}},{"id":"06-3-4","tur":"secmeli","soru":{"tr":"Sınıfta elden ele dolaşan tabletler için en uygun bağlantı hangisidir?","en":"Which connection is the best for tablets that move around the classroom?"},"secenekler":[{"tr":"Fiber optik","en":"Fibre optic"},{"tr":"Wi-Fi","en":"Wi-Fi"},{"tr":"UTP kablo","en":"UTP cable"}],"dogru":1,"aciklama":{"tr":"Tabletler yer değiştirir; kablo uygun değildir, Wi-Fi bütün odaya ulaşır.","en":"Tablets move, so a cable is not good; Wi-Fi reaches the whole room."}},{"id":"06-3-5","tur":"dy","soru":{"tr":"Duvarlar Wi-Fi sinyalini zayıflatır.","en":"Walls make the Wi-Fi signal weaker."},"dogru":true,"aciklama":{"tr":"Duvarlar ve uzaklık radyo sinyalini zayıflatır.","en":"Walls and distance make the radio signal weaker."}},{"id":"06-3-6","tur":"eslestir","soru":{"tr":"Her yolu bitleri taşıyan şeyle eşleştirelim.","en":"Let's match each path with the thing that carries the bits."},"ciftler":[[{"tr":"Bakır kablo","en":"Copper cable"},{"tr":"elektrik","en":"electricity"}],[{"tr":"Fiber optik","en":"Fibre optic"},{"tr":"ışık","en":"light"}],["Wi-Fi",{"tr":"radyo dalgası","en":"radio waves"}]],"aciklama":{"tr":"Her bit elektrikte, ışıkta ya da radyo dalgasında bir değişikliğe dönüşür.","en":"Every bit becomes a change in electricity, light or radio waves."}}]},{"no":4,"ad":{"tr":"Paketler","en":"Packets"},"sorular":[{"id":"06-4-1","tur":"secmeli","soru":{"tr":"Bir sayfayı isteyen cihaza ne denir?","en":"What do we call the device that asks for a page?"},"secenekler":[{"tr":"Kablo","en":"Cable"},{"tr":"İstemci (client)","en":"Client"},{"tr":"Sunucu (server)","en":"Server"}],"dogru":1,"aciklama":{"tr":"İsteyen cihaz istemcidir; cevap veren bilgisayar sunucudur.","en":"The device that asks is the client; the computer that answers is the server."}},{"id":"06-4-2","tur":"secmeli","soru":{"tr":"Her paketin üstünde ne vardır?","en":"What does every packet have?"},"secenekler":[{"tr":"Bir numara ve bir adres","en":"A number and an address"},{"tr":"Bir resim ve bir ses","en":"A picture and a sound"},{"tr":"Bir parola","en":"A password"}],"dogru":0,"aciklama":{"tr":"Numara sıralamak için, adres yolu bulmak içindir.","en":"The number is for putting packets in order and the address is for finding the way."}},{"id":"06-4-3","tur":"dy","soru":{"tr":"Paketler her zaman 1, 2, 3 diye sırayla varır.","en":"Packets always arrive in order: 1, 2, 3."},"dogru":false,"aciklama":{"tr":"Paketler farklı yollardan gidebilir ve karışık sırayla gelebilir.","en":"Packets can take different roads and arrive in a mixed order."}},{"id":"06-4-4","tur":"secmeli","soru":{"tr":"Bir paket yolda kayboldu. Ne olur?","en":"One packet is lost on the way. What happens?"},"secenekler":[{"tr":"Tablet kapanır","en":"The tablet switches off"},{"tr":"Sunucu o paketi yeniden yollar","en":"The server sends that packet again"},{"tr":"Sayfa hiçbir zaman açılmaz","en":"The page never opens"}],"dogru":1,"aciklama":{"tr":"Alıcı neyin eksik olduğunu bildirir; sunucu o paketi yeniden yollar.","en":"The receiver says what is missing, and the server sends that packet again."}},{"id":"06-4-5","tur":"sayi","soru":{"tr":"Bir IP adresinde (örnek: 203.0.113.25) kaç sayı vardır?","en":"How many numbers are in an IP address (example: 203.0.113.25)?"},"dogru":4,"aciklama":{"tr":"IP adresi, aralarında nokta olan dört sayıdır.","en":"An IP address is four numbers with dots between them."}},{"id":"06-4-6","tur":"secmeli","soru":{"tr":"IP adresindeki her sayı hangi aralıktadır?","en":"What is the range of each number in an IP address?"},"secenekler":[{"tr":"0 ile 255 arası","en":"0 to 255"},{"tr":"1 ile 10 arası","en":"1 to 10"},{"tr":"0 ile 1.000 arası","en":"0 to 1,000"}],"dogru":0,"aciklama":{"tr":"Her sayı bir bayttır: 0 ile 255 arasında.","en":"Each number is one byte: from 0 to 255."}}]},{"no":5,"ad":{"tr":"New York'a yolculuk","en":"The journey to New York"},"sorular":[{"id":"06-5-1","tur":"secmeli","soru":{"tr":"Wi-Fi mesajımızı nereye kadar taşır?","en":"How far does Wi-Fi carry our message?"},"secenekler":[{"tr":"Uydulara kadar","en":"Up to the satellites"},{"tr":"Odadaki erişim noktasına kadar","en":"To the access point in the room"},{"tr":"New York'a kadar","en":"All the way to New York"}],"dogru":1,"aciklama":{"tr":"Wi-Fi yalnız ilk birkaç metredir; gerisi kablodur.","en":"Wi-Fi is only the first few metres; the rest is cable."}},{"id":"06-5-2","tur":"secmeli","soru":{"tr":"İSS ne demektir?","en":"What does ISP mean?"},"secenekler":[{"tr":"İzmir sinyal sistemi","en":"İzmir signal system"},{"tr":"İnternet servis sağlayıcı","en":"Internet service provider"},{"tr":"İnternet sayfa sunucusu","en":"Internet site page"}],"dogru":1,"aciklama":{"tr":"Okulumuzu internete İSS bağlar.","en":"The ISP connects our school to the internet."}},{"id":"06-5-3","tur":"secmeli","soru":{"tr":"Uydular interneti çoğunlukla nereler için taşır?","en":"Where do satellites mostly carry the internet?"},"secenekler":[{"tr":"Okul sınıfları","en":"School classrooms"},{"tr":"Bütün büyük şehirler","en":"All big cities"},{"tr":"Kablonun ulaşmadığı yerler: gemiler, uçaklar, uzak köyler","en":"Places with no cable: ships, planes, far villages"}],"dogru":2,"aciklama":{"tr":"Kıtalar arasındaki verinin çok büyük bölümü denizaltı kablolarından geçer.","en":"Most of the data between continents goes through cables under the sea."}},{"id":"06-5-4","tur":"secmeli","soru":{"tr":"VPN ne kurar?","en":"What does a VPN build?"},"secenekler":[{"tr":"Daha kalın bir kablo","en":"A thicker cable"},{"tr":"Yeni bir uydu","en":"A new satellite"},{"tr":"Şifreli bir tünel","en":"An encrypted tunnel"}],"dogru":2,"aciklama":{"tr":"VPN, cihazımızdan VPN şirketinin sunucusuna kadar şifreli bir tünel kurar.","en":"A VPN builds an encrypted tunnel from our device to the server of the VPN company."}},{"id":"06-5-5","tur":"secmeli","soru":{"tr":"VPN açıkken web sitesi hangi adresi görür?","en":"The VPN is on. Which address does the website see?"},"secenekler":[{"tr":"Okulumuzun adresini","en":"The address of our school"},{"tr":"Hiçbir adres görmez","en":"It sees no address"},{"tr":"VPN sunucusunun adresini","en":"The address of the VPN server"}],"dogru":2,"aciklama":{"tr":"Paketlerimiz siteye VPN sunucusundan gider.","en":"Our packets go to the site from the VPN server."}},{"id":"06-5-6","tur":"dy","soru":{"tr":"VPN bizi internette tamamen görünmez yapar.","en":"A VPN makes us fully invisible on the internet."},"dogru":false,"aciklama":{"tr":"VPN şirketi nereye gittiğimizi görebilir; hesabımıza girersek site de bizi tanır.","en":"The VPN company can see where we go, and if we log in, the site knows us too."}}]}]}</script><script>/* Bölüm sonu testi motoru (ACI dersleri). Yayın betiği bu dosyayı her dersin </head>'inden önce satır içine koyar.
    Dersin kendi kodu bu motoru beklemez. Dışarıya yalnız window.BolumTesti açılır.
    Veri: window.BT_AYAR = {url, anahtar} (boşsa gönderim kapalı) ve id'si bt-banka olan JSON öğesi. */
@@ -571,6 +592,9 @@ function soruGecerli(q) {
 function bankaOku() {
   var el = doc.getElementById("bt-banka"), b = null;
   if (el) { try { b = JSON.parse(el.textContent); } catch (e) { b = null; } }
+  return bankaCoz(b);
+}
+function bankaCoz(b) {
   if (!b || typeof b !== "object" || !/^[0-9]{2}$/.test(String(b.ders)) || !Array.isArray(b.bolumler)) return null;
   var o = { ders: String(b.ders), bolumler: [] };
   b.bolumler.forEach(function (x) {
@@ -588,8 +612,8 @@ function dersNo() {
 /* her denemede bankadan kaç soru gösterilir: ayar.json › soru_sayisi (varsayılan 3). Bölümde daha az soru varsa hepsi. */
 function soruSayisi() { var a = window.BT_AYAR, n = a && typeof a === "object" ? Math.floor(Number(a.soru_sayisi)) : NaN; return n >= 1 && n <= 50 ? n : 3; }
 /* bu deneme için sorular: önce bu cihazda son denemelerde gösterilmeyenler (rastgele), yetmezse en eski gösterilenler. Aynı soru bir denemede iki kez gelmez. */
-function soruSec(b) {
-  var hepsi = b.sorular, n = Math.min(soruSayisi(), hepsi.length), y = yer(), k = BANKA.ders + "-" + b.no;
+function soruSec(b, ders) {
+  var hepsi = b.sorular, n = Math.min(b.sayi || soruSayisi(), hepsi.length), y = yer(), k = (ders || BANKA.ders) + "-" + b.no;
   if (!y.gor || typeof y.gor !== "object") y.gor = {};
   var son = Array.isArray(y.gor[k]) ? y.gor[k].filter(function (id) { return typeof id === "string"; }) : [], yeni = [], eski = [], sec, i;
   karistir(hepsi.length).forEach(function (j) { var q = hepsi[j], s = son.lastIndexOf(q.id); if (s < 0) yeni.push(q); else eski.push({ q: q, s: s }); });
@@ -740,6 +764,23 @@ function kartHTML(b) {
     (e && e.p != null ? ' · <span class="bt-iyi">' + t("Best: ", "En iyi: ") + e.dg + '/' + e.t + ' · ' + sayiYaz(e.p) + t(" points", " puan") + '</span>' : '') + '</span></span>' +
     '<button type="button" class="bt-key bt-go bt-big" data-bt="ac" data-bolum="' + b.no + '">' + (e && e.d ? t("Try again", "Yeniden dene") : t("Start", "Başla")) + '</button></div>';
 }
+/* 22 Ara kurucu: "sınav çalışma notlarını bölümlerin altına sınav çalışmaları olarak ekle" (window.BT_SINAV_NOT: ders → bölüm → [{tr,en}]) */
+function calismaHTML(d, no) {
+  var m = window.BT_SINAV_NOT, l = m && typeof m === "object" && m[d] && m[d][String(no)];
+  if (!Array.isArray(l) || !l.length) return "";
+  return '<div class="bt-calisma"><div class="bt-calisma-b">' + t("Exam study", "Sınav çalışması") + '<span>' + t("Part ", "Bölüm ") + no + '</span></div><ul>' +
+    l.map(function (x) { return '<li>' + esc(L(x)) + '</li>'; }).join("") + '</ul></div>';
+}
+var SINAV_SAYI = 30;
+function toplamSoru(bk) { var n = 0; bk.bolumler.forEach(function (x) { n += x.sorular.length; }); return n; }
+function sinavKartHTML(d) {
+  var bk = sinavBanka(d); if (!bk || toplamSoru(bk) < SINAV_SAYI) return "";
+  var o = ogrenci(), e = o ? yer().k[kAnahtar(o, d, 20)] : null;
+  return '<div class="bt-kart bt-sinavkart"><span class="bt-kart-l" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="bt-kart-m"><span class="bt-kart-b">' + t("Unit practice exam", "Ünite deneme sınavı") + '</span>' +
+    '<span class="bt-kart-a">' + SINAV_SAYI + t(" questions from every part", " soru, bütün bölümlerden") + '</span>' +
+    '<span class="bt-kart-k">' + (e && e.p != null ? '<span class="bt-iyi">' + t("Best: ", "En iyi: ") + e.dg + '/' + e.t + ' · ' + sayiYaz(e.p) + t(" points", " puan") + '</span>' : t("Before the exam week", "Sınav haftasından önce")) + '</span></span>' +
+    '<button type="button" class="bt-key bt-go bt-big" data-bt="sinav" data-ders="' + esc(d) + '">' + (e && e.d ? t("Try again", "Yeniden dene") : t("Start", "Başla")) + '</button></div>';
+}
 var kartSirada = false;
 function kartlar(zorla) {
   kartSirada = false;
@@ -751,11 +792,33 @@ function kartlar(zorla) {
     b = bolumBul(parseInt(k.getAttribute("data-bolum"), 10));
     if (!b) continue;
     k.setAttribute("data-bt-dil", d);
-    k.innerHTML = kartHTML(b);
+    k.innerHTML = kartHTML(b) + calismaHTML(BANKA.ders, b.no) + (b === BANKA.bolumler[BANKA.bolumler.length - 1] ? sinavKartHTML(BANKA.ders) : "");
   }
 }
 function kartIste() { if (kartSirada) return; kartSirada = true; (window.requestAnimationFrame || setTimeout)(function () { kartlar(false); }, 16); }
 
+/* ---------- ünite deneme sınavı (22 Ara kurucu: "30 ar soruluk sınavlar olsun"): bölüm no 20 olarak kaydedilir (tablo 0–20 kabul eder) ---------- */
+var SINAV = null;
+function sinavBanka(d) {
+  if (BANKA && BANKA.ders === d) return BANKA;
+  if (SINAV === null) {
+    SINAV = {};
+    var el = doc.getElementById("bt-sinav"), v = null;
+    if (el) { try { v = JSON.parse(el.textContent); } catch (e) { v = null; } }
+    if (v && typeof v === "object") Object.keys(v).forEach(function (k) { var b = bankaCoz(v[k]); if (b) SINAV[b.ders] = b; });
+  }
+  return SINAV[d] || null;
+}
+function sinavAc(d) {
+  var bk = sinavBanka(String(d)); if (!bk || T || toplamSoru(bk) < SINAV_SAYI) return false;
+  var s = []; bk.bolumler.forEach(function (x) { s = s.concat(x.sorular); });
+  var m = window.BT_DERSLER, ad = m && typeof m === "object" && typeof m[bk.ders] === "string" ? m[bk.ders] : "", no = notDersNo(bk.ders);
+  oncekiOdak = doc.activeElement;
+  T = { b: { no: 20, ad: { tr: "Ders " + no + (ad ? " · " + ad : ""), en: "Lesson " + no }, sorular: s, sayi: SINAV_SAYI, sinav: true }, ders: bk.ders, faz: ogrenci() ? "hazir" : "kimlik", uyari: "" };
+  ortuKur(); ciz(true); canliBildir(false);
+  return true;
+}
+var KAPAT_DINLE = [];
 /* ---------- pano (tam ekran) ---------- */
 var T = null, ortu = null, saat = null, oncekiOdak = null, ileriZ = null;
 function ac(no) {
@@ -778,13 +841,16 @@ function ortuKur() {
 }
 function kapat() {
   durSaat(); clearTimeout(ileriZ);
+  var sinavdi = !!(T && T.b && T.b.sinav);
   T = null; dinleyen = null;
+  if (sinavdi) canliBildir(false);
+  KAPAT_DINLE.forEach(function (fn) { try { fn(); } catch (e) {} });
   if (ortu && ortu.parentNode) ortu.parentNode.removeChild(ortu);
   if (!KD.ortu) kok.classList.remove("bt-acik");
   kartlar(true);
   try { if (oncekiOdak && doc.contains(oncekiOdak)) oncekiOdak.focus(); } catch (e) {}
 }
-function baslik() { return T.b ? t("Part " + T.b.no + " quiz", "Bölüm " + T.b.no + " testi") : T.notlar ? t("My results", "Notlarım") : T.canli ? t("Live lesson", "Canlı ders") : t("End-of-lesson quiz", "Ders sonu testi"); }
+function baslik() { return T.b ? (T.b.sinav ? t("Unit practice exam", "Ünite deneme sınavı") : t("Part " + T.b.no + " quiz", "Bölüm " + T.b.no + " testi")) : T.notlar ? t("My results", "Notlarım") : T.canli ? t("Live lesson", "Canlı ders") : t("End-of-lesson quiz", "Ders sonu testi"); }
 function ustHTML() {
   return '<div class="bt-ust"><div class="bt-marka">' + esc(baslik()) + (T.b && L(T.b.ad) ? ' <span>· ' + esc(L(T.b.ad)) + '</span>' : '') + '</div>' +
     '<button type="button" class="bt-key" data-bt="kapat" aria-label="' + t("Close", "Kapat") + '">✕</button></div>';
@@ -894,9 +960,10 @@ function geriHTML(q, c) {
   return h;
 }
 function hazirHTML() {
-  var y = yer(), n = Math.min(soruSayisi(), T.b.sorular.length);
+  var y = yer(), n = Math.min(T.b.sayi || soruSayisi(), T.b.sorular.length);
   return '<div class="bt-pan"><div class="bt-h">' + esc(baslik()) + '</div>' + (L(T.b.ad) ? '<div class="bt-h2">' + esc(L(T.b.ad)) + '</div>' : '') +
-    '<p class="bt-p">' + n + (dil() === "en" ? (n === 1 ? " question. " : " questions. ") : " soru. ") + t("Right answer: 100 points, plus up to 50 for speed. 3 in a row: ×1.5, 6 in a row: ×2.", "Doğru cevap 100 puan, hız için en çok 50 puan daha. Üst üste 3 doğru: ×1,5; 6 doğru: ×2.") + '</p>' +
+    '<p class="bt-p">' + n + (dil() === "en" ? (n === 1 ? " question. " : " questions. ") : " soru. ") + t("Right answer: 100 points, plus up to 50 for speed. 3 in a row: ×1.5, 6 in a row: ×2.", "Doğru cevap 100 puan, hız için en çok 50 puan daha. Üst üste 3 doğru: ×1,5; 6 doğru: ×2.") +
+    (T.b.sinav ? '</p><p class="bt-p">' + t("The questions come from every part of the unit. At the end we look at the ones we missed, together with the right answers.", "Sorular ünitenin bütün bölümlerinden gelir. Sonunda kaçırdıklarımıza doğru cevaplarıyla birlikte bakarız.") : "") + '</p>' +
     '<div class="bt-ayarlar"><button type="button" class="bt-key" data-bt="sure" aria-pressed="' + y.sure + '">' + t("Time bar: ", "Süre çubuğu: ") + (y.sure ? t("on", "açık") : t("off", "kapalı")) + '</button>' +
     '<button type="button" class="bt-key" data-bt="ses" aria-pressed="' + y.ses + '">' + t("Sound: ", "Ses: ") + (y.ses ? t("on", "açık") : t("off", "kapalı")) + '</button></div>' +
     (y.sure ? "" : '<p class="bt-p bt-kucuk">' + t("With the time bar off there are no speed points.", "Süre çubuğu kapalıyken hız puanı yok.") + '</p>') +
@@ -906,12 +973,12 @@ function kimlikHTML() {
   var o = ogrenci() || {}, ham = hamOgr() || {}, a = T.kAd != null ? T.kAd : (o.ad || adDuzelt(ham.ad) || ""), s = T.kSinif != null ? T.kSinif : (o.sinif || ""), l = siniflar();
   var sinifAlan = !l.length ? '<label class="bt-lab">' + t("Class", "Sınıf") + '<input class="bt-in bt-kisa" data-bt-in="sinif" type="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="9-A" value="' + esc(s) + '"></label>'
     : '<div class="bt-lab" id="bt-sinif-l">' + t("Class", "Sınıf") + '<div class="bt-sinifsec" role="group" aria-labelledby="bt-sinif-l">' + l.map(function (x) { return '<button type="button" class="bt-key' + (x.length > 8 ? " bt-uzun" : "") + '" data-bt="sinif-sec" data-v="' + esc(x) + '" aria-pressed="' + (sinifDuzelt(s) === x) + '">' + esc(x) + '</button>'; }).join("") + '</div></div>';
-  return '<div class="bt-pan"><div class="bt-h">' + (T.notlar ? t("Who is looking?", "Kim bakıyor?") : T.duzelt ? t("Let's pick our class", "Sınıfımızı seçelim") : T.canli ? t("The live lesson has started", "Canlı ders başladı") : T.askida ? t("One more step", "Bir adım kaldı") : t("Who is playing?", "Kim oynuyor?")) + '</div><p class="bt-p">' + (T.notlar ? t("We write our name and class to see our results and our teacher's notes.", "Sonuçlarımızı ve öğretmenimizin notlarını görmek için adımızı ve sınıfımızı yazıyoruz.") : T.duzelt ? t("The class list is new. Let's pick our class from the list.", "Sınıf listesi yenilendi. Listeden sınıfımızı seçelim.") : T.canli ? t("Live lesson has started: let's write our name and class. During the live lesson our teacher sees if this page is open in front.", "Canlı ders başladı: adımızı ve sınıfımızı yazalım. Canlı derste öğretmenimiz bu sayfanın önde açık olup olmadığını görür.") : T.askida ? t("Let's write our class to send the result to our teacher.", siniflar().length ? "Öğretmenine göndermek için sınıfını seçelim." : "Öğretmenine göndermek için sınıfını yazalım.") : t("We write our name and class once. Our teacher sees the result with this name.", "Adımızı ve sınıfımızı bir kez yazıyoruz. Öğretmenimiz sonucu bu adla görür.")) + '</p>' +
+  return '<div class="bt-pan"><div class="bt-h">' + (T.notlar || T.yalnizKimlik ? t("Who is looking?", "Kim bakıyor?") : T.duzelt ? t("Let's pick our class", "Sınıfımızı seçelim") : T.canli ? t("The live lesson has started", "Canlı ders başladı") : T.askida ? t("One more step", "Bir adım kaldı") : t("Who is playing?", "Kim oynuyor?")) + '</div><p class="bt-p">' + (T.notlar ? t("We write our name and class to see our results and our teacher's notes.", "Sonuçlarımızı ve öğretmenimizin notlarını görmek için adımızı ve sınıfımızı yazıyoruz.") : T.duzelt ? t("The class list is new. Let's pick our class from the list.", "Sınıf listesi yenilendi. Listeden sınıfımızı seçelim.") : T.canli ? t("Live lesson has started: let's write our name and class. During the live lesson our teacher sees if this page is open in front.", "Canlı ders başladı: adımızı ve sınıfımızı yazalım. Canlı derste öğretmenimiz bu sayfanın önde açık olup olmadığını görür.") : T.askida ? t("Let's write our class to send the result to our teacher.", siniflar().length ? "Öğretmenine göndermek için sınıfını seçelim." : "Öğretmenine göndermek için sınıfını yazalım.") : t("We write our name and class once. Our teacher sees the result with this name.", "Adımızı ve sınıfımızı bir kez yazıyoruz. Öğretmenimiz sonucu bu adla görür.")) + '</p>' +
     '<div class="bt-form"><label class="bt-lab">' + t("Name and surname", "Ad Soyad") + '<input class="bt-in" data-bt-in="ad" type="text" maxlength="60" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="' + t("Ali Yılmaz", "Ali Yılmaz") + '" value="' + esc(a) + '"></label>' +
     sinifAlan + (ayar() && window.BT_LMS !== true ? '<label class="bt-lab">' + t("Student code (if we have one)", "Öğrenci kodu (varsa)") + '<input class="bt-in bt-kisa" data-bt-in="kod" type="text" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" lang="en" style="font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em" value="' + esc(T.kKod != null ? T.kKod : kodu()) + '">' +
       '<span style="display:block;font:600 14px/1.35 var(--bt-sans);text-transform:none;letter-spacing:0;opacity:.85">' + t("With a code, our name and class come from our teacher's list.", "Kod yazarsak adımız ve sınıfımız öğretmenimizin listesinden gelir.") + '</span></label>' : "") + '</div>' +
     '<div class="bt-uyari" role="alert">' + esc(T.uyari || "") + '</div>' +
-    '<div class="bt-satir"><button type="button" class="bt-key bt-go bt-big" data-bt="kimlik-tamam"' + (T.kodBekle ? " disabled" : "") + '>' + t("Continue", "Devam") + '</button>' + (T.askida || T.canli || T.duzelt ? '<button type="button" class="bt-key" data-bt="kapat">' + t("Later", "Sonra") + '</button>' : ogrenci() ? '<button type="button" class="bt-key" data-bt="kimlik-vazgec">' + t("Cancel", "Vazgeç") + '</button>' : "") + '</div></div>';
+    '<div class="bt-satir"><button type="button" class="bt-key bt-go bt-big" data-bt="kimlik-tamam"' + (T.kodBekle ? " disabled" : "") + '>' + t("Continue", "Devam") + '</button>' + (T.askida || T.canli || T.duzelt || T.yalnizKimlik ? '<button type="button" class="bt-key" data-bt="kapat">' + t("Later", "Sonra") + '</button>' : ogrenci() ? '<button type="button" class="bt-key" data-bt="kimlik-vazgec">' + t("Cancel", "Vazgeç") + '</button>' : "") + '</div></div>';
 }
 function durumHTML() {
   var s = T.sonuc;
@@ -929,10 +996,23 @@ function sonucHTML() {
     '<div><span class="bt-rn" data-bt-son="dogru">' + s.dogru + ' / ' + s.toplam + '</span><span class="bt-rk">' + t("right", "doğru") + '</span></div>' +
     '<div><span class="bt-rn" data-bt-son="seri">' + T.enSeri + '</span><span class="bt-rk">' + t("longest streak", "en uzun seri") + '</span></div></div>' +
     '<div class="bt-cizgi" style="justify-content:center">' + noktaHTML() + '</div>' +
-    '<div data-bt-durumkutu>' + durumHTML() + '</div>' +
+    '<div data-bt-durumkutu>' + durumHTML() + '</div>' + (T.b && T.b.sinav ? kacanHTML() : "") +
     '<div class="bt-tarih">' + esc(baslik()) + ' · ' + t("try ", "deneme ") + s.deneme + ' · ' + iki(d.getDate()) + '.' + iki(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + iki(d.getHours()) + ':' + iki(d.getMinutes()) + '</div>' +
     (ayar() && window.BT_LMS !== true ? '<div class="bt-cizgi" style="justify-content:center"><a class="bt-link" style="display:inline-flex;align-items:center" href="ilerlemem.html" data-bt-ilerlemem>' + t("My progress", "İlerlemem") + '</a></div>' : "") +
-    '<div class="bt-satir bt-orta"><button type="button" class="bt-key bt-big" data-bt="yeniden">' + t("Try again", "Yeniden dene") + '</button><button type="button" class="bt-key bt-go bt-big" data-bt="kapat">' + t("Back to the lesson", "Derse dön") + '</button></div></div>';
+    '<div class="bt-satir bt-orta"><button type="button" class="bt-key bt-big" data-bt="yeniden">' + t("Try again", "Yeniden dene") + '</button><button type="button" class="bt-key bt-go bt-big" data-bt="kapat">' + (yerSayfa() ? t("Back to the workshop", "Atölyeye dön") : t("Back to the lesson", "Derse dön")) + '</button></div></div>';
+}
+/* 22 Ara: deneme sınavının sonunda kaçırdığımız sorular, doğru cevap ve kısa açıklamayla (sınava çalışırken asıl işe yarayan liste) */
+function kacanHTML() {
+  var l = T.cevaplar.filter(function (c) { return !c.dogru; }), h;
+  if (!l.length) return '<div class="bt-kacan bt-kacan-tam">' + t("We missed nothing. Ready for the exam!", "Hiçbir soruyu kaçırmadık. Sınava hazırız!") + '</div>';
+  h = '<div class="bt-kacan"><div class="bt-kacan-b">' + t("Let's look again", "Yeniden bakalım") + ' · ' + l.length + (dil() === "en" ? (l.length === 1 ? " question" : " questions") : " soru") + '</div>';
+  l.forEach(function (c) {
+    var q = null, i; for (i = 0; i < T.sorular.length; i++) if (T.sorular[i].id === c.id) q = T.sorular[i];
+    if (!q) return;
+    var bn = /^[0-9]{2}-([0-9]+)-/.exec(q.id), dy = q.tur === "eslestir" ? q.ciftler.map(function (p) { return L(p[0]) + " → " + L(p[1]); }).join(" · ") : dogruYazi(q);
+    h += '<div class="bt-kq"><span class="bt-kq-b">' + (bn ? t("Part ", "Bölüm ") + bn[1] : "") + '</span><b>' + esc(L(q.soru)) + '</b><span class="bt-kq-d">' + t("Right answer: ", "Doğru cevap: ") + esc(dy) + '</span>' + (L(q.aciklama) ? '<span class="bt-kq-a">' + esc(L(q.aciklama)) + '</span>' : "") + '</div>';
+  });
+  return h + '</div>';
 }
 function ciz(odak) {
   if (!T || !ortu) return;
@@ -990,7 +1070,7 @@ function surdur() {
 
 /* ---------- akış ---------- */
 function yeniTest() {
-  T.sorular = soruSec(T.b);
+  T.sorular = soruSec(T.b, T.ders);
   T.faz = "soru"; T.i = 0; T.puan = 0; T.dogru = 0; T.seri = 0; T.enSeri = 0; T.cevaplar = []; T.sonuc = null; T.cikSor = false; T.durdu = 0;
   soruKur(); ciz(true); basSaat();
 }
@@ -1047,7 +1127,7 @@ function ileri() {
   T.cevaplar.forEach(function (c) { sure += c.sure_ms; });
   T.bitti = simdi(); T.faz = "sonuc";
   dinleyen = function () { if (!T || T.faz !== "sonuc" || !ortu) return; var k = ortu.querySelector("[data-bt-durumkutu]"); if (k) k.innerHTML = durumHTML(); };
-  T.sonuc = kaydet(o, BANKA.ders, T.b.no, { puan: T.puan, dogru: T.dogru, toplam: T.sorular.length, sure_ms: sure, cevaplar: T.cevaplar });
+  T.sonuc = kaydet(o, T.ders || BANKA.ders, T.b.no, { puan: T.puan, dogru: T.dogru, toplam: T.sorular.length, sure_ms: sure, cevaplar: T.cevaplar });
   ciz(true);
 }
 function kimlikTamam() {
@@ -1085,7 +1165,7 @@ function kimlikBitir(kodlu) {
   var giden = askidaGonder(kodlu);
   T.uyari = ""; T.kAd = null; T.kSinif = null; T.kKod = null;
   canliKimlik();
-  if (T.canli || T.duzelt) return kapat();
+  if (T.canli || T.duzelt || T.yalnizKimlik) return kapat();
   if (T.askida) {
     T.faz = "gitti"; T.sonuc = giden;
     dinleyen = function () { if (!T || T.faz !== "gitti" || !ortu) return; var k = ortu.querySelector("[data-bt-durumkutu]"); if (k) k.innerHTML = durumHTML(); };
@@ -1198,6 +1278,7 @@ function notDersNo(d) { var m = window.BT_DERSNO; return m && typeof m === "obje
 function notDersAd(d) { var m = window.BT_DERSLER, ad = m && typeof m === "object" && typeof m[d] === "string" ? m[d] : ""; return t("Lesson ", "Ders ") + notDersNo(d) + (ad ? " · " + ad : ""); }
 function notBolumAd(d, b) {
   if (b === 0) return t("End-of-lesson quiz", "Ders sonu testi");
+  if (b === 20) return t("Unit practice exam", "Ünite deneme sınavı");
   var x = BANKA && BANKA.ders === d ? bolumBul(b) : null, ad = x ? L(x.ad) : "";
   return t("Part ", "Bölüm ") + b + (ad ? ": " + ad : "");
 }
@@ -1246,7 +1327,7 @@ function notlarHTML() {
    Yoklama (30 sn): rpc/canli_dersler → açık sınıf kodları; öğrenci bilgisi gitmez.
    Bildirim: rpc/durum_bildir(cihaz, ad, sınıf, ders, bölüm, önde). Önde = sayfa görünür ve odakta.
    Önde değilken kalp atışı gönderilmez (tarayıcı arka sekmenin zamanlayıcısını zaten yavaşlatır; aynı tarayıcıdaki iki ders sekmesi de birbirini ezmez). */
-var C = { acik: [], ben: false, son: null, bakis: 0, bakiyor: false, sorulan: 0, serit: null, kaydirma: 0, dinle: false, dinleOk: 0, perde: null, perdeOdak: null };
+var K_CAN = "aci-canli-v1", C = { icGecis: 0, acik: [], ben: false, son: null, bakis: 0, bakiyor: false, sorulan: 0, serit: null, kaydirma: 0, dinle: false, dinleOk: 0, perde: null, perdeOdak: null };
 function rpc(ad, govde, kapanis) {
   var a = ayar(); if (!a) return Promise.resolve(undefined);
   var h = { apikey: a.anahtar, "Content-Type": "application/json" };
@@ -1288,7 +1369,7 @@ function seritCiz() {
   if (C.serit.parentNode !== doc.body) doc.body.appendChild(C.serit);
   kok.classList.add("bt-canli");
 }
-function canliDur() { dinleAyarla(false); if (!C.ben) return; C.ben = false; C.son = null; seritCiz(); }
+function canliDur() { dinleAyarla(false); try { sessionStorage.removeItem(K_CAN); } catch (e) {} if (!C.ben) return; C.ben = false; C.son = null; seritCiz(); }
 /* "Dinleyelim": öğretmen açınca sayfanın üstüne sakin, koyu bir perde gelir. Kapatılamaz; sayfa silinmez, perde kalkınca kalınan yerden devam edilir. */
 function perdeCiz() {
   if (!C.perde) return;
@@ -1314,10 +1395,10 @@ function dinleAyarla(ac) {
 }
 function canliBildir(zorla, kapanis) {
   if (!C.ben) return;
-  var o = ogrenci(), ys = yerSayfa(), ders = ys ? ys.ders : dersNo(); if (!o || !ders) return canliDur();
-  var onde = kapanis ? false : ondeMi(), bolum = ys ? ys.bolum : bolumSimdi();
-  if (!zorla && C.son && C.son.onde === onde && C.son.bolum === bolum) return;
-  C.son = { onde: onde, bolum: bolum };
+  var o = ogrenci(), ys = yerSayfa(), sv = T && T.b && T.b.sinav, ders = sv ? T.ders : ys ? ys.ders : dersNo(); if (!o || !ders) return canliDur();
+  var onde = kapanis ? false : ondeMi(), bolum = sv ? 20 : ys ? ys.bolum : bolumSimdi();
+  if (!zorla && C.son && C.son.onde === onde && C.son.bolum === bolum && C.son.ders === ders) return;
+  C.son = { onde: onde, bolum: bolum, ders: ders };
   rpc("durum_bildir", { p_cihaz: String(yer().cihaz).slice(0, 40), p_ad: o.ad, p_sinif: o.sinif, p_ders: ders, p_bolum: bolum, p_onde: onde }, kapanis).then(function (r) {
     if (r === false) canliDur();                                  /* sınıfımızın canlı dersi bitmiş */
   });
@@ -1341,6 +1422,7 @@ function canliBak() {
     C.acik = [];
     liste.forEach(function (x) { if (x && typeof x.sinif === "string") { C.acik.push(x.sinif); if (o && x.sinif === o.sinif) benim = x; } });
     if (benim) {
+      try { sessionStorage.setItem(K_CAN, JSON.stringify({ s: o.sinif, z: simdi() })); } catch (e) {}
       if (!C.ben) { C.ben = true; C.son = null; seritCiz(); canliBildir(true); }
       if (benim.dinle === true) C.dinleOk = simdi();
       dinleAyarla(benim.dinle === true);
@@ -1379,7 +1461,16 @@ function canliKur() {
   function degisti() { canliBildir(false); if (!doc.hidden && simdi() - C.bakis >= (C.ben ? 2500 : 30000)) canliBak(); }
   doc.addEventListener("visibilitychange", degisti);
   window.addEventListener("blur", degisti); window.addEventListener("focus", degisti);
-  window.addEventListener("pagehide", function () { canliBildir(true, true); });
+  window.addEventListener("pagehide", function () { if (simdi() - C.icGecis < 5000) return; canliBildir(true, true); });
+  doc.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a || (a.target && a.target !== "_self") || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    try { var u = new URL(a.href, location.href); if (u.origin === location.origin && u.pathname !== location.pathname && /(\.html|\/)$/.test(u.pathname)) C.icGecis = simdi(); } catch (x) {}
+  }, true);
+  try {
+    var cs = JSON.parse(sessionStorage.getItem(K_CAN) || "null"), oo = ogrenci();
+    if (cs && oo && cs.s === oo.sinif && simdi() - cs.z < 120000) { C.ben = true; C.son = null; seritCiz(); canliBildir(true); }
+  } catch (e) {}
   window.addEventListener("scroll", function () { var z = simdi(); if (z - C.kaydirma < 1000) return; C.kaydirma = z; setTimeout(function () { canliBildir(false); }, 1050); }, { passive: true });
   /* yoklama: sınıfımızın canlı dersi açıkken 3 sn'de bir ("Dinleyelim" gecikmesi kısa olsun), değilken 30 sn'de bir; gizli sekmede hiç */
   setInterval(function () { if (!doc.hidden && (C.ben || simdi() - C.bakis >= 29500)) canliBak(); }, 3000);
@@ -1394,6 +1485,8 @@ function kur() {
   doc.addEventListener("click", function (e) {
     var el = e.target && e.target.closest ? e.target.closest('.bt-kutu [data-bt="ac"]') : null;
     if (el) ac(parseInt(el.getAttribute("data-bolum"), 10));
+    var sv = e.target && e.target.closest ? e.target.closest('[data-bt="sinav"][data-ders]') : null;
+    if (sv && !(ortu && ortu.contains(sv))) sinavAc(sv.getAttribute("data-ders"));
     setTimeout(function () { canliBildir(false); }, 400);          /* sayfalı derslerde bölüm tıklamayla değişir */
   });
   doc.addEventListener("visibilitychange", function () { if (doc.hidden) duraklat(); else surdur(); });
@@ -1464,7 +1557,22 @@ window.BolumTesti = {
   askida: function () { var a = yer().askida; return Array.isArray(a) ? a.length : 0; },
   gonder: gonder,
   canli: function () { return { acik: C.acik.slice(), bildiriyor: C.ben, dinle: C.dinle }; },
-  surum: 2
+  sinav: function (d) { try { return sinavAc(d); } catch (e) { return false; } },
+  sinavVar: function (d) { var bk = sinavBanka(String(d)); return !!(bk && toplamSoru(bk) >= SINAV_SAYI); },
+  kimlik: function () { if (T || !doc.body) return false; oncekiOdak = doc.activeElement; T = { b: null, faz: "kimlik", uyari: "", yalnizKimlik: true }; ortuKur(); ciz(true); return true; },
+  kapanis: function (fn) { if (typeof fn === "function") KAPAT_DINLE.push(fn); },
+  sonuclarim: function (cb) {
+    var o = ogrenci(); if (typeof cb !== "function") return; if (!o) return cb(null);
+    var y = yer(), on = o.ad + "|" + o.sinif + "|", yerel = [];
+    Object.keys(y.k || {}).forEach(function (k) { var e = y.k[k], p; if (k.indexOf(on) === 0 && e && e.t > 0) { p = k.slice(on.length).split("|"); yerel.push({ ders: p[0], bolum: Number(p[1]), dogru: e.dg, toplam: e.t, puan: e.p, n: e.d }); } });
+    var bek = kuyruk().map(function (x) { return x.s; }).filter(function (s) { return s.ad_soyad === o.ad && s.sinif === o.sinif; });
+    if (!ayar()) return cb({ sonuclar: bek, notlar: [], yerel: yerel, durum: "kapali" });
+    rpc("ilerleme_ad", { p_ad: o.ad, p_sinif: o.sinif }).then(function (r) {
+      if (r && typeof r === "object" && Array.isArray(r.sonuclar)) cb({ sonuclar: r.sonuclar.concat(bek), notlar: Array.isArray(r.notlar) ? r.notlar : [], yerel: yerel, durum: "tamam" });
+      else cb({ sonuclar: bek, notlar: [], yerel: yerel, durum: r === null ? "yok" : "hata" });
+    });
+  },
+  surum: 3
 };
 })();
 </script></head>

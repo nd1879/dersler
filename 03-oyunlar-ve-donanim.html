@@ -476,6 +476,27 @@ html.bt-canli body{padding-bottom:64px}
 .bt-kapali-d{margin-top:22px}
 @media (max-width:380px){.bt-pano{margin-left:-10px;margin-right:-10px;border-left:0;border-right:0;border-radius:0;padding-left:4px;padding-right:4px}}
 @media (prefers-reduced-motion:reduce){.bt-kart *,.bt-ortu,.bt-ortu *,.bt-ortu *::before,.bt-ortu *::after{animation:none!important;transition:none!important}}
+/* 22 Ara: bölüm altındaki "Sınav çalışması" notu (yapışkan not kâğıdı; her ders temasında kendi renkleriyle okunur) ve ünite deneme sınavı */
+.bt-calisma{box-sizing:border-box;position:relative;margin:14px 4px 0;padding:16px 16px 12px 40px;background:#fff6c9;background-image:repeating-linear-gradient(180deg,transparent 0,transparent 29px,rgba(80,120,200,.22) 29px,rgba(80,120,200,.22) 30px);background-position:0 46px;border-radius:4px 4px 14px 4px;box-shadow:0 10px 22px rgba(20,10,40,.28),0 2px 0 rgba(0,0,0,.08);color:#2b2340;font:600 16px/1.55 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;transform:rotate(-.4deg)}
+.bt-calisma::before{content:"";position:absolute;left:26px;top:0;bottom:0;width:2px;background:rgba(230,70,90,.55)}
+.bt-calisma::after{content:"";position:absolute;top:-9px;left:50%;width:84px;height:20px;margin-left:-42px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.06);transform:rotate(2deg)}
+.bt-calisma-b{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font:900 19px/1.2 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;color:#b3261e;margin:0 0 6px;letter-spacing:.01em}
+.bt-calisma-b span{font:800 13px/1.2 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#6b5f8f;letter-spacing:.08em;text-transform:uppercase}
+.bt-calisma ul{margin:0;padding:0 0 0 18px}
+.bt-calisma li{margin:0 0 6px;overflow-wrap:anywhere}
+.bt-calisma li::marker{color:#b3261e}
+.bt-kart.bt-sinavkart{margin-top:16px;background:linear-gradient(165deg,#5a1650 0,#2a2148 50%,#1f1940 100%);border-color:#ff5fd2}
+.bt-sinavkart .bt-kart-l i.on{background:radial-gradient(circle at 42% 38%,#fff 0,#ff9ae6 40%,#ff3fb8 85%);border-color:#ffd1f3;box-shadow:0 0 10px rgba(255,95,210,.85)}
+.bt-kacan{text-align:left;margin:14px 0 12px;padding:12px 14px;background:#19142f;border:2px solid var(--bt-line);border-radius:14px}
+.bt-kacan-tam{text-align:center;font:900 19px/1.35 var(--bt-sans);color:var(--bt-mint)}
+.bt-kacan-b{font:900 19px/1.2 var(--bt-sans);color:var(--bt-amb);margin:0 0 8px}
+.bt-kq{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid var(--bt-line)}
+.bt-kq:first-of-type{border-top:0}
+.bt-kq b{font:800 17px/1.35 var(--bt-sans);color:#fff;overflow-wrap:anywhere}
+.bt-kq-b{font:800 12px/1.2 var(--bt-mono);color:var(--bt-dim);letter-spacing:.1em;text-transform:uppercase}
+.bt-kq-d{font:800 16px/1.4 var(--bt-sans);color:var(--bt-mint);overflow-wrap:anywhere}
+.bt-kq-a{font:600 15px/1.45 var(--bt-sans);color:#e3def8;overflow-wrap:anywhere}
+@media print{.bt-calisma{transform:none;box-shadow:none;border:1px solid #999}}
 </style><script>window.BT_AYAR={"url":"https://hhtglsttkhjxvqhrkhln.supabase.co","anahtar":"sb_publishable_sK4Fz4kAQf-kGlx7v_INNg_bSSjvIvD","soru_sayisi":3};window.BT_SINIFLAR=["Prep A","Prep B","Prep C","Prep D","Prep E","Prep F","Prep G","Prep H","Prep J"];window.BT_DERSLER={"01":"Bilgisayar donanımı","02":"Dijital bilgi","03":"Oyunlar ve donanım","04":"Algoritmalar ve yazılım","05":"İşlemci yazılımı nasıl çalıştırır?","06":"Bilgisayar ağları","16":"Veri yolculuğu","11":"İnternet nedir?","12":"İnternetin tarihi","10":"Dünyanın büyük teknoloji şirketleri","07":"Python 1","13":"Python 2","14":"Python 3","08":"Yapay zekâyı anlamak","09":"Yapay zekâ algoritmaları","15":"3B tasarım (Onshape)","17":"Timeline: teknolojinin zaman çizelgesi","18":"Fikirden şirkete","19":"Türkiye'den dünyaya"};window.BT_DERSNO={"01":"01","02":"02","03":"03","04":"04","05":"05","06":"06","16":"07","11":"08","12":"09","10":"10","07":"11","13":"12","14":"13","08":"14","09":"15","15":"16","17":"17","18":"18","19":"19"};window.BT_SINAV_NOT={"03":{"1":[{"tr":"Ekranda hiçbir şey gerçekten hareket etmez; bilgisayar her saniye yeni resimler (kareler) çizer.","en":"Nothing on the screen really moves; the computer draws new pictures (frames) every second."},{"tr":"60 fps = saniyede 60 kare (kare hızı). 1 saniye = 1000 ms.","en":"60 fps = 60 frames a second (frame rate). 1 second = 1000 ms."}],"2":[{"tr":"Ekran kartı her karede her pikselin rengini seçer; binlerce çekirdeği vardır. İşlemcide az ama hızlı çekirdek vardır (4–16).","en":"The graphics card picks the colour of every pixel in every frame; it has thousands of cores. A processor has a few fast cores (4–16)."},{"tr":"Çözünürlük, bir karedeki piksel sayısıdır. 4K’da 1080p’nin 4 katı piksel var.","en":"Resolution is the number of pixels in one frame. 4K has 4 times the pixels of 1080p."}],"3":[{"tr":"Doku (texture) nesnenin üzerindeki resimdir. VRAM ekran kartının kendi belleğidir.","en":"A texture is the picture on an object. VRAM is the graphics card’s own memory."},{"tr":"Yüksek doku kalitesi daha çok VRAM ister. Doku kenarı 2 katına çıkınca bellek 4 katına çıkar.","en":"Higher texture quality needs more VRAM. When a texture’s side doubles, the memory becomes 4 times bigger."}],"4":[{"tr":"RAM geçici bellektir; işletim sistemi ve açık programlar oradadır. RAM dolunca oyun donar.","en":"RAM is temporary memory; the operating system and open programs are there. When RAM is full, the game freezes."},{"tr":"Bedava çözüm: programları kapatmak. Daha çok RAM oyunu hızlandırmaz, yavaşlamayı önler.","en":"The free fix: close programs. More RAM does not speed a game up; it stops slowdowns."}],"5":[{"tr":"İşlemci hesaplar ve “bu karede şunları çiz” listesini hazırlar; ekran kartı çizer.","en":"The processor calculates and prepares the “draw these in this frame” list; the graphics card draws."},{"tr":"Kare hızını yavaş olan parça belirler. Çok düşman işlemcinin, yüksek grafik ayarı ekran kartının işini artırır.","en":"The slower part sets the frame rate. Many enemies add work for the processor; high graphics settings add work for the graphics card."}],"6":[{"tr":"Oyun dosyaları depolamada durur. Hızlı SSD yüklemeyi kısaltır ama fps vermez.","en":"Game files are in storage. A fast SSD makes loading shorter but does not give more fps."},{"tr":"Tıklamanın yolu: fare → işlemci → ekran kartı → monitör. Daha çok fps, daha kısa giriş gecikmesi demektir.","en":"The click’s road: mouse → processor → graphics card → monitor. More fps means a shorter input lag."}]}}</script><script type="application/json" id="bt-banka">{"ders":"03","bolumler":[{"no":1,"ad":{"tr":"Bir saniyede kaç resim?","en":"How many pictures in one second?"},"sorular":[{"id":"03-1-1","tur":"secmeli","soru":{"tr":"60 fps ne demektir?","en":"What does 60 fps mean?"},"secenekler":[{"tr":"Bir saniyede 60 kare","en":"60 frames in one second"},{"tr":"Ekranda 60 piksel","en":"60 pixels on the screen"},{"tr":"60 saniyede bir kare","en":"One frame in 60 seconds"},{"tr":"60 oyuncu","en":"60 players"}],"dogru":0,"aciklama":{"tr":"Fps, bir saniyede çizilen kare sayısıdır; buna kare hızı denir.","en":"Fps is the number of frames drawn in one second; we call it the frame rate."}},{"id":"03-1-3","tur":"dy","soru":{"tr":"Ekranımızdaki resim gerçekten hareket eder.","en":"The picture on our screen really moves."},"dogru":false,"aciklama":{"tr":"Hiçbir şey hareket etmez; bilgisayar tekrar tekrar yeni bir resim çizer.","en":"Nothing moves; the computer draws a new picture again and again."}},{"id":"03-1-5","tur":"sayi","soru":{"tr":"1 saniye kaç milisaniyedir (ms)?","en":"How many milliseconds (ms) are in 1 second?"},"dogru":1000,"aciklama":{"tr":"1 saniye = 1000 ms.","en":"1 second = 1000 ms."}},{"id":"03-1-6","tur":"eslestir","soru":{"tr":"Her İngilizce kelimeyi Türkçesiyle eşleştirelim.","en":"Let's match each English word with the Turkish word."},"ciftler":[["frame","kare"],["frame rate","kare hızı"],["smooth","akıcı"]],"aciklama":{"tr":"Tek bir resim kare, saniyedeki kare sayısı kare hızıdır.","en":"One picture is a frame, and the number of frames in one second is the frame rate."}}]},{"no":2,"ad":{"tr":"Pikselleri kim boyuyor?","en":"Who paints the pixels?"},"sorular":[{"id":"03-2-1","tur":"dy","soru":{"tr":"Ekran kartı her karede her piksel için bir renk seçer.","en":"The graphics card chooses a colour for every pixel in every frame."},"dogru":true,"aciklama":{"tr":"Pikselleri boyamak ekran kartının işidir ve her karede yeniden yapılır.","en":"Painting the pixels is the job of the graphics card, and it does it again in every frame."}},{"id":"03-2-2","tur":"secmeli","soru":{"tr":"Hangisinde bir karede en çok piksel vardır?","en":"Which one has the most pixels in one frame?"},"secenekler":[{"tr":"720p","en":"720p"},{"tr":"4K","en":"4K"},{"tr":"1440p","en":"1440p"},{"tr":"1080p","en":"1080p"}],"dogru":1,"aciklama":{"tr":"4K'da bir karede 8 milyondan fazla piksel vardır.","en":"At 4K one frame has more than 8 million pixels."}},{"id":"03-2-3","tur":"sayi","soru":{"tr":"4K'da, 1080p'nin kaç katı piksel vardır?","en":"How many times more pixels does 4K have than 1080p?"},"dogru":4,"aciklama":{"tr":"4K iki kat geniş ve iki kat yüksektir: 2 × 2 = 4.","en":"4K is two times wider and two times higher: 2 × 2 = 4."}},{"id":"03-2-4","tur":"secmeli","soru":{"tr":"Ekran kartı pikselleri neden bu kadar hızlı boyar?","en":"Why can the graphics card paint the pixels so fast?"},"secenekler":[{"tr":"Piksellerin yarısını atlar","en":"It skips half of the pixels"},{"tr":"Binlerce basit çekirdeği aynı anda boyar","en":"Thousands of simple cores paint at the same time"},{"tr":"Tek bir çok hızlı çekirdeği vardır","en":"It has one very fast core"}],"dogru":1,"aciklama":{"tr":"Her piksel tek başına boyanabilir; bu yüzden iş binlerce çekirdeğe paylaştırılır.","en":"Every pixel can be painted alone, so the work is shared between thousands of cores."}},{"id":"03-2-5","tur":"secmeli","soru":{"tr":"Bir işlemcide yaklaşık kaç çekirdek olur?","en":"About how many cores does a CPU have?"},"secenekler":[{"tr":"Milyonlarca","en":"Millions"},{"tr":"4–16","en":"4–16"},{"tr":"Binlerce","en":"Thousands"}],"dogru":1,"aciklama":{"tr":"İşlemcide az sayıda ama hızlı ve yetenekli çekirdek vardır.","en":"A CPU has a few cores, but they are fast and clever."}},{"id":"03-2-6","tur":"secmeli","soru":{"tr":"Çözünürlüğü yükseltirsek ne artar?","en":"We choose a higher resolution. What goes up?"},"secenekler":[{"tr":"Bir karedeki piksel sayısı","en":"The number of pixels in one frame"},{"tr":"Monitörün boyu","en":"The size of the monitor"},{"tr":"RAM miktarı","en":"The amount of RAM"}],"dogru":0,"aciklama":{"tr":"Çözünürlük, bir karede kaç piksel olduğunu söyler.","en":"Resolution tells us how many pixels are in one frame."}}]},{"no":3,"ad":{"tr":"Dokular ve VRAM","en":"Textures and VRAM"},"sorular":[{"id":"03-3-1","tur":"secmeli","soru":{"tr":"Doku (texture) nedir?","en":"What is a texture?"},"secenekler":[{"tr":"Bir fare türü","en":"A kind of mouse"},{"tr":"Oyunun kayıt dosyası","en":"The save file of the game"},{"tr":"3B bir nesnenin üzerindeki resim","en":"The picture on a 3D object"},{"tr":"Oyunun müziği","en":"The music of the game"}],"dogru":2,"aciklama":{"tr":"Doku, nesnenin üzerindeki resimdir: kutuda tahta, zeminde çimen.","en":"A texture is the picture on an object: wood on a box, grass on the ground."}},{"id":"03-3-2","tur":"secmeli","soru":{"tr":"VRAM nedir?","en":"What is VRAM?"},"secenekler":[{"tr":"Ekran kartının üzerindeki bellek","en":"The memory on the graphics card"},{"tr":"Monitörün parlaklığı","en":"The brightness of the monitor"},{"tr":"Bir oyun türü","en":"A kind of game"},{"tr":"İnternet hızı","en":"The internet speed"}],"dogru":0,"aciklama":{"tr":"VRAM, ekran kartının kendi belleğidir.","en":"VRAM is the graphics card's own memory."}},{"id":"03-3-3","tur":"dy","soru":{"tr":"Daha yüksek doku kalitesi daha çok VRAM ister.","en":"Higher texture quality needs more VRAM."},"dogru":true,"aciklama":{"tr":"Büyük dokular ekran kartında daha çok bellek ister.","en":"Big textures need more memory on the graphics card."}},{"id":"03-3-4","tur":"secmeli","soru":{"tr":"Dokular karta sığmıyor. Ne yapabiliriz?","en":"The textures do not fit on the card. What can we do?"},"secenekler":[{"tr":"Doku kalitesini düşürürüz","en":"We choose a lower texture quality"},{"tr":"Monitörü kapatırız","en":"We switch the monitor off"},{"tr":"Fareyi değiştiririz","en":"We change the mouse"}],"dogru":0,"aciklama":{"tr":"Daha düşük doku kalitesi daha az VRAM kullanır.","en":"Lower texture quality uses less VRAM."}},{"id":"03-3-5","tur":"sayi","soru":{"tr":"Dokunun kenarını 2 katına çıkarıyoruz. Bellek kaç katına çıkar?","en":"We make the side of a texture 2 times longer. How many times more memory does it need?"},"dogru":4,"aciklama":{"tr":"Hem genişlik hem yükseklik 2 katına çıkar: 2 × 2 = 4.","en":"Both the width and the height become 2 times bigger: 2 × 2 = 4."}}]},{"no":4,"ad":{"tr":"RAM'i kim kullanıyor?","en":"Who is using the RAM?"},"sorular":[{"id":"03-4-1","tur":"secmeli","soru":{"tr":"RAM nedir?","en":"What is RAM?"},"secenekler":[{"tr":"Bir ekran kartı türü","en":"A kind of graphics card"},{"tr":"Bilgisayarın geçici belleği","en":"The working memory of the computer"},{"tr":"Ekranın çözünürlüğü","en":"The resolution of the screen"},{"tr":"Bir oyun dosyası","en":"A game file"}],"dogru":1,"aciklama":{"tr":"RAM geçici bellektir; açık programlar orada durur.","en":"RAM is the working memory; the open programs are kept there."}},{"id":"03-4-2","tur":"secmeli","soru":{"tr":"RAM'i neler kullanır?","en":"What uses the RAM?"},"secenekler":[{"tr":"Yalnız oyun","en":"Only the game"},{"tr":"Yalnız ekran kartı","en":"Only the graphics card"},{"tr":"Oyun, işletim sistemi ve açık bütün programlar","en":"The game, the operating system and all open programs"}],"dogru":2,"aciklama":{"tr":"İşletim sistemi ve açık bütün programlar da RAM'dedir.","en":"The operating system and all open programs are in RAM too."}},{"id":"03-4-3","tur":"secmeli","soru":{"tr":"RAM doldu ve oyun donuyor. Bedava çözüm hangisi?","en":"The RAM is full and the game freezes. What is the free solution?"},"secenekler":[{"tr":"Kullanmadığımız programları kapatmak","en":"Closing the programs we do not use"},{"tr":"Çözünürlüğü artırmak","en":"Choosing a higher resolution"},{"tr":"Daha çok sekme açmak","en":"Opening more tabs"}],"dogru":0,"aciklama":{"tr":"Program kapatmak bedavadır ve donmayı durdurur.","en":"Closing programs is free and it stops the freezing."}},{"id":"03-4-4","tur":"dy","soru":{"tr":"Daha çok RAM, oyunu her zaman hızlandırır.","en":"More RAM always makes the game faster."},"dogru":false,"aciklama":{"tr":"Daha çok RAM oyunu hızlandırmaz; yavaşlamayı önler.","en":"More RAM does not make the game faster; it stops it from slowing down."}},{"id":"03-4-5","tur":"secmeli","soru":{"tr":"RAM nerededir?","en":"Where is the RAM?"},"secenekler":[{"tr":"Monitörün içinde","en":"Inside the monitor"},{"tr":"Anakartta","en":"On the motherboard"},{"tr":"Ekran kartının üzerinde","en":"On the graphics card"}],"dogru":1,"aciklama":{"tr":"RAM anakarttadır; VRAM ise ekran kartının üzerindedir.","en":"RAM is on the motherboard; VRAM is on the graphics card."}},{"id":"03-4-6","tur":"dy","soru":{"tr":"SSD, RAM'den daha hızlıdır.","en":"An SSD is faster than RAM."},"dogru":false,"aciklama":{"tr":"SSD, RAM'den çok daha yavaştır; bu yüzden RAM dolunca oyun donar.","en":"An SSD is much slower than RAM, so the game freezes when the RAM is full."}}]},{"no":5,"ad":{"tr":"İşlemci mi, ekran kartı mı?","en":"CPU or graphics card?"},"sorular":[{"id":"03-5-1","tur":"secmeli","soru":{"tr":"Ekran kartı için “bu karede şunları çiz” listesini hangi parça hazırlar?","en":"Which part makes the list “draw these things in this frame” for the graphics card?"},"secenekler":[{"tr":"Fare","en":"The mouse"},{"tr":"İşlemci","en":"The CPU"},{"tr":"Monitör","en":"The monitor"},{"tr":"SSD","en":"The SSD"}],"dogru":1,"aciklama":{"tr":"İşlemci hesaplar ve listeyi hazırlar; ekran kartı çizer.","en":"The CPU calculates and makes the list; the graphics card draws."}},{"id":"03-5-2","tur":"secmeli","soru":{"tr":"Oyunun kare hızını hangi parça belirler?","en":"Which part decides the frame rate of the game?"},"secenekler":[{"tr":"Yavaş olan parça","en":"The slow part"},{"tr":"Hızlı olan parça","en":"The fast part"},{"tr":"Klavye","en":"The keyboard"}],"dogru":0,"aciklama":{"tr":"Kare hızını yavaş olan parça belirler; öbür parça onu bekler.","en":"The slow part decides the frame rate; the other part waits for it."}},{"id":"03-5-3","tur":"secmeli","soru":{"tr":"İşlemci kare başına 25 ms, ekran kartı 8 ms istiyor. Ekran kartını hızlandırırsak fps ne olur?","en":"The CPU needs 25 ms for a frame and the graphics card 8 ms. We make the graphics card faster. What happens to the fps?"},"secenekler":[{"tr":"İki katına çıkar","en":"It doubles"},{"tr":"Yarıya iner","en":"It halves"},{"tr":"Aynı kalır","en":"It stays the same"}],"dogru":2,"aciklama":{"tr":"Yavaş olan işlemcidir; ekran kartı yalnızca daha uzun bekler.","en":"The CPU is the slow part; the graphics card only waits longer."}},{"id":"03-5-4","tur":"secmeli","soru":{"tr":"Grafik ayarlarını düşürdük ve fps arttı. Oyunu yavaşlatan hangisiydi?","en":"We lowered the graphics settings and the fps went up. Which part was slowing the game?"},"secenekler":[{"tr":"Ekran kartı","en":"The graphics card"},{"tr":"İşlemci","en":"The CPU"},{"tr":"Klavye","en":"The keyboard"}],"dogru":0,"aciklama":{"tr":"Grafik ayarları ekran kartının işini azaltır; fps arttıysa yavaş olan oydu.","en":"Graphics settings make less work for the graphics card; if the fps goes up, it was the slow part."}},{"id":"03-5-5","tur":"secmeli","soru":{"tr":"Çok sayıda düşmanın olduğu bir oyunda hangi parçanın işi artar?","en":"In a game with very many enemies, which part gets more work?"},"secenekler":[{"tr":"Monitörün","en":"The monitor"},{"tr":"Güç kaynağının","en":"The power supply"},{"tr":"İşlemcinin","en":"The CPU"}],"dogru":2,"aciklama":{"tr":"Daha çok düşman, daha çok işlemci işi demektir.","en":"More enemies mean more work for the CPU."}},{"id":"03-5-6","tur":"dy","soru":{"tr":"Bir parça yavaşsa öbür parça onu bekler.","en":"If one part is slow, the other part waits for it."},"dogru":true,"aciklama":{"tr":"İşlemci ve ekran kartı işi birbirine teslim etmek zorundadır.","en":"The CPU and the graphics card must pass the work to each other."}}]},{"no":6,"ad":{"tr":"Yükleme ve giriş gecikmesi","en":"Loading and input lag"},"sorular":[{"id":"03-6-1","tur":"secmeli","soru":{"tr":"Oyun dosyaları oynamadığımız zaman nerede durur?","en":"Where are the game files kept when we are not playing?"},"secenekler":[{"tr":"Farede","en":"In the mouse"},{"tr":"SSD'de ya da sabit diskte","en":"On an SSD or a hard disk"},{"tr":"Monitörde","en":"In the monitor"}],"dogru":1,"aciklama":{"tr":"Dosyalar depolamada durur: SSD ya da sabit disk.","en":"Files are kept in storage: an SSD or a hard disk."}},{"id":"03-6-2","tur":"secmeli","soru":{"tr":"Haritayı hangisi en hızlı yükler?","en":"Which one loads the map the fastest?"},"secenekler":[{"tr":"NVMe SSD","en":"NVMe SSD"},{"tr":"SATA SSD","en":"SATA SSD"},{"tr":"Sabit disk (HDD)","en":"Hard disk (HDD)"}],"dogru":0,"aciklama":{"tr":"NVMe SSD tipik olarak saniyede yaklaşık 3.500 MB okur.","en":"An NVMe SSD typically reads about 3,500 MB per second."}},{"id":"03-6-3","tur":"dy","soru":{"tr":"Daha hızlı bir SSD bize daha çok fps verir.","en":"A faster SSD gives us more fps."},"dogru":false,"aciklama":{"tr":"SSD yüklemeyi kısaltır ama piksel boyamaz.","en":"An SSD makes loading shorter, but it does not paint pixels."}},{"id":"03-6-4","tur":"secmeli","soru":{"tr":"Tıklamamız sırayla nerelerden geçer? Fare → ? → Ekran kartı → Monitör","en":"Where does our click go, in order? Mouse → ? → Graphics card → Monitor"},"secenekler":[{"tr":"Hoparlör","en":"Speakers"},{"tr":"Yazıcı","en":"Printer"},{"tr":"İşlemci","en":"CPU"}],"dogru":2,"aciklama":{"tr":"İşlemci tıklamayı okur ve oyun dünyasını günceller; sonra ekran kartı çizer.","en":"The CPU reads the click and updates the game world; then the graphics card draws."}},{"id":"03-6-5","tur":"dy","soru":{"tr":"Daha çok fps, daha hızlı tepki demektir.","en":"More fps means a faster reaction."},"dogru":true,"aciklama":{"tr":"İşlemci ve ekran kartı birer kare süresi ister; kare kısalınca gecikme de kısalır.","en":"The CPU and the graphics card each need one frame time; shorter frames mean a shorter delay."}},{"id":"03-6-6","tur":"eslestir","soru":{"tr":"Her İngilizce terimi Türkçesiyle eşleştirelim.","en":"Let's match each English term with the Turkish term."},"ciftler":[["storage","depolama"],["loading screen","yükleme ekranı"],["input lag","giriş gecikmesi"]],"aciklama":{"tr":"Giriş gecikmesi, tıklamamızdan görüntüye kadar geçen süredir.","en":"Input lag is the time from our click to the picture."}}]}]}</script><script>/* Bölüm sonu testi motoru (ACI dersleri). Yayın betiği bu dosyayı her dersin </head>'inden önce satır içine koyar.
    Dersin kendi kodu bu motoru beklemez. Dışarıya yalnız window.BolumTesti açılır.
    Veri: window.BT_AYAR = {url, anahtar} (boşsa gönderim kapalı) ve id'si bt-banka olan JSON öğesi. */
@@ -572,6 +593,9 @@ function soruGecerli(q) {
 function bankaOku() {
   var el = doc.getElementById("bt-banka"), b = null;
   if (el) { try { b = JSON.parse(el.textContent); } catch (e) { b = null; } }
+  return bankaCoz(b);
+}
+function bankaCoz(b) {
   if (!b || typeof b !== "object" || !/^[0-9]{2}$/.test(String(b.ders)) || !Array.isArray(b.bolumler)) return null;
   var o = { ders: String(b.ders), bolumler: [] };
   b.bolumler.forEach(function (x) {
@@ -589,8 +613,8 @@ function dersNo() {
 /* her denemede bankadan kaç soru gösterilir: ayar.json › soru_sayisi (varsayılan 3). Bölümde daha az soru varsa hepsi. */
 function soruSayisi() { var a = window.BT_AYAR, n = a && typeof a === "object" ? Math.floor(Number(a.soru_sayisi)) : NaN; return n >= 1 && n <= 50 ? n : 3; }
 /* bu deneme için sorular: önce bu cihazda son denemelerde gösterilmeyenler (rastgele), yetmezse en eski gösterilenler. Aynı soru bir denemede iki kez gelmez. */
-function soruSec(b) {
-  var hepsi = b.sorular, n = Math.min(soruSayisi(), hepsi.length), y = yer(), k = BANKA.ders + "-" + b.no;
+function soruSec(b, ders) {
+  var hepsi = b.sorular, n = Math.min(b.sayi || soruSayisi(), hepsi.length), y = yer(), k = (ders || BANKA.ders) + "-" + b.no;
   if (!y.gor || typeof y.gor !== "object") y.gor = {};
   var son = Array.isArray(y.gor[k]) ? y.gor[k].filter(function (id) { return typeof id === "string"; }) : [], yeni = [], eski = [], sec, i;
   karistir(hepsi.length).forEach(function (j) { var q = hepsi[j], s = son.lastIndexOf(q.id); if (s < 0) yeni.push(q); else eski.push({ q: q, s: s }); });
@@ -741,6 +765,23 @@ function kartHTML(b) {
     (e && e.p != null ? ' · <span class="bt-iyi">' + t("Best: ", "En iyi: ") + e.dg + '/' + e.t + ' · ' + sayiYaz(e.p) + t(" points", " puan") + '</span>' : '') + '</span></span>' +
     '<button type="button" class="bt-key bt-go bt-big" data-bt="ac" data-bolum="' + b.no + '">' + (e && e.d ? t("Try again", "Yeniden dene") : t("Start", "Başla")) + '</button></div>';
 }
+/* 22 Ara kurucu: "sınav çalışma notlarını bölümlerin altına sınav çalışmaları olarak ekle" (window.BT_SINAV_NOT: ders → bölüm → [{tr,en}]) */
+function calismaHTML(d, no) {
+  var m = window.BT_SINAV_NOT, l = m && typeof m === "object" && m[d] && m[d][String(no)];
+  if (!Array.isArray(l) || !l.length) return "";
+  return '<div class="bt-calisma"><div class="bt-calisma-b">' + t("Exam study", "Sınav çalışması") + '<span>' + t("Part ", "Bölüm ") + no + '</span></div><ul>' +
+    l.map(function (x) { return '<li>' + esc(L(x)) + '</li>'; }).join("") + '</ul></div>';
+}
+var SINAV_SAYI = 30;
+function toplamSoru(bk) { var n = 0; bk.bolumler.forEach(function (x) { n += x.sorular.length; }); return n; }
+function sinavKartHTML(d) {
+  var bk = sinavBanka(d); if (!bk || toplamSoru(bk) < SINAV_SAYI) return "";
+  var o = ogrenci(), e = o ? yer().k[kAnahtar(o, d, 20)] : null;
+  return '<div class="bt-kart bt-sinavkart"><span class="bt-kart-l" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="bt-kart-m"><span class="bt-kart-b">' + t("Unit practice exam", "Ünite deneme sınavı") + '</span>' +
+    '<span class="bt-kart-a">' + SINAV_SAYI + t(" questions from every part", " soru, bütün bölümlerden") + '</span>' +
+    '<span class="bt-kart-k">' + (e && e.p != null ? '<span class="bt-iyi">' + t("Best: ", "En iyi: ") + e.dg + '/' + e.t + ' · ' + sayiYaz(e.p) + t(" points", " puan") + '</span>' : t("Before the exam week", "Sınav haftasından önce")) + '</span></span>' +
+    '<button type="button" class="bt-key bt-go bt-big" data-bt="sinav" data-ders="' + esc(d) + '">' + (e && e.d ? t("Try again", "Yeniden dene") : t("Start", "Başla")) + '</button></div>';
+}
 var kartSirada = false;
 function kartlar(zorla) {
   kartSirada = false;
@@ -752,11 +793,33 @@ function kartlar(zorla) {
     b = bolumBul(parseInt(k.getAttribute("data-bolum"), 10));
     if (!b) continue;
     k.setAttribute("data-bt-dil", d);
-    k.innerHTML = kartHTML(b);
+    k.innerHTML = kartHTML(b) + calismaHTML(BANKA.ders, b.no) + (b === BANKA.bolumler[BANKA.bolumler.length - 1] ? sinavKartHTML(BANKA.ders) : "");
   }
 }
 function kartIste() { if (kartSirada) return; kartSirada = true; (window.requestAnimationFrame || setTimeout)(function () { kartlar(false); }, 16); }
 
+/* ---------- ünite deneme sınavı (22 Ara kurucu: "30 ar soruluk sınavlar olsun"): bölüm no 20 olarak kaydedilir (tablo 0–20 kabul eder) ---------- */
+var SINAV = null;
+function sinavBanka(d) {
+  if (BANKA && BANKA.ders === d) return BANKA;
+  if (SINAV === null) {
+    SINAV = {};
+    var el = doc.getElementById("bt-sinav"), v = null;
+    if (el) { try { v = JSON.parse(el.textContent); } catch (e) { v = null; } }
+    if (v && typeof v === "object") Object.keys(v).forEach(function (k) { var b = bankaCoz(v[k]); if (b) SINAV[b.ders] = b; });
+  }
+  return SINAV[d] || null;
+}
+function sinavAc(d) {
+  var bk = sinavBanka(String(d)); if (!bk || T || toplamSoru(bk) < SINAV_SAYI) return false;
+  var s = []; bk.bolumler.forEach(function (x) { s = s.concat(x.sorular); });
+  var m = window.BT_DERSLER, ad = m && typeof m === "object" && typeof m[bk.ders] === "string" ? m[bk.ders] : "", no = notDersNo(bk.ders);
+  oncekiOdak = doc.activeElement;
+  T = { b: { no: 20, ad: { tr: "Ders " + no + (ad ? " · " + ad : ""), en: "Lesson " + no }, sorular: s, sayi: SINAV_SAYI, sinav: true }, ders: bk.ders, faz: ogrenci() ? "hazir" : "kimlik", uyari: "" };
+  ortuKur(); ciz(true); canliBildir(false);
+  return true;
+}
+var KAPAT_DINLE = [];
 /* ---------- pano (tam ekran) ---------- */
 var T = null, ortu = null, saat = null, oncekiOdak = null, ileriZ = null;
 function ac(no) {
@@ -779,13 +842,16 @@ function ortuKur() {
 }
 function kapat() {
   durSaat(); clearTimeout(ileriZ);
+  var sinavdi = !!(T && T.b && T.b.sinav);
   T = null; dinleyen = null;
+  if (sinavdi) canliBildir(false);
+  KAPAT_DINLE.forEach(function (fn) { try { fn(); } catch (e) {} });
   if (ortu && ortu.parentNode) ortu.parentNode.removeChild(ortu);
   if (!KD.ortu) kok.classList.remove("bt-acik");
   kartlar(true);
   try { if (oncekiOdak && doc.contains(oncekiOdak)) oncekiOdak.focus(); } catch (e) {}
 }
-function baslik() { return T.b ? t("Part " + T.b.no + " quiz", "Bölüm " + T.b.no + " testi") : T.notlar ? t("My results", "Notlarım") : T.canli ? t("Live lesson", "Canlı ders") : t("End-of-lesson quiz", "Ders sonu testi"); }
+function baslik() { return T.b ? (T.b.sinav ? t("Unit practice exam", "Ünite deneme sınavı") : t("Part " + T.b.no + " quiz", "Bölüm " + T.b.no + " testi")) : T.notlar ? t("My results", "Notlarım") : T.canli ? t("Live lesson", "Canlı ders") : t("End-of-lesson quiz", "Ders sonu testi"); }
 function ustHTML() {
   return '<div class="bt-ust"><div class="bt-marka">' + esc(baslik()) + (T.b && L(T.b.ad) ? ' <span>· ' + esc(L(T.b.ad)) + '</span>' : '') + '</div>' +
     '<button type="button" class="bt-key" data-bt="kapat" aria-label="' + t("Close", "Kapat") + '">✕</button></div>';
@@ -895,9 +961,10 @@ function geriHTML(q, c) {
   return h;
 }
 function hazirHTML() {
-  var y = yer(), n = Math.min(soruSayisi(), T.b.sorular.length);
+  var y = yer(), n = Math.min(T.b.sayi || soruSayisi(), T.b.sorular.length);
   return '<div class="bt-pan"><div class="bt-h">' + esc(baslik()) + '</div>' + (L(T.b.ad) ? '<div class="bt-h2">' + esc(L(T.b.ad)) + '</div>' : '') +
-    '<p class="bt-p">' + n + (dil() === "en" ? (n === 1 ? " question. " : " questions. ") : " soru. ") + t("Right answer: 100 points, plus up to 50 for speed. 3 in a row: ×1.5, 6 in a row: ×2.", "Doğru cevap 100 puan, hız için en çok 50 puan daha. Üst üste 3 doğru: ×1,5; 6 doğru: ×2.") + '</p>' +
+    '<p class="bt-p">' + n + (dil() === "en" ? (n === 1 ? " question. " : " questions. ") : " soru. ") + t("Right answer: 100 points, plus up to 50 for speed. 3 in a row: ×1.5, 6 in a row: ×2.", "Doğru cevap 100 puan, hız için en çok 50 puan daha. Üst üste 3 doğru: ×1,5; 6 doğru: ×2.") +
+    (T.b.sinav ? '</p><p class="bt-p">' + t("The questions come from every part of the unit. At the end we look at the ones we missed, together with the right answers.", "Sorular ünitenin bütün bölümlerinden gelir. Sonunda kaçırdıklarımıza doğru cevaplarıyla birlikte bakarız.") : "") + '</p>' +
     '<div class="bt-ayarlar"><button type="button" class="bt-key" data-bt="sure" aria-pressed="' + y.sure + '">' + t("Time bar: ", "Süre çubuğu: ") + (y.sure ? t("on", "açık") : t("off", "kapalı")) + '</button>' +
     '<button type="button" class="bt-key" data-bt="ses" aria-pressed="' + y.ses + '">' + t("Sound: ", "Ses: ") + (y.ses ? t("on", "açık") : t("off", "kapalı")) + '</button></div>' +
     (y.sure ? "" : '<p class="bt-p bt-kucuk">' + t("With the time bar off there are no speed points.", "Süre çubuğu kapalıyken hız puanı yok.") + '</p>') +
@@ -907,12 +974,12 @@ function kimlikHTML() {
   var o = ogrenci() || {}, ham = hamOgr() || {}, a = T.kAd != null ? T.kAd : (o.ad || adDuzelt(ham.ad) || ""), s = T.kSinif != null ? T.kSinif : (o.sinif || ""), l = siniflar();
   var sinifAlan = !l.length ? '<label class="bt-lab">' + t("Class", "Sınıf") + '<input class="bt-in bt-kisa" data-bt-in="sinif" type="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="9-A" value="' + esc(s) + '"></label>'
     : '<div class="bt-lab" id="bt-sinif-l">' + t("Class", "Sınıf") + '<div class="bt-sinifsec" role="group" aria-labelledby="bt-sinif-l">' + l.map(function (x) { return '<button type="button" class="bt-key' + (x.length > 8 ? " bt-uzun" : "") + '" data-bt="sinif-sec" data-v="' + esc(x) + '" aria-pressed="' + (sinifDuzelt(s) === x) + '">' + esc(x) + '</button>'; }).join("") + '</div></div>';
-  return '<div class="bt-pan"><div class="bt-h">' + (T.notlar ? t("Who is looking?", "Kim bakıyor?") : T.duzelt ? t("Let's pick our class", "Sınıfımızı seçelim") : T.canli ? t("The live lesson has started", "Canlı ders başladı") : T.askida ? t("One more step", "Bir adım kaldı") : t("Who is playing?", "Kim oynuyor?")) + '</div><p class="bt-p">' + (T.notlar ? t("We write our name and class to see our results and our teacher's notes.", "Sonuçlarımızı ve öğretmenimizin notlarını görmek için adımızı ve sınıfımızı yazıyoruz.") : T.duzelt ? t("The class list is new. Let's pick our class from the list.", "Sınıf listesi yenilendi. Listeden sınıfımızı seçelim.") : T.canli ? t("Live lesson has started: let's write our name and class. During the live lesson our teacher sees if this page is open in front.", "Canlı ders başladı: adımızı ve sınıfımızı yazalım. Canlı derste öğretmenimiz bu sayfanın önde açık olup olmadığını görür.") : T.askida ? t("Let's write our class to send the result to our teacher.", siniflar().length ? "Öğretmenine göndermek için sınıfını seçelim." : "Öğretmenine göndermek için sınıfını yazalım.") : t("We write our name and class once. Our teacher sees the result with this name.", "Adımızı ve sınıfımızı bir kez yazıyoruz. Öğretmenimiz sonucu bu adla görür.")) + '</p>' +
+  return '<div class="bt-pan"><div class="bt-h">' + (T.notlar || T.yalnizKimlik ? t("Who is looking?", "Kim bakıyor?") : T.duzelt ? t("Let's pick our class", "Sınıfımızı seçelim") : T.canli ? t("The live lesson has started", "Canlı ders başladı") : T.askida ? t("One more step", "Bir adım kaldı") : t("Who is playing?", "Kim oynuyor?")) + '</div><p class="bt-p">' + (T.notlar ? t("We write our name and class to see our results and our teacher's notes.", "Sonuçlarımızı ve öğretmenimizin notlarını görmek için adımızı ve sınıfımızı yazıyoruz.") : T.duzelt ? t("The class list is new. Let's pick our class from the list.", "Sınıf listesi yenilendi. Listeden sınıfımızı seçelim.") : T.canli ? t("Live lesson has started: let's write our name and class. During the live lesson our teacher sees if this page is open in front.", "Canlı ders başladı: adımızı ve sınıfımızı yazalım. Canlı derste öğretmenimiz bu sayfanın önde açık olup olmadığını görür.") : T.askida ? t("Let's write our class to send the result to our teacher.", siniflar().length ? "Öğretmenine göndermek için sınıfını seçelim." : "Öğretmenine göndermek için sınıfını yazalım.") : t("We write our name and class once. Our teacher sees the result with this name.", "Adımızı ve sınıfımızı bir kez yazıyoruz. Öğretmenimiz sonucu bu adla görür.")) + '</p>' +
     '<div class="bt-form"><label class="bt-lab">' + t("Name and surname", "Ad Soyad") + '<input class="bt-in" data-bt-in="ad" type="text" maxlength="60" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="' + t("Ali Yılmaz", "Ali Yılmaz") + '" value="' + esc(a) + '"></label>' +
     sinifAlan + (ayar() && window.BT_LMS !== true ? '<label class="bt-lab">' + t("Student code (if we have one)", "Öğrenci kodu (varsa)") + '<input class="bt-in bt-kisa" data-bt-in="kod" type="text" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" lang="en" style="font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em" value="' + esc(T.kKod != null ? T.kKod : kodu()) + '">' +
       '<span style="display:block;font:600 14px/1.35 var(--bt-sans);text-transform:none;letter-spacing:0;opacity:.85">' + t("With a code, our name and class come from our teacher's list.", "Kod yazarsak adımız ve sınıfımız öğretmenimizin listesinden gelir.") + '</span></label>' : "") + '</div>' +
     '<div class="bt-uyari" role="alert">' + esc(T.uyari || "") + '</div>' +
-    '<div class="bt-satir"><button type="button" class="bt-key bt-go bt-big" data-bt="kimlik-tamam"' + (T.kodBekle ? " disabled" : "") + '>' + t("Continue", "Devam") + '</button>' + (T.askida || T.canli || T.duzelt ? '<button type="button" class="bt-key" data-bt="kapat">' + t("Later", "Sonra") + '</button>' : ogrenci() ? '<button type="button" class="bt-key" data-bt="kimlik-vazgec">' + t("Cancel", "Vazgeç") + '</button>' : "") + '</div></div>';
+    '<div class="bt-satir"><button type="button" class="bt-key bt-go bt-big" data-bt="kimlik-tamam"' + (T.kodBekle ? " disabled" : "") + '>' + t("Continue", "Devam") + '</button>' + (T.askida || T.canli || T.duzelt || T.yalnizKimlik ? '<button type="button" class="bt-key" data-bt="kapat">' + t("Later", "Sonra") + '</button>' : ogrenci() ? '<button type="button" class="bt-key" data-bt="kimlik-vazgec">' + t("Cancel", "Vazgeç") + '</button>' : "") + '</div></div>';
 }
 function durumHTML() {
   var s = T.sonuc;
@@ -930,10 +997,23 @@ function sonucHTML() {
     '<div><span class="bt-rn" data-bt-son="dogru">' + s.dogru + ' / ' + s.toplam + '</span><span class="bt-rk">' + t("right", "doğru") + '</span></div>' +
     '<div><span class="bt-rn" data-bt-son="seri">' + T.enSeri + '</span><span class="bt-rk">' + t("longest streak", "en uzun seri") + '</span></div></div>' +
     '<div class="bt-cizgi" style="justify-content:center">' + noktaHTML() + '</div>' +
-    '<div data-bt-durumkutu>' + durumHTML() + '</div>' +
+    '<div data-bt-durumkutu>' + durumHTML() + '</div>' + (T.b && T.b.sinav ? kacanHTML() : "") +
     '<div class="bt-tarih">' + esc(baslik()) + ' · ' + t("try ", "deneme ") + s.deneme + ' · ' + iki(d.getDate()) + '.' + iki(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + iki(d.getHours()) + ':' + iki(d.getMinutes()) + '</div>' +
     (ayar() && window.BT_LMS !== true ? '<div class="bt-cizgi" style="justify-content:center"><a class="bt-link" style="display:inline-flex;align-items:center" href="ilerlemem.html" data-bt-ilerlemem>' + t("My progress", "İlerlemem") + '</a></div>' : "") +
-    '<div class="bt-satir bt-orta"><button type="button" class="bt-key bt-big" data-bt="yeniden">' + t("Try again", "Yeniden dene") + '</button><button type="button" class="bt-key bt-go bt-big" data-bt="kapat">' + t("Back to the lesson", "Derse dön") + '</button></div></div>';
+    '<div class="bt-satir bt-orta"><button type="button" class="bt-key bt-big" data-bt="yeniden">' + t("Try again", "Yeniden dene") + '</button><button type="button" class="bt-key bt-go bt-big" data-bt="kapat">' + (yerSayfa() ? t("Back to the workshop", "Atölyeye dön") : t("Back to the lesson", "Derse dön")) + '</button></div></div>';
+}
+/* 22 Ara: deneme sınavının sonunda kaçırdığımız sorular, doğru cevap ve kısa açıklamayla (sınava çalışırken asıl işe yarayan liste) */
+function kacanHTML() {
+  var l = T.cevaplar.filter(function (c) { return !c.dogru; }), h;
+  if (!l.length) return '<div class="bt-kacan bt-kacan-tam">' + t("We missed nothing. Ready for the exam!", "Hiçbir soruyu kaçırmadık. Sınava hazırız!") + '</div>';
+  h = '<div class="bt-kacan"><div class="bt-kacan-b">' + t("Let's look again", "Yeniden bakalım") + ' · ' + l.length + (dil() === "en" ? (l.length === 1 ? " question" : " questions") : " soru") + '</div>';
+  l.forEach(function (c) {
+    var q = null, i; for (i = 0; i < T.sorular.length; i++) if (T.sorular[i].id === c.id) q = T.sorular[i];
+    if (!q) return;
+    var bn = /^[0-9]{2}-([0-9]+)-/.exec(q.id), dy = q.tur === "eslestir" ? q.ciftler.map(function (p) { return L(p[0]) + " → " + L(p[1]); }).join(" · ") : dogruYazi(q);
+    h += '<div class="bt-kq"><span class="bt-kq-b">' + (bn ? t("Part ", "Bölüm ") + bn[1] : "") + '</span><b>' + esc(L(q.soru)) + '</b><span class="bt-kq-d">' + t("Right answer: ", "Doğru cevap: ") + esc(dy) + '</span>' + (L(q.aciklama) ? '<span class="bt-kq-a">' + esc(L(q.aciklama)) + '</span>' : "") + '</div>';
+  });
+  return h + '</div>';
 }
 function ciz(odak) {
   if (!T || !ortu) return;
@@ -991,7 +1071,7 @@ function surdur() {
 
 /* ---------- akış ---------- */
 function yeniTest() {
-  T.sorular = soruSec(T.b);
+  T.sorular = soruSec(T.b, T.ders);
   T.faz = "soru"; T.i = 0; T.puan = 0; T.dogru = 0; T.seri = 0; T.enSeri = 0; T.cevaplar = []; T.sonuc = null; T.cikSor = false; T.durdu = 0;
   soruKur(); ciz(true); basSaat();
 }
@@ -1048,7 +1128,7 @@ function ileri() {
   T.cevaplar.forEach(function (c) { sure += c.sure_ms; });
   T.bitti = simdi(); T.faz = "sonuc";
   dinleyen = function () { if (!T || T.faz !== "sonuc" || !ortu) return; var k = ortu.querySelector("[data-bt-durumkutu]"); if (k) k.innerHTML = durumHTML(); };
-  T.sonuc = kaydet(o, BANKA.ders, T.b.no, { puan: T.puan, dogru: T.dogru, toplam: T.sorular.length, sure_ms: sure, cevaplar: T.cevaplar });
+  T.sonuc = kaydet(o, T.ders || BANKA.ders, T.b.no, { puan: T.puan, dogru: T.dogru, toplam: T.sorular.length, sure_ms: sure, cevaplar: T.cevaplar });
   ciz(true);
 }
 function kimlikTamam() {
@@ -1086,7 +1166,7 @@ function kimlikBitir(kodlu) {
   var giden = askidaGonder(kodlu);
   T.uyari = ""; T.kAd = null; T.kSinif = null; T.kKod = null;
   canliKimlik();
-  if (T.canli || T.duzelt) return kapat();
+  if (T.canli || T.duzelt || T.yalnizKimlik) return kapat();
   if (T.askida) {
     T.faz = "gitti"; T.sonuc = giden;
     dinleyen = function () { if (!T || T.faz !== "gitti" || !ortu) return; var k = ortu.querySelector("[data-bt-durumkutu]"); if (k) k.innerHTML = durumHTML(); };
@@ -1199,6 +1279,7 @@ function notDersNo(d) { var m = window.BT_DERSNO; return m && typeof m === "obje
 function notDersAd(d) { var m = window.BT_DERSLER, ad = m && typeof m === "object" && typeof m[d] === "string" ? m[d] : ""; return t("Lesson ", "Ders ") + notDersNo(d) + (ad ? " · " + ad : ""); }
 function notBolumAd(d, b) {
   if (b === 0) return t("End-of-lesson quiz", "Ders sonu testi");
+  if (b === 20) return t("Unit practice exam", "Ünite deneme sınavı");
   var x = BANKA && BANKA.ders === d ? bolumBul(b) : null, ad = x ? L(x.ad) : "";
   return t("Part ", "Bölüm ") + b + (ad ? ": " + ad : "");
 }
@@ -1247,7 +1328,7 @@ function notlarHTML() {
    Yoklama (30 sn): rpc/canli_dersler → açık sınıf kodları; öğrenci bilgisi gitmez.
    Bildirim: rpc/durum_bildir(cihaz, ad, sınıf, ders, bölüm, önde). Önde = sayfa görünür ve odakta.
    Önde değilken kalp atışı gönderilmez (tarayıcı arka sekmenin zamanlayıcısını zaten yavaşlatır; aynı tarayıcıdaki iki ders sekmesi de birbirini ezmez). */
-var C = { acik: [], ben: false, son: null, bakis: 0, bakiyor: false, sorulan: 0, serit: null, kaydirma: 0, dinle: false, dinleOk: 0, perde: null, perdeOdak: null };
+var K_CAN = "aci-canli-v1", C = { icGecis: 0, acik: [], ben: false, son: null, bakis: 0, bakiyor: false, sorulan: 0, serit: null, kaydirma: 0, dinle: false, dinleOk: 0, perde: null, perdeOdak: null };
 function rpc(ad, govde, kapanis) {
   var a = ayar(); if (!a) return Promise.resolve(undefined);
   var h = { apikey: a.anahtar, "Content-Type": "application/json" };
@@ -1289,7 +1370,7 @@ function seritCiz() {
   if (C.serit.parentNode !== doc.body) doc.body.appendChild(C.serit);
   kok.classList.add("bt-canli");
 }
-function canliDur() { dinleAyarla(false); if (!C.ben) return; C.ben = false; C.son = null; seritCiz(); }
+function canliDur() { dinleAyarla(false); try { sessionStorage.removeItem(K_CAN); } catch (e) {} if (!C.ben) return; C.ben = false; C.son = null; seritCiz(); }
 /* "Dinleyelim": öğretmen açınca sayfanın üstüne sakin, koyu bir perde gelir. Kapatılamaz; sayfa silinmez, perde kalkınca kalınan yerden devam edilir. */
 function perdeCiz() {
   if (!C.perde) return;
@@ -1315,10 +1396,10 @@ function dinleAyarla(ac) {
 }
 function canliBildir(zorla, kapanis) {
   if (!C.ben) return;
-  var o = ogrenci(), ys = yerSayfa(), ders = ys ? ys.ders : dersNo(); if (!o || !ders) return canliDur();
-  var onde = kapanis ? false : ondeMi(), bolum = ys ? ys.bolum : bolumSimdi();
-  if (!zorla && C.son && C.son.onde === onde && C.son.bolum === bolum) return;
-  C.son = { onde: onde, bolum: bolum };
+  var o = ogrenci(), ys = yerSayfa(), sv = T && T.b && T.b.sinav, ders = sv ? T.ders : ys ? ys.ders : dersNo(); if (!o || !ders) return canliDur();
+  var onde = kapanis ? false : ondeMi(), bolum = sv ? 20 : ys ? ys.bolum : bolumSimdi();
+  if (!zorla && C.son && C.son.onde === onde && C.son.bolum === bolum && C.son.ders === ders) return;
+  C.son = { onde: onde, bolum: bolum, ders: ders };
   rpc("durum_bildir", { p_cihaz: String(yer().cihaz).slice(0, 40), p_ad: o.ad, p_sinif: o.sinif, p_ders: ders, p_bolum: bolum, p_onde: onde }, kapanis).then(function (r) {
     if (r === false) canliDur();                                  /* sınıfımızın canlı dersi bitmiş */
   });
@@ -1342,6 +1423,7 @@ function canliBak() {
     C.acik = [];
     liste.forEach(function (x) { if (x && typeof x.sinif === "string") { C.acik.push(x.sinif); if (o && x.sinif === o.sinif) benim = x; } });
     if (benim) {
+      try { sessionStorage.setItem(K_CAN, JSON.stringify({ s: o.sinif, z: simdi() })); } catch (e) {}
       if (!C.ben) { C.ben = true; C.son = null; seritCiz(); canliBildir(true); }
       if (benim.dinle === true) C.dinleOk = simdi();
       dinleAyarla(benim.dinle === true);
@@ -1380,7 +1462,16 @@ function canliKur() {
   function degisti() { canliBildir(false); if (!doc.hidden && simdi() - C.bakis >= (C.ben ? 2500 : 30000)) canliBak(); }
   doc.addEventListener("visibilitychange", degisti);
   window.addEventListener("blur", degisti); window.addEventListener("focus", degisti);
-  window.addEventListener("pagehide", function () { canliBildir(true, true); });
+  window.addEventListener("pagehide", function () { if (simdi() - C.icGecis < 5000) return; canliBildir(true, true); });
+  doc.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a || (a.target && a.target !== "_self") || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    try { var u = new URL(a.href, location.href); if (u.origin === location.origin && u.pathname !== location.pathname && /(\.html|\/)$/.test(u.pathname)) C.icGecis = simdi(); } catch (x) {}
+  }, true);
+  try {
+    var cs = JSON.parse(sessionStorage.getItem(K_CAN) || "null"), oo = ogrenci();
+    if (cs && oo && cs.s === oo.sinif && simdi() - cs.z < 120000) { C.ben = true; C.son = null; seritCiz(); canliBildir(true); }
+  } catch (e) {}
   window.addEventListener("scroll", function () { var z = simdi(); if (z - C.kaydirma < 1000) return; C.kaydirma = z; setTimeout(function () { canliBildir(false); }, 1050); }, { passive: true });
   /* yoklama: sınıfımızın canlı dersi açıkken 3 sn'de bir ("Dinleyelim" gecikmesi kısa olsun), değilken 30 sn'de bir; gizli sekmede hiç */
   setInterval(function () { if (!doc.hidden && (C.ben || simdi() - C.bakis >= 29500)) canliBak(); }, 3000);
@@ -1395,6 +1486,8 @@ function kur() {
   doc.addEventListener("click", function (e) {
     var el = e.target && e.target.closest ? e.target.closest('.bt-kutu [data-bt="ac"]') : null;
     if (el) ac(parseInt(el.getAttribute("data-bolum"), 10));
+    var sv = e.target && e.target.closest ? e.target.closest('[data-bt="sinav"][data-ders]') : null;
+    if (sv && !(ortu && ortu.contains(sv))) sinavAc(sv.getAttribute("data-ders"));
     setTimeout(function () { canliBildir(false); }, 400);          /* sayfalı derslerde bölüm tıklamayla değişir */
   });
   doc.addEventListener("visibilitychange", function () { if (doc.hidden) duraklat(); else surdur(); });
@@ -1465,7 +1558,22 @@ window.BolumTesti = {
   askida: function () { var a = yer().askida; return Array.isArray(a) ? a.length : 0; },
   gonder: gonder,
   canli: function () { return { acik: C.acik.slice(), bildiriyor: C.ben, dinle: C.dinle }; },
-  surum: 2
+  sinav: function (d) { try { return sinavAc(d); } catch (e) { return false; } },
+  sinavVar: function (d) { var bk = sinavBanka(String(d)); return !!(bk && toplamSoru(bk) >= SINAV_SAYI); },
+  kimlik: function () { if (T || !doc.body) return false; oncekiOdak = doc.activeElement; T = { b: null, faz: "kimlik", uyari: "", yalnizKimlik: true }; ortuKur(); ciz(true); return true; },
+  kapanis: function (fn) { if (typeof fn === "function") KAPAT_DINLE.push(fn); },
+  sonuclarim: function (cb) {
+    var o = ogrenci(); if (typeof cb !== "function") return; if (!o) return cb(null);
+    var y = yer(), on = o.ad + "|" + o.sinif + "|", yerel = [];
+    Object.keys(y.k || {}).forEach(function (k) { var e = y.k[k], p; if (k.indexOf(on) === 0 && e && e.t > 0) { p = k.slice(on.length).split("|"); yerel.push({ ders: p[0], bolum: Number(p[1]), dogru: e.dg, toplam: e.t, puan: e.p, n: e.d }); } });
+    var bek = kuyruk().map(function (x) { return x.s; }).filter(function (s) { return s.ad_soyad === o.ad && s.sinif === o.sinif; });
+    if (!ayar()) return cb({ sonuclar: bek, notlar: [], yerel: yerel, durum: "kapali" });
+    rpc("ilerleme_ad", { p_ad: o.ad, p_sinif: o.sinif }).then(function (r) {
+      if (r && typeof r === "object" && Array.isArray(r.sonuclar)) cb({ sonuclar: r.sonuclar.concat(bek), notlar: Array.isArray(r.notlar) ? r.notlar : [], yerel: yerel, durum: "tamam" });
+      else cb({ sonuclar: bek, notlar: [], yerel: yerel, durum: r === null ? "yok" : "hata" });
+    });
+  },
+  surum: 3
 };
 })();
 </script></head>
