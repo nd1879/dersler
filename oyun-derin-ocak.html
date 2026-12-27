@@ -216,7 +216,7 @@ html.proj .sonar .h .gc{font-size:14px}
 @media (max-width:400px){.pad{grid-template-columns:repeat(3,56px)}.eyl{flex:1}}
 @media (prefers-reduced-motion:reduce){.sahne.sars{animation:none}.tus:active{transform:none}.hud .yag em{transition:none}}
 </style>
-<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}html:not(.ogretmen) .yeni-sinif{display:none!important}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script><script>(function(){window.BT_ACIK=["01","02","03","04","05","06","10","11","12","16"];try{var v=JSON.parse(localStorage.getItem("aci-acik-v1")||"null");if(v&&v.z>1798377385215&&Array.isArray(v.acik)&&v.acik.every(function(x){return /^[0-9]{2}$/.test(x)}))window.BT_ACIK=v.acik}catch(e){}})()</script><style id="bt-stil">/* Bölüm sonu testi: Bit Ustası görünümü. Bütün sınıflar bt- ile başlar; dersin kendi stiliyle çakışmaz. */
+<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}html:not(.ogretmen) .yeni-sinif{display:none!important}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script><script>(function(){window.BT_ACIK=["01","02","03","04","05","06","10","11","12","16"];try{var v=JSON.parse(localStorage.getItem("aci-acik-v1")||"null");if(v&&v.z>1798382383824&&Array.isArray(v.acik)&&v.acik.every(function(x){return /^[0-9]{2}$/.test(x)}))window.BT_ACIK=v.acik}catch(e){}})()</script><style id="bt-stil">/* Bölüm sonu testi: Bit Ustası görünümü. Bütün sınıflar bt- ile başlar; dersin kendi stiliyle çakışmaz. */
 .bt-kutu:empty{display:none}
 .bt-kutu{margin:22px 0 6px}
 .bt-kart,.bt-ortu{--bt-ink:#f6f3ff;--bt-mute:#c4bde6;--bt-dim:#958cc6;--bt-line:#3d3570;--bt-amb:#ffc93c;--bt-mint:#3ff0a8;--bt-coral:#ff6f61;--bt-sky:#5cc8ff;--bt-sans:"Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;--bt-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font:17px/1.5 var(--bt-sans);color:var(--bt-ink);text-align:left;letter-spacing:0;text-transform:none}
@@ -448,6 +448,7 @@ html.bt-canli body{padding-bottom:64px}
 .bt-calisma ul{margin:0;padding:0 0 0 18px}
 .bt-calisma li{margin:0 0 6px;overflow-wrap:anywhere}
 .bt-calisma li::marker{color:#b3261e}
+.bt-calisma li.bt-kk{font-weight:500}.bt-calisma li.bt-kk .kb{font-weight:900}
 .bt-kart.bt-sinavkart{margin-top:16px;background:linear-gradient(165deg,#5a1650 0,#2a2148 50%,#1f1940 100%);border-color:#ff5fd2}
 .bt-sinavkart .bt-kart-l i.on{background:radial-gradient(circle at 42% 38%,#fff 0,#ff9ae6 40%,#ff3fb8 85%);border-color:#ffd1f3;box-shadow:0 0 10px rgba(255,95,210,.85)}
 .bt-kacan{text-align:left;margin:14px 0 12px;padding:12px 14px;background:#19142f;border:2px solid var(--bt-line);border-radius:14px}
@@ -736,7 +737,7 @@ function calismaHTML(d, no) {
   var m = window.BT_SINAV_NOT, l = m && typeof m === "object" && m[d] && m[d][String(no)];
   if (!Array.isArray(l) || !l.length) return "";
   return '<div class="bt-calisma"><div class="bt-calisma-b">' + t("Exam study", "Sınav çalışması") + '<span>' + t("Part ", "Bölüm ") + no + '</span></div><ul>' +
-    l.map(function (x) { return '<li>' + esc(L(x)) + '</li>'; }).join("") + '</ul></div>';
+    l.map(function (x) { return x && x.b ? '<li class="bt-kk"><b class="kb">' + esc(L(x.b)) + (/[?!]$/.test(L(x.b)) ? '' : ':') + '</b> ' + esc(L(x.a)) + '</li>' : '<li>' + esc(L(x)) + '</li>'; }).join("") + '</ul></div>';   // 27 Ara: özet not {b,a}
 }
 var SINAV_SAYI = 30;
 function toplamSoru(bk) { var n = 0; bk.bolumler.forEach(function (x) { n += x.sorular.length; }); return n; }
