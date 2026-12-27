@@ -284,7 +284,7 @@ html.proj .neden{font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){.tus:active,.zr:active,.urun:active{transform:none}.kasa-btn .kapak{transition:none}.modul.hata .lm{animation:none}.ucan.git{animation:none}.modul.secili{transform:none}.rhb{animation:none}}
 </style>
-<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}html:not(.ogretmen) .yeni-sinif{display:none!important}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script><script>(function(){window.BT_ACIK=["01","02","03","04","05","06","10","11","12","16"];try{var v=JSON.parse(localStorage.getItem("aci-acik-v1")||"null");if(v&&v.z>1798052967217&&Array.isArray(v.acik)&&v.acik.every(function(x){return /^[0-9]{2}$/.test(x)}))window.BT_ACIK=v.acik}catch(e){}})()</script><style id="bt-stil">/* Bölüm sonu testi: Bit Ustası görünümü. Bütün sınıflar bt- ile başlar; dersin kendi stiliyle çakışmaz. */
+<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}html:not(.ogretmen) .yeni-sinif{display:none!important}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script><script>(function(){window.BT_ACIK=["01","02","03","04","05","06","10","11","12","16"];try{var v=JSON.parse(localStorage.getItem("aci-acik-v1")||"null");if(v&&v.z>1798360483121&&Array.isArray(v.acik)&&v.acik.every(function(x){return /^[0-9]{2}$/.test(x)}))window.BT_ACIK=v.acik}catch(e){}})()</script><style id="bt-stil">/* Bölüm sonu testi: Bit Ustası görünümü. Bütün sınıflar bt- ile başlar; dersin kendi stiliyle çakışmaz. */
 .bt-kutu:empty{display:none}
 .bt-kutu{margin:22px 0 6px}
 .bt-kart,.bt-ortu{--bt-ink:#f6f3ff;--bt-mute:#c4bde6;--bt-dim:#958cc6;--bt-line:#3d3570;--bt-amb:#ffc93c;--bt-mint:#3ff0a8;--bt-coral:#ff6f61;--bt-sky:#5cc8ff;--bt-sans:"Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;--bt-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font:17px/1.5 var(--bt-sans);color:var(--bt-ink);text-align:left;letter-spacing:0;text-transform:none}
@@ -634,6 +634,9 @@ function bankaCoz(b) {
     var s = x.sorular.filter(soruGecerli).slice(0, 50);
     if (s.length) o.bolumler.push({ no: x.no, ad: x.ad, sorular: s });
   });
+  /* 27 Ara kurucu "bu tür sorular olmasın" + okulun sınav soruları: ünite sınavının kendi listesi (her sorunun bolum alanı notlardaki bölümdür) */
+  if (Array.isArray(b.sinav)) { var sv = b.sinav.filter(soruGecerli).slice(0, 50); if (sv.length) o.sinav = sv; }
+  if (b.baslik && typeof b.baslik === "object") o.baslik = b.baslik;
   return o;
 }
 function dersNo() {
@@ -805,11 +808,14 @@ function calismaHTML(d, no) {
 }
 var SINAV_SAYI = 30;
 function toplamSoru(bk) { var n = 0; bk.bolumler.forEach(function (x) { n += x.sorular.length; }); return n; }
+function sinavSorular(bk) { if (bk.sinav && bk.sinav.length) return bk.sinav; var s = []; bk.bolumler.forEach(function (x) { s = s.concat(x.sorular); }); return s; }
+function sinavSayi(bk) { return bk.sinav && bk.sinav.length ? bk.sinav.length : SINAV_SAYI; }
+function sinavHazir(bk) { return !!bk && (bk.sinav && bk.sinav.length ? bk.sinav.length >= 20 : toplamSoru(bk) >= SINAV_SAYI); }
 function sinavKartHTML(d) {
-  var bk = sinavBanka(d); if (!bk || toplamSoru(bk) < SINAV_SAYI) return "";
+  var bk = sinavBanka(d); if (!sinavHazir(bk)) return "";
   var o = ogrenci(), e = o ? yer().k[kAnahtar(o, d, 20)] : null;
   return '<div class="bt-kart bt-sinavkart"><span class="bt-kart-l" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="bt-kart-m"><span class="bt-kart-b">' + t("Unit practice exam", "Ünite deneme sınavı") + '</span>' +
-    '<span class="bt-kart-a">' + SINAV_SAYI + t(" questions from every part", " soru, bütün bölümlerden") + '</span>' +
+    '<span class="bt-kart-a">' + sinavSayi(bk) + t(" questions from every part", " soru, bütün bölümlerden") + '</span>' +
     '<span class="bt-kart-k">' + (e && e.p != null ? '<span class="bt-iyi">' + t("Best: ", "En iyi: ") + e.dg + '/' + e.t + ' · ' + sayiYaz(e.p) + t(" points", " puan") + '</span>' : t("Before the exam week", "Sınav haftasından önce")) + '</span></span>' +
     '<button type="button" class="bt-key bt-go bt-big" data-bt="sinav" data-ders="' + esc(d) + '">' + (e && e.d ? t("Try again", "Yeniden dene") : t("Start", "Başla")) + '</button></div>';
 }
@@ -842,11 +848,11 @@ function sinavBanka(d) {
   return SINAV[d] || null;
 }
 function sinavAc(d) {
-  var bk = sinavBanka(String(d)); if (!bk || T || toplamSoru(bk) < SINAV_SAYI) return false;
-  var s = []; bk.bolumler.forEach(function (x) { s = s.concat(x.sorular); });
+  var bk = sinavBanka(String(d)); if (!bk || T || !sinavHazir(bk)) return false;
+  var s = sinavSorular(bk);
   var m = window.BT_DERSLER, ad = m && typeof m === "object" && typeof m[bk.ders] === "string" ? m[bk.ders] : "", no = notDersNo(bk.ders);
   oncekiOdak = doc.activeElement;
-  T = { b: { no: 20, ad: { tr: "Ders " + no + (ad ? " · " + ad : ""), en: "Lesson " + no }, sorular: s, sayi: SINAV_SAYI, sinav: true }, ders: bk.ders, faz: ogrenci() ? "hazir" : "kimlik", uyari: "" };
+  T = { b: { no: 20, ad: bk.baslik ? bk.baslik : { tr: "Ders " + no + (ad ? " · " + ad : ""), en: "Lesson " + no }, sorular: s, sayi: sinavSayi(bk), sinav: true }, ders: bk.ders, faz: ogrenci() ? "hazir" : "kimlik", uyari: "" };
   ortuKur(); ciz(true); canliBildir(false);
   return true;
 }
@@ -1041,7 +1047,7 @@ function kacanHTML() {
   l.forEach(function (c) {
     var q = null, i; for (i = 0; i < T.sorular.length; i++) if (T.sorular[i].id === c.id) q = T.sorular[i];
     if (!q) return;
-    var bn = /^[0-9]{2}-([0-9]+)-/.exec(q.id), dy = q.tur === "eslestir" ? q.ciftler.map(function (p) { return L(p[0]) + " → " + L(p[1]); }).join(" · ") : dogruYazi(q);
+    var bn = q.bolum === Math.floor(q.bolum) && q.bolum > 0 ? [0, q.bolum] : /^[0-9]{2}-([0-9]+)-/.exec(q.id), dy = q.tur === "eslestir" ? q.ciftler.map(function (p) { return L(p[0]) + " → " + L(p[1]); }).join(" · ") : dogruYazi(q);
     h += '<div class="bt-kq"><span class="bt-kq-b">' + (bn ? t("Part ", "Bölüm ") + bn[1] : "") + '</span><b>' + esc(L(q.soru)) + '</b><span class="bt-kq-d">' + t("Right answer: ", "Doğru cevap: ") + esc(dy) + '</span>' + (L(q.aciklama) ? '<span class="bt-kq-a">' + esc(L(q.aciklama)) + '</span>' : "") + '</div>';
   });
   return h + '</div>';
@@ -1590,7 +1596,8 @@ window.BolumTesti = {
   gonder: gonder,
   canli: function () { return { acik: C.acik.slice(), bildiriyor: C.ben, dinle: C.dinle }; },
   sinav: function (d) { try { return sinavAc(d); } catch (e) { return false; } },
-  sinavVar: function (d) { var bk = sinavBanka(String(d)); return !!(bk && toplamSoru(bk) >= SINAV_SAYI); },
+  sinavVar: function (d) { return sinavHazir(sinavBanka(String(d))); },
+  sinavSayi: function (d) { var bk = sinavBanka(String(d)); return bk ? sinavSayi(bk) : 0; },
   kimlik: function () { if (T || !doc.body) return false; oncekiOdak = doc.activeElement; T = { b: null, faz: "kimlik", uyari: "", yalnizKimlik: true }; ortuKur(); ciz(true); return true; },
   kapanis: function (fn) { if (typeof fn === "function") KAPAT_DINLE.push(fn); },
   sonuclarim: function (cb) {
