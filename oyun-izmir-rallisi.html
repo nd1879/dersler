@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>İzmir Rallisi · Ders yarışı</title>
+<title>FastAndİzmir · Ders yarışı</title>
 <style>
 :root{--ink:#f6f3ff;--mute:#c4bde6;--dim:#958cc6;--line:#3d3570;--amb:#ffc93c;--mint:#3ff0a8;--coral:#ff6f61;--pink:#ff5fa2;--sky:#5cc8ff;--sans:"Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--panel:232px}
 *{box-sizing:border-box}
@@ -420,8 +420,9 @@ html.proj .ch.uz1 .opt{font-size:17px}html.proj .ch.uz2 .opt{font-size:15.5px}
 @media (min-width:621px) and (max-width:820px){.ch.uz1 .opt,.ch.uz2 .opt{padding:3px 8px;font-size:12.5px;line-height:1.1;letter-spacing:-.01em}}
 /* öğretmen listesi: "soruda" etiketi .q soru düzenini alıp öğrencinin adını kapatıyordu */
 #tList em.q{display:block;height:auto}
+/* 29 Ara: İ noktası üst satıra değmesin */ @media (min-width:821px){.hero h1 span{margin-top:.1em}}
 </style>
-<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}html:not(.ogretmen) .yeni-sinif{display:none!important}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script><script>(function(){window.BT_ACIK=["01","02","03","04","05","06","10","11","12","16"];try{var v=JSON.parse(localStorage.getItem("aci-acik-v1")||"null");if(v&&v.z>1798528246806&&Array.isArray(v.acik)&&v.acik.every(function(x){return /^[0-9]{2}$/.test(x)}))window.BT_ACIK=v.acik}catch(e){}})()</script><style id="bt-stil">/* Bölüm sonu testi: Bit Ustası görünümü. Bütün sınıflar bt- ile başlar; dersin kendi stiliyle çakışmaz. */
+<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}html:not(.ogretmen) .yeni-sinif{display:none!important}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script><script>window.BT_SURUM="d0b0aac0ba";(function(){window.BT_ACIK=["01","02","03","04","05","06","10","11","12","16"];try{var v=JSON.parse(localStorage.getItem("aci-acik-v1")||"null");if(v&&v.z>1798543288630&&Array.isArray(v.acik)&&v.acik.every(function(x){return /^[0-9]{2}$/.test(x)}))window.BT_ACIK=v.acik}catch(e){}})()</script><style id="bt-stil">/* Bölüm sonu testi: Bit Ustası görünümü. Bütün sınıflar bt- ile başlar; dersin kendi stiliyle çakışmaz. */
 .bt-kutu:empty{display:none}
 .bt-kutu{margin:22px 0 6px}
 .bt-kart,.bt-ortu{--bt-ink:#f6f3ff;--bt-mute:#c4bde6;--bt-dim:#958cc6;--bt-line:#3d3570;--bt-amb:#ffc93c;--bt-mint:#3ff0a8;--bt-coral:#ff6f61;--bt-sky:#5cc8ff;--bt-sans:"Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif;--bt-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font:17px/1.5 var(--bt-sans);color:var(--bt-ink);text-align:left;letter-spacing:0;text-transform:none}
@@ -1752,14 +1753,14 @@ window.BolumTesti = {
   surum: 3
 };
 })();
-</script><style>#ok-kart{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(7,6,13,.78)}#ok-kart .ok-c{max-width:30rem;width:100%;background:#1a1330;color:#f4f0ff;border:3px solid var(--okn);border-radius:14px;box-shadow:0 0 0 6px #12091f,0 0 28px var(--okn);padding:1.4rem 1.4rem 1.2rem;font:500 1.05rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}#ok-kart .ok-u{margin:0 0 .5rem;font:800 .75rem/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;color:var(--okn)}#ok-kart h2{margin:0 0 .7rem;font:900 clamp(1.6rem,5vw,2.2rem)/1.05 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#fff;text-shadow:0 0 12px var(--okn)}#ok-kart p.ok-m{margin:0 0 1.1rem}#ok-kart button{min-height:48px;min-width:10rem;padding:.6rem 1.4rem;border:0;border-radius:10px;background:var(--okn);color:#12091f;font:900 1.05rem/1 system-ui,sans-serif;letter-spacing:.06em;cursor:pointer}#ok-kart button:focus-visible{outline:3px solid #fff;outline-offset:3px}@media (prefers-reduced-motion:no-preference){#ok-kart .ok-c{animation:okk .35s ease-out both}@keyframes okk{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}}</style><script>(function(){if(/[?&]ogretmen\b.*&oda\b/.test(location.search))return;var K={"ad":"oyun-izmir-rallisi","b":"İzmir Rallisi","tr":"Kordon'dan Kültürpark'a İzmir sokak pistinde yarış: pitte ve sürtününce lambalarla ikili sayı sorusu. En iyi yarışımız hayalet olup bizimle yarışır.","en":"A street race in İzmir, from the Kordon to Kültürpark. In the pit and after a bump we answer a binary question with the lamps. Our best race comes back as a ghost.","n":"#ff5fd2"};var A="ok-kart-"+K.ad;try{if(sessionStorage.getItem(A))return}catch(e){}function ac(){if(document.getElementById("ok-kart"))return;var en=(document.documentElement.lang||"").toLowerCase().indexOf("en")===0;var d=document.createElement("div");d.id="ok-kart";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","ok-b");d.style.setProperty("--okn",K.n);var c=document.createElement("div");c.className="ok-c";var u=document.createElement("p");u.className="ok-u";u.textContent=en?"GAME":"OYUN";var h=document.createElement("h2");h.id="ok-b";h.textContent=K.b;var m=document.createElement("p");m.className="ok-m";m.textContent=en?K.en:K.tr;var b=document.createElement("button");b.type="button";b.textContent=en?"Start":"Başla";c.appendChild(u);c.appendChild(h);c.appendChild(m);c.appendChild(b);d.appendChild(c);document.body.appendChild(d);function kapa(){try{sessionStorage.setItem(A,"1")}catch(e){}document.removeEventListener("keydown",tus,true);d.remove()}function tus(e){if(e.key==="Enter"||e.key==="Escape"||e.key===" "){e.preventDefault();kapa()}e.stopPropagation()}b.addEventListener("click",kapa);d.addEventListener("click",function(e){if(e.target===d)kapa()});document.addEventListener("keydown",tus,true);setTimeout(function(){b.focus()},30)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ac);else ac()})()</script></head>
+</script><style>#ok-kart{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(7,6,13,.78)}#ok-kart .ok-c{max-width:30rem;width:100%;background:#1a1330;color:#f4f0ff;border:3px solid var(--okn);border-radius:14px;box-shadow:0 0 0 6px #12091f,0 0 28px var(--okn);padding:1.4rem 1.4rem 1.2rem;font:500 1.05rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}#ok-kart .ok-u{margin:0 0 .5rem;font:800 .75rem/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;color:var(--okn)}#ok-kart h2{margin:0 0 .7rem;font:900 clamp(1.6rem,5vw,2.2rem)/1.05 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#fff;text-shadow:0 0 12px var(--okn)}#ok-kart p.ok-m{margin:0 0 1.1rem}#ok-kart button{min-height:48px;min-width:10rem;padding:.6rem 1.4rem;border:0;border-radius:10px;background:var(--okn);color:#12091f;font:900 1.05rem/1 system-ui,sans-serif;letter-spacing:.06em;cursor:pointer}#ok-kart button:focus-visible{outline:3px solid #fff;outline-offset:3px}@media (prefers-reduced-motion:no-preference){#ok-kart .ok-c{animation:okk .35s ease-out both}@keyframes okk{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}}</style><script>(function(){if(/[?&]ogretmen\b.*&oda\b/.test(location.search))return;var K={"ad":"oyun-izmir-rallisi","b":"FastAndİzmir","tr":"Kordon'dan Kültürpark'a İzmir sokak pistinde yarış: pitte ve sürtününce lambalarla ikili sayı sorusu. En iyi yarışımız hayalet olup bizimle yarışır.","en":"A street race in İzmir, from the Kordon to Kültürpark. In the pit and after a bump we answer a binary question with the lamps. Our best race comes back as a ghost.","n":"#ff5fd2"};var A="ok-kart-"+K.ad;try{if(sessionStorage.getItem(A))return}catch(e){}function ac(){if(document.getElementById("ok-kart"))return;var en=(document.documentElement.lang||"").toLowerCase().indexOf("en")===0;var d=document.createElement("div");d.id="ok-kart";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","ok-b");d.style.setProperty("--okn",K.n);var c=document.createElement("div");c.className="ok-c";var u=document.createElement("p");u.className="ok-u";u.textContent=en?"GAME":"OYUN";var h=document.createElement("h2");h.id="ok-b";h.textContent=K.b;var m=document.createElement("p");m.className="ok-m";m.textContent=en?K.en:K.tr;var b=document.createElement("button");b.type="button";b.textContent=en?"Start":"Başla";c.appendChild(u);c.appendChild(h);c.appendChild(m);c.appendChild(b);d.appendChild(c);document.body.appendChild(d);function kapa(){try{sessionStorage.setItem(A,"1")}catch(e){}document.removeEventListener("keydown",tus,true);d.remove()}function tus(e){if(e.key==="Enter"||e.key==="Escape"||e.key===" "){e.preventDefault();kapa()}e.stopPropagation()}b.addEventListener("click",kapa);d.addEventListener("click",function(e){if(e.target===d)kapa()});document.addEventListener("keydown",tus,true);setTimeout(function(){b.focus()},30)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ac);else ac()})()</script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <radialGradient id="gLens" cx="44%" cy="40%" r="66%"><stop offset="0" stop-color="#fffef2"/><stop offset=".33" stop-color="#ffe36b"/><stop offset=".78" stop-color="#ffae22"/><stop offset="1" stop-color="#ee7a00"/></radialGradient>
 <radialGradient id="gHalo"><stop offset="0" stop-color="#ffd23f" stop-opacity=".8"/><stop offset=".5" stop-color="#ffb020" stop-opacity=".28"/><stop offset="1" stop-color="#ffb020" stop-opacity="0"/></radialGradient>
 </defs></svg>
 <header class="top">
-  <div class="brand"><svg width="40" height="30" viewBox="0 0 40 30" aria-hidden="true"><path d="M3 22 L12 6 H37 L28 22 Z" fill="#ffc93c"/><path d="M14 10h5v4h-5zM24 10h5v4h-5zM19 14h5v4h-5zM9 14h5v4H9z" fill="#1f1638"/><path d="M0 26h26" stroke="#ff6f61" stroke-width="3"/></svg><span id="brandTxt">İzmir <b>Rallisi</b></span></div>
+  <div class="brand"><svg width="40" height="30" viewBox="0 0 40 30" aria-hidden="true"><path d="M3 22 L12 6 H37 L28 22 Z" fill="#ffc93c"/><path d="M14 10h5v4h-5zM24 10h5v4h-5zM19 14h5v4h-5zM9 14h5v4H9z" fill="#1f1638"/><path d="M0 26h26" stroke="#ff6f61" stroke-width="3"/></svg><span id="brandTxt">FastAnd<b>İzmir</b></span></div>
   <span class="sp"></span>
   <button class="key" id="camBtn" type="button"></button>
   <button class="key" id="pauseBtn" type="button" hidden></button>
@@ -2342,7 +2343,7 @@ function showResult(){
   if (isRec && !LIVE) { var rec = G.rec, dd = [], ll = [], last = rec[0]; for (var i = 0; i < rec.length; i += 2) { dd.push(i ? rec[i] - last : 0); last = rec[i]; ll.push(rec[i + 1]); }
     rekYaz(G.konu, {t:tot, date:ds, pos:pos, lap:bl}, {v:1, dt:200, q:Math.round(G.qT * 10) / 10, p0:rec[0], d:dd, l:ll}); }
   var res = {pos:pos, tot:tot, laps:me.laps.slice(), ok:st.ok, n:st.n, best:st.best, rec:isRec, prev:prev, q:G.qT, date:ds, name:P.name, konu:G.konu};
-  res.line = t("Izmir Rally", "İzmir Rallisi") + " · " + konuAd(G.konu) + " · " + (P.name || "–") + " · " + pos + ". " + t("place", "sıra") + " · " + (G.sure ? sureAd(tot) + " · " + turYaz(yol(me)) : fmtT(tot)) + " · " + (bl != null ? t("best lap ", "en iyi tur ") + fmtT(bl) + " · " : "") + t("correct ", "doğru ") + st.ok + "/" + st.n + " · " + t("longest streak ", "en uzun seri ") + st.best + (isRec && prev != null ? " · " + t("new record", "yeni rekor") : "") + " · " + ds;
+  res.line = "FastAndİzmir" + " · " + konuAd(G.konu) + " · " + (P.name || "–") + " · " + pos + ". " + t("place", "sıra") + " · " + (G.sure ? sureAd(tot) + " · " + turYaz(yol(me)) : fmtT(tot)) + " · " + (bl != null ? t("best lap ", "en iyi tur ") + fmtT(bl) + " · " : "") + t("correct ", "doğru ") + st.ok + "/" + st.n + " · " + t("longest streak ", "en uzun seri ") + st.best + (isRec && prev != null ? " · " + t("new record", "yeni rekor") : "") + " · " + ds;
   if (LIVE) { res.live = true; res.rec = false; res.cnt = G.cars.length; LIVE.st = "bitti"; LIVE.fin = tot; LIVE.prog = yol(me); if (G.sure) { res.sure = tot; res.yol = yol(me); } netSend("bitti", {i:LIVE.id, t:Math.round(tot * 10), p:Math.round(yol(me) * 10), f:4}); }
   P.last = res; save();
   hideRace(); $("home").hidden = true; $("result").hidden = false; drawResult(); resmiSira();
@@ -2368,7 +2369,7 @@ function copy(txt, btn){ function done(){ btn.textContent = t("Copied", "Kopyala
   function fb(){ try { var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); done(); } catch (e) {} } }
 
 /* ================= rendering ================= */
-var cv = $("cv"), ctx = cv.getContext("2d", {alpha:false}), VW = 300, VH = 300, RS = 1, QL = 0, QSC = [2, 1.5, 1, 0.75];
+var cv = $("cv"), ctx = cv.getContext("2d", {alpha:false}), VW = 300, VH = 300, RS = 1, QL = 0, QSC = [2, 1.5, 1, 0.75, 0.75, 0.75];
 var paths = null, sprites = {}, lampPts = [], bld = [], trees = [], boats = [];
 function edge(side, extra, i){ var o = side * (WD[i] / 2 + extra); return [X[i] - TY[i] * o, Y[i] + TX[i] * o]; }
 function buildPaths(){
@@ -2451,7 +2452,7 @@ function initGfx(){ if (paths) return; buildPaths(); sprites.me = carSprite("#ff
 function resize(){
   if (G3.on && !TG) { document.body.classList.add("g3"); G3.boyut(); }
   var r = $("view").getBoundingClientRect(); VW = Math.max(100, Math.round(r.width)); VH = Math.max(100, Math.round(r.height));
-  RS = Math.min(window.devicePixelRatio || 1, QSC[QL]); if (QL === 3) RS = Math.min(RS, 0.75);
+  RS = Math.min(window.devicePixelRatio || 1, QSC[QL]); if (QL >= 3) RS = Math.min(RS, 0.75);
   cv.width = Math.round(VW * RS); cv.height = Math.round(VH * RS);
 }
 function snapCam(){ if (!G) return; var me = G.me; posAt(me.s, me.lat); G.cam = {x:_p.x, y:_p.y, a:_p.a, z:1}; }
@@ -2523,8 +2524,8 @@ function drawCar(sp, x, y, a, al, bl){ ctx.save(); ctx.translate(x, y); ctx.rota
 
 /* ================= 3B görünüm (27 Ara 2026) =================
    Kendi küçük WebGL2 çizicimiz; dış dosya yok. Yarış mantığı (s, lat) aynı kalır, yalnız çizim değişir.
-   WebGL2 yoksa ya da cihaz çok yavaşsa eski 2B görünüm açılır. Dünya: x = X, z = Y, y = yükseklik; sağ taraf lat > 0. */
-var G3 = (function(){
+   Eski 2B görünüm yalnız WebGL2 hiç yoksa açılır (29 Ara); yavaş cihazda çözünürlük düşer, kopan ekran kartı bağlantısı G3yenile ile yeniden kurulur. Dünya: x = X, z = Y, y = yükseklik; sağ taraf lat > 0. */
+function G3kur(){
 var cg = $("gl"), gl = null, on = false, W = 1, H = 1, AF = null;
 var SUN = (function(){ var v = [-0.915, 0.225, 0.30], h = Math.hypot(v[0], v[1], v[2]); return v.map(function(x){ return x / h; }); })();
 var WX0 = -60, WZ0 = 160, WXS = 960, WZS = 480; /* zemin dokusunun kapladığı alan */
@@ -2785,7 +2786,7 @@ function dokuAt(){
   var c = tuval(AW, AH), x = c.getContext("2d"), n = 0;
   function pano(k, tx, bg, fg, f){ var px = (n % 4) * 512, py = Math.floor(n / 4) * 64; n++; PN[k] = [px / AW, 1 - (py + 63) / AH, (px + 511) / AW, 1 - (py + 1) / AH]; x.save(); x.beginPath(); x.rect(px, py, 512, 64); x.clip(); x.fillStyle = bg; x.fillRect(px, py, 512, 64); if (f) f(px, py); x.fillStyle = fg; x.font = "900 italic 47px 'Avenir Next','Segoe UI',Roboto,system-ui,sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; if (tx) { var w = x.measureText(tx).width; if (w > 470) x.font = "900 italic " + Math.floor(47 * 470 / w) + "px 'Avenir Next','Segoe UI',Roboto,system-ui,sans-serif"; x.fillText(tx, px + 256, py + 35); } x.restore(); }
   function egik(c1){ return function(px, py){ x.fillStyle = c1; x.beginPath(); x.moveTo(px, py); x.lineTo(px + 60, py); x.lineTo(px + 30, py + 64); x.lineTo(px, py + 64); x.fill(); x.beginPath(); x.moveTo(px + 512, py); x.lineTo(px + 482, py); x.lineTo(px + 452, py + 64); x.lineTo(px + 512, py + 64); x.fill(); }; }
-  pano("izmir", "İZMİR RALLİSİ", "#141031", "#ffc93c", egik("#ff5fa2")); pano("boyoz", "BOYOZ", "#c0392b", "#fff4dc", egik("#7f1d17")); pano("gevrek", "GEVREK", "#f2b632", "#3a1d08", egik("#c9861a")); pano("kumru", "KUMRU", "#1f7a5c", "#fdf6e3", egik("#125040"));
+  pano("izmir", "FastAndİzmir", "#141031", "#ffc93c", egik("#ff5fa2")); pano("boyoz", "BOYOZ", "#c0392b", "#fff4dc", egik("#7f1d17")); pano("gevrek", "GEVREK", "#f2b632", "#3a1d08", egik("#c9861a")); pano("kumru", "KUMRU", "#1f7a5c", "#fdf6e3", egik("#125040"));
   pano("bit", "0 1 0 1 1 0 1", "#071a2c", "#5cf2b0"); pano("byte", "8 BIT = 1 BYTE", "#2743c9", "#ffffff", egik("#162a8c")); pano("ram", "RAM · ROM", "#f3f1ff", "#4a2fbd", egik("#b9aaff")); pano("python", "PYTHON", "#0f3d5c", "#ffd84d", egik("#0a2a40"));
   pano("cigdem", "ÇİĞDEM", "#f6f3ff", "#d1360f", egik("#ff9a5c")); pano("korfez", "KÖRFEZ", "#0b7fa8", "#ffffff", egik("#065a7a")); pano("atolye", "ATÖLYE", "#ff5fa2", "#200b1c", egik("#c22f72")); pano("piksel", "PİKSEL", "#17122f", "#5cc8ff", egik("#3a2f7a"));
   pano("ok", "", "#ffcf2e", "#111", function(px, py){ x.strokeStyle = "#16121f"; x.lineWidth = 17; for (var i = 0; i < 7; i++) { x.beginPath(); x.moveTo(px + 12 + i * 74, py - 6); x.lineTo(px + 46 + i * 74, py + 32); x.lineTo(px + 12 + i * 74, py + 70); x.stroke(); } });
@@ -3024,7 +3025,7 @@ function kur(){
   var Q = new Mesh(), h = 1.05; Q.col("#ffffff", 150).mat(0, 2); [0, 1, 2, 3].forEach(function(i){ var c = Math.cos(i * 1.5708), s = Math.sin(i * 1.5708); function q(u, y){ return [c * h - s * u * h, y * h, s * h + c * u * h]; } Q.quad(q(1, -1), q(-1, -1), q(-1, 1), q(1, 1), PN.kutu); }); Q.quad([-h, h, h], [h, h, h], [h, h, -h], [-h, h, -h], PN.kutu); V.kutu = Q.bitir();
   /* hareketli tamponlar */ V.sp = {va:gl.createVertexArray()}; gl.bindVertexArray(V.sp.va); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(7); gl.vertexAttribPointer(7, 2, gl.FLOAT, false, 0, 0); spB = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, spB); gl.bufferData(gl.ARRAY_BUFFER, spA.byteLength, gl.DYNAMIC_DRAW); [[0, 0], [3, 4], [8, 8]].forEach(function(q){ gl.enableVertexAttribArray(q[0]); gl.vertexAttribPointer(q[0], 4, gl.FLOAT, false, 48, q[1] * 4); gl.vertexAttribDivisor(q[0], 1); });
   V.izd = {va:gl.createVertexArray()}; gl.bindVertexArray(V.izd.va); izB = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, izB); var ib = new ArrayBuffer(420 * 28); izA = new Float32Array(ib); izU = new Uint8Array(ib); gl.bufferData(gl.ARRAY_BUFFER, ib, gl.DYNAMIC_DRAW); izBag(); gl.bindVertexArray(null);
-  cg.addEventListener("webglcontextlost", function(e){ e.preventDefault(); kapat(); }); return true; }
+  cg.addEventListener("webglcontextlost", function(e){ e.preventDefault(); if (cg !== $("gl")) return; on = api.on = false; api.kopuk = true; G3yenile(); }); return true; }
 function kapat(){ on = false; api.on = false; document.body.classList.remove("g3"); if (!$("race").hidden) resize(); }
 /* ---- kullan: program + ortak uniformlar ---- */
 var cp = null, VP = null;
@@ -3130,11 +3131,20 @@ var MS = null;
 function motor(dur){ var a = P.sound && GESTURE && G && !dur && !paused && !document.hidden && (G.phase === "race" || G.phase === "count" || G.phase === "fin") ? audio() : null; if (!a) { if (MS) { MS.g.gain.setTargetAtTime(0, MS.a.currentTime, .05); } return; }
   if (!MS || MS.a !== a) { MS = {a:a, g:a.createGain(), f:a.createBiquadFilter(), o:[]}; MS.g.gain.value = 0; MS.f.type = "lowpass"; MS.f.frequency.value = 900; MS.f.connect(MS.g); MS.g.connect(a.destination); [["sawtooth", 1, .5], ["sawtooth", 1.007, .4], ["square", .5, .28], ["triangle", 2.01, .22]].forEach(function(q){ var o = a.createOscillator(), g = a.createGain(); o.type = q[0]; g.gain.value = q[2]; o.connect(g); g.connect(MS.f); o.start(); MS.o.push([o, q[1]]); }); }
   var me = G.me, v = vites(me.v), rp = v.v ? .50 + .5 * v.d : .22 + (G.phase === "count" ? .20 * Math.abs(Math.sin(clk * 5)) : 0), fr = 62 + 215 * rp * (1 + v.v * .035), n = a.currentTime; MS.o.forEach(function(o){ o[0].frequency.setTargetAtTime(fr * o[1], n, .035); }); MS.f.frequency.setTargetAtTime(600 + 2400 * rp + (me.nit ? 1600 : 0), n, .05); MS.g.gain.setTargetAtTime(me.fin >= 0 ? .012 : .026 + .016 * rp, n, .06); }
-function boyut(){ var r = $("view").getBoundingClientRect(); W = Math.max(100, r.width); H = Math.max(100, r.height); var k = Math.min(window.devicePixelRatio || 1, [1.6, 1.25, 1, .72][QL]); cg.width = Math.round(W * k); cg.height = Math.round(H * k); if (mn) mn.width = 340; }
+function boyut(){ var r = $("view").getBoundingClientRect(); W = Math.max(100, r.width); H = Math.max(100, r.height); var k = Math.min(window.devicePixelRatio || 1, [1.6, 1.25, 1, .72, .55, .42][QL]); cg.width = Math.round(W * k); cg.height = Math.round(H * k); if (mn) mn.width = 340; }
 var api = {on:false, IL:IL, hazir:false, ac:function(){ if (api.hazir) return api.on; api.hazir = true; if (/[?&]2b\b/.test(QS)) return false; var t0 = performance.now(); try { on = api.on = kur(); } catch (e) { api.hata = String(e && e.message || e); on = api.on = false; if (window.console) console.warn("3B açılmadı:", api.hata); } api.sure = Math.round(performance.now() - t0); return api.on; },
-  render:render3, boyut:boyut, hud:hud3, motor:motor, kapat:kapat, kamera:function(v){ CAMV = v == null ? (CAMV ? 0 : 1) : v; return CAMV; }, sar:function(x){ sars = Math.min(1, sars + x); }, say:function(){ var o = {}; for (var k in V) if (V[k] && V[k].n) o[k] = V[k].n; o.araba = CAR.g && CAR.g.n; o.bina = BN.length; o.lamba = LM.length; o.sp = spN; return o; }, goz:function(f){ api.serbest = f; }};
+  render:render3, boyut:boyut, hud:hud3, motor:motor, kapat:kapat, kamera:function(v){ CAMV = v == null ? (CAMV ? 0 : 1) : v; return CAMV; }, sar:function(x){ sars = Math.min(1, sars + x); }, say:function(){ var o = {}; for (var k in V) if (V[k] && V[k].n) o[k] = V[k].n; o.araba = CAR.g && CAR.g.n; o.bina = BN.length; o.lamba = LM.length; o.sp = spN; return o; }, goz:function(f){ api.serbest = f; }, cam:function(){ return CAMV; }};
 return api;
-})();
+}
+var G3 = G3kur(), G3say = 0, G3z = 0;
+/* Yeni tuval + yeni kurulum. Yarış sırasında ekran bir an koyu kalır, eski 2B görünüme düşülmez. */
+function G3taze(){ var e = $("gl"), y = e.cloneNode(false), k = G3.cam(); G3.motor(true); e.replaceWith(y); $("adlar").innerHTML = ""; G3 = G3kur(); var oldu = G3.ac(); if (oldu) { G3.kamera(k); if (!$("race").hidden && !TG) { resize(); snapCam(); } } return oldu; }
+function G3yenile(){ clearTimeout(G3z); if (document.hidden) return;
+  if (G3say >= 6) { document.body.classList.remove("g3"); if (!$("race").hidden) resize(); return; }
+  G3z = setTimeout(function(){ if (document.hidden) return; G3say++; if (G3taze()) setTimeout(function(){ if (G3.on) G3say = 0; }, 20000); else { G3.kopuk = true; G3yenile(); } }, G3say ? 1200 : 200); }
+/* Yarışa girerken 3B hazır değilse (tablet o an ekran kartını vermemişse) iki kez daha denenir. */
+function G3hazir(){ if (G3.ac() || G3.kopuk || /[?&]2b\b/.test(QS)) return; for (var i = 0; i < 2 && !G3.on; i++) G3taze(); }
+document.addEventListener("visibilitychange", function (){ if (!document.hidden && G3.kopuk) { G3say = 0; G3yenile(); } });
 
 /* ================= HUD ================= */
 var hudT = 0, hudC = {};
@@ -3226,7 +3236,7 @@ document.addEventListener("keydown", function(e){
 document.addEventListener("keyup", function(e){ var k = e.key; if (k === "ArrowLeft" || k === "a" || k === "A") lane(-1, false); if (k === "ArrowRight" || k === "d" || k === "D") lane(1, false); if (k === "ArrowDown" || k === "s" || k === "S" || k === " ") brake(false); });
 
 /* ================= loop, pause, quality ================= */
-var raf = 0, lastNow = 0, acc = 0, perf = {n:0, sum:0, work:0, slow:0, max:0, ivs:[], works:[], on:false};
+var raf = 0, lastNow = 0, acc = 0, perf = {n:0, sum:0, m1:0, m2:0, work:0, slow:0, max:0, ivs:[], works:[], on:false};
 function frame(now){
   raf = requestAnimationFrame(frame);
   if (TG) { if (G3.on) document.body.classList.remove("g3"); renderTeacher(); lastNow = now; return; }
@@ -3236,9 +3246,9 @@ function frame(now){
   if (G && G.phase !== "done") { if (G3.on) { G3.render(paused || manual ? 0 : dtR); G3.hud(false); } else render(); hud(false); G3.motor(); if (perf.flush) ctx.getImageData(0, 0, 1, 1); }
   var w1 = performance.now() - w0;
   if (perf.on && dtR > 0) { perf.ivs.push(dtR * 1000); perf.works.push(w1); }
-  if (!paused && dtR > 0 && G && G.phase === "race") { perf.n++; perf.sum += dtR; if (perf.n >= 90) { var avg = perf.sum / perf.n * 1000; if (avg > 22 && QL < 3) { QL++; resize(); } else if (avg > 55 && QL === 3 && G3.on) { G3.kapat(); toast(t("Simple view for this device", "Bu cihaz için sade görünüm açıldı"), "sk"); } perf.n = 0; perf.sum = 0; } }
+  if (!paused && dtR > 0 && G && /^(race|quali|grid|count)$/.test(G.phase)) { var kr = Math.min(0.25, dtR); perf.n++; perf.sum += kr; if (kr > perf.m1) { perf.m2 = perf.m1; perf.m1 = kr; } else if (kr > perf.m2) perf.m2 = kr; if (perf.n >= 90 || (perf.sum > 3 && perf.n >= 12)) { var avg = (perf.sum - perf.m1 - perf.m2) / (perf.n - 2) * 1000; perf.m1 = perf.m2 = 0; var qs = G3.on ? 5 : 3; if (QL < qs && avg > (QL < 3 ? 22 : 40)) { QL = Math.min(qs, QL + (avg > 45 ? 2 : 1)); resize(); } perf.n = 0; perf.sum = 0; } }
 }
-function showRace(){ initGfx(); G3.ac(); document.body.classList.toggle("g3", G3.on && !TG); document.body.classList.add("inrace"); $("home").hidden = true; $("result").hidden = true; $("race").hidden = false; $("pauseBtn").hidden = false; $("ov").hidden = true; $("count").hidden = true; $("hToast").hidden = true; resize(); snapCam(); labels(); if (!raf) { lastNow = 0; raf = requestAnimationFrame(frame); } window.scrollTo(0, 0); }
+function showRace(){ initGfx(); G3hazir(); document.body.classList.toggle("g3", G3.on && !TG); document.body.classList.add("inrace"); $("home").hidden = true; $("result").hidden = true; $("race").hidden = false; $("pauseBtn").hidden = false; $("ov").hidden = true; $("count").hidden = true; $("hToast").hidden = true; resize(); snapCam(); labels(); if (!raf) { lastNow = 0; raf = requestAnimationFrame(frame); } window.scrollTo(0, 0); }
 function hideRace(){ G3.motor(true); document.body.classList.remove("inrace"); $("race").hidden = true; $("pauseBtn").hidden = true; if (raf) { cancelAnimationFrame(raf); raf = 0; } paused = false; }
 function togglePause(force){
   if (!G || $("race").hidden || G.phase === "grid" || G.phase === "done") return;
@@ -3276,7 +3286,7 @@ function renkHTML(){ var s = Math.max(0, P.renk); return '<div class="rk"><div c
 function renkBagla(){ [].forEach.call(document.querySelectorAll(".rks button"), function(b){ b.onclick = function(){ P.renk = +b.getAttribute("data-r"); save(); [].forEach.call(document.querySelectorAll(".rks button"), function(x){ x.setAttribute("aria-pressed", x === b); }); $("rkAd").textContent = t(RENK[P.renk].en, RENK[P.renk].tr); $("rkOn").innerHTML = arabaSVG(RENK[P.renk].h); if (LIVE && LIVE.st === "bekle") katilYolla(); }; }); }
 function drawHome(){
   var ke = konuEtkin(), bit = ke === "bit", R0 = rek(ke), LEAD = t("We steer. Follow the arrows on the road, stay behind a car to gain speed, and answer the questions of our topic. A correct answer fills the nitro.", "Direksiyon bizde. Yoldaki okları izliyoruz, öndeki arabanın arkasında hız kazanıyoruz ve konumuzun sorularını cevaplıyoruz. Doğru cevap nitroyu dolduruyor.");
-  var h = '<div class="hero"><div class="ha"><h1>' + t("Izmir <span>Rally</span>", "İzmir <span>Rallisi</span>") + '</h1><div class="stripe"><i></i><i></i><i></i><i></i></div>' +
+  var h = '<div class="hero"><div class="ha"><h1>' + "FastAnd<span>İzmir</span>" + '</h1><div class="stripe"><i></i><i></i><i></i><i></i></div>' +
     '<p class="sub">' + t("Izmir street circuit · 3 laps · 5 rivals", "İzmir sokak pisti · 3 tur · 5 rakip") + '</p>' +
     '<p class="lead lm">' + LEAD + '</p>' +
     '<div class="who"><label>' + t("Our name", "Adımız") + '<input class="tin" id="nm" maxlength="16" autocomplete="off" value="' + esc(P.name) + '" placeholder="' + t("name or nickname", "ad ya da takma ad") + '"></label>' +
@@ -3323,7 +3333,7 @@ function drawNotes(){
   $("newBtn").onclick = function(){ if (!window.confirm(t("Delete the name, the record, the ghost and the last result on this device?", "Bu cihazdaki ad, rekor, hayalet ve son sonuç silinsin mi?"))) return; try { localStorage.removeItem(KEY); } catch (e) {} P.name = ""; P.best = null; P.ghost = null; P.last = null; P.lvl = 1; P.races = 0; P.mode = "easy"; P.notice = false; P.rek = {}; P.konu = "bit"; P.frenK = false; P.frenU = false; if (!$("home").hidden) drawHome(); if (!$("result").hidden) { $("result").hidden = true; $("home").hidden = false; drawHome(); } };
 }
 function labels(){
-  document.documentElement.lang = P.lang; document.title = t("Izmir Rally · Lesson racing game", "İzmir Rallisi · Ders yarışı"); $("brandTxt").innerHTML = t("Izmir <b>Rally</b>", "İzmir <b>Rallisi</b>");
+  document.documentElement.lang = P.lang; document.title = t("FastAndİzmir · Lesson racing game", "FastAndİzmir · Ders yarışı"); $("brandTxt").innerHTML = "FastAnd<b>İzmir</b>";
   $("camBtn").textContent = t("Camera", "Kamera");
   $("pauseBtn").textContent = paused ? t("Continue", "Devam") : t("Pause", "Duraklat");
   $("soundBtn").textContent = t("Sound", "Ses"); $("soundBtn").setAttribute("aria-pressed", !!P.sound);
@@ -3388,8 +3398,13 @@ function liveHTML(){
   return '<div class="rec" id="liveBox" style="border-color:var(--pink)"><b>' + t("Room ", "Oda ") + esc(LIVE.code) + '</b> · ' + esc(LIVE.ad) + ' · ' + esc(LIVE.sinif) + '<br><span id="lvWait">' + liveWaitTxt() + '</span><p style="margin:8px 0 0"><button class="key" id="lvX" type="button">' + t("Leave room", "Odadan çık") + '</button></p></div>';
 }
 function liveWaitTxt(){ return NET && NET.up ? t("We are in. Qualifying opens when the teacher starts; the teacher picks the topic.", "Bağlandık. Öğretmen başlatınca sıralama turu açılır; konuyu öğretmen seçiyor.") : (NET && NET.err ? t("The room did not accept us: ", "Oda bizi kabul etmedi: ") + NET.err : t("Connecting…", "Bağlanıyoruz…")); }
+function surumBak(kat){ var v = window.BT_SURUM; if (!v || !window.fetch || TG || (LIVE && LIVE.st !== "form") || $("home").hidden) return;
+  fetch("oyun-surum.json?t=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ var y = j && j["oyun-izmir-rallisi"]; if (!y || y === v || TG || (LIVE && LIVE.st !== "form") || $("home").hidden) return;
+    try { if (sessionStorage.getItem("ralli-surum") === y) return; sessionStorage.setItem("ralli-surum", y); } catch (e) { return; }
+    var q = QS.replace(/^\?/, "").split("&").filter(function(x){ return x && !/^(v=|katil$)/.test(x); }); q.push("v=" + y); if (kat || LIVE) q.push("katil"); location.replace(location.pathname + "?" + q.join("&")); }).catch(function(){}); }
+document.addEventListener("visibilitychange", function(){ if (!document.hidden) surumBak(false); });
 function liveWire(){
-  if ($("liveJoin")) $("liveJoin").onclick = function(){ LIVE = {st:"form", code:"", msg:""}; drawHome(); var k = $("lvKod"); if (k) k.focus(); };
+  if ($("liveJoin")) $("liveJoin").onclick = function(){ surumBak(true); LIVE = {st:"form", code:"", msg:""}; drawHome(); var k = $("lvKod"); if (k) k.focus(); };
   if ($("lvX")) $("lvX").onclick = function(){ liveLeave(); drawHome(); };
   if ($("lvGo")) $("lvGo").onclick = function(){
     var kod = $("lvKod").value.replace(/\D/g, ""), ad = $("lvAd").value.replace(/\s+/g, " ").trim().slice(0, 24), sn = $("lvSinif").value.replace(/\s+/g, " ").trim().slice(0, 24);
@@ -3521,10 +3536,11 @@ initGfx(); labels(); drawHome(); drawNotes(); setTimeout(function(){ G3.ac(); },
     if (!$("home").hidden && !TG) { var nm = $("nm"); if (nm) P.name = nm.value; drawHome(); } }).catch(function(){}); } catch (e) {} })();
 
 if (OGRETMEN && /[?&]oda\b/.test(QS)) teachOpen();
+else if (/[?&]katil\b/.test(QS) && $("liveJoin")) $("liveJoin").click();
 
 if (TEST) window.__ralli = {
   get G(){ return G; }, P:P, L:L, DS:DS, KV:KV, WD:WD, ENV:ENV, SECT:SECT, PIT_IN:PIT_IN, BOXS:BOXS, perf:perf, V0:V0, envAt:envAt, idx:idx,
-  manual:function(v){ manual = !!v; }, step:function(sec){ var n = Math.round(sec / DT); for (var i = 0; i < n; i++) tick(DT); if (G && G.phase !== "done") { if (G3.on) { if (!this.sus) G3.render(DT); G3.hud(true); } else if (!this.sus) render(); hud(true); } }, sus:false, G3:G3, STI:STI,
+  manual:function(v){ manual = !!v; }, step:function(sec){ var n = Math.round(sec / DT); for (var i = 0; i < n; i++) tick(DT); if (G && G.phase !== "done") { if (G3.on) { if (!this.sus) G3.render(DT); G3.hud(true); } else if (!this.sus) render(); hud(true); } }, sus:false, get G3(){ return G3; }, STI:STI,
   force:function(it){ forceItem = it; }, forceQ:function(id){ forceQId = id; }, openQ:function(k, h){ openQ(k, h); }, panel:function(){ drawPanel(); }, botJam:function(){ var r = rankOf(G.me), b = G.rank[r]; if (!b) return null; fireJam(b); return carName(b); },
   KONU:KONU, FZ:FZ, rek:rek, get ACIK(){ return ACIK; }, pick:function(i){ pickOpt(i); },
   clk:function(){ return clk; }, get LIVE(){ return LIVE; }, get TG(){ return TG; }, get NET(){ return NET; }, get NETP(){ return NETP; }, send:function(e, p){ return netSend(e, p); }, ql:function(){ return QL; }, rs:function(){ return RS; }, wrap:wrap, seed:function(s){ SEED = s; }
